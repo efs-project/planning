@@ -8,6 +8,11 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ## Open
 
+### Web3Privacy Now Library: reading and demo candidate
+*(James, 2026-11-28)*
+
+Save the [Web3Privacy Now Library](https://portal.web3privacy.info/library) for team reading. It could also supply a small, attributed set of public resource links for the EFS Files demo. Link to originals first; before copying or pinning any full item, verify its individual reuse terms. Candidate only; no demo scope change or import.
+
 ### Settings inherit down a path: the most specific level wins
 *(James, 2026-11-25, during the tag discussion; he flagged it as "not directly related to tags")*
 
