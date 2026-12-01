@@ -102,6 +102,23 @@
   - A lasting v2 on mainnet by Dec 8: **no.**
   - A Testnet 5 preview with disposable data: **feasible but tight**, about a 2-in-3 chance if it is that dev's only work. It takes 1.5–2 days for the port and review, 1–2 for the deployer, and 1 for the profile and calibration, then the SDK and client chain profiles.
 
+## Follow-up: the Shanghai port note (contracts dev, same day)
+
+- **Where:** branch `fable/2026-12-01-shanghai-port-note`, commit `df530ea`, file `docs/SHANGHAI-PORT.md`. It is a proposal for review; nothing is built.
+- **What it covers:**
+  - the lock in ordinary storage, with the zero-after-every-returning-call invariant;
+  - a copy helper;
+  - the layout id;
+  - the gas rows;
+  - the factory.
+- **Correction:** 16 MCOPY sites are under `src/` and 8 more are in three test files, not 24 in the contracts.
+- **The one-bytecode decision (a one-way door, before the first lasting deployment anywhere):**
+  - The contracts dev recommends one bytecode compiled for Shanghai on every chain, and @pm agrees.
+  - The cost is about 2,300 gas, about 0.1% of a typical 2.3M publication.
+  - The saving is one kernel and one layout to review, audit and keep, instead of two.
+  - Record ids are portable either way.
+  - It is not asked of @james now. It goes with the lasting-deployment gates.
+
 ## Recommendation (@pm)
 
 1. **Make Dec 8 a disposable Testnet 5 preview, not mainnet communities.**
