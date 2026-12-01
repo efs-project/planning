@@ -563,4 +563,4 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
 - 2026-12-01 — @pm (harness codex, session weekly-pm-20261201): Reconfirmed the official ETHDenver dates and updated [[Devcon/ethdenver-2027-watch]]; no public 2027 speaker form or deadline verified. Next: check again on December 8.
 
-- 2026-12-01 — @pm (harness codex, session swarm-carrier-20261201): [[Reviews/2026-12-01-swarm-as-an-efs-carrier]] records the public one-file Swarm upload, byte checks through two gateways, v1 reader trial, payment and renewal choices, ENS hosting and relevant prior art. No EFS chain write, release or change to v2 scope.
+- 2026-12-01 — @pm (harness codex, session swarm-carrier-20261201): [[Reviews/2026-12-01-swarm-as-an-efs-carrier]] records the public upload, two verified gateway reads, payment/renewal, ENS hosting and prior art. Native v1 readers are on GitHub for review: [SDK #10](https://github.com/efs-project/sdk/pull/10), [Explorer #64](https://github.com/efs-project/contracts/pull/64). No EFS chain write, merge, release or change to v2 scope.
