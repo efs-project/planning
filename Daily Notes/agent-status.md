@@ -566,3 +566,5 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 - 2026-12-01 — @pm (harness codex, session swarm-carrier-20261201): [[Reviews/2026-12-01-swarm-as-an-efs-carrier]] records the public upload, two verified gateway reads, payment/renewal, ENS hosting and prior art. Native v1 readers are on GitHub for review: [SDK #10](https://github.com/efs-project/sdk/pull/10), [Explorer #64](https://github.com/efs-project/contracts/pull/64). No EFS chain write, merge, release or change to v2 scope.
 
 - 2026-12-01 — @pm (harness codex, session humanode-folder-poll-20261201): Indexed James’s Humanode/Biomapper experiment in [[Ideas]] and added its validation gate to [[Brainstorms/2026-07-24-codex-folder-voting-use-case]]. Tracking only; no deployment or Achievements dependency.
+
+- 2026-12-01 — @pm (harness codex, session humanode-shanghai-lead-20261201): Updated the existing folder-poll note with Victor’s Shanghai lead, the documented chain IDs, and the Prague artifact identity check to do before seeking Testnet 5 approval. No build or chain activity.
