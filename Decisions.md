@@ -16,6 +16,10 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ---
 
+## 2026-12
+
+- 2026-12-01 (@james via chat to @pm; recorded by @pm): **Swarm becomes a first-class carrier for EFS v2, and the v1 Swarm PRs go to the dev agents to finish and merge.** His words, verbatim: "I just had my Codex EFS PM add a lot of information about Swarm to the planning repo and he opened a PR on the SDK and contracts repo. Have the dev agents look at those PRs, modify them and expert subagent review them heavily, do additional dev is needed, and see if we can merge them soon. Also this seems like it would involve the client dev so see if we need to make a PR for the client to and have the client dev do that. Get EFS v2 ready for Swarm as it's Ethereum aligned and I want it to be a first class citizen." The PRs are efs-project/sdk #10 (the SDK dev) and efs-project/contracts #64 (the contracts dev); the client-v2 PR goes to the client dev. The constraints that carry over: no default third-party gateway (D14), no silent upload (D13), and no Sepolia catalog writes without his yes. Research: [[Reviews/2026-12-01-swarm-as-an-efs-carrier]]; work order: [[Reviews/2026-11-24-m1-integration-brief]].
+
 ## 2026-11
 
 - 2026-11-26 (@james via chat to @pm; recorded by @pm): **The local test setup includes a burner wallet with named accounts, like v1.** His words, verbatim: "We should include a burner wallet for easy testing too. With multiple accounts like v1 has with names of cypherpunks. So I can choose an account, do actions, and have them easily work." @pm's direction to the client dev: "EFS dev accounts", announced through EIP-6963 on the local dev chain only. The 20 personas are v1's (contracts `packages/nextjs/utils/scaffold-eth/hardhatAccounts.ts`). Anvil signs for its unlocked accounts, so no keys live in the browser. Persona names show beside addresses in dev mode, and the demo is re-seeded with personas.
