@@ -1,15 +1,14 @@
 # ETHDenver 2027 speaker watch
 
-**Checked:** 2026-11-24 (America/Chicago)
+**Checked:** 2026-12-01 (America/Chicago)
 **Status:** official dates **March 24-25, 2027, Denver**, first verified November
 4 and reconfirmed on the [organizer homepage](https://ethdenver.com/).
 The homepage says full event details and registration information are coming
 soon. No official 2027 speaker form or submission deadline verified in this
 check. The Speakers & Content section returned 403, and the organizer X
-profile did not yield a verifiable CFP. Targeted official-domain search and
-narrow relevant mail found no verified CFP.
-This is a bounded coverage result, not proof that no announcement exists
-elsewhere. The prior-cycle evidence below remains historical.
+profile was not accessible. Targeted official-domain searches surfaced no
+verified 2027 CFP. This is a bounded coverage result, not proof that no
+announcement exists elsewhere. The prior-cycle evidence below remains historical.
 
 **Safety notice:** the current organizer homepage says ETHDenver 2027 will not
 ask visitors to connect a wallet, sign a transaction or claim a token/NFT/airdrop.
@@ -22,8 +21,6 @@ and reports more 2027 details expected in October plus a warning about
 unofficial ticket offers. Direct access to that post returned 403; neither
 its wording nor a CFP is verified here. The fresh homepage, not that secondary
 report, is now the basis for the dates above.
-Narrow relevant Gmail search found no 2027 application message; this is not
-exhaustive mailbox coverage.
 
 James reaffirmed on 2026-10-12: **he wants to present EFS at ETHDenver 2027**.
 This file is the canonical speaking-opportunity watch, not a submitted
@@ -32,7 +29,7 @@ application, acceptance, dated delivery milestone or locked talk concept.
 ## Current action and monitoring
 
 - **Owner: PM.** Included explicitly in the existing Tuesday 08:30
-  America/Chicago project-management review; next check 2026-12-01. Check official
+  America/Chicago project-management review; next check 2026-12-08. Check official
   event, speaker-support and organizer-announcement surfaces, plus narrowly
   relevant email when available. Avoid a separate duplicate reminder.
 - **Nothing to submit yet on the verified public surfaces.** Notify James when
