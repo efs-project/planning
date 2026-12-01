@@ -8,6 +8,8 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ## Open
 
+- [Humanode hosting and Biomapper eligibility for a community-folder poll](Brainstorms/2026-07-24-codex-folder-voting-use-case.md#humanode-and-biomapper-one-opt-in-community-folder-poll) — James, 2026-12-01. Two separately testable candidates; the existing folder-voting note owns the experiment.
+
 ### Web3Privacy Now Library: reading and demo candidate
 *(James, 2026-11-28)*
 

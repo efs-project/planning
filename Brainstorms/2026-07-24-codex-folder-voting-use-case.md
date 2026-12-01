@@ -297,6 +297,15 @@ The recommended default is a pinned snapshot. Dynamic membership makes recountin
 
 “One EFS principal” is not “one human.” Sybil resistance, residency, citizenship, employment, club membership, or other real-world eligibility always requires an issuer, institution, resource cost, or social process. The UI must name that trust rather than calling the poll universally decentralized.
 
+### Humanode and Biomapper: one opt-in community-folder poll
+
+**James, 2026-12-01 — candidate experiment.** Try one advisory poll in one community folder. Each eligible participant gets equal weight; the same person must not count twice on the same proposal, but can vote again on the next proposal. This is separate from Achievements, not a launch dependency, a binding vote, or a decision to require biometrics to use EFS.
+
+- **Network question:** Could the smallest relevant EFS v2 slice deploy and read back a folder/poll on [Humanode’s EVM network](https://humanode.io/)? First compare the pinned EFS release’s required EVM fork/opcodes, deployment factory and gas limits with the network’s documented capabilities. “EVM-compatible” alone is not a deployment test.
+- **Eligibility question:** Could [Biomapper](https://docs.biomapper.hmnd.app/) supply the uniqueness check even if EFS runs elsewhere? Its docs list bridged contracts, including [Base](https://docs.biomapper.hmnd.app/integration/chains/base/). No Humanode deployment is needed to evaluate that option. Uniqueness is not folder membership or ballot secrecy. If the poll is members-only, check membership separately.
+- **First validation, before building:** write a synthetic ballot trace pinned to one proposal, eligibility block and [Biomapper generation](https://docs.biomapper.hmnd.app/generations/). Try two distinct eligible voters (one count each), a repeat submission (no second count), an expired mapping, wallet loss/relinking, and a generation rollover while the poll is open. The provider documents uniqueness *within* a generation; a person may use a different address in the next one. A new address must not earn a second vote on the original proposal. On a bridged chain include a stale generation or unavailable proof: report eligibility unknown, do not count it as verified. If recovery cannot preserve uniqueness without a lasting cross-poll identifier, record the limitation; do not claim one-person-one-vote.
+- **Privacy boundary:** keep duplicate detection proposal-scoped. No biometric samples, templates or hashes of biometric material in EFS or on-chain. Document what the provider learns and what public wallet/ballot links still reveal before inviting anyone; opt-in is not a promise of anonymity.
+
 ## Tally and finality
 
 For a public signed poll, an independent verifier:
