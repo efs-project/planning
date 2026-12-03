@@ -30,6 +30,7 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
   - Still open with him:
     1. Whether "public view" for a link with no lens option means today's default accounts then everyone (drafted and recommended by the v1 Dev and @pm), or everyone only.
     2. Whether gateways ask once per host in this step or wait for the gateway-settings work.
+    3. Added at head 1f40145, after a builder check: whether the crowd may hide what a lens supplies. The draft says no, so the crowd judges only rows Everyone supplied, and adding `everyone` never removes a row. @pm agrees: v2's tag design also never lets the public tier hide anything (tag spec §3.2).
   - v1 now goes further than the v2 tag design: it adds a no count, a sum and a crowd rule. Whether v2 matches is asked of him separately.
 - 2026-12-03, later (@james via chat to the EFS v1 Dev; his words relayed verbatim by the v1 Dev; @pm did not hear them directly; recorded by @pm): **EFS v1: count tag votes on chain, with an average, for a first crowdsourced moderation under Everyone.** His words: "For everyone I think we should go ahead and try to keep track of how many addresses voted true and false for a tag onchain. And also keep an average number onchain. Then we can try a rudimentary version of the crowdsourced moderation system."
   - This replaces open choice 2 of the entry below (rule 8a against 8b): Everyone's filter voice would come from the counts.
