@@ -143,3 +143,23 @@
    - yes or no to a throwaway deployer wallet for Testnet 5.
 4. **Bioauth:** do fresh EVM accounts need it to transact? Victor may know.
 5. **Why Humanode:** if it's for the Biomapper poll, Biomapper is also bridged to other chains, such as Base.
+
+## Follow-up: Testnet 5 and mainnet probes (2026-12-04, contracts dev, read-only)
+
+These are interim results; the contracts dev's full report is still being written. Nothing was sent to either chain.
+
+- **The most gas one transaction may carry is 52,000,000, on both chains.** It is computed from the live runtime metadata and Humanode's source, which agree to the unit:
+  - a normal extrinsic may use at most 1,299,886,362,000 ref_time;
+  - an EVM transaction weighs gas_limit × 25,000 − 113,638,000;
+  - the pool refuses anything heavier (ExhaustsResources).
+
+  No mined transaction confirms it yet; the largest seen on Testnet 5 used 5.3M.
+  - Simulation can't find the cap. eth_call and eth_estimateGas accept up to 600M, and eth_estimateGas can overshoot by about 10% with no error. So a planner must apply the cap itself.
+  - Default to 30M. Go up to 48M if a step needs it. Nothing between 48M and 52M until a real Testnet 5 transaction proves inclusion, which needs @james's go.
+- **Corrections to the chain section above:**
+  - **The Arachnid CREATE2 proxy is on Testnet 5,** deployed 2023-08-03 when the base fee was 8 wei. It is not on mainnet.
+  - **The Safe singleton factory is on both chains,** and its runtime is byte-identical to Arachnid's. The v2 deployer will use the Safe factory on both Humanode chains, so a Testnet 5 rehearsal predicts mainnet's addresses.
+  - **The base fee has changed before and can change again.** It is a runtime constant, changed by upgrades: 10,000 gwei until autumn 2026, then 4,300,000 gwei for about six weeks, then 715,000 gwei since late October. It can move again, in either direction, at any upgrade. At 4,300,000 gwei the v2 genesis would have cost about six times more, so every HMND budget above is at 715,000 gwei only.
+  - **eth_call honours a `code` state override on Testnet 5.** The section above says overrides are ignored.
+  - **Also present on Testnet 5 only:** the Safe 1.3.0 singletons and the ERC-4337 EntryPoint v0.6 and v0.7.
+- **eth_feeHistory under-predicts.** It forecasts 625,000 gwei for the next block while blocks charge 715,000 (measured by the v1 SDK Dev). Both SDKs price from the latest block's base fee on these chains, never from feeHistory.
