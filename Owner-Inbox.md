@@ -21,10 +21,10 @@ aliases: [For-James]
 #### A. Before Tuesday: the v2 test deployment and Humanode
 
 - **FJ-9 — What goes on Humanode, and where?**
-  - **a. Recommended:** v2 on Humanode Testnet 5 on Tuesday, if v2 on Sepolia tests well on Monday; v1 on Testnet 5 is the fallback (contracts #75, plus the Explorer branch `claude/humanode-explorer`).
+  - **a. Recommended:** v2 on Humanode Testnet 5 on Tuesday, if v2 on Sepolia tests well on Monday; v1 on Testnet 5 is the fallback (contracts #75, plus the Explorer's Humanode support, draft #79).
   - **b.** v1 on Testnet 5 regardless.
   - **c.** Mainnet 5234. v1 only; the contracts dev advises against v2 on mainnet this week.
-  - Cost at today's 715,000 gwei: v1 deploy measured at 51.8M gas ≈ 37,010 HMND, plus about 5,000 per demo file. v2 needs ≥ 67.2M gas ≈ 48,000 HMND; hold about 80,000. Testnet 5 eHMND comes from its Telegram faucet bot. Mainnet HMND is real money.
+  - Cost at today's 715,000 gwei: v1 deploy measured at 51.8M gas ≈ 37,010 HMND, plus, measured in the Explorer on a local Humanode-like chain, about 1,350 per folder and 6,000 per small file. v2 needs ≥ 67.2M gas ≈ 48,000 HMND; hold about 80,000. Testnet 5 eHMND comes from its Telegram faucet bot. Mainnet HMND is real money.
   - v2 on Humanode also needs a port to Humanode's older EVM (Shanghai), now in progress on `fable/2026-12-04-shanghai-port`.
   - v2 on Humanode mainnet is blocked in any case: the v2 registry has a deployment helper's address built in (Arachnid's), and mainnet doesn't have that helper. Testnet 5 does, so a Testnet 5 preview works.
 - **FJ-10 — Deploy v2 to Sepolia as a throwaway preview?**
@@ -60,7 +60,7 @@ aliases: [For-James]
   - **a. Recommended:** merge #73, #74, #76, #77 and #78. All are reviewed, and the UI ones were checked in a browser on a local Sepolia copy.
   - **b.** Hold some; say which.
   - The rest:
-    - #75 (Humanode deploy path) follows FJ-9;
+    - #75 (Humanode deploy path) and #79 (Humanode in the Explorer, behind a setting that is off by default; held draft on top of #75) follow FJ-9;
     - #72 follows FJ-13 (i);
     - #71 is FJ-17;
     - #69 closes once #71 is approved;
