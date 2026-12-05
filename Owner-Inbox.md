@@ -14,6 +14,120 @@ aliases: [For-James]
 
 ## ⚡ DECIDE NOW — James
 
+### Queued 2026-12-05 for the Humanode / v2-testnet push (FJ-9 to FJ-30)
+
+**Start here.** Only **FJ-9 to FJ-14** matter before Tuesday Dec 8. Everything after can wait until you've tried v2. Answer with the ID and letter ("FJ-10 a"). "Section B: recs" accepts every recommendation in a section. Design calls are listed here too, at your request, so everything is in one place; the detail stays in the linked docs.
+
+#### A. Before Tuesday: the v2 test deployment and Humanode
+
+- **FJ-9 — What goes on Humanode, and where?**
+  - **a. Recommended:** v2 on Humanode Testnet 5 on Tuesday, if v2 on Sepolia tests well on Monday; v1 on Testnet 5 is the fallback (contracts #75, plus the Explorer branch `claude/humanode-explorer`).
+  - **b.** v1 on Testnet 5 regardless.
+  - **c.** Mainnet 5234. v1 only; the contracts dev advises against v2 on mainnet this week.
+  - Cost at today's 715,000 gwei: v1 deploy measured at 51.8M gas ≈ 37,010 HMND, plus about 5,000 per demo file. v2 needs ≥ 67.2M gas ≈ 48,000 HMND; hold about 80,000. Testnet 5 eHMND comes from its Telegram faucet bot. Mainnet HMND is real money.
+  - v2 on Humanode also needs a port to Humanode's older EVM (Shanghai), now in progress on `fable/2026-12-04-shanghai-port`.
+- **FJ-10 — Deploy v2 to Sepolia as a throwaway preview?**
+  - **a. Recommended:** yes. It's disposable: nobody keeps data there, and it gets redeployed once the design calls below are settled. A plain wallet (EOA) owns it (contracts-v2 Q18), and the four sample files are seeded so the client shows something.
+  - **b.** Wait.
+  - Humanode Testnet 5 gets its own separate yes later (FJ-9).
+- **FJ-11 — The deployer key and funds.** Agents never create or see keys.
+  - **a. Recommended:** you create a throwaway key, fund it, and run the one deploy command yourself in your terminal, with the key in an environment variable.
+  - **b.** You put the key in a local file and give the contracts dev the path. The tool reads it and never prints it, and the agent never opens the file.
+  - Sepolia ETH: the exact figure comes after today's practice run. Plan on 1 to 3 Sepolia ETH, which is more than faucets usually give.
+- **FJ-12 — Let the v2 client run on Sepolia** (it is "local chain only" by your 2026-11-26 ruling).
+  - **a. Recommended:**
+    - yes, for test networks only;
+    - you open it locally with one command (`pnpm serve:sepolia`), with hosting later;
+    - a free public Sepolia RPC is built in, and you add your own Alchemy key in Settings, so no key ever ships in files;
+    - you test with your own MetaMask, funded with Sepolia ETH. The built-in test accounts work only on local chains.
+  - **b.** Keep local-only for now.
+- **FJ-13 — Two five-minute MetaMask checks.**
+  - **(i) Sepolia:** in the v1 Explorer, start an upload of about 24 KB, read the gas limit MetaMask shows, then reject. Does it keep a limit above 16,777,216, or cut it? This decides contracts #72 and sdk #21.
+  - **(ii) Humanode Testnet 5:** connect MetaMask and look at the suggested fee. It should be at least 715,000 gwei, not 625,000. This matters if people will write with MetaMask on Humanode.
+- **FJ-14 — If v1 goes on Humanode:**
+  - owner: the deployer EOA (recommended for Testnet 5) or a Safe;
+  - merge sdk #19, which pays exactly the fixed fee (recommended);
+  - hide the Explorer's browser-stored burner wallet on mainnet 5234, where it would hold real HMND (recommended), and keep it on Testnet 5.
+
+#### B. PRs to clear (all CI green)
+
+- **FJ-15 — v1 contracts merges.**
+  - **a. Recommended:** merge #73, #74, #76, #77 and #78. All are reviewed, and the UI ones were checked in a browser on a local Sepolia copy.
+  - **b.** Hold some; say which.
+  - The rest:
+    - #75 (Humanode deploy path) follows FJ-9;
+    - #72 follows FJ-13 (i);
+    - #71 is FJ-17;
+    - #69 closes once #71 is approved;
+    - #48 (the content seeder, plus repairing 67 Sepolia files) needs live Sepolia writes, so later.
+- **FJ-16 — Devnet** (devnet#2): redeploy v1 on the community devnet so its addresses work again (this wipes devnet data), and pin anvil with `--hardfork amsterdam` so it prices like Sepolia.
+  - **a. Recommended:** yes, both, as one change.
+  - **b.** Later.
+- **FJ-17 — Contracts #71: "View everyone" plus on-chain tag votes (design only).** Approve the design, and pick:
+  - (1) **What a plain link with no lens list shows.** **a. Recommended:** your defaults first, then everyone, so the official copy keeps winning. **b.** Everyone only, where a stranger's upload can replace the official file on every plain link.
+  - (2) **Ask once per gateway before outside reads.** **a. Recommended:** now. **b.** With the later gateway-settings work.
+  - (3) **May the crowd hide something a lens supplies?** **a. Recommended:** no (as drafted).
+  - Approving it also partly supersedes ADR-0041 §4 and ADR-0054. Each Sepolia deploy step still needs its own yes.
+- **FJ-18 — The v1 SDK's Release job fails on every merge** ("GitHub Actions is not permitted to create or approve pull requests").
+  - **a.** Allow it in the repo's Actions settings.
+  - **b.** Give the workflow a token.
+  - **c. Recommended:** remove the job until you publish to npm; use (a) once you want versioned releases.
+- FJ-7 (the anvil bug report) and FJ-8 (deleting client-v2's 52 merged branches) below are still open.
+
+#### C. v2 design calls: before any v2 deployment people keep data on (none blocks the throwaway preview)
+
+- **FJ-19 — Unicode in names and tag words.** **a. Recommended:** admit code points Unicode hasn't assigned yet. **b.** Refuse them. The tag-word Type ids are provisional until you answer (contracts-v2 Q51/Q53).
+- **FJ-20 — Two kernel-audit findings to fix before the freeze** (contracts-v2 `tools/RELEASE.md` §15).
+  - K-1, the freeze canary. **a. Recommended:** a harmless "this lane works" notice any key may publish.
+  - K-2: custom Types stop working after a chain-id change. **a. Recommended:** fix it before the freeze.
+- **FJ-21 — Alias records in folders** (contracts-v2 Q39). Today an alias can't be placed in a folder.
+  - **a. Recommended:** allow it in the first validator now; changing it later costs a new generation.
+  - **b.** Leave it out.
+- **FJ-22 — Read limits in v2.**
+  - **a. Recommended:** extend your v1 ruling ("no fixed read limits", callers choose) to v2, as one reader release. Keep the lens cap at 64 and path depth at 32, read limits from config, and add no on-chain count/sum.
+  - Detail: contracts-v2 `docs/READER-CAPS.md`.
+- **FJ-23 — "Everyone" and tag filters in v2** (the client's T7/T9, e.g. hiding nsfw by default).
+  - **a. Recommended:** port your v1 answer (on-chain yes/no counts, 50% or more applies, a lens's own tag wins) once #71's design is approved.
+- **FJ-24 — Files over about 1 MiB.**
+  - **a. Recommended:** keep the cap on public chains; bigger files are linked from IPFS, Arweave or Swarm, with the fingerprint checked.
+  - **b.** Raise it; a 4 MB file is about 267 transactions.
+- **FJ-25 — The rule for property keys** (the "key" in a key/value property). **a. Recommended:** keys follow the same rules as tag words.
+- **FJ-26 — Moving v1 content to v2** (`Reviews/2026-12-04-v1-to-v2-migration-prototype.md`).
+  - **a. Recommended, all four:**
+    - (1) the content account 0x11Cb…9912 runs the migration itself, because only the original key keeps authorship;
+    - (2) fetch each file, check it against v1's keccak hash and size, and publish the sha256; never carry keccak into v2;
+    - (3) external locations by default, inline only where you want on-chain proof;
+    - (4) a tag points at the file, so it follows edits.
+- **FJ-27 — The one-way doors before the first lasting v2 deployment.**
+  - The list:
+    - Q1 and Q2 (the structural rule id and the signing domain);
+    - Q3 (how the freeze ends);
+    - Q47 (the session lane: approve once, then no prompts);
+    - Q44 (a cheaper way to store bytes on chain);
+    - one bytecode for every chain, or a separate Shanghai edition;
+    - whether someone may withdraw their own later re-publication of a location.
+  - **a. Recommended:** one sitting with the contracts dev after you've tried the preview.
+  - The full list (about 50, each with a recommendation) is contracts-v2 `docs/QUESTIONS-FOR-JAMES.md`. "Accept all recommendations" is a valid answer.
+- **FJ-28 — Keep a file's name when it's opened from a link.** The link would carry the folder it came from (`?in=<folder id>`), checked on chain. It's a public link format.
+  - **a. Recommended:** yes.
+  - **b.** No; a file opened by its link shows no name.
+- **FJ-29 — v1 specs on folder vs file anchors** (Tier 2 forSchema). **a. Recommended:** fix the specs to match the code.
+
+#### D. Later, no rush (the client's held items)
+
+- **FJ-30 — Reply "D: recs" to accept all of these:**
+  - PDF and sandboxed-HTML previews: keep "Save a copy" for now (client `docs/design/untrusted-previews.md`);
+  - ENS names: reverse-ENS display first;
+  - EFS names for addresses: hold;
+  - phone wallets (WalletConnect): not now;
+  - dev tools inside the client: no;
+  - installable app: once there's a stable web address;
+  - attaching an address to a file, and filtering a listing by Type: still unruled from your MVP brief, so hold.
+  - The theme screenshots are under "When you have time".
+
+### Older, still open
+
+
 - **FJ-5 — Give the finished historical `hackathon/` repository a GitHub home?**
   - **a. Recommended:** create private `efs-project/hackathon`, preserve its full
     24-commit history, and add a planning pointer; review it separately before
@@ -39,7 +153,7 @@ aliases: [For-James]
 
 - **EFS 2.0 consolidation is in engineering review** — the phone-readable README points to the detailed draft constitution and Core candidate; the old P/LP packet is superseded as a live queue. Nothing needs your answer until the evidence gates return a real fork. Start at [the EFS 2.0 README](./Designs/efsv2/README.md) only when you want the current model.
 - **The two client themes, cypher and paper, are waiting for your reaction.** The screenshots are in `client-v2-writes/shots/themes/` (light and dark, desktop and 320 px). Nobody changes a theme until you say what to change. Brief: [[Reviews/2026-11-24-m1-integration-brief]].
-- **A version other people can use** needs a v2 testnet deployment (contracts) and a default RPC list. It stays local-only until you ask.
+- **A version other people can use** is now FJ-10 (Sepolia preview) and FJ-12 (the client on Sepolia).
 - **Bigger SDK features** (export and restore, a CLI, an MCP connector) aren't in your MVP list, so they wait for your word.
 - **The amsterdam CI cadence** defaults to once per release (about 39 minutes a run). Say if you want it more often.
 - **Other design queues are held for evidence.** The old Client `OS1`/`OS2` and root `R1` packets are not live James decisions. See [Open-Decisions.md](./Open-Decisions.md) for the generated held/evidence inventory.
