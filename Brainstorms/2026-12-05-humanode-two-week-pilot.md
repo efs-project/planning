@@ -30,3 +30,15 @@ If there is an operator and time after that, use [the folder-poll design](2026-0
 [Waterloo excerpt](https://www.youtube.com/watch?v=xQz0DYPnV8Y): design for different motivations without forcing them into one incentive. People can discover a game or guide because it's fun or useful, while maintainers receive funding for defined service (verify releases, retain an independent copy, repair and document links). The evidence question is whether a second curator uses a fix without surrendering their judgment. No EFS token, trading model, pay-per-vote, or permanent public free-text surface is part of this pilot.
 
 Possible funding: propose a fixed-scope paid integration or a milestone grant for independent hosting and published verification. Ask for a named buyer/sponsor, budget, acceptance and maintenance owner before expanding work. Treat ecosystem funding as a lead, not a promise; never count token price, liquidity programs, traffic or marketing as revenue.
+
+## Checkpoints and ownership
+
+The EFS PM is the lead for project context, evidence, sequencing and recommendations. James decides scope and approvals and handles signing. The coordinating assistant keeps checkpoints and relays decisions or blockers; it does not maintain a parallel technical plan. Use this note for the pilot and the owner queue for deployment decisions.
+
+| Checkpoint | Evidence or decision to record | Status |
+|---|---|---|
+| Dec 8: rehearsal | Record chain/version, write receipt and independent digest match, or the blocker and fallback. | Pending live evidence |
+| Dec 10: card and correction | Name the first reader/steward, record whether a fresh reader and second curator can reuse one update, and select the one next step. | Proposed |
+| Dec 17: continue, narrow or park | Record outside reuse, upkeep effort, demo outcome, and whether a paid milestone, authorized mirror, or optional BioMapper poll is worth pursuing. | Proposed |
+
+Put outcome and evidence links alongside each checkpoint when known. Keep partner correspondence and commercial discussions out of public planning. No task here authorizes deployment, public announcements, spending, or outreach.
