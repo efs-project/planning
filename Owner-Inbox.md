@@ -24,7 +24,7 @@ aliases: [For-James]
   - **a. Recommended:** v2 on Humanode Testnet 5 on Tuesday, if v2 on Sepolia tests well on Monday; v1 on Testnet 5 is the fallback (contracts #75, plus the Explorer's Humanode support, draft #79).
   - **b.** v1 on Testnet 5 regardless.
   - **c.** Mainnet 5234. v1 only; the contracts dev advises against v2 on mainnet this week.
-  - Cost at today's 715,000 gwei: v1 deploy measured at 51.8M gas ≈ 37,010 HMND, plus, measured in the Explorer on a local Humanode-like chain, about 1,350 per folder and 6,000 per small file. v2 needs ≥ 67.2M gas ≈ 48,000 HMND; hold about 80,000. Testnet 5 eHMND comes from its Telegram faucet bot. Mainnet HMND is real money.
+  - Cost at today's 715,000 gwei: v1 deploy measured at 51.8M gas ≈ 37,010 HMND, plus, measured in the Explorer on a local Humanode-like chain, about 1,350 per folder and 6,000 per small file. v2 is estimated at 113.9M gas ≈ 81,400 HMND (measured plan on a Humanode-shaped local chain); hold about 120,000. Testnet 5 eHMND comes from its Telegram faucet bot. Mainnet HMND is real money.
   - v2 on Humanode also needs a port to Humanode's older EVM (Shanghai), now in progress on `fable/2026-12-04-shanghai-port`.
   - v2 on Humanode mainnet is blocked in any case: the v2 registry has a deployment helper's address built in (Arachnid's), and mainnet doesn't have that helper. Testnet 5 does, so a Testnet 5 preview works.
 - **FJ-10 — Deploy v2 to Sepolia as a throwaway preview?**
@@ -37,7 +37,9 @@ aliases: [For-James]
   - **Sepolia ETH: have 1 ETH available.** Measured on 2026-12-05 in a practice run on a copy of Sepolia, priced as Sepolia prices it now:
     - the whole deploy plus the sample files is 79 transactions, 671M gas, about 16 minutes;
     - cost: about 0.7 ETH at the usual 1 gwei tip, or under 0.01 ETH with a deliberately low tip if Sepolia is quiet (it may be slower to be included);
-    - the tool will take the tip as a setting and state the cost before it sends.
+    - the tool takes the tip as a setting (`--priority-fee`; use 1 gwei, because public nodes suggest about 2 wei, which may sit for a long time) and states the cost before it sends;
+    - it must be your own funded key: the test key is public and already used on Sepolia.
+    - The deploy tool is contracts-v2 PR #13, under my review now.
   - 18 of the transactions need a gas limit above 16,777,216 (the largest is 59M). Sepolia allows that because the excess pays for new storage. Measured: the rest of each transaction, which must stay under 16,777,216, is at most 7.3M. The copy doesn't enforce that rule itself, so the first transaction is the live proof; if it's mined, the rest will go through.
 - **FJ-12 — Let the v2 client run on Sepolia** (it is "local chain only" by your 2026-11-26 ruling).
   - **a. Recommended:**
