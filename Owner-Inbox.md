@@ -50,7 +50,7 @@ aliases: [For-James]
   - **b.** Keep local-only for now.
 - **FJ-13 — Two five-minute MetaMask checks.**
   - **(i) Sepolia:** in the v1 Explorer, start an upload of about 24 KB, read the gas limit MetaMask shows, then reject. Does it keep a limit above 16,777,216, or cut it? This decides contracts #72 and sdk #21.
-    - It matters for v2 on Sepolia too. Each 16 KiB piece of an on-chain file needs about 60M gas, so any v2 file over a few KiB needs a limit above 16,777,216. Small writes fit under it: a small file is 8.2M, a folder 4.4M, a tag 7.7M, an edit 3.6M (measured on the practice deploy).
+    - It matters for v2 on Sepolia too. Each 16 KiB piece of an on-chain file needs about 60M gas, so any v2 file over a few KiB needs a limit above 16,777,216. Small writes fit under it: a small file is 7.1M, a folder 4.3M, a tag 3.8M, an edit 3.6M. A 300 KiB file was 20 transactions, every one above 16,777,216 (the largest 99M). All measured with the SDK on a copy of the practice deploy; every read-back matched.
     - Cost on Sepolia: about 0.004 ETH per KiB stored on chain at a 1 gwei tip, so a 300 KiB file is about 1.2 ETH. Test with small files, or link big ones from Swarm or IPFS (FJ-24).
   - **(ii) Humanode Testnet 5:** connect MetaMask and look at the suggested fee. It should be at least 715,000 gwei, not 625,000. This matters if people will write with MetaMask on Humanode.
 - **FJ-14 — If v1 goes on Humanode:**
