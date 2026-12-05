@@ -9,6 +9,7 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 ## Open
 
 - [Humanode hosting and Biomapper eligibility for a community-folder poll](Brainstorms/2026-07-24-codex-folder-voting-use-case.md#humanode-and-biomapper-one-opt-in-community-folder-poll) — James, 2026-12-01. Two separately testable candidates; the existing folder-voting note owns the experiment.
+- [Two-week Humanode pilot and Arcade handoff](Brainstorms/2026-12-05-humanode-two-week-pilot.md) — pilot checkpoints for a disposable rehearsal, one independently readable community card, a reusable correction, and optional game mirroring or folder voting.
 
 ### Web3Privacy Now Library: reading and demo candidate
 *(James, 2026-11-28)*
