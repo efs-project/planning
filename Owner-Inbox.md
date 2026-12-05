@@ -14,7 +14,7 @@ aliases: [For-James]
 
 ## ⚡ DECIDE NOW — James
 
-### Queued 2026-12-05 for the Humanode / v2-testnet push (FJ-9 to FJ-30)
+### Queued 2026-12-05 for the Humanode / v2-testnet push (FJ-9 to FJ-31)
 
 **Start here.** Only **FJ-9 to FJ-14** matter before Tuesday Dec 8. Everything after can wait until you've tried v2. Answer with the ID and letter ("FJ-10 a"). "Section B: recs" accepts every recommendation in a section. Design calls are listed here too, at your request, so everything is in one place; the detail stays in the linked docs.
 
@@ -72,6 +72,9 @@ aliases: [For-James]
   - **a.** Allow it in the repo's Actions settings.
   - **b.** Give the workflow a token.
   - **c. Recommended:** remove the job until you publish to npm; use (a) once you want versioned releases.
+- **FJ-31 — Publish the v2 SDK ("EFS SDK v0.1") to npm?**
+  - **a. Recommended:** not for Tuesday. The client keeps its vendored copy, which is checked by hash on every bump. Publish once the v2 design calls in section C are settled.
+  - **b.** Publish now, as a pre-release.
 - FJ-7 (the anvil bug report) and FJ-8 (deleting client-v2's 52 merged branches) below are still open.
 
 #### C. v2 design calls: before any v2 deployment people keep data on (none blocks the throwaway preview)
@@ -91,7 +94,12 @@ aliases: [For-James]
 - **FJ-24 — Files over about 1 MiB.**
   - **a. Recommended:** keep the cap on public chains; bigger files are linked from IPFS, Arweave or Swarm, with the fingerprint checked.
   - **b.** Raise it; a 4 MB file is about 267 transactions.
-- **FJ-25 — The rule for property keys** (the "key" in a key/value property). **a. Recommended:** keys follow the same rules as tag words.
+- **FJ-25 — The rule for properties** (key/value labels on a file, e.g. `author = Satoshi`).
+  - **a. Recommended (the SDK dev's proposal):**
+    - keys follow the same rules as tag words;
+    - values are plain text (`text/1`);
+    - these keys are reserved, because the file's own fields already carry them: name, size, sha256, contenthash, mediatype, contenttype, label.
+  - Detail: sdk-v2 branch `docs/2026-12-04-properties`, file `docs/design/properties-proposal.md`.
 - **FJ-26 — Moving v1 content to v2** (`Reviews/2026-12-04-v1-to-v2-migration-prototype.md`).
   - **a. Recommended, all four:**
     - (1) the content account 0x11Cb…9912 runs the migration itself, because only the original key keeps authorship;
@@ -105,7 +113,8 @@ aliases: [For-James]
     - Q47 (the session lane: approve once, then no prompts);
     - Q44 (a cheaper way to store bytes on chain);
     - one bytecode for every chain, or a separate Shanghai edition;
-    - whether someone may withdraw their own later re-publication of a location.
+    - whether someone may withdraw their own later re-publication of a location;
+    - S-3: `https://h` and `https://h/` are both accepted spellings of one address, so one location can have two records. Recommended: always write the "/" form. The SDK and the on-chain rule must change together.
   - **a. Recommended:** one sitting with the contracts dev after you've tried the preview.
   - The full list (about 50, each with a recommendation) is contracts-v2 `docs/QUESTIONS-FOR-JAMES.md`. "Accept all recommendations" is a valid answer.
 - **FJ-28 — Keep a file's name when it's opened from a link.** The link would carry the folder it came from (`?in=<folder id>`), checked on chain. It's a public link format.
