@@ -5,6 +5,8 @@ status: proposed
 
 # Humanode pilot: one verified record, then one real handoff
 
+See the [December 5 Humanode research dossier](../Reviews/2026-12-05-humanode/README.md) for funding evidence, product maturity, the incident record and pilot options. For deployment estimates and approvals, the [current owner queue](../Owner-Inbox.md) takes precedence over the earlier estimates below.
+
 Planning option only. No deployment, sponsor, event slot, or redistribution permission is assumed. Keep the two-week exercise reversible and separate from the v2 release and from any migration commitment.
 
 ## Dec 7–8: disposable testnet rehearsal

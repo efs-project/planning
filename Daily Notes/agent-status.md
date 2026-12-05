@@ -570,3 +570,5 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 - 2026-12-01 — @pm (harness codex, session humanode-shanghai-lead-20261201): Updated the existing folder-poll note with Victor’s Shanghai lead, the documented chain IDs, and the Prague artifact identity check to do before seeking Testnet 5 approval. No build or chain activity.
 
 - 2026-12-01 — @pm (harness codex, session humanode-target-window-20261201): Recorded James’s Dec 7–8 Chicago target in [[Brainstorms/2026-07-24-codex-folder-voting-use-case]]. Network and scope remain unconfirmed; no deployment scheduled or Biomapper deadline set.
+
+- 2026-12-05 — @pm (harness codex, session humanode-evidence-20261205): Published the [Humanode evidence dossier](../Reviews/2026-12-05-humanode/README.md) and linked the two-week pilot. Next: use FJ-9–14 for any authorized rehearsal; no deployment, spending or scope decision in this review.
