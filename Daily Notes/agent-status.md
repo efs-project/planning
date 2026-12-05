@@ -575,3 +575,5 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
 - 2026-12-05 — @pm (harness codex, session humanode-opportunity-review-20261205): Added the [independent opportunity review](../Reviews/2026-12-05-humanode/opportunity-review.md), corrected the Ember vacancy lead and separated conventional-tool parity, adoption and paid demand. Next: use the existing Dec 10 check-in; no new commitment.
 - 2026-12-05 — @pm (harness codex, session humanode-field-options-20261205): Refined the [existing report](../Reviews/2026-12-05-humanode/opportunity-review.md) with a 13-contract Safe registry comparison, full Formation vacancy count, and link-only game/publication alternatives. No partner contacted or deployment made.
+
+- 2026-12-05 — @pm (harness claude-code, session v2-pm-humanode-push-20261205): Kept James's queue in [[Owner-Inbox]] (FJ-9 to FJ-31) current with the v2 Sepolia and Humanode rehearsal figures, the publicnode gas-cap finding and the merged deploy tool (contracts-v2 #13). All five dev sessions holding; no live sends.

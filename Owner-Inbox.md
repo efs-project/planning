@@ -40,7 +40,7 @@ aliases: [For-James]
     - the tool takes the tip as a setting (`--priority-fee`; use 1 gwei, because public nodes suggest about 2 wei, which may sit for a long time) and states the cost before it sends;
     - it must be your own funded key: the test key is public and already used on Sepolia.
     - **Use your Alchemy Sepolia URL (or Tenderly's public gateway) for the deploy, not publicnode.** publicnode refuses to estimate anything over 50M gas, and one deploy step needs 59M (measured read-only on 2026-12-05).
-    - The deploy tool is contracts-v2 PR #13, under my review now.
+    - The deploy tool is merged (contracts-v2 main 2a89a4d, PR #13, two independent reviews); the step-by-step run is in contracts-v2 `tools/RELEASE.md`. A full practice run with every real-network check switched on passed. The Humanode build carries the same tool (branch `fable/2026-12-04-shanghai-port`, ca8756e).
   - 18 of the transactions need a gas limit above 16,777,216 (the largest is 59M). Sepolia allows that because the excess pays for new storage. Measured: the rest of each transaction, which must stay under 16,777,216, is at most 7.3M. The copy doesn't enforce that rule itself, so the first transaction is the live proof; if it's mined, the rest will go through.
 - **FJ-12 — Let the v2 client run on Sepolia** (it is "local chain only" by your 2026-11-26 ruling).
   - **a. Recommended:**
