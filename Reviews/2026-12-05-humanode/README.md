@@ -2,6 +2,8 @@
 
 **December 5, 2026 · EFS research, not a deployment, funding decision or partnership announcement.**
 
+**For James today:** [Three things worth taking into a conversation](opportunity-review.md#the-three-things-worth-taking-into-a-conversation): a verified Safe registry gap you can give the team, a game card you can show an editor, and how to find out whether a maintainer would pay for a handoff. No deployment needed for any of them.
+
 **Recommendation:** Keep the Dec 7–8 rehearsal narrow. If the approved v2 path works, show a second editor recovering the same game record and using a correction without giving up control of what their community features. That tests the workflow; it does not show EFS beats signed Git. The [independent opportunity review](opportunity-review.md) compares the alternatives and records what would change the recommendation. The existing game already has walletless reads; copying it or adding a token wouldn't prove the point.
 
 ### Three findings that change our choices
