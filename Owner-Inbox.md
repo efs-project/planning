@@ -26,6 +26,7 @@ aliases: [For-James]
   - **c.** Mainnet 5234. v1 only; the contracts dev advises against v2 on mainnet this week.
   - Cost at today's 715,000 gwei: v1 deploy measured at 51.8M gas ≈ 37,010 HMND, plus about 5,000 per demo file. v2 needs ≥ 67.2M gas ≈ 48,000 HMND; hold about 80,000. Testnet 5 eHMND comes from its Telegram faucet bot. Mainnet HMND is real money.
   - v2 on Humanode also needs a port to Humanode's older EVM (Shanghai), now in progress on `fable/2026-12-04-shanghai-port`.
+  - v2 on Humanode mainnet is blocked in any case: the v2 registry has a deployment helper's address built in (Arachnid's), and mainnet doesn't have that helper. Testnet 5 does, so a Testnet 5 preview works.
 - **FJ-10 — Deploy v2 to Sepolia as a throwaway preview?**
   - **a. Recommended:** yes. It's disposable: nobody keeps data there, and it gets redeployed once the design calls below are settled. A plain wallet (EOA) owns it (contracts-v2 Q18), and the four sample files are seeded so the client shows something.
   - **b.** Wait.
@@ -33,7 +34,11 @@ aliases: [For-James]
 - **FJ-11 — The deployer key and funds.** Agents never create or see keys.
   - **a. Recommended:** you create a throwaway key, fund it, and run the one deploy command yourself in your terminal, with the key in an environment variable.
   - **b.** You put the key in a local file and give the contracts dev the path. The tool reads it and never prints it, and the agent never opens the file.
-  - Sepolia ETH: the exact figure comes after today's practice run. Plan on 1 to 3 Sepolia ETH, which is more than faucets usually give.
+  - **Sepolia ETH: have 1 ETH available.** Measured on 2026-12-05 in a practice run on a copy of Sepolia, priced as Sepolia prices it now:
+    - the whole deploy plus the sample files is 79 transactions, 671M gas, about 16 minutes;
+    - cost: about 0.7 ETH at the usual 1 gwei tip, or under 0.01 ETH with a deliberately low tip if Sepolia is quiet (it may be slower to be included);
+    - the tool will take the tip as a setting and state the cost before it sends.
+  - 18 of the transactions need a gas limit above 16,777,216 (the largest is 59M). Sepolia allows that, but the copy can't fully prove it. The first big contract creation is the live proof; if it's mined, the rest will go through.
 - **FJ-12 — Let the v2 client run on Sepolia** (it is "local chain only" by your 2026-11-26 ruling).
   - **a. Recommended:**
     - yes, for test networks only;
@@ -112,7 +117,7 @@ aliases: [For-James]
     - Q3 (how the freeze ends);
     - Q47 (the session lane: approve once, then no prompts);
     - Q44 (a cheaper way to store bytes on chain);
-    - one bytecode for every chain, or a separate Shanghai edition;
+    - one bytecode for every chain, or a separate Shanghai edition. Related: today the registry has the deployment helper's address (Arachnid's) built in. Making it a setting chosen at deploy time is what Humanode mainnet needs;
     - whether someone may withdraw their own later re-publication of a location;
     - S-3: `https://h` and `https://h/` are both accepted spellings of one address, so one location can have two records. Recommended: always write the "/" form. The SDK and the on-chain rule must change together.
   - **a. Recommended:** one sitting with the contracts dev after you've tried the preview.
