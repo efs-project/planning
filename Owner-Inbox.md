@@ -38,7 +38,7 @@ aliases: [For-James]
     - the whole deploy plus the sample files is 79 transactions, 671M gas, about 16 minutes;
     - cost: about 0.7 ETH at the usual 1 gwei tip, or under 0.01 ETH with a deliberately low tip if Sepolia is quiet (it may be slower to be included);
     - the tool will take the tip as a setting and state the cost before it sends.
-  - 18 of the transactions need a gas limit above 16,777,216 (the largest is 59M). Sepolia allows that, but the copy can't fully prove it. The first big contract creation is the live proof; if it's mined, the rest will go through.
+  - 18 of the transactions need a gas limit above 16,777,216 (the largest is 59M). Sepolia allows that because the excess pays for new storage. Measured: the rest of each transaction, which must stay under 16,777,216, is at most 7.3M. The copy doesn't enforce that rule itself, so the first transaction is the live proof; if it's mined, the rest will go through.
 - **FJ-12 — Let the v2 client run on Sepolia** (it is "local chain only" by your 2026-11-26 ruling).
   - **a. Recommended:**
     - yes, for test networks only;
