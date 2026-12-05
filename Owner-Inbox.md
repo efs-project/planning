@@ -25,7 +25,7 @@ aliases: [For-James]
   - **b.** v1 on Testnet 5 regardless.
   - **c.** Mainnet 5234. v1 only; the contracts dev advises against v2 on mainnet this week.
   - Cost at today's 715,000 gwei: v1 deploy measured at 51.8M gas ≈ 37,010 HMND, plus, measured in the Explorer on a local Humanode-like chain, about 1,350 per folder and 6,000 per small file. v2 is estimated at 113.9M gas ≈ 81,400 HMND (measured plan on a Humanode-shaped local chain); hold about 120,000. Testnet 5 eHMND comes from its Telegram faucet bot. Mainnet HMND is real money.
-  - v2 on Humanode also needs a port to Humanode's older EVM (Shanghai), now in progress on `fable/2026-12-04-shanghai-port`.
+  - v2 on Humanode also needs a port to Humanode's older EVM (Shanghai). It is built on `fable/2026-12-04-shanghai-port` (4fe0dca; all three test suites pass; file and tag ids are the same as main's) and under review; it doesn't merge until you decide FJ-27's one-bytecode question.
   - v2 on Humanode mainnet is blocked in any case: the v2 registry has a deployment helper's address built in (Arachnid's), and mainnet doesn't have that helper. Testnet 5 does, so a Testnet 5 preview works.
 - **FJ-10 — Deploy v2 to Sepolia as a throwaway preview?**
   - **a. Recommended:** yes. It's disposable: nobody keeps data there, and it gets redeployed once the design calls below are settled. A plain wallet (EOA) owns it (contracts-v2 Q18), and the four sample files are seeded so the client shows something.
@@ -124,7 +124,7 @@ aliases: [For-James]
     - Q3 (how the freeze ends);
     - Q47 (the session lane: approve once, then no prompts);
     - Q44 (a cheaper way to store bytes on chain);
-    - one bytecode for every chain, or a separate Shanghai edition. Related: today the registry has the deployment helper's address (Arachnid's) built in. Making it a setting chosen at deploy time is what Humanode mainnet needs;
+    - one bytecode for every chain, or a separate Shanghai edition. Related: today the registry has the deployment helper's address (Arachnid's) built in. Making it a setting chosen at deploy time is what Humanode mainnet needs. Measured cost of using the Shanghai build everywhere: about 22,000 more gas per publication at older prices, plus about 98,000 that every Sepolia write must hold in its gas limit (returned at the end, so not paid);
     - whether someone may withdraw their own later re-publication of a location;
     - S-3: `https://h` and `https://h/` are both accepted spellings of one address, so one location can have two records. Recommended: always write the "/" form. The SDK and the on-chain rule must change together.
   - **a. Recommended:** one sitting with the contracts dev after you've tried the preview.
