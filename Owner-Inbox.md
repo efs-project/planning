@@ -39,13 +39,14 @@ aliases: [For-James]
     - cost: about 0.7 ETH at the usual 1 gwei tip, or under 0.01 ETH with a deliberately low tip if Sepolia is quiet (it may be slower to be included);
     - the tool takes the tip as a setting (`--priority-fee`; use 1 gwei, because public nodes suggest about 2 wei, which may sit for a long time) and states the cost before it sends;
     - it must be your own funded key: the test key is public and already used on Sepolia.
+    - **Use your Alchemy Sepolia URL (or Tenderly's public gateway) for the deploy, not publicnode.** publicnode refuses to estimate anything over 50M gas, and one deploy step needs 59M (measured read-only on 2026-12-05).
     - The deploy tool is contracts-v2 PR #13, under my review now.
   - 18 of the transactions need a gas limit above 16,777,216 (the largest is 59M). Sepolia allows that because the excess pays for new storage. Measured: the rest of each transaction, which must stay under 16,777,216, is at most 7.3M. The copy doesn't enforce that rule itself, so the first transaction is the live proof; if it's mined, the rest will go through.
 - **FJ-12 — Let the v2 client run on Sepolia** (it is "local chain only" by your 2026-11-26 ruling).
   - **a. Recommended:**
     - yes, for test networks only;
     - you open it locally with one command (`pnpm serve:sepolia`), with hosting later;
-    - a free public Sepolia RPC is built in, and you add your own Alchemy key in Settings, so no key ever ships in files;
+    - a free public Sepolia RPC is built in, and you add your own Alchemy key in Settings, so no key ever ships in files. The built-in one is Tenderly's, ahead of publicnode, because publicnode won't estimate the 59–78M a file piece needs;
     - you test with your own MetaMask, funded with Sepolia ETH. The built-in test accounts work only on local chains.
   - **b.** Keep local-only for now.
 - **FJ-13 — Two five-minute MetaMask checks.**
