@@ -663,3 +663,48 @@ integration owner had refused them for file names.
 — ruled by @james, 2026-11-26
 
 - No `Retirements.md` row, for the reason given two sections above.
+
+## 2026-12-06
+
+### Ethereum first; older EVMs and other chains get a derived edition
+
+Answers the one-bytecode question in FJ-27 (contracts-v2 `docs/SHANGHAI-PORT.md`
+on the port branch, "The decision"). He had been told the port's measured cost
+(about 0.3% to 1.3% more gas per write at Sepolia's prices), and that the
+contracts dev and the PM recommended one Shanghai bytecode on every chain.
+
+- **RULED.** James: *"I'd rather EFS v2 be modern and try to use all new EVM
+  features but Humanode is a thing I'm targeting to see if any opportunities
+  come from it. So if we need Humanode / old EVM stuff then lets try to
+  design it in a way where it's somewhat hidden and doesn't cause too much
+  grief to the "real" codebase. And yes, this might cause bugs but I'd rather
+  EFS v2 be Ethereum aligned with forks for alternatives than compromise the
+  core project for Humanode or other non-Ethereum chains. Hopefully we can
+  engineer this in an elegant way."*
+  - The core build targets current Ethereum and may use every new EVM
+    feature. It is not held back to the oldest chain EFS runs on.
+  - Older EVMs and non-Ethereum chains (Humanode's Shanghai first) get a
+    derived edition, a fork, kept out of the core codebase's way. The edition
+    carries the cost of keeping up; the core does not wait for it.
+  - He accepts that an edition may have bugs the core does not.
+  - This overrules the recommendation of one Shanghai bytecode for every
+    chain.
+- **Application by the PM (not his words):**
+  - contracts-v2 main stays the modern build, and nothing Shanghai merges to
+    it. How the edition is kept (a fork branch, a small overlay that main
+    never builds by default, or something better) is the contracts dev's to
+    propose, against four tests: main's code and gas get no worse for the
+    edition's sake; main's required checks don't depend on the edition; Type
+    ids stay identical across editions, so records stay portable; the edition
+    reproduces the port's Shanghai bytecode, so a Testnet 5 deployment made
+    from the port stays a valid edition release.
+  - The deploy-time factory that Humanode mainnet needs belongs to the
+    edition unless the core wants it for its own reasons.
+  - The SDK and the client keep chain differences as data (a chain profile,
+    the deployment document) rather than as branches through core code,
+    where they can.
+
+— ruled by @james, 2026-12-06
+
+- No `Retirements.md` row: the only live mention of the one-bytecode option
+  was the FJ-27 question itself, updated in the same commit.

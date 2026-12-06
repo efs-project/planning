@@ -20,14 +20,14 @@ aliases: [For-James]
 
 #### A. Before Tuesday: the v2 test deployment and Humanode
 
-- **FJ-9 — What goes on Humanode, and where?**
-  - **a. Recommended:** v2 on Humanode Testnet 5 on Tuesday, if v2 on Sepolia tests well on Monday; v1 on Testnet 5 is the fallback (contracts #75, plus the Explorer's Humanode support, draft #79).
-  - **b.** v1 on Testnet 5 regardless.
-  - **c.** Mainnet 5234. v1 only; the contracts dev advises against v2 on mainnet this week.
+- **FJ-9 — Humanode: which network, for Tuesday and for the Dec 15 demo?** Answered in part on 2026-12-06: v2 on Humanode is Tuesday's goal, then a demo for HumanodeCon on Dec 15 ([[Decisions]]). Still open: which network. You've asked Victor for Testnet 5 HMND and about their EVM upgrade plans.
+  - **a. Recommended:** Testnet 5 for both. Readers need nothing; writers need free test HMND. Mainnet would be a lasting deployment paid in real HMND, and v2 can't go there until the edition gets a deploy-time factory (below).
+  - **b.** Testnet 5 on Tuesday, mainnet for the 15th: needs the factory change, about 110,000 real HMND, and the FJ-27 one-way doors settled first.
+  - v1 on Testnet 5 stays a fallback only (contracts #75, draft #79), with no new v1 work unless v2 fails.
   - Cost at today's 715,000 gwei: v1 deploy measured at 51.8M gas ≈ 37,010 HMND, plus, measured in the Explorer on a local Humanode-like chain, about 1,350 per folder and 6,000 per small file. v2 measured end to end on a Humanode-shaped local chain (Shanghai build): 114.5M gas ≈ 81,900 HMND, and the tool asks for a balance of about 102,400 (hold about 110,000); then about 955 per folder, 1,250 per small file, 13,250 for a 20 KB file. The real chain can still differ; only Testnet 5 shows that. Testnet 5 eHMND comes from its Telegram faucet bot. Mainnet HMND is real money.
-  - v2 on Humanode also needs a port to Humanode's older EVM (Shanghai). It is built on `fable/2026-12-04-shanghai-port` (4fe0dca; all three test suites pass; file and tag ids are the same as main's) and under review; it doesn't merge until you decide FJ-27's one-bytecode question.
-  - v2 on Humanode mainnet is blocked in any case: the v2 registry has a deployment helper's address built in (Arachnid's), and mainnet doesn't have that helper. Testnet 5 does, so a Testnet 5 preview works.
-- **FJ-10 — Deploy v2 to Sepolia as a throwaway preview?**
+  - v2 on Humanode also needs a port to Humanode's older EVM (Shanghai). It is built on `fable/2026-12-04-shanghai-port` (ca8756e; all three test suites pass; file and tag ids are the same as main's) and under review; by your 2026-12-06 ruling it stays a separate edition and never merges into main; the contracts dev proposes how to keep it out of the core's way.
+  - v2 on Humanode mainnet is blocked for now: the v2 registry has a deployment helper's address built in (Arachnid's), and mainnet doesn't have that helper. Testnet 5 does, so Testnet 5 works as it is.
+- **FJ-10 — Deploy v2 to Sepolia as a throwaway preview?** Optional since 2026-12-06, when Humanode came first: worth doing on Monday as a dress rehearsal of the deploy tool on a real network, especially if the test HMND hasn't arrived, and it is the only real-network test of the core (modern) build.
   - **a. Recommended:** yes. It's disposable: nobody keeps data there, and it gets redeployed once the design calls below are settled. A plain wallet (EOA) owns it (contracts-v2 Q18), and the four sample files are seeded so the client shows something.
   - **b.** Wait.
   - Humanode Testnet 5 gets its own separate yes later (FJ-9).
@@ -42,7 +42,7 @@ aliases: [For-James]
     - **Use your Alchemy Sepolia URL (or Tenderly's public gateway) for the deploy, not publicnode.** publicnode refuses to estimate anything over 50M gas, and one deploy step needs 59M (measured read-only on 2026-12-05).
     - The deploy tool is merged (contracts-v2 main 2a89a4d, PR #13, two independent reviews); the step-by-step run is in contracts-v2 `tools/RELEASE.md`. A full practice run with every real-network check switched on passed. The Humanode build carries the same tool (branch `fable/2026-12-04-shanghai-port`, ca8756e).
   - 18 of the transactions need a gas limit above 16,777,216 (the largest is 59M). Sepolia allows that because the excess pays for new storage. Measured: the rest of each transaction, which must stay under 16,777,216, is at most 7.3M. The copy doesn't enforce that rule itself, so the first transaction is the live proof; if it's mined, the rest will go through.
-- **FJ-12 — Let the v2 client run on Sepolia** (it is "local chain only" by your 2026-11-26 ruling).
+- **FJ-12 — Let the v2 client run on Sepolia and Humanode Testnet 5** (it is "local chain only" by your 2026-11-26 ruling). The Dec 15 demo needs Testnet 5, and a public link people can open; where to host it is asked in chat.
   - **a. Recommended:**
     - yes, for test networks only;
     - you open it locally with one command (`pnpm serve:sepolia`), with hosting later;
@@ -124,7 +124,7 @@ aliases: [For-James]
     - Q3 (how the freeze ends);
     - Q47 (the session lane: approve once, then no prompts);
     - Q44 (a cheaper way to store bytes on chain);
-    - one bytecode for every chain, or a separate Shanghai edition. Related: today the registry has the deployment helper's address (Arachnid's) built in. Making it a setting chosen at deploy time is what Humanode mainnet needs. Measured cost of using the Shanghai build everywhere: about 22,000 more gas per publication at older prices, plus about 98,000 that every Sepolia write must hold in its gas limit (returned at the end, so not paid);
+    - ~~one bytecode for every chain, or a separate Shanghai edition~~ Answered 2026-12-06: the core stays modern Ethereum; Shanghai is a derived edition ([[Designs/efsv2/owner-rulings]]). If Humanode mainnet is wanted, the edition gets a deploy-time factory in place of the built-in Arachnid address;
     - whether someone may withdraw their own later re-publication of a location;
     - S-3: `https://h` and `https://h/` are both accepted spellings of one address, so one location can have two records. Recommended: always write the "/" form. The SDK and the on-chain rule must change together.
   - **a. Recommended:** one sitting with the contracts dev after you've tried the preview.
