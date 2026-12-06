@@ -158,3 +158,19 @@ The [Aug 2 Humanode launch article](https://blog.humanode.io/meet-botk-a-memecoi
 | Retention owner drops out, or no dated repeat drill happens | Withdraw any duration claim; do not imply that one retrieval proves a month of service. Keep previously verified dates and results intact. | Offer the runbook and independently checkable snapshot, state that future availability is unknown, and leave renewal uncommitted. |
 
 **Receipt template:** date and environment; what was made unavailable; who controls each survivor (roles, no private credentials); original locator; source/version/digest evidence; cold reader outcome; whether A intervened; baseline outcome; next repeat date or “none.” Test the fallback message as deliberately as the green path. No fabricated receipts or buyer commitments.
+
+## Round 17 · Morning decision: trailer first, live only if the handoff is real
+
+**Decision:** Prepare a captioned 75-second rehearsal for *The Last Boss Is the Server*. Start with one unofficial BotKiller link card and one sourced correction. Take down only the demo’s first frontend. From the original locator, a separately run viewer should find the correction and explain it, then show the same shared record with a different editorial pick. Keep the game link available to guests without a wallet. If the game’s disclosure cannot be sourced cleanly or distracts from the proof, swap in the Formation documentation card; do not build both. The 17 rounds are planning, not 17 tests or a recorded clip.
+
+| Call | What earns it |
+|---|---|
+| **Ready for live** | Permission and a workable slot; an approved environment and funded testnet with read-back if claiming Humanode; a named second operator who controls the relevant services independently; and a recorded cold rehearsal where the original locator found the trusted correction while the designated frontend was down. A third reader finding B’s authorized continuation is excellent extra evidence, not mandatory. |
+| **Trailer / async** | There is a clear, reproducible local or staged story, but any live gate is missing. Say exactly who owns the surviving service and what was tested. Label fixtures, shared ownership, and local environments on screen. Share only with permission; do not imply a confirmed conference appearance. |
+| **No-go for the recovery claim** | Only the hash survives; the current pointer is untrustworthy; the second operator depends on the first account, cache, or manual export; or the viewer can’t reproduce the story. A dated archive or a failure card may still be useful. If even that would mislead, skip. |
+
+**The one ask for the next checkpoint:** Who can independently run the second reader, and what do they actually control? Make that decision before more integration work. Test the same handoff with independently hosted signed JSON plus a Git mirror. If Git ties, report it; the next test is whether separate curators can keep reusing updates without repeated manual remaps or common administrator access.
+
+**Money:** Scope one paid Formation documentation handoff only if there is a named buyer, receiving operator, and agreed acceptance. The deliverable is cold recovery plus a repeat drill, not a promise to host forever. Prior tooling funding is precedent, not money available now. **Fun:** The optional One Human, One Beat encore deserves a separate prototype only after that core test works; no required scan, enrollment, or live vote for Dec 15.
+
+**What would change the decision:** A separately operated cold replay and a confirmed slot earn the live version. A dated second replay supports a limited retention claim. A failed lookup, absent payload, or shared control knocks it back down. No conference slot, paid pilot, deployed integration, or retention result is verified by this log.
