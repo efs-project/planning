@@ -8,6 +8,14 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ## Open
 
+### Folder stylesheets: the business directory
+
+James, 2026-12-07 — A folder should be able to specify a CSS file so the same EFS link can open as a useful application, not just a list of files. Picture a breadcrumb such as **Businesses → US → Texas → Dallas → Petroleum**: open a business and see a printable profile with its name, registration, address and published company contacts. The breadcrumb identifies what you are browsing; it doesn't identify who vouches for a fact. This is an illustrative path, not a URL or schema decision.
+
+The **Business Directory** is the reusable presentation, not the database owner. A government, DAO or trade association can publish attributed records in a common format. A small template maps those fields to headings, links and sections; the folder's stylesheet controls how they look on screen or paper. If the built-in template already fits, a stylesheet alone should suffice. Another app can use the same records without adopting the look. Changing the CSS must not require republishing business records.
+
+**First test for the client designers:** open one link without a wallet, see a directory, open one profile, and switch to plain Files without changing the underlying records. Try the same template on a second publisher's folder with a different stylesheet and a missing optional field. Show the source; do not let styling impersonate it. See [Folder Presentation and content handlers](Designs/open-web-app-store/architecture.md#folder-presentation-and-content-handlers) for scoped CSS and trusted defaults. Product direction from James; exact filename, binding, inheritance and release timing remain open.
+
 - [Humanode hosting and Biomapper eligibility for a community-folder poll](Brainstorms/2026-07-24-codex-folder-voting-use-case.md#humanode-and-biomapper-one-opt-in-community-folder-poll) — James, 2026-12-01. Two separately testable candidates; the existing folder-voting note owns the experiment.
 - [Two-week Humanode pilot and Arcade handoff](Brainstorms/2026-12-05-humanode-two-week-pilot.md) — pilot checkpoints for a disposable rehearsal, one independently readable community card, a reusable correction, and optional game mirroring or folder voting.
 

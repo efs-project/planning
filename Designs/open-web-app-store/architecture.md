@@ -588,6 +588,8 @@ The runtime must guarantee:
 
 ## Folder Presentation and content handlers
 
+Concrete product example: [a folder stylesheet for a business directory](../../Ideas.md#folder-stylesheets-the-business-directory). It should be possible to change how a folder is displayed without changing its data or running an executable app.
+
 A `PresentationOffer` is an authored discovery/compatibility claim. It names:
 
 - stable Presentation Project and exact tested Release;
