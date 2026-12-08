@@ -6,6 +6,8 @@ December 7, 2026 · Opportunity review for Git/Forge and client designers. Not a
 
 ## What prompted this
 
+**Technical follow-up:** [v2 contracts/SDK audit, reproducible withdrawal test and bounded read measurements](2026-12-07-collective-moderation-contract-audit.md). No new Core primitive identified for known reviewer subscriptions.
+
 [William Woodruff’s post](https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives) describes plausible-looking contributions where the review and follow-up cost more than doing the work. A ban in one account/organization does not carry to another, and repository maintainers may lack organization-level blocking rights. His actual request is **opt-in subscriptions to independently governed lists, including bulk application**. He explicitly worries that lists drift from their purpose and that newcomers have the least ability to get a mistake reversed. Our first experiment is deliberately narrower: exchange a recommendation, not enforcement. It would help triage; it would **not** implement his whole request or stop an incoming flood.
 
 The [HN discussion](https://news.ycombinator.com/item?id=50797440) adds three useful objections. A burst of cross-project PRs can also be a human maintainer doing legitimate work; one participant’s traffic sample isn't an identity test. A real person using a coding agent can impose the same burden as a bot: what matters is whether someone can explain and maintain the patch. And an inbox filter saves human attention but not necessarily notification, CI or hosting costs. Measure those separately. The counterexamples are testimony, not measurements of how common the problem is.
