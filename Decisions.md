@@ -23,6 +23,10 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
   - Data reads keep "everyone" per place, filling names that no lens author has, when the reader has it on.
   - It goes to James in the tag talk; the client and SDK devs build to it until he says otherwise.
   - Sources: client-v2 `docs/shared-paths-analysis` 4e9d852 §2; [[Designs/efsv2/owner-rulings]] 2026-12-08.
+  - **Tightened the same night** (contracts dev's warning, contracts-v2 `fable/2026-12-08-shared-paths` dd5d330 §4.3):
+    - Keys that decide whose statements count (`efs/lenslist`, `efs/community`) are NEVER read from "everyone". Otherwise a stranger who set one at a place no lens author has configured would add themselves to the reader's lens.
+    - A view (`efs/view`) from "everyone" is a stranger's settings file. It is shown only after the reader acts ("show a public view?"), never automatically.
+    - "Newest" is not "most common": the everyone list cannot rank by popularity, so the last spammer would win.
 - 2026-12-08, night (@pm, applying James's same-night eHMND ruling to the contracts dev's cost map, contracts-v2 `docs/TESTNET5-COST-MAP.md` at port df805df / biomapper 2ff8e2b): **Testnet 5 deploys with `--no-seed`. The web3:// gateway is left out until after the tag talk, if the SDK confirms it can run without one. An upgrade command is built and rehearsed first.**
   - **Savings:** about 19,267 eHMND for the sample folder (big.bin alone is 13,242) and 4,008 for the gateway, so it is deployed once, with root paths, `?lenses=` and md.
   - **The deploy** comes to about 59,105, needing 73,881 in the account at the start. With the library and the poll it comes to about 118,875 of 200,000.
