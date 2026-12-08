@@ -788,3 +788,58 @@ Answers the PM's five questions in [[2026-12-08-folder-tag-community-space]] ("L
   - How a place is associated with a community's address.
 
 — ruled and directed by @james, 2026-12-08
+
+### Layers, names per folder, folders as typed items, and settings that cascade (later the same night)
+
+Answers the options page [[Reviews/2026-12-08-shared-paths-options]] (questions 1, 2, 8 and 9) and the PM's
+(b)/(c) question on names.
+
+- **Keep the layers apart. DIRECTION.** *"I think we're merging different layers here. Bottom is EFS v2 data
+  model > tags > app concepts (files and folders) > complex app stuff. So talking about tags and files and
+  folders at the same time is confusing."* And: *"viewing the "clouds" tag /clouds/ should list all items
+  tagged cloud by default which is more than just files and folders."*
+- **Names are per folder, with a global name possible as well. RULED in direction; the data model is open.**
+  - *"Names are per "folder"."*
+  - *"the image tagged with 'cloud' won't really have a "name" in the generic tag view... but if someone says
+    "this image will be in the top left cloud folder with name 'nimbus.png' then we show that. Does it have a
+    global name? It could. It could have both a global name and a folder specific name. And we have a hierarchy
+    to show the file name the same way we have a hierarchy to show the display name of addresses (ENS > EFS
+    names > raw address)."*
+  - *"The file bytes should definitely live on their own and be linked from elsewhere for deduplication and
+    schelling point reasons. And that binary can be tagged with a name and other metadata without being put
+    into a folder. But when someone tags it into a "folder" then it can also have folder specific names and
+    other metadata. How this looks in the data model is up in the air."*
+- **A folder is a typed item attached to a path, and it may be empty. DIRECTION.** *"I feel like folder as a
+  typed item attached to a path can have items and be empty both just fine. We ran into this problem in v1 and
+  solved it. We just need a clever way that keeps the data model clear and simple."*
+- **Saving a view: both places. RULED.** *"We need both. Saved to this device since users might have phone,
+  tablet, computer, watch, tv which each need their own settings but also they can save a setting to the chain
+  which is their default setting."*
+- **The default lens list: both places too. RULED.** *"Default lens list should be part of the web client. But
+  also it should work like 2. above as the client has a default lens list but user can save their default lens
+  list to the chain and have it auto-populate to new devices."*
+- **Settings load through two cascades. DIRECTION.** *"Basically the lens list should go through
+  "loadConfig('/efs/lenslist')" (names just for conversation purposes) which I've described a lot in EFS v2
+  designs and notes. Config is loaded with two hierarchies... from what thing is device > chain and then from
+  which folder aka /efs/foo/bar/lensList would check bar/lensList then fool/lensList then efs/lensList then
+  root/lensList. And this is a bad example but each one of those would check each lens in the lens list so
+  bar/lensList would check user address first then efs defaults and if nothing found continue up the chain."*
+  - The PM's reading:
+    - First by source: this device, then the chain.
+    - Then by place: the deepest folder first, walking up to the root.
+    - At each place, each lens author in order.
+    - The first setting found wins.
+  - The PM could not find his earlier write-up of `loadConfig` in the vault (searched Designs/ and
+    Brainstorms/ for loadConfig, lens list, cascade and settings). If it lives elsewhere, it should be linked
+    here.
+- **Still open from the page:**
+  - what to show on Dec 15 (question 0);
+  - created folders going away (3);
+  - addresses' own trees (4);
+  - "and below" lists for files (5);
+  - the root (6);
+  - a place naming its community (7);
+  - folder names as lower-case tag words with labels (part of 1);
+  - what a tag attaches to (the bytes, or a file that has versions).
+
+— ruled and directed by @james, 2026-12-08

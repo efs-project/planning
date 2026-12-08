@@ -3,6 +3,16 @@
 **2026-12-08, late night, @pm.** One page that merges the three dev notes into James's decisions. Each question
 has a recommendation. Nothing here is ruled until he answers.
 
+**Answered the same night** ([[Designs/efsv2/owner-rulings]], "Layers, names per folder…"):
+
+- 1, folders: a typed item attached to a path, which may be empty.
+- 2, names: per folder, with a global name possible as well, and a display order like ENS > EFS name > address.
+- 8, "Save my view": both this device and the chain.
+- 9, the default lens list: in the client, and the user may save their own to the chain.
+- Settings load device first, then chain, walking up the folders, with each lens author in order at each level.
+
+Still open: 0 and 3–7.
+
 Sources:
 
 - Contracts: contracts-v2 `docs/design/shared-paths.md` on branch `fable/2026-12-08-shared-paths`, 2530b56.
