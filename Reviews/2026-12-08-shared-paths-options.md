@@ -114,3 +114,51 @@ the full views, less for a thin listing. The Humanode edition picks all of this 
   - **Question: use typed names this way?** PM recommends yes, over making people type `meeting-notes`.
 - **Safety, settled by the PM** (Decisions.md 555229f): the lens list and a place's community are never read from
   "everyone", and a view from "everyone" needs the reader's own act.
+
+## Working defaults (2026-12-08, late night, @pm)
+
+James: "Don't wait on big changes if we need them … Feel free to ask me first but … we do need to build." Nothing
+is deployed and everything runs locally, so the devs build to these until he objects. None is a ruling.
+
+- **Dec 15:** a thin slice of the model, shown locally. His words: "I don't plan on deploying until we are ready.
+  We can do everything locally for now." Today's build stays as the fallback.
+- **Folder names:** the entry keeps what the person typed; the shared place is the folded form.
+- **Names:** on the placement, plus an optional global name. Display order: this folder's name, then the global
+  name, then a short id.
+- **Bytes:** a `blob/1` record whose id comes from the bytes alone. Tags, a global name and metadata attach to
+  the bytes (his words: "that binary can be tagged with a name and other metadata without being put into a
+  folder"). Folder-specific names and metadata attach to the placement. File objects with versions stay, for
+  documents that change.
+- **From the page:** created folders go away (3); an address has its own tree (4); "and below" lists cover files
+  (5); the root is a place that holds settings and sub-folders (6).
+
+### Settings, the lens and a folder's look: one chain of trust
+
+This puts his five statements of the night together. It is the PM's synthesis, for him to confirm.
+
+1. **Settings** (`loadConfig`) come from this device, then the chain. On the chain the walk is deepest folder
+   first, up to the root. At each folder only three authors count: the user, the OS maintainer, the EFS defaults
+   (ruled). Never the lens, never "everyone".
+   - Depth comes first, as he described it: a setting at `/humanode/` beats one at the root, whoever of the three
+     set it. That is safe because the OS maintainer already ships the code the user runs. The fixed list keeps
+     strangers out; the order inside it is a courtesy. The user overrides at any folder.
+2. **Two settings feed the lens.**
+   - `efs/lenslist`: the reader's base list.
+   - `efs/community`: an address that belongs to a place. It is spliced into the lens right after the reader, the
+     way an address is on its own page (ruled 2026-11-25).
+   - This answers his open question, "How we know /humanode/ is associated with the DAO address": the OS
+     maintainer says so with a setting at `/humanode/`, and the user can say otherwise. It also applies to
+     everything below `/humanode/`.
+   - It replaces H2 in the contracts note (a community read through the lens), which was circular: the lens would
+     decide what goes into the lens.
+3. **A folder's look is data** (`efs/view`: theme, panes, the poll). It is read through that lens with the same
+   walk: the reader's saved view, then the community's, then a public one only if the reader asks, then the app's
+   default. That is the order he gave first ("their own params … or go with the community … then public … then
+   EFS defaults").
+   - Two guards: a look can never change whom the reader trusts, and everything a look names is read from the
+     look's author only.
+4. **The OS maintainer** is the address named in the site's `efs.config.json`, shown in Settings. Locally it is
+   the deployer.
+5. **For the demo this is not a cheat.** The maintainer account sets `efs/community` at `/humanode/` to the
+   Humanode community's account, and that account publishes the look and its poll. Putting the community in the
+   client's default lens list stays the fallback.
