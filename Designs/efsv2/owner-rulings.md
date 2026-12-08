@@ -865,3 +865,54 @@ Corrects the PM's reading of the `loadConfig` cascade in the section above.
   - Who the "OS maintainer" is, and where its address comes from.
 
 — ruled by @james, 2026-12-08
+
+### One place, many views; the view's config decides the display (2026-12-08, late night)
+
+- **Asked by the PM:** five short questions (is a place's community a setting and a folder's look data; nearest
+  folder or more trusted author; a lens list saved on chain; who the OS maintainer is; folder names as typed), and
+  whether `/humanode/` is one place.
+- **His words, verbatim, on the view and its config:** *"Yes, everything about how we display a folder / tag is
+  from that config file. Which addresses to load data from, which panes, themes, etc. If no config is set then we
+  display the tag / folder the default way. Maybe "tag view" and "folder view" are different "views" of the same
+  path that load different data and have their own styles. These "views" are kind of like apps with a CSS file etc
+  and maybe in the future a JS file for interactivity but right now the view just specifies what data to load and
+  how to display it."*
+- **On where the config is looked for:** *"We look for config in the current folder and go up from there."*
+- **On a lens list saved to the chain (public, a new device asks once):** *"Not sure exactly what they means."*
+  Not answered; to be asked again in plainer words.
+- **On the OS maintainer:** *"The OS maintainer is part of your config in the client and on chain if you want to set
+  it there. It's a super important setting so changing it is akin to installing or upgrading Ubuntu for example."*
+- **On folder names:** *"I think folder should have its text ID and also a display name that can be set per
+  language. The URL would have its text ID that everyone shares."*
+- **On one place:** *"Yes I think /humanode/ is one place. Different apps treat it differently and were hardcoded to
+  the Browser app right now. Inside the Browser there are Views which let you "view" /humanode/ differently. Tag
+  view shows all items tagged 'humanode'. Folder view shows all files and folders tagged to /humanode/. Another
+  view might be Media which shows all images and videos in a Plex style UI. The Views need to be fleshed out but
+  they make sense to me and have been how I've been thinking about things. We also need a way to specify a view in
+  the URL. So maybe /#<chain>/(Maybe @AppName or #TagName here)/path/to/folder$ViewName"*
+- **On the contracts dev's model:** *"Fable for contracts is set that way as contracts are hard and I want them
+  solid."*
+- **The PM's reading:**
+  - `/humanode/` is one place with one id. This closes C1 (Decisions.md, 2026-12-08 evening): there is no separate
+    "root folder" kind. A tag view, a folder view and a media view are views of the same place.
+  - A view says what data to load and how to show it. For now views are built into the Browser; later a view may
+    bring a CSS file, and later still a script.
+  - A place's config picks the view and its options: which addresses to load data from, panes, theme. With no
+    config the place shows the default way.
+  - The config is looked for in the current folder first, then each folder above it. He described the same order
+    for the lens list earlier the same night, so "nearest folder first" is the order for every setting until he
+    says otherwise.
+  - The OS maintainer is a setting kept on the device, and on chain if the person chooses. Changing it is a
+    deliberate, heavy act, like installing an operating system.
+  - A folder has a text id, shared by everyone and used in the URL, and display names per language. The contracts
+    already have a per-language label on a path (`label:<language>`), so no new record kind is needed.
+  - The contracts dev stays on Fable.
+- **Open:**
+  - The lens list saved on chain (asked again).
+  - How a link names a view. His sketch uses `$ViewName`, with `@AppName` or `#TagName` before the path. `$` and
+    `@` are legal in file names today, and `#` cannot appear in a `web3://` path, so the PM will propose a form
+    that needs no change to the name rules.
+  - When a sub-folder shows inside a folder view: once anyone registers the path, or only when an author the
+    reader's lens includes has said there is a folder there.
+
+— ruled by @james, 2026-12-08
