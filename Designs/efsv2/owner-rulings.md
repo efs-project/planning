@@ -831,7 +831,8 @@ Answers the options page [[Reviews/2026-12-08-shared-paths-options]] (questions 
     - The first setting found wins.
   - The PM could not find his earlier write-up of `loadConfig` in the vault (searched Designs/ and
     Brainstorms/ for loadConfig, lens list, cascade and settings). If it lives elsewhere, it should be linked
-    here.
+    here. **Found later the same night:** [[Ideas]], "Settings inherit down a path" (his words of 2026-11-25,
+    with three rules to design in). See [[Reviews/2026-12-08-prior-designs-check/README]].
 - **Still open from the page:**
   - what to show on Dec 15 (question 0);
   - created folders going away (3);

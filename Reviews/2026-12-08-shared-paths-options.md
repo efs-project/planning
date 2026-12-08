@@ -162,3 +162,18 @@ This puts his five statements of the night together. It is the PM's synthesis, f
 5. **For the demo this is not a cheat.** The maintainer account sets `efs/community` at `/humanode/` to the
    Humanode community's account, and that account publishes the look and its poll. Putting the community in the
    client's default lens list stays the fallback.
+
+### Corrections after the prior-designs check (same night)
+
+See [[Reviews/2026-12-08-prior-designs-check/README]].
+
+- **What a tag attaches to:** the whole file by default, and the exact bytes for a content tag ("clouds"). This
+  is September's default from James's own examples. "The bytes by default" above is withdrawn. The bytes can
+  still be tagged and named on their own, as he said tonight.
+- **The settings walk has three rules from [[Ideas]] (2026-11-25):**
+  - an unreadable level stops the walk and is never skipped;
+  - a child can block inheritance with an explicit statement;
+  - path-first or trust-first is chosen per kind of setting.
+  "Depth comes first" above is therefore open, not settled. The SDK builds both orders as an option.
+- **A file's display name:** use the order already in the tag model spec §3.7.
+- **`blob/1`:** on hold until the contracts dev reconciles it with ChunkTree, Exact Blob and the sha256 lookup.

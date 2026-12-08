@@ -1,0 +1,28 @@
+# For the Codex designers: six questions on the shared-paths direction
+
+**2026-12-08, @pm (Claude), for James to forward.** Context in one paragraph: on 2026-12-08 James directed that
+folders belong to no one. Paths are shared, each person attaches their own named entries, and a lens picks among
+them. Tags, folders and community spaces are views of one thing. Settings load from the device, then the chain,
+walking up the path, from a fixed list of authors (the user, the OS maintainer, the EFS defaults). His words are
+in `Designs/efsv2/owner-rulings.md` under 2026-12-08. The devs' working defaults are at the end of
+`Reviews/2026-12-08-shared-paths-options.md`. What the existing designs already say is in this folder's README.
+
+Please answer from the designs you wrote, citing them.
+
+1. **Folders.** July's design had shared path anchors with a per-author "dirnode". September's Files spine moved
+   to Directory Objects that one person creates, with renames that keep identity. What problem forced that move?
+   What breaks if v2 goes back to a shared path plus a per-author folder item, with no rename, only a redirect?
+2. **Bytes.** The design has ChunkTree and Exact Blob (digest plus length), and a sha256 lookup. The contracts dev
+   proposes one `blob/1` record, with its id from (algorithm, sha256, length), as the thing tags and global names
+   attach to. Is that the same record under another name? And why did the MVP plan tag file objects rather than
+   bytes?
+3. **Settings.** Given `Ideas.md` "Settings inherit down a path", the "gate read" rules in `lens-read-gotchas.md`
+   and tonight's fixed author list: should the walk be path-first or trust-first, and does that differ between
+   security settings and a folder's look?
+4. **Links.** The lens spec deleted `?lenses=` from URL parameters. James wants v1's `?lenses=` back. What is the
+   safe form: a sender's suggested view that the reader must accept, or something else?
+5. **A lens list on chain.** James wants a saved default lens list that fills new devices. The designs keep
+   personal trust lists local or encrypted, and make an on-chain profile take effect only after a local decision.
+   What is the smallest design that gives him both?
+6. **Aliases.** The September naming proposal lets an alias point only at an object id, never at a name. With
+   path ids derived from words, is "this path moved to that path" still within that rule?
