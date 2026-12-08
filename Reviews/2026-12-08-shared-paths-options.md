@@ -93,3 +93,24 @@ names (theme, images, poll) is read from that view's author only, so nobody can 
 
 The SDK builds attach, list and look-up as soon as steps 1–2 exist. The client follows the SDK: about 4–6 days for
 the full views, less for a thin listing. The Humanode edition picks all of this up from main afterwards.
+
+## Added later the same night
+
+- **Bytes as their own record (contracts note dd5d330 §1.2).**
+  - Today, stored bytes are already shared across authors. But no single id stands for "these bytes", and a tag
+    attaches to the file, which has versions.
+  - Proposed: `blob/1` = (hash algorithm, sha256, length), with its id taken from the bytes alone. This is v1's
+    standalone DATA with the hash as its id. Tags, a global name and metadata attach to it, and a folder entry may
+    point at a blob or a file.
+  - **Question: does a tag attach to the bytes by default?** PM recommends yes, and the file for a document that
+    gets new versions.
+- **Folder names people type (contracts dev's feasibility answer: "yes, but").**
+  - The folder entry's name is exactly what the person typed, for example "Meeting Notes". The shared place is the
+    folded form, `meeting_notes`, so "Meeting notes" and "meeting Notes" land in the same place, and each author
+    keeps their own capitals.
+  - The "but": the chain cannot check that the name folds to the place. The SDK and the client check it, and the
+    "everyone" view shows the real place beside a name that doesn't match.
+  - Some names have no folder form ("C++ notes"); the fold rule must decide those.
+  - **Question: use typed names this way?** PM recommends yes, over making people type `meeting-notes`.
+- **Safety, settled by the PM** (Decisions.md 555229f): the lens list and a place's community are never read from
+  "everyone", and a view from "everyone" needs the reader's own act.
