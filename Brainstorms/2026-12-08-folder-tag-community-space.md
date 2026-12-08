@@ -46,3 +46,67 @@ The top-left apps menu is one way to switch views. Today it has only Browser.
    chain, ≥50% yes applies) is one model for the shared space.
 4. **Does any of it need a core contract change before the Testnet 5 deploy?** The PM asked the contracts dev on
    2026-12-08. A change after the deploy costs eHMND from a fixed loan.
+
+## Later the same night: James's direction, and the PM's reading of it
+
+**James, verbatim:**
+
+> Folders can't "belong" to anyone. At least in my mental model. Tag names / topics are global and shared. The
+> data attached to them can have a publisher, author, etc but the tag names themselves are schelling points.
+
+> Again, "tag view", "folder view", and "community view" are all similar to maybe even the same thing. The
+> config file determines what it shown and the EFS web client has a default config file if no config file is
+> set by anyone.
+
+> We have time to iterate a code. Don't wait on big changes if we need them. This is core dev time. […] part of
+> this Humanode sprint is to get EFS v2 ready for Sepolia too and give me the push to actually build it. So we
+> do need to build. We need to build it right. We need to do the hard and big things.
+
+> Let's worry about optimizations for when we deploy and I don't plan on deploying until we are ready. We can
+> do everything locally for now. So just put the files onchain and I'll let you know what I think.
+
+**What v2 does today, and why it clashes.** "Humanode projects" is a folder that Editor A created, with its own
+id, inside Editor A's address (`/0x7099…/Humanode projects`). The client adds a folder's creator to the lens,
+and the vote is attached to that one folder. That is why it can't be found from `/`: it is not at `/humanode/`.
+The PM's "demo on the folder, move it to the shared space later" was a stopgap around that. James's model has
+no owned folders at all.
+
+**The PM's reading of his model, version 1, for him to confirm.** Items marked (ruled) are already his rulings.
+
+1. **One namespace of shared paths.** Every folder is a path, like `/humanode/` or `/humanode/projects/`. Nobody
+   owns a path, and its id comes from its words (ruled 2026-11-25/26). An address path `/0x7099…/…` is an
+   ordinary path, and that address is added to the reader's lens right after the reader (ruled 2026-11-25).
+2. **Putting a file in a folder means attaching it to a path under a name.** Each attachment records its
+   author, with the publisher kept separate. Two people can attach different files under the same name. The
+   lens picks which one a reader sees, and "everyone" shows all the versions (ruled).
+3. **A tag is the same act.** A file can sit at many paths.
+4. **A view config file at the path, read through the lens, decides what a path shows.** The order is the
+   reader's own saved view, then the place's own entry (the community vote for a shared space), then
+   everyone's if that is on, then the app's built-in default: overview, file list, default theme (ruled
+   2026-12-08). Tag view, folder view and community view are all just configs.
+5. **Files keep a permanent id**, which is the permalink. Paths are the readable way to reach them.
+6. **What goes:** folders that one person creates with their own id.
+
+**What the chain has and lacks** (contracts dev, 2026-12-08, contracts-v2 `docs/TESTNET5-COST-MAP.md` part e):
+
+- Built already:
+  - topics as places nobody owns;
+  - items tagged into a topic, with per-author and everyone lists;
+  - a view setting per author, read through the lens.
+- Missing: a name directly under a topic. Today a file can be tagged into `/humanode/` but cannot sit there
+  by name.
+
+**Questions for James** (they change the design):
+
+1. Is version 1 right? In particular, do folders with their own id and one creator go away completely?
+2. Can a tag have no name, in which case the item is listed under its own name? Or does every attachment carry
+   a name?
+3. A place nobody owns needs a community vote, so who sets up the ballot? PM's suggestion: the poll is
+   attached to the path like any file, and the lens picks which poll a reader follows.
+
+**Questions for the devs** (engineering):
+
+- Topic words are case-folded, while file names are byte-exact. How does one path segment work as both a
+  sub-path and a file name?
+- What changes: the validator, the index generation, and the folder record Type?
+- What do the SDK's link grammar, planners and reads assume about owned folders?

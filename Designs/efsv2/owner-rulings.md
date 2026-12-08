@@ -738,3 +738,24 @@ settings, so both read through the same list. The model it answers is in
     difference does not show there.
 
 — ruled by @james, 2026-12-08
+
+### Folders belong to no one; one view model; build it right before Sepolia (later the same night)
+
+- **DIRECTION, the model still to be confirmed.** James: *"Folders can't "belong" to anyone. At least in my
+  mental model. Tag names / topics are global and shared. The data attached to them can have a publisher,
+  author, etc but the tag names themselves are schelling points."* And: *"Again, "tag view", "folder view",
+  and "community view" are all similar to maybe even the same thing. The config file determines what it
+  shown and the EFS web client has a default config file if no config file is set by anyone."*
+- **Priorities.** *"We have time to iterate a code. Don't wait on big changes if we need them. This is core
+  dev time. […] part of this Humanode sprint is to get EFS v2 ready for Sepolia too […] We need to build it
+  right. We need to do the hard and big things."* And: *"Let's worry about optimizations for when we deploy
+  and I don't plan on deploying until we are ready. We can do everything locally for now. So just put the
+  files onchain"*.
+- **How the PM applies it (not his words):**
+  - The eHMND savings are parked until the deploy: `--no-seed`, no gateway, the theme pictures and batching.
+  - All files stay on chain.
+  - The PM's reading of his model, and the questions for him, are in
+    [[2026-12-08-folder-tag-community-space]] ("Later the same night").
+  - The devs start the engineering analysis now; building waits for his answers on that model.
+
+— direction from @james, 2026-12-08
