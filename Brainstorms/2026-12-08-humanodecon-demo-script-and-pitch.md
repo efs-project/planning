@@ -1,0 +1,73 @@
+# HumanodeCon: demo script and pitch (draft for James)
+
+**Draft, 2026-12-08, @pm. Not published; edit freely.** Built on James's 2026-12-08 rulings in [[Decisions]]:
+Humanode Testnet 5 only, a Humanode community library, and one-person-one-vote on a folder's CSS theme through
+Humanode's Biomapper. Earlier thinking: [[2026-12-06-humanodecon-overnight-refinement]] (its honesty rules apply:
+say exactly what is a rehearsal, a test account, or ours).
+
+## The two-minute demo
+
+**Setup.** EFS v2 deployed on Humanode Testnet 5. The library seeded by two made-up curators, Editor A (project
+cards) and Editor B (guides). The vote contracts deployed. Two copies of the website: copy 1 (ours) and copy 2
+(ideally run by someone at Humanode, see the asks). A phone or laptop with a Biomapper-verified test wallet.
+
+| Time | Show | Say (roughly) |
+|---|---|---|
+| 0:00 | Copy 1 open on the library | "This is a small Humanode community library. Every card and guide is saved on Humanode Testnet 5 with EFS, the Ethereum File System. No database behind it." |
+| 0:15 | Editor A's "Humanode projects", then Editor B's "Getting started" | "Two people keep their own collections. B's folder links three of A's cards: the same files, not copies." |
+| 0:35 | The BotKiller card, then its history | "A corrected this card: scores are self-reported, not proof of a fair run. The old version is still there, and you can see who changed what." |
+| 0:50 | B's folder: "Editor A's version, chosen by Editor B" | "B looked at the correction and adopted it with one approval. Nothing was copied; B points at A's version and stays there even if A edits again." |
+| 1:05 | The theme poll beside "Humanode projects", badge "Verified unique humans (Humanode Biomapper)" | "How should this library look? Three themes. Anyone verified by Biomapper gets exactly one vote. The chain refuses a second one." |
+| 1:15 | A verified person votes (an audience member if possible); the folder restyles | "One face, one vote. The winning theme is what everyone sees by default, and anyone can switch to plain view." |
+| 1:35 | Switch copy 1 off; open copy 2 | "Now our website is gone. This is a second copy, run by someone else. Same cards, same correction, same vote, same theme: it all comes from the chain." |
+| 1:55 | Close | "No server of ours, no list of voters held by anyone. Biomapper made one person, one vote possible for a shared library." |
+
+**Honesty rules for the day.**
+- Rehearsal polls use a gate marked TEST, and the screen says TEST. Only the real Biomapper gate earns the badge.
+- Editor A and Editor B are made-up demo accounts. Say so if asked.
+- "Run by someone else" only if copy 2 really is run by someone who doesn't need our accounts, hosting or keys.
+  Otherwise say "a second copy" and leave it there.
+- It is a test network: say Testnet 5, not "on Humanode" without qualification.
+
+**Fallbacks, in order.** If a live vote can't be cast (no verified voter, no eHMND), show a vote cast earlier from
+a verified wallet and its on-chain count. If Testnet 5 is down, run the same flow on the local Humanode-shaped chain
+and say so on screen. If copy 2 isn't independent, show it as "a second copy" only.
+
+## One-page pitch
+
+**EFS in one line.** A file system on Ethereum-style chains where anyone keeps their own collection, corrections
+stay visible, and any copy of the website can read everything from the chain.
+
+**What we built on Humanode in about a week.**
+- EFS v2 running on Humanode Testnet 5 (a build for Humanode's EVM, kept as a separate edition of our core).
+- A Humanode community library: project cards and getting-started guides, two curators, a visible correction and
+  its adoption.
+- One person, one vote with Biomapper: a small open contract counts one vote per verified unique human per
+  Biomapper generation. Verified humans choose how a folder looks (its CSS theme). The check runs in the browser
+  against Humanode's own contracts, with no server.
+- A second copy of the website that anyone can host, which reads everything from the chain with no wallet.
+
+**Why it matters to Humanode.**
+- Biomapper used for shared content and community decisions, not only for gating access.
+- Community knowledge (guides, project lists, governance docs) that survives any one website or team going away.
+- The same vote contract works on other chains where Biomapper is bridged (Ethereum, Base and others): Humanode's
+  proof of personhood reaches EFS users beyond Humanode.
+
+**What we'd like to explore together.**
+1. **A second operator.** Someone at Humanode runs copy 2 and curates one collection, so the demo is a real
+   handoff between two independent groups.
+2. **Testnet support.** Test HMND for the demo and its voters, and a contact for Biomapper on Testnet 5.
+3. **A scoped follow-on.** For example, a community-curated documentation library for Humanode with Biomapper
+   one-person-one-vote on its views, delivered in milestones. Formation has funded milestone-based tooling before;
+   we would propose a specific scope and acceptance test, not a general grant.
+
+**Numbers (Testnet 5, at Humanode's fixed fee of 715,000 gwei).** A vote: about 65 test HMND. Saving a small card:
+about 1,900. Deploying EFS v2: about 82,000. Deploying the vote contracts: about 870. Mainnet would cost the same
+in real HMND, and needs one more contract change first.
+
+## Open before this is final
+
+- James's edits to tone and to the asks.
+- Whether anyone at Humanode will run copy 2 and curate (ask Victor).
+- Whether a live vote at the event is possible: needs a verified voter with eHMND, and Biomapper enrollment on
+  Testnet 5, which nobody on the team has tried yet.
