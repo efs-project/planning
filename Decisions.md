@@ -18,6 +18,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **The Sepolia upgrade tool (`tools/efs-upgrade.mjs`, contracts-v2 `5dfdf58`) may land on main as code, and is not cleared for a run against any network until its follow-up lands.**
+  - What it does: replaces up to five core parts through one `RealmController.activate`, on Sepolia only; it never touches the index, Types, readers or gateway. Tools and docs only.
+  - Review: an independent Opus reviewer found no path that sends to the wrong chain or contract, sends when it should refuse, or exposes the key. The PM confirmed the top finding in the source.
+  - The follow-up, after the gas model release: messages that say "Nothing was sent" after a transaction has gone out; a false failure from a lagging read; a journal that is not brought up to date; a rehearsal on a fork accepting a real key; refusals with no test (WRONG_CHAIN, NOT_IDLE, PUBLIC_KEY, TX_REVERTED, WOULD_REVERT first).
+  - The edition's upgrade tool (chain 14853) came from the same code and gets the same fixes with the edition port. James should not run either against a network before then.
+
 - 2026-12-08, late night (@pm): **contracts-v2 step 1 is on main at `382ca33`: a named file can sit directly at a shared path, and the place is the topic itself.**
   - What it is. `/humanode/test.txt` is a named entry at the id of the `/humanode` topic. One law changed in one contract (`FilesFinalValidator`, code 2): the parent may be a `topic/1` or `topic-word/1` record registered strictly before the statement, the rule a tag's topic already follows. No new Type, list or reader. Nobody owns the place; each author's entries are their own and a lens picks.
   - Reviewed by the PM before main: the law, the tests (real kernel, index and readers), the release figures, and every numeric field of the gas model. Both CI runs on main are green (check 48180076717, amsterdam 48180076706). Release digest `0xd0781eb3…1b2d`; live execution set `0x2495e81e…52a4`. Nothing is deployed.
