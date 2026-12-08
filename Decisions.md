@@ -18,6 +18,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, evening (@pm, applying James's same-day link ruling to the client dev's plan): **Paths from the shared root wait for the "folders are tags" talk. App routes move to `#/~efs/app/<id>/`. Every copied link carries the chain head.**
+  - **C1, root folder or tag.** Bare words stay topics for now (option c). The SDK already reads `#/<word>/` as a topic. Deciding by what exists on chain is the "kind inferred from a read" shape ruled out on 2026-11-25, and a temporary root marker would be one more form to retire later. C1 goes on the agenda for the tag talk, with "bare = root folder, topics behind a reserved marker" as the leading option.
+  - **C2, app routes.** App routes move under the reserved `~efs` segment, which no name can take. `~files` alone is a legal name. The SDK reserves `app` under `~efs`, and old `#/<app>/` links redirect.
+  - **Copied links.** The address bar leaves out the head for the reader's default network. Every copy includes it: the short name if one is configured, else the chain number.
+  - **The SDK's part.** `?lenses=` next to `?lens=` (both at once refused), plus the `~efs/app/` reservation. This lifts the sdk-v2 hold for that scope only.
+  - **Build order:** main → start route → default gateways → feedback 1–4 → links.
 - 2026-12-08, evening (@james via chat to @pm; recorded by @pm): **EFS v2 links follow v1's chain addressing: `#/` is the default chain, `#sep/` a chain by short name, `#<chainId>/` a chain by number, with readable paths and `?lenses=`.** His words, verbatim: "# is default chain. #sep is sepolia. There's an ADR for this. #1337 is whatever chainid 1337 is. Read the EFS V1 ADR and let me know if EFS v2 needs any changes to it. Otherwise align with it." On web3: "It should give you a file at a path and also support query string params for things like lenses etc".
   - **The PM's reading of the ADRs.** No v1 ADR uses the exact `#sep` form. The closest are [ADR-0060](../contracts/docs/adr/0060-multichain-web3-ens-addressing.md) (Proposed: `efs.eth` is the default chain, each chain has its own name, short names are used, the chain number is the fallback) and [ADR-0031](../contracts/docs/adr/0031-lenses-url-param-model.md) (Accepted: `?lenses=`). The app's form follows both.
   - **What v2 changes in the client:**
