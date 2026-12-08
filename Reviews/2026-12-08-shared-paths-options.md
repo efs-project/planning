@@ -177,3 +177,25 @@ See [[Reviews/2026-12-08-prior-designs-check/README]].
   "Depth comes first" above is therefore open, not settled. The SDK builds both orders as an option.
 - **A file's display name:** use the order already in the tag model spec §3.7.
 - **`blob/1`:** on hold until the contracts dev reconciles it with ChunkTree, Exact Blob and the sha256 lookup.
+
+## For the tag talk (agenda, 2026-12-08 late night, @pm)
+
+Collected from tonight's work so the talk has one list. Each has the PM's recommendation where there is one.
+
+1. **Is `/humanode/` one place?** Since contracts step 1 the tag and the folder are the same id, and a view decides
+   what shows (tags, named files, sub-paths). Recommended: yes, confirm it, which closes C1.
+2. **Where "everyone" sits** in the lens list: before or after the defaults. James's order on 2026-12-08 put it
+   after the community and before EFS defaults, and only if the reader turned it on.
+3. **A bare `web3://` link to a file in a shared folder, with no lens named.** "Everyone" means the newest writer
+   under that name can take over the link. Recommended: refuse and ask for a lens for now; it can be loosened
+   later, and a loose rule cannot be tightened without breaking links.
+4. **May the crowd hide what a lens supplies?** Drafted: no.
+5. **What a tag attaches to:** the file by default, the exact version for a tag about content, the bytes once the
+   Exact Blob exists. Confirm.
+6. **Files at the root (`/test.txt`).** The contracts note recommends not in a first release, because a permission
+   cannot be taken back. It is one more accepted parent if wanted.
+7. **"We ran into this problem in v1 and solved it."** Does that mean v1's anchor: a name under a parent that
+   exists once created, belongs to nobody and can be empty? This decides step 2 (folders as entries).
+8. **Unicode:** admit code points not yet assigned (recommended) or refuse them.
+9. **Links.** A link names the chain but not the EFS deployment on it; should the permanent form name both? And
+   when do the old-link redirects go (they shadow topics named `files` and `r` on the default chain)?

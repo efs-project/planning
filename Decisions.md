@@ -18,6 +18,21 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **contracts-v2 step 1 is on main at `382ca33`: a named file can sit directly at a shared path, and the place is the topic itself.**
+  - What it is. `/humanode/test.txt` is a named entry at the id of the `/humanode` topic. One law changed in one contract (`FilesFinalValidator`, code 2): the parent may be a `topic/1` or `topic-word/1` record registered strictly before the statement, the rule a tag's topic already follows. No new Type, list or reader. Nobody owns the place; each author's entries are their own and a lens picks.
+  - Reviewed by the PM before main: the law, the tests (real kernel, index and readers), the release figures, and every numeric field of the gas model. Both CI runs on main are green (check 48180076717, amsterdam 48180076706). Release digest `0xd0781eb3…1b2d`; live execution set `0x2495e81e…52a4`. Nothing is deployed.
+  - Not built: a file at the root (`/test.txt`), a listing that shows sub-paths and named files together (the SDK merges two reads for now), `web3://` at a shared path, roll-up of named files to parent paths.
+  - **A settings block is the mask.** "No value here, and do not use my parent's" is a lone negative (or an unbind of one's own value) at the property; RELEASE takes it back. This is rule 2 of [[Ideas]] "Settings inherit down a path". The PM's earlier acceptance of a sentinel record in the SDK branch is withdrawn. A block by an earlier author ends the read in both orders, and it never falls through to a less trusted author.
+  - **The SDK's Amsterdam headroom tripwire fired on this release and was NOT raised.** Worst execution-gas under-prediction went from 10.52% to 11.58% (the new "file at a new path" row); the worst part is 98.71% of the 2^24 cap against a 0.98 wire, and planning fails near 13%. The contracts dev fixes the model first (cause, then terms), ahead of the gateway. The SDK keeps building on its branch; only landing on main waits.
+  - **The Shanghai edition gets step 1 once,** after the gateway release is on main or on 2026-12-11, whichever is first. James has not deployed Testnet 5, so it is a merge and a new digest before his run.
+  - **`web3://` at a shared path is being built** as its own reviewed release, after the model fix. A link with no lens is refused ("name a lens") until James rules; the "everyone, newest wins" answer is built beside it behind one constant.
+  - From the contracts dev's check against the earlier designs (contracts-v2 note, branch `fable/2026-12-08-shared-paths`, `678d1cb`, off main; the dev's reading, not re-checked line by line by the PM):
+    - `blob/1` is the Exact Blob of MEDIA-02 under a new name, so the new name is dropped.
+    - **"Given a sha256, find the file" is half built.** sha256 → descriptors is listed; descriptor → the versions that use it is not, because a version declares no reference. Held until after the demo; it finishes an owner ruling (item 13).
+    - The shared path with per-author entries is kept as is, with no per-author folder object ("dirnode") for now; one can be added later without a chain change.
+    - Created folders stay for trees one address owns; the ask to remove them is withdrawn.
+    - "No alias chains by construction" does not hold for path-to-path aliases; readers must bound the hops.
+
 - 2026-12-08, night (@pm, interim, building on James's same-night loadConfig direction): **For settings, "everyone" is checked only after the whole walk up the path finds nothing from any lens author, and before the app's built-in default. For data, "everyone" stays per place.**
   - Why: a stranger's settings file at `/humanode/` must never beat a lens author's at the root. James's own order ("then public / everyone data if user turned that on, then EFS defaults") also puts "everyone" near the end.
   - Data reads keep "everyone" per place, filling names that no lens author has, when the reader has it on.

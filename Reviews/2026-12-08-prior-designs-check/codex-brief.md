@@ -26,3 +26,25 @@ Please answer from the designs you wrote, citing them.
    What is the smallest design that gives him both?
 6. **Aliases.** The September naming proposal lets an alias point only at an object id, never at a name. With
    path ids derived from words, is "this path moved to that path" still within that rule?
+
+## Found since this was written (2026-12-08, late night)
+
+The contracts dev checked its own shared-paths note against the designs (contracts-v2, branch
+`fable/2026-12-08-shared-paths`, `678d1cb`, section 10). These are its readings, not re-checked line by line by
+the PM. They narrow three of the questions above:
+
+- **Question 1, folders.** The dev found no written reason for the move. The nearest is the 2026-07-23 note that
+  path-derived names were "one of the strongest pressure points" without falsifying the design, and the spine's
+  requirement that renames must not re-identify descendants. Shared folders now accept that on purpose: James
+  ruled they are aliased, never renamed. **Narrowed question:** was rename the whole reason, or does something
+  else break when named entries hang at a shared path?
+- **Question 2, bytes.** `blob/1` is the Exact Blob of MEDIA-02, so the new name is dropped, and tags follow
+  September's rule (the file by default, the exact version for content). **Narrowed question:** the sha256
+  lookup stops at descriptors, because a version declares no reference to its descriptor, so "given a sha256,
+  find the file" is half built. Was the version link designed anywhere?
+- **Question 6, aliases.** A path-to-path alias points at an id that is really a name, so "no chains by
+  construction" no longer holds and readers must bound the hops. **Narrowed question:** is a bounded-hop rule
+  acceptable, or should path aliases be forbidden from pointing at an aliased path?
+
+Questions 3, 4 and 5 are unchanged. On question 3, one thing is now built: a settings block is the native mask
+(`Ideas.md` rule 2), and a block by an earlier author ends the read in either order.
