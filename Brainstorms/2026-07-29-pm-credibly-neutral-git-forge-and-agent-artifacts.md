@@ -19,6 +19,8 @@ design pass.
 
 ## Executive read
 
+**Later collaboration use case:** [share a maintainer's review without inheriting their ban](../Reviews/2026-12-07-collective-moderation-for-efs-git.md). Two projects, the same patch, different inbox decisions; compare with signed Git files and existing forge trust tools before adding infrastructure.
+
 **Product priority:** EFS should treat credibly neutral Git code hosting as a
 core use case and a standing v2 benchmark. The first claim to earn is not
 "GitHub clone." It is:
