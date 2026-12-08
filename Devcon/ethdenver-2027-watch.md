@@ -1,16 +1,18 @@
 # ETHDenver 2027 speaker watch
 
-**Checked:** 2026-12-01 (America/Chicago)
-**Status:** official dates **March 24-25, 2027, Denver**, first verified November
-4 and reconfirmed on the [organizer homepage](https://ethdenver.com/).
-The homepage says full event details and registration information are coming
-soon. No official 2027 speaker form or submission deadline verified in this
-check. The Speakers & Content section returned 403, and the organizer X
-profile was not accessible. Targeted official-domain searches surfaced no
-verified 2027 CFP. This is a bounded coverage result, not proof that no
-announcement exists elsewhere. The prior-cycle evidence below remains historical.
+**Checked:** 2026-12-08 (America/Chicago). **Speaker email list open; full application not yet open per the organizer.**
+ETHDenver 10 is **March 24–25, 2027**, Colorado Convention Center, Denver.
+On the [organizer homepage](https://ethdenver.com/), click **Apply to speak**.
+Despite that label, it opens a notification signup, not a proposal form.
+It requires first name, last name, email, country and city; extra interests are
+optional. Confirm the email (check spam). The organizer says it emails the full
+application to this list on opening day. No official opening date, deadline,
+timezone, formats or attendance-application rule verified. The December opening
+language on the page is for the hackathon, not the speaker CFP.
+The [current support page](https://ethdenver.com/support/) says the former
+help center is closed; the organizer X profile could not be independently read.
 
-**Safety notice:** the current organizer homepage says ETHDenver 2027 will not
+**Earlier safety notice (Dec 1 homepage):** ETHDenver 2027 said it would not
 ask visitors to connect a wallet, sign a transaction or claim a token/NFT/airdrop.
 Use its own links for future registration; do not use an old application or
 third-party ticket offer merely because it appears in search.
@@ -29,10 +31,11 @@ application, acceptance, dated delivery milestone or locked talk concept.
 ## Current action and monitoring
 
 - **Owner: PM.** Included explicitly in the existing Tuesday 08:30
-  America/Chicago project-management review; next check 2026-12-08. Check official
+  America/Chicago project-management review; next check 2026-12-15. Check official
   event, speaker-support and organizer-announcement surfaces, plus narrowly
   relevant email when available. Avoid a separate duplicate reminder.
-- **Nothing to submit yet on the verified public surfaces.** Notify James when
+- **Action now:** James can join and confirm the speaking list; this is not a
+  talk submission or acceptance. No abstract is needed for the list. Notify James when
   an official 2027 CFP/form opens, a deadline is announced/changes, or his action
   is needed. Do not treat an old 2026 form as a 2027 application.
 - **When it opens:** record the exact application URL, tracks/formats, required
