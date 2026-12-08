@@ -18,6 +18,11 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, night (@pm, interim, building on James's same-night loadConfig direction): **For settings, "everyone" is checked only after the whole walk up the path finds nothing from any lens author, and before the app's built-in default. For data, "everyone" stays per place.**
+  - Why: a stranger's settings file at `/humanode/` must never beat a lens author's at the root. James's own order ("then public / everyone data if user turned that on, then EFS defaults") also puts "everyone" near the end.
+  - Data reads keep "everyone" per place, filling names that no lens author has, when the reader has it on.
+  - It goes to James in the tag talk; the client and SDK devs build to it until he says otherwise.
+  - Sources: client-v2 `docs/shared-paths-analysis` 4e9d852 §2; [[Designs/efsv2/owner-rulings]] 2026-12-08.
 - 2026-12-08, night (@pm, applying James's same-night eHMND ruling to the contracts dev's cost map, contracts-v2 `docs/TESTNET5-COST-MAP.md` at port df805df / biomapper 2ff8e2b): **Testnet 5 deploys with `--no-seed`. The web3:// gateway is left out until after the tag talk, if the SDK confirms it can run without one. An upgrade command is built and rehearsed first.**
   - **Savings:** about 19,267 eHMND for the sample folder (big.bin alone is 13,242) and 4,008 for the gateway, so it is deployed once, with root paths, `?lenses=` and md.
   - **The deploy** comes to about 59,105, needing 73,881 in the account at the start. With the library and the poll it comes to about 118,875 of 200,000.
