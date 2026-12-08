@@ -23,6 +23,7 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
   - Data reads keep "everyone" per place, filling names that no lens author has, when the reader has it on.
   - It goes to James in the tag talk; the client and SDK devs build to it until he says otherwise.
   - Sources: client-v2 `docs/shared-paths-analysis` 4e9d852 §2; [[Designs/efsv2/owner-rulings]] 2026-12-08.
+  - **Superseded for settings the same night by James:** settings never use the lens list or "everyone". They are checked against the user, then the OS maintainer, then the EFS defaults ([[Designs/efsv2/owner-rulings]], "Settings are not read through the lens list").
   - **Tightened the same night** (contracts dev's warning, contracts-v2 `fable/2026-12-08-shared-paths` dd5d330 §4.3):
     - Keys that decide whose statements count (`efs/lenslist`, `efs/community`) are NEVER read from "everyone". Otherwise a stranger who set one at a place no lens author has configured would add themselves to the reader's lens.
     - A view (`efs/view`) from "everyone" is a stranger's settings file. It is shown only after the reader acts ("show a public view?"), never automatically.

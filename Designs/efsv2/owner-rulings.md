@@ -843,3 +843,24 @@ Answers the options page [[Reviews/2026-12-08-shared-paths-options]] (questions 
   - what a tag attaches to (the bytes, or a file that has versions).
 
 — ruled and directed by @james, 2026-12-08
+
+### Settings are not read through the lens list (later the same night)
+
+Corrects the PM's reading of the `loadConfig` cascade in the section above.
+
+- **RULED.** James: *"Sorry, for loadConfig it shouldn't use the lens list since config is sensitive. The list
+  it checks are user address, then "os maintainer" address, then efs defaults. Config is somewhat sensitive.
+  There might be multiple types of config but data and config are different."*
+- **The PM's reading:**
+  - Settings are checked against a fixed list of authors: the user, then the OS maintainer's address, then the
+    EFS defaults. They are never checked against the reader's lens list, and never against "everyone".
+  - The path walk (the deepest folder first, then up to the root) and "this device, then the chain" still apply.
+  - Data (files, names, tags) is still read through the lens.
+  - This supersedes the PM's interim "everyone" rule for settings (Decisions.md, 2a4c3fa and 555229f).
+- **Open:**
+  - Which settings count as "config". In particular, is a folder's look (theme, panes, the community poll) config,
+    on the fixed list, or presentation data read through the lens, the way he described the Humanode DAO's view on
+    the same night?
+  - Who the "OS maintainer" is, and where its address comes from.
+
+— ruled by @james, 2026-12-08
