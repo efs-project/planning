@@ -916,3 +916,41 @@ Corrects the PM's reading of the `loadConfig` cascade in the section above.
     reader's lens includes has said there is a folder there.
 
 — ruled by @james, 2026-12-08
+
+### A saved lens list, reserved characters, visible App/View/Lens in links, and which sub-folders show (2026-12-08, late night)
+
+- **Asked by the PM:** (1) a lens list saved on chain is public for now with a warning, and a new device asks once
+  before using it; (2) how a link names a view; (3) when a sub-folder shows in a folder view; (4) whether files may
+  sit at the very root.
+- **His words, verbatim, on (1):** *"Sure those sound good."*
+- **On (2):** *"$ and @ are legal file name characters? I thought we restricted all URL / URI specific things? And
+  we need to save some common ones for delimiters. Display names handle cases where special characters are
+  importing to the name like A$AP Rocky or something. Having a view be a normal query string parameter works but I
+  was hoping we could have important things like View and Lens have special syntax so it's easier for people to
+  see with less used stuff as generic querystring stuff. The App and View totally change what you see and how you
+  interact so those seem like they should be pretty visible. But again, engineering is where we hash these things
+  out. What would ;media tell us? Is that a view? A filter? So ;media is load photos in media view? Could be good.
+  We should definitely restruct $ and @ and # and % etc. I thought about @ for addresses as that makes sense... but
+  lenses are at the end. We could put lenses near the beginning of the path. But yeah we need a good delimiter for
+  App and it needs to be near the beginning."*
+- **On (3):** *"We did a lot of work on this in v1. The name is global but we are viewing /humanode/ as a lens so we
+  show folders that the lens has "pinned" here or that have data inside of them from that lens. It can get complex
+  but we shouldn't show all folders unless we are in the everyone view. And v1 has Pins and Tags. Maybe ask v1 dev
+  about them. Not sure what v2's data model actually looks like in detail. But in v1 you see directories made by or
+  have data inside and they can be empty and still show up. I think there's an ADR for this."*
+- **On (4):** *"What are pros of not allowing files at root? Does it buy us anything or extra simplicity?"* A
+  question back, not a ruling.
+- **The PM's reading:**
+  - A lens list saved to the chain is public for now, with a warning before saving. A new device asks once before
+    using a saved lens list, and likewise a saved OS maintainer.
+  - `$` and `@` are to be refused in names, and more characters kept free as delimiters. Display names carry the
+    characters a text id cannot. The exact list is not yet confirmed.
+  - App, View and Lens should be visible in a link and not hidden among query parameters. The App goes near the
+    beginning. The Lens may move near the beginning. `;media` as the view is acceptable to him ("could be good").
+    The exact grammar is not yet confirmed.
+  - A sub-folder shows for a lens when a lens author pinned it there or has data inside it. A pinned folder shows
+    even when empty. Every folder shows only in the everyone view. v2 should match what v1 worked out; the v1 ADRs
+    are the reference.
+- **Open:** the exact reserved characters; the exact link grammar; files at the root.
+
+— ruled by @james, 2026-12-08
