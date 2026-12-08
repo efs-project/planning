@@ -16,14 +16,15 @@ cards) and Editor B (guides). The vote contracts deployed. Two copies of the web
 | 0:00 | Copy 1 open on the library | "This is a small Humanode community library. Every card and guide is saved on Humanode Testnet 5 with EFS, the Ethereum File System. No database behind it." |
 | 0:15 | Editor A's "Humanode projects", then Editor B's "Getting started" | "Two people keep their own collections. B's folder links three of A's cards: the same files, not copies." |
 | 0:35 | The BotKiller card, then its history | "A corrected this card: scores are self-reported, not proof of a fair run. The old version is still there, and you can see who changed what." |
-| 0:50 | B's folder: "Editor A's version, chosen by Editor B" | "B looked at the correction and adopted it with one approval. Nothing was copied; B points at A's version and stays there even if A edits again." |
+| 0:50 | B's folder, the BotKiller card: "0x9FCA…EcCa's version, chosen by 0xC25c…06A4" (the app shows the two accounts' short addresses; point at each and name them A and B) | "B looked at the correction and adopted it with one approval. Nothing was copied; B points at A's version and stays there even if A edits again." |
 | 1:05 | The theme poll beside "Humanode projects", badge "Verified unique humans (Humanode Biomapper)" | "How should this library look? Three themes. Anyone verified by Biomapper gets exactly one vote. The chain refuses a second one." |
 | 1:15 | A verified person votes (an audience member if possible); the folder restyles | "One face, one vote. The winning theme is what everyone sees by default, and anyone can switch to plain view." |
 | 1:35 | Switch copy 1 off; open copy 2 | "Now our website is gone. This is a second copy, run by someone else. Same cards, same correction, same vote, same theme: it all comes from the chain." |
 | 1:55 | Close | "No server of ours, no list of voters held by anyone. Biomapper made one person, one vote possible for a shared library." |
 
 **Honesty rules for the day.**
-- Rehearsal polls use a gate marked TEST, and the screen says TEST. Only the real Biomapper gate earns the badge.
+- Rehearsal polls use the TEST gate, and the badge on screen says "Test". Only the real Biomapper gate earns the
+  "Verified unique humans" badge.
 - Editor A and Editor B are made-up demo accounts. Say so if asked.
 - "Run by someone else" only if copy 2 really is run by someone who doesn't need our accounts, hosting or keys.
   Otherwise say "a second copy" and leave it there.
@@ -64,6 +65,16 @@ stay visible, and any copy of the website can read everything from the chain.
 **Numbers (Testnet 5, at Humanode's fixed fee of 715,000 gwei).** A vote: about 65 test HMND. Saving a small card:
 about 1,900. Deploying EFS v2: about 82,000. Deploying the vote contracts: about 870. Mainnet would cost the same
 in real HMND, and needs one more contract change first.
+
+## Rehearsal of 2026-12-08 (local Humanode-shaped chain)
+
+A fresh agent ran the client's rehearsal doc word for word: library seeded, two votes counted on the TEST gate,
+Plain view with no wallet call, copy 1 switched off and copy 2 reading the same folder, theme, counts and adopted
+card. Two things in this script did not match:
+- **Beat 0:15 is broken today.** In B's folder, A's linked cards Biomapper and Vortex show as "Other" and can't be
+  opened; only BotKiller (which B adopted) opens. The client dev is diagnosing; the likely fix is that B adopts A's
+  version of each linked card in the seed, which also makes beat 0:50 a real before/after.
+- **Beat 0:50** shows short addresses, not "Editor A" and "Editor B" (fixed above).
 
 ## Open before this is final
 
