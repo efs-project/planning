@@ -18,6 +18,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, night (@pm, applying James's same-night eHMND ruling to the contracts dev's cost map, contracts-v2 `docs/TESTNET5-COST-MAP.md` at port df805df / biomapper 2ff8e2b): **Testnet 5 deploys with `--no-seed`. The web3:// gateway is left out until after the tag talk, if the SDK confirms it can run without one. An upgrade command is built and rehearsed first.**
+  - **Savings:** about 19,267 eHMND for the sample folder (big.bin alone is 13,242) and 4,008 for the gateway, so it is deployed once, with root paths, `?lenses=` and md.
+  - **The deploy** comes to about 59,105, needing 73,881 in the account at the start. With the library and the poll it comes to about 118,875 of 200,000.
+  - **`humanode/` and its README** come later, after the library, at about 2,446.
+  - **Upgrades:** only LedgerCore and TypeRegistry sit behind proxies. James's deploy account signs, with no delay. A typical swap costs about 3,000–10,000; a storage-layout change adds about 22,750. A Type's rules cannot change in place.
+  - **Open:** whether batching the library seed into publications saves enough, and whether content written before a later index generation must be written again. If it must, the library seed waits for the tag talk. James can veto any of this before the deploy.
 - 2026-12-08, night (@james via chat to @pm; recorded by @pm): **Gateways are exempt from the no-outbound-HTTP rule for now. A publisher's own http(s) host still needs the user's approval, but its content may be read through a gateway. The Testnet 5 sprint runs on a fixed loan of eHMND, and what is left is returned.**
   - **His words on gateways, verbatim:** "No generic HTTP calls but gateways are okay for now since they're needed for usability and already hit by random people for random files already." On a publisher's host: "Then no, not unless user authorizes it. Gateways are exempt for now and just work by default. Loading that content through a gateway is fine."
   - **His words on the budget, verbatim:** "I now have 200k ehmnd from victor but he asked me to return whatever is left over after our Dec 15th sprint. We should optimize for upgradable contracts and good demo content before we deploy so we only update what's needed on testnet to conserve ehmnd."
