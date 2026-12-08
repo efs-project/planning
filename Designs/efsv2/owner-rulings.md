@@ -708,3 +708,33 @@ contracts dev and the PM recommended one Shanghai bytecode on every chain.
 
 - No `Retirements.md` row: the only live mention of the one-bytecode option
   was the FJ-27 question itself, updated in the same commit.
+
+## 2026-12-08
+
+### The lens list decides what is read; the reader stays on top
+
+Answers the PM's question of the same night: in a person's own folder, does
+the owner's saved view take the community vote's place? It restates the
+2026-11-25 "Homes follow the lens" ruling above and extends it to view
+settings, so both read through the same list. The model it answers is in
+[[2026-12-08-folder-tag-community-space]].
+
+- **RULED.** James: *"The user's settings and data come first as they are on
+  top of the lens list by default (but the lens list can be modified and
+  determines what we read). So we have the lens list but sometimes we add
+  item specific entries in the middle, but user still wins unless they remove
+  themselves from the top. When you view JamesCarnley.eth the lens list would
+  be: user, jamescarnley.eth, optional public, efs defaults."*
+- **The order.** The reader comes first, then the place's own entry. For a
+  home or an owned folder that entry is its owner. For a shared space like
+  `/humanode/` it is the community vote. Then "public" (everyone) if it is on,
+  then the EFS defaults. The reader can take themselves off the top.
+- **Open detail, for the tag talk:**
+  - Today's client reads "everyone" after the deployment's default lens
+    (2026-12-03). His order puts "public" before "efs defaults".
+  - It is not yet settled whether "efs defaults" means the deployment's
+    default account, the app's built-in settings, or both.
+  - On Testnet 5 the deployment's default account holds nothing, so the
+    difference does not show there.
+
+— ruled by @james, 2026-12-08
