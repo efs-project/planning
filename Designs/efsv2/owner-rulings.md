@@ -759,3 +759,32 @@ settings, so both read through the same list. The model it answers is in
   - The devs start the engineering analysis now; building waits for his answers on that model.
 
 — direction from @james, 2026-12-08
+
+### Answers on the shared-paths model (later the same night)
+
+Answers the PM's five questions in [[2026-12-08-folder-tag-community-space]] ("Later the same night").
+
+- **Q1, folders with their own id and one creator. DIRECTION, options wanted.** *"I think so. Tags are
+  generic / shared. Folders are just some kind of typed thing made from a tag or our type system... not sure,
+  need info on this and options. But users can share folders too. Users share all kinds of names in EFS as we
+  go to test.txt and there's multiple addresses with data underneath. This is a shared namespace that we
+  browse via apps and lenses."*
+- **Q2, can a tag have no name? RULED for tags; file names open.** *"Normal tags have no name. "This image is
+  tagged 'clouds'" is valid and how we find things with clouds in them. File names are tricky. Not sure how
+  they work today or how they could work via tags. My instinct: "This file is tagged 'humanode' and also
+  tagged via a name tag with value 'test.txt'". Would love to discuss."*
+- **Q3, the community vote. DIRECTION; the demo cheat is RULED.** *"The vote is just data attested to the
+  folder by the lens. So the /humanode/ folder would be a normal folder unless you view it via the '0x19289'
+  lens which is the humanode community dao and then we load their config file and show the poll. How we know
+  /humanode/ is associated with the DAO address is an open question. For the demo we can cheat and add the dao
+  address to the default lens list."*
+- **Q4, restart the local alpha.** *"Yes restart."* Done the same night at client-v2 main 508541e.
+- **Q5, no renaming shared folders. RULED.** *"Yes."* A path's id is its words, so a shared folder cannot be
+  renamed or moved. To rename one, alias the new path to the old one, or attach the files again at the new
+  path.
+- **Open, for the discussion he asked for:**
+  - How folders arise from tags or Types (options paper to come).
+  - How file names work: a name tag on the file, a name on the attachment, or both.
+  - How a place is associated with a community's address.
+
+— ruled and directed by @james, 2026-12-08
