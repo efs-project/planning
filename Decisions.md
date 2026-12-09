@@ -18,6 +18,11 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-09, early (@pm): **Client main `2804908` is green with all three fixes and the start-page change; the SDK pin to sdk-v2 `675d4eb` is approved for main.**
+  - **On main:** the tree keeps addresses (`fac3af5`), the WebKit "Try again" fix with a tripwire on its build check, the address node listing a folder made at the address without a reload, and the start folder opening on Overview. The PM read each on main and checked the tree fix and the start page on James's copy.
+  - **James's copy:** updated in place to `2804908`. The dev command serves live source, so a source-only update needs no restart and keeps the chain's ids.
+  - **SDK pin (`chore/sdk-675d4eb` at `9b5b2b5`):** tarball hash checked in the branch; SDK CI green. It carries count-on-another-chain and the limits pass (no fixed re-plan count, lens size read from the deployment, raisable defaults; a lookup page above the reader's own 64 is now refused, not clamped).
+  - **Next for the client:** the poll on its counting network, as a short branch for PM review.
 - 2026-12-08, late night (@pm): **Three client fixes approved for main after a full read: the tree keeps addresses, the WebKit "Try again" root cause, and the vote-cost display.** Branches `fix/tree-addresses` `0ef0821`, `fix/webkit-retry` `bfbcbe6`, `fix/poll-cost` `e2beb9c`, each on main `f519c67`.
   - **Tree:** every address opened in a tab stays in the side tree beside Root; its node opens the address, never Root. This is the bug that hid the Humanode folder from James.
   - **WebKit:** Vite preloaded a lazy chunk's dependencies; a failed preload stays in WebKit's memory cache across a reload, so "Try again" never recovered. The build no longer preloads lazy chunks, and a build check enforces it for any chunk split. This unblocks taking newer SDK versions.
