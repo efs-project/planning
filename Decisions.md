@@ -18,6 +18,9 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-09 (@pm): **SDK main is `38e266c` (CI run 48286527091 green, verified): the save journal is scoped to each chain's first deploy block.** A re-seeded local chain starts with an empty journal, and a lookup by plan id never answers from another chain's record.
+  - **Read by the PM:** the follow-up commit routes every plan-id lookup (send, batch, reconcile, sequences) through one scoped read. A stored record whose plan cannot be read still counts, so nothing is sent twice.
+  - **Reaches the client** with the next SDK pin, together with `planSetting` and the mainnet vote pins (still held until the poll artifact is on contracts main).
 - 2026-12-09 (@pm): **Two branches reviewed: client readable links (`feat/path-links` `e6ae1d6`) not approved yet; SDK journal fix (`fix/2026-12-09-journal-genesis` `7c87b49`) approved for main after one fix.** Each had an independent Opus reviewer plus the PM's own run.
   - **Client, what holds:** rows link readably; `#/humanode/getting-started/README.md` opens the file; the name's case is kept; Back does not loop; a file opened by either link shares one draft, and a save keeps the readable address.
   - **Client, two blockers (both confirmed by the PM):** a link without the trailing `/` under a shared folder nobody has used is a dead-end error; an address link through a folder whose name is not a plain word (`Notes (old)`, `Q&A`) is refused.
