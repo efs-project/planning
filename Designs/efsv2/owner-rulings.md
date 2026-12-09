@@ -985,3 +985,20 @@ Corrects the PM's reading of the `loadConfig` cascade in the section above.
   `/attestations/` should show non-EFS data. Recorded in [[Ideas]].
 
 — ruled by @james, 2026-12-08
+
+### No artificial limits without very good reasons; path depth (2026-12-08, late night)
+
+- **Context:** the PM reported that the SDK capped a shared path at 32 words while the contracts' tag design says
+  "A 64-word path works."
+- **His words, verbatim:** *"I don't like artificial limits without very good reasons. Why cap paths at 64? That
+  seems low. OS's have paths with much deeper hierarchies than that"*
+- **The PM's reading:**
+  - A standing rule: no fixed limit goes into EFS unless it has a very good reason, written next to it.
+  - Path depth has no cap. This repeats his tag-talk ruling above ("no small depth limit"), where 64 was his own
+    example of a deep path and never a ceiling.
+  - What may bound depth is the chain's own cost, measured and stated, never a constant picked by a developer.
+- **What the PM found:** contracts-v2 has no depth cap (`RealmIndex`: "No depth cap: the walk is bounded by gas
+  alone"). The SDK had three: 32 words for a shared path, 32 levels for a settings read, and tag reads that stop at
+  64 words. See [[Decisions]], 2026-12-08.
+
+— ruled by @james, 2026-12-08
