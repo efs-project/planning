@@ -18,6 +18,11 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm, applying James's ruling of the same hour): **Every setting is read nearest folder first; the question the PM reopened after the Codex review is closed.** At each folder the order is the user, the OS maintainer, EFS defaults; then one folder up. His reason: "the more specific value should win since the user's config was general and not meant specifically for arcade."
+  - **How the Codex concern is met without changing the order** ("a maintainer default should not unexpectedly override your explicit choice"): a settings read returns where its value came from (which folder, which author), and the app shows it; the user overrides at that folder; the maintainer is one the user chose.
+  - **To the SDK dev:** "nearest" is the order for system settings and may be the default again.
+  - Do not reopen this without a new fact. It has now been ruled three times.
+
 - 2026-12-08, late night (@pm): **The Codex PM checked tonight's rulings against the v2 designs; the reply, the citation check and the dispositions are in [[Reviews/2026-12-08-prior-designs-check/codex-reply|codex-reply]].**
   - **Stands:** shared paths (with created folders kept), the mask as a settings block, files at the root, the name rule as a deliberate product change, the public saved lens list (now called publishing).
   - **Withdrawn:** the PM's "nearest folder first for every setting" of earlier tonight. Order is per kind, as James ruled on 2026-11-25. Looks are nearest first. The order for settings that decide who is trusted is back with James, with the failure case (a maintainer's value at a nearer folder beating the reader's own value at the root).

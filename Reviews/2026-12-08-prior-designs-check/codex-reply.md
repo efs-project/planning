@@ -95,6 +95,9 @@ missing limits (section 4, item 5).
    view, theme, panes) are read nearest folder first. For settings that decide who is trusted (the lens list,
    the OS maintainer, later permissions and privacy limits), the question goes back to James with the failure
    case. The OS maintainer is never read from the maintainer.
+   **Ruled by James the same night:** nearest folder first for these too, because a more specific value beats
+   a more general one ([[Designs/efsv2/owner-rulings|owner-rulings]], 2026-12-08). The concern is met by showing
+   where a value came from and letting the user override at that folder.
 4. **A view's extra data addresses are a browsing delegation, with five limits.** Only a view written by an
    author the reader already chose may name them. They are added after *every* author the reader chose, never
    between them. They hold for that view's place only. A source added this way cannot add more, and its own view

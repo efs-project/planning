@@ -1002,3 +1002,26 @@ Corrects the PM's reading of the `loadConfig` cascade in the section above.
   64 words. See [[Decisions]], 2026-12-08.
 
 — ruled by @james, 2026-12-08
+
+### Settings are read nearest folder first, trust settings included (2026-12-08, late night)
+
+- **Asked by the PM, after the Codex review:** for settings that decide who you trust, should your own value
+  always beat the OS maintainer's? The example was a lens list you set at the top, a lens list the OS maintainer
+  set on `/apps/arcade`, and you opening `/apps/arcade/scores`. The PM recommended "yours wins everywhere".
+- **His words, verbatim:** *"Config is local first so if /apps/arcade/scores has no data for the user then we fall
+  back to maintainer. Then if none we check /apps/arcade/ the same way. User might set something at /apps/ which
+  affects all apps but maintainer might set something needed for /apps/arcade/ and the more specific value should
+  win since the user's config was general and not meant specifically for arcade."*
+- **The ruling:** nearest folder first, for every setting. The PM's recommendation is not taken. This is the third
+  time he has described this order, and now with the reason: a more specific value beats a more general one,
+  whoever set the general one.
+- **The PM's reading:**
+  - At each folder, starting at the place itself: the user's value, then the OS maintainer's, then EFS defaults'.
+    The first one found is used. If the folder has none, the same check runs one folder up, to the root.
+  - The user wins at a folder by setting a value at that folder.
+  - "Local first" is read as "the most specific folder first". At one folder, the user's device value comes
+    before the user's published value, which still needs a local yes on a new device.
+  - Unchanged: the OS maintainer is chosen by the user and never read from the maintainer. A value whose source
+    cannot be read stops the walk and is reported.
+
+— ruled by @james, 2026-12-08
