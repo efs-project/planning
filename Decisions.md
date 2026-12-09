@@ -18,6 +18,10 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **client-v2 pin to sdk-v2 `aa0a0db` approved (`f519c67`); a WebKit failure at the next SDK commit moves to the front of the client queue.**
+  - **Pin:** a vendor-only change; tarball hash equal to its record; every unchanged call site opened and none hands the SDK a parsed link.
+  - **Risk on the demo path:** with sdk-v2 `16e7574` the client's build splits its startup code differently, and in WebKit "Try again" after one failed chunk load never recovers (23 of 23 runs; Chromium and Firefox pass). The SDK's count-chain branch sits on `16e7574`, so the client cannot pin it until this is solved.
+  - **Order for the client dev:** this pin, the WebKit retry (root cause or a split-independent fix by Dec 10, else a stopgap for the PM to decide), the poll on its counting network, the `/humanode` library seed, then the shared-path screens.
 - 2026-12-08, late night (@pm): **The two vote contracts are reviewed for a permanent deploy: safe as is.** Record: [[Reviews/2026-12-08-vote-contracts-mainnet-review]].
   - **Independent review (Opus, at contracts-v2 `c8c197e`):** nothing above low. One wording fix (a gate must be per-scope and non-transferable), six tests to add, and two notes for the SDK.
   - **PM's read-only checks on Humanode mainnet:** the published creation code yields the published runtime there; the real `BiomapperLog` answers 0 for any pointer that is not a generation; 60 wallets are verified in the current generation.
