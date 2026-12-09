@@ -18,6 +18,10 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **The two vote contracts are reviewed for a permanent deploy: safe as is.** Record: [[Reviews/2026-12-08-vote-contracts-mainnet-review]].
+  - **Independent review (Opus, at contracts-v2 `c8c197e`):** nothing above low. One wording fix (a gate must be per-scope and non-transferable), six tests to add, and two notes for the SDK.
+  - **PM's read-only checks on Humanode mainnet:** the published creation code yields the published runtime there; the real `BiomapperLog` answers 0 for any pointer that is not a generation; 60 wallets are verified in the current generation.
+  - **Before James deploys:** proof that each pinned address was created from the published code (mainnet has no CREATE2 factory), the added tests, one run on Testnet 5, and a two-chain rehearsal in the app.
 - 2026-12-08, late night (@james): **The HumanodeCon votes are counted on Humanode mainnet by the real Biomapper and labelled verified; the library stays on Testnet 5.** His words are in [[Designs/efsv2/owner-rulings]]. This replaces "Humanode Testnet 5 only" for the two vote contracts and nothing else.
   - **PM directions that follow:** the SDK reads and votes on a poll's own counting chain; the client shows the poll with the full "Verified unique humans" label and no test wording, and asks the wallet to switch networks to vote; the contracts dev adds a mainnet deploy for the two vote contracts only (the EFS deploy tool keeps refusing that chain).
   - **Before James deploys:** an independent review of `GatedPoll` and `BiomapperGate` (started 2026-12-08), and a rehearsal on two local chains.
