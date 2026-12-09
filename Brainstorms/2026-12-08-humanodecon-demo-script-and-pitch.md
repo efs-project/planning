@@ -88,11 +88,21 @@ card. Two things in this script did not match:
   (`GatedPoll`, `TestGate`, `BiomapperGate`) have no code at their addresses, and there is no EFS v2 deployment
   document for the chain. Humanode's `BiomapperLog` and the deployer the vote contracts need are both there. Every
   present-tense line above has to be made true before the day.
-- **The real rehearsal** (Codex review, 2026-12-08): deploy, enrol one real person with Biomapper on Testnet 5, cast
-  a vote from that wallet, and read the same tally in an independent client. Until that has passed, do not promise
-  audience participation; use the first fallback.
+- **The real rehearsal** (Codex review, 2026-12-08): deploy, enrol one real person with Biomapper, cast a vote from
+  that wallet, and read the same tally in an independent client. Until that has passed, do not promise audience
+  participation; use the first fallback.
+- **Testnet 5's Biomapper is not a real check** (Humanode, through James, 2026-12-08). Humanode says the testnet
+  has no real Biomapper, on purpose, and no mock. So a vote on Testnet 5 cannot honestly carry the "Verified unique
+  humans" badge, and beats 1:05 and 1:15 as written cannot be made true there. Options, with the PM's
+  recommendation, are in [[Decisions]] (2026-12-08, "Humanode says Testnet 5's Biomapper is not a real check"):
+  1. Recommended: the library stays on Testnet 5 and the votes are counted on Humanode mainnet, where the real
+     Biomapper is. Only the two small vote contracts go to mainnet. The script then says "this library is on
+     Testnet 5; the vote is counted on Humanode mainnet by the real Biomapper".
+  2. Fallback, already built: the TEST gate on Testnet 5, badge "Test", said plainly.
+  3. Not recommended: all of EFS v2 on Humanode mainnet.
+  Until James chooses, treat beats 1:05 and 1:15 as unconfirmed.
 
 - James's edits to tone and to the asks.
 - Whether anyone at Humanode will run copy 2 and curate (ask Victor).
-- Whether a live vote at the event is possible: needs a verified voter with eHMND, and Biomapper enrollment on
-  Testnet 5, which nobody on the team has tried yet.
+- Whether a live vote at the event is possible: under option 1 above it needs a voter whose wallet is already
+  verified by Biomapper on Humanode mainnet and holds about 60 real HMND.
