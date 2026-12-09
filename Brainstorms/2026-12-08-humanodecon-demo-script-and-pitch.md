@@ -7,21 +7,29 @@ Biomapper. **Ruled later the same day:** the votes are counted on Humanode mainn
 labelled verified ([[Designs/efsv2/owner-rulings]]). Earlier thinking: [[2026-12-06-humanodecon-overnight-refinement]] (its honesty rules apply:
 say exactly what is a rehearsal, a test account, or ours).
 
+**Updated 2026-12-09, @pm, for the shared-folder layout.** The library now lives at the shared path `/humanode/`
+(client-v2 main `41bebbf`), and every beat below was checked against the running app in a local two-chain
+rehearsal. What changed: where things are on screen, the words for who owns the folder (nobody), the two wallet
+prompts at the vote, and the costs.
+
 ## The two-minute demo
 
-**Setup.** EFS v2 deployed on Humanode Testnet 5. The library seeded by two made-up curators, Editor A (project
-cards) and Editor B (guides). The two vote contracts deployed on Humanode mainnet, where the real Biomapper is. Two
-copies of the website: copy 1 (ours) and copy 2 (ideally run by someone at Humanode, see the asks). A phone or
-laptop with a wallet that Biomapper has verified on Humanode mainnet and that holds a little HMND.
+**Setup.** EFS v2 deployed on Humanode Testnet 5. The library is at the shared folder `/humanode/`, which nobody
+owns: two made-up curators save into it, Editor A (project cards, at `/humanode/`) and Editor B (guides, at
+`/humanode/getting-started/`), and the website lists those two as the people whose entries it shows. The three
+themes are at `/humanode/themes/`. The two vote contracts deployed on Humanode mainnet, where the real Biomapper
+is. Two copies of the website: copy 1 (ours) and copy 2 (ideally run by someone at Humanode, see the asks). A
+laptop with a wallet that Biomapper has verified on Humanode mainnet and that holds about 100 HMND (a first vote
+costs about 65).
 
 | Time | Show | Say (roughly) |
 |---|---|---|
-| 0:00 | Copy 1 open on the library | "This is a small Humanode community library. Every card and guide is saved on Humanode Testnet 5 with EFS, the Ethereum File System. No database behind it." |
-| 0:15 | Editor A's "Humanode projects", then Editor B's "Getting started" | "Two people keep their own collections. B's folder links three of A's cards: the same files, not copies." |
-| 0:35 | The BotKiller card, then its history | "A corrected this card: scores are self-reported, not proof of a fair run. The old version is still there, and you can see who changed what." |
-| 0:50 | B's folder, the BotKiller card: "0x9FCA…EcCa's version, chosen by 0xC25c…06A4" (the app shows the two accounts' short addresses; point at each and name them A and B) | "B looked at the correction and adopted it with one approval. Nothing was copied; B points at A's version and stays there even if A edits again." |
-| 1:05 | The theme poll beside "Humanode projects", badge "Verified unique humans (Humanode Biomapper)" | "How should this library look? Three themes. The vote is counted on Humanode mainnet by the real Biomapper. Each eligible wallet has one counted choice in this poll's Biomapper generation. Votes are public, and you can change or withdraw yours." |
-| 1:15 | James votes from his own verified wallet (or shows the vote he cast earlier); the folder restyles | "One counted choice per verified wallet. The winning theme is what everyone sees by default, and anyone can switch to plain view." |
+| 0:00 | Copy 1, opened at its plain address. It lands on the library's front page, `/humanode/`, on the Overview: the README, the cards, the theme and the poll | "This is a small Humanode community library. Every card and guide is saved on Humanode Testnet 5 with EFS, the Ethereum File System. No database behind it." |
+| 0:15 | The cards on the front page (Editor A's), then the folder `getting-started` (Editor B's guides). The address bar reads `…/humanode/getting-started/` | "Nobody owns this folder. Anyone can save into it, and each website chooses whose entries it shows. This one lists two curators. B's guides link three of A's cards: the same files, not copies." |
+| 0:35 | A's BotKiller card (`…/humanode/botkiller.md`). Show details, then Earlier revisions, then Open: the 171-byte first version, with no score note | "A corrected this card: scores are self-reported, not proof of a fair run. The earlier version is still there, and it still opens." |
+| 0:50 | The same card under `getting-started`. Show details, then Versions: "A's version, chosen by B", where A and B are the two accounts' short addresses (point at each and name them A and B) | "B looked at the correction and adopted it with one approval. Nothing was copied; B points at A's version and stays there even if A edits again." |
+| 1:05 | Back on the front page: the theme poll, marked "Verified unique humans (Humanode Biomapper)", with the line "Counted on Humanode." | "How should this library look? Three themes. The vote is counted on Humanode mainnet by the real Biomapper. Each eligible wallet has one counted choice in this poll's Biomapper generation. Votes are public, and you can change or withdraw yours." |
+| 1:15 | James votes from his own verified wallet (or shows the vote he cast earlier). The app's review shows the price in HMND and says the wallet asks twice: to switch to Humanode, then to vote. The folder restyles | "The library is on the test network and the vote is on Humanode mainnet, so my wallet switches first. One counted choice per verified wallet. The winning theme is what everyone sees by default, and anyone can switch to plain view." |
 | 1:35 | Switch copy 1 off; open copy 2 | "Now our website is gone. This is a second copy, run by someone else. Same cards, same correction, same vote, same theme: it all comes from the chain." |
 | 1:55 | Close | "No server of ours, and no private voter database operated by EFS. The votes are on the chain for anyone to count. Biomapper's check is what lets a shared library count one choice per verified person." |
 
@@ -31,6 +39,10 @@ laptop with a wallet that Biomapper has verified on Humanode mainnet and that ho
 - Local rehearsal polls use the TEST gate, and the badge on screen says "Test". Only the real Biomapper gate on
   mainnet earns the "Verified unique humans" badge.
 - Editor A and Editor B are made-up demo accounts. Say so if asked.
+- Nobody owns `/humanode/`. Say "this website lists two curators", never "their folder" or "A's folder". Anyone
+  can save an entry there; what a visitor sees depends on whose entries the website (or the visitor) chooses.
+- On Testnet 5 the app shows each account as a short address. The local rehearsal shows "Editor A" and "Editor B"
+  beside the addresses only because its built-in test accounts carry names. Do not promise names on the day.
 - "Run by someone else" only if copy 2 really is run by someone who doesn't need our accounts, hosting or keys.
   Otherwise say "a second copy" and leave it there.
 - The library is on a test network: name Testnet 5 once, at the start. The vote is on Humanode mainnet: say so.
@@ -43,7 +55,9 @@ laptop with a wallet that Biomapper has verified on Humanode mainnet and that ho
 **Fallbacks, in order.** If James's vote can't be cast live, show the vote he cast earlier and its on-chain
 count. If counting on mainnet is not ready in the app, use the TEST gate on
 Testnet 5 and say the badge reads "Test". If Testnet 5 is down, run the same flow on the local Humanode-shaped chain
-and say so on screen. If copy 2 isn't independent, show it as "a second copy" only.
+and say so on screen. If copy 2 isn't independent, show it as "a second copy" only. If the Dec 12 rehearsal
+fails on the shared-folder layout, the older layout (each curator's own folder, client `9c5810b`) is the fallback,
+and beats 0:00 to 0:50 go back to the 2026-12-08 wording in this file's history.
 
 ## One-page pitch
 
@@ -74,9 +88,14 @@ stay visible, and any copy of the website can read everything from the chain.
    one-person-one-vote on its views, delivered in milestones. Formation has funded milestone-based tooling before;
    we would propose a specific scope and acceptance test, not a general grant.
 
-**Numbers (estimates; Testnet 5, at Humanode's fixed fee of 715,000 gwei).** A vote: about 65 test HMND. Saving a small card:
-about 1,900. Deploying EFS v2: about 82,000. Deploying the vote contracts: about 870. Mainnet would cost the same
-in real HMND, and needs one more contract change first.
+**Numbers (estimates, at Humanode's fixed fee of 715,000 gwei).**
+- On Testnet 5, in test HMND: saving a small card, about 1,900; deploying EFS v2, about 82,000; deploying the
+  three vote contracts there (the counter and two gates), about 815 used, and the tool will say about 870 because
+  the node estimates high.
+- On Humanode mainnet, in real HMND: deploying the two vote contracts, between about 650 and 690, and never more
+  than 823.05 (the tool's own ceiling); a first vote in a poll, about 65; a later vote, about 53; a change of vote,
+  about 41 to 45; taking a vote back, about 21.
+- EFS itself is not on mainnet, and its deploy tool still refuses that network.
 
 ## Rehearsal of 2026-12-08 (local Humanode-shaped chain)
 
@@ -87,6 +106,12 @@ card. Two things in this script did not match:
   opened; only BotKiller (which B adopted) opens. The client dev is diagnosing; the likely fix is that B adopts A's
   version of each linked card in the seed, which also makes beat 0:50 a real before/after.
 - **Beat 0:50** shows short addresses, not "Editor A" and "Editor B" (fixed above).
+
+**Since then (2026-12-09).** Beat 0:15 is fixed: B adopts A's version of each linked card in the seed, and all
+three open. The library moved to the shared folder `/humanode/`, and files there have readable addresses such as
+`…/humanode/botkiller.md`. The PM ran every beat on client-v2 main `41bebbf` in the local two-chain rehearsal
+(library on one local chain, poll counted on a second): the front page, both folders, the earlier revision, the
+Versions line, a vote and its take-back. That rehearsal's poll is marked "Test", as it must be.
 
 ## Open before this is final
 
@@ -99,9 +124,11 @@ card. Two things in this script did not match:
   passed, the vote beat uses a fallback.
 - **Testnet 5's Biomapper is not a real check** (Humanode, through James, 2026-12-08). **James chose
   (2026-12-08):** the library stays on Testnet 5 and the votes are counted on Humanode mainnet, where the real
-  Biomapper is. Only the two small vote contracts go to mainnet. Still to be built and rehearsed before beats 1:05
-  and 1:15 are true: the SDK and the app reading and voting on a poll counted on another network, an independent
-  review of the two contracts, James's deploy of them, and one real vote from his verified wallet.
+  Biomapper is. Only the two small vote contracts go to mainnet. **State on 2026-12-09:** the app reads and votes
+  on a poll counted on another network (on client main, rehearsed locally); the two contracts were reviewed
+  independently and are on contracts-v2 main with their deploy tool and runbook. Still to do before beats 1:05 and
+  1:15 are true: the SDK and the app carrying the two mainnet addresses, James's Testnet 5 run, James's mainnet
+  deploy of the two contracts, and one real vote from his verified wallet.
 
 - James's edits to tone and to the asks.
 - Whether anyone at Humanode will run copy 2 and curate (ask Victor).
