@@ -18,6 +18,8 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **The contracts release before the demo carries the build targets only; the gateway at shared paths waits until after Dec 15.** This replaces decision C of the compat-targets approval (one release with both ranges). Reason: the gateway adds two constructor values, which moves its address, the deploy plan and the manifest, so it would force a second SDK and client re-vendor before the rehearsal; no beat of the demo script uses a `web3://` link.
+  - **Contracts dev's state (reported, not yet verified):** targets range expected on a branch on Dec 9 or early Dec 10, on track for main by Dec 11; it includes `integrations/poll`, `integrations/biomapper` and the Testnet 5 runbook, so the demo deploy comes from main; the wrapper and the 13 rules measure byte-identical on both targets.
 - 2026-12-08, late night (@pm): **Codex's second reply folded in; the Humanode demo script corrected; deployment rechecked.** Record: [[Reviews/2026-12-08-foundation-notes-codex-review]] (dispositions 25 to 31).
   - **Later-added lists:** Codex prefers the PM's default (they add no mandatory work to existing writes). Coverage means every admission and change processed, a lagging list never proves absence, and the initial profile is admitted by the Realm and gives no ownership of the Type.
   - **Demo script** ([[Brainstorms/2026-12-08-humanodecon-demo-script-and-pitch]]): "each eligible wallet has one counted choice in this poll's Biomapper generation; votes are public and can be changed or withdrawn"; "no private voter database operated by EFS"; the counting contract enforces eligibility.
