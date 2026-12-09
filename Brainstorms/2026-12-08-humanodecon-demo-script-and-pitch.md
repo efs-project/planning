@@ -21,7 +21,7 @@ laptop with a wallet that Biomapper has verified on Humanode mainnet and that ho
 | 0:35 | The BotKiller card, then its history | "A corrected this card: scores are self-reported, not proof of a fair run. The old version is still there, and you can see who changed what." |
 | 0:50 | B's folder, the BotKiller card: "0x9FCA…EcCa's version, chosen by 0xC25c…06A4" (the app shows the two accounts' short addresses; point at each and name them A and B) | "B looked at the correction and adopted it with one approval. Nothing was copied; B points at A's version and stays there even if A edits again." |
 | 1:05 | The theme poll beside "Humanode projects", badge "Verified unique humans (Humanode Biomapper)" | "How should this library look? Three themes. The vote is counted on Humanode mainnet by the real Biomapper. Each eligible wallet has one counted choice in this poll's Biomapper generation. Votes are public, and you can change or withdraw yours." |
-| 1:15 | A verified person votes (an audience member if possible); the folder restyles | "One counted choice per verified wallet. The winning theme is what everyone sees by default, and anyone can switch to plain view." |
+| 1:15 | James votes from his own verified wallet (or shows the vote he cast earlier); the folder restyles | "One counted choice per verified wallet. The winning theme is what everyone sees by default, and anyone can switch to plain view." |
 | 1:35 | Switch copy 1 off; open copy 2 | "Now our website is gone. This is a second copy, run by someone else. Same cards, same correction, same vote, same theme: it all comes from the chain." |
 | 1:55 | Close | "No server of ours, and no private voter database operated by EFS. The votes are on the chain for anyone to count. Biomapper's check is what lets a shared library count one choice per verified person." |
 
@@ -36,11 +36,12 @@ laptop with a wallet that Biomapper has verified on Humanode mainnet and that ho
 - The library is on a test network: name Testnet 5 once, at the start. The vote is on Humanode mainnet: say so.
 - Votes are public. Never say or imply that nobody can see who voted. What is true: EFS runs no private voter
   database, and the counting contract enforces eligibility itself; the browser only reads.
-- Do not invite the audience to vote unless a real enrollment, a real vote and the same tally in an independent
-  client have all been rehearsed on Testnet 5 (see "Open before this is final").
+- The talk is online and asks nothing of the audience in real time (James, 2026-12-08). It shows the vote
+  working. The poll stays open afterwards: anyone Biomapper has verified can vote later from the link.
+- Record one clean run of the whole demo beforehand, so a network or wallet hiccup on the day costs nothing.
 
-**Fallbacks, in order.** If a live vote can't be cast (no verified voter, no HMND), show a vote cast earlier from
-a verified wallet and its on-chain count. If counting on mainnet is not ready in the app, use the TEST gate on
+**Fallbacks, in order.** If James's vote can't be cast live, show the vote he cast earlier and its on-chain
+count. If counting on mainnet is not ready in the app, use the TEST gate on
 Testnet 5 and say the badge reads "Test". If Testnet 5 is down, run the same flow on the local Humanode-shaped chain
 and say so on screen. If copy 2 isn't independent, show it as "a second copy" only.
 
@@ -94,8 +95,8 @@ card. Two things in this script did not match:
   document for the chain. Humanode's `BiomapperLog` and the deployer the vote contracts need are both there. Every
   present-tense line above has to be made true before the day.
 - **The real rehearsal** (Codex review, 2026-12-08): deploy, enrol one real person with Biomapper, cast a vote from
-  that wallet, and read the same tally in an independent client. Until that has passed, do not promise audience
-  participation; use the first fallback.
+  that wallet, and read the same tally in an independent client. The one real person is James. Until that has
+  passed, the vote beat uses a fallback.
 - **Testnet 5's Biomapper is not a real check** (Humanode, through James, 2026-12-08). **James chose
   (2026-12-08):** the library stays on Testnet 5 and the votes are counted on Humanode mainnet, where the real
   Biomapper is. Only the two small vote contracts go to mainnet. Still to be built and rehearsed before beats 1:05
@@ -104,5 +105,5 @@ card. Two things in this script did not match:
 
 - James's edits to tone and to the asks.
 - Whether anyone at Humanode will run copy 2 and curate (ask Victor).
-- Whether a live vote from the audience is possible: it needs a voter whose wallet is already verified by Biomapper
-  on Humanode mainnet and holds about 60 real HMND (ask Victor whether attendees will have that).
+- Settled (James, 2026-12-08): no live audience voting. The conference is online and few wallets are verified (60
+  in mainnet's current generation). A closing line may invite verified people to vote afterwards.

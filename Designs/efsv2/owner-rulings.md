@@ -1128,3 +1128,16 @@ Biomapper? Detail in [[Decisions]] (2026-12-08).
 
 — stated by @james, 2026-12-08
 
+### HumanodeCon: show something built; ask nothing of the audience live
+
+Follows the PM's report that only 60 wallets are verified on Humanode mainnet in the current generation.
+
+- **RULED.** James: *"I'm not sure how many people will vote live. This is an online conference. And yeah, not
+  many people have verified with Biomapper... but maybe more will with the conference. But anyway, we should build
+  something and show it at the conference and not expect people to do something in real time."*
+- **The PM's reading:** the demo shows the vote working, with James's own verified wallet or a vote he cast
+  earlier. No beat depends on anyone else acting during the talk. The poll stays open afterwards for anyone who is
+  verified.
+
+— stated by @james, 2026-12-08
+

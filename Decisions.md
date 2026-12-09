@@ -18,6 +18,7 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@james): **The HumanodeCon demo asks nothing of the audience in real time.** The conference is online and few wallets are verified. The demo shows the vote working with James's own verified wallet, or a vote he cast earlier. His words are in [[Designs/efsv2/owner-rulings]]; the script is updated.
 - 2026-12-08, late night (@pm): **client-v2 pin to sdk-v2 `aa0a0db` approved (`f519c67`); a WebKit failure at the next SDK commit moves to the front of the client queue.**
   - **Pin:** a vendor-only change; tarball hash equal to its record; every unchanged call site opened and none hands the SDK a parsed link.
   - **Risk on the demo path:** with sdk-v2 `16e7574` the client's build splits its startup code differently, and in WebKit "Try again" after one failed chunk load never recovers (23 of 23 runs; Chromium and Firefox pass). The SDK's count-chain branch sits on `16e7574`, so the client cannot pin it until this is solved.
