@@ -18,6 +18,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-09 (@pm): **Client readable links, second review (`feat/path-links` `dd75504`): both blockers fixed, not approved yet. PM ruling: a lens carried in a link is not applied at a shared folder in this branch.**
+  - **Why the ruling:** the PM had asked for the whole page to follow a link's suggested lens. Built, it leaked: rows under the sender's view linked back to the reader's view (an empty folder); rename, remove, move and tag were planned through the sender's lens; the sender's lens stayed in the tab's memory; and a link-suggested author's theme was applied on the Overview, against the recorded rule that a look never applies on its own from a link-suggested lens.
+  - **For now:** at a shared folder the reader's own view is used for everything, and the page says the link's suggested view is not applied yet. Links to a file by its permanent id keep today's behaviour.
+  - **Later, own branch after the demo:** suggested views at shared folders, with rules written by the PM first (rows, breadcrumbs, writes, the look, tab memory).
+  - **Seven small fixes owed in this branch:** an address-shaped link with a space-padded folder name was read as a top-level name (could open an unrelated file); a wasted re-read; after a save the new file must open from its known id, not a fresh name lookup; a stale "nothing is named" line; start page with a capital letter; two missing tests; a cheaper existence read.
+  - **Found on main too, own branch after this one:** a home link that does not resolve leaves the previous folder's list on screen, with the message on a hidden tab.
 - 2026-12-09 (@pm): **SDK main is `38e266c` (CI run 48286527091 green, verified): the save journal is scoped to each chain's first deploy block.** A re-seeded local chain starts with an empty journal, and a lookup by plan id never answers from another chain's record.
   - **Read by the PM:** the follow-up commit routes every plan-id lookup (send, batch, reconcile, sequences) through one scoped read. A stored record whose plan cannot be read still counts, so nothing is sent twice.
   - **Reaches the client** with the next SDK pin, together with `planSetting` and the mainnet vote pins (still held until the poll artifact is on contracts main).
