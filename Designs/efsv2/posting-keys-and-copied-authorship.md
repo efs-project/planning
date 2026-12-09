@@ -91,6 +91,11 @@ Earlier work this note reuses: the September copy prototype (`Reviews/2026-09-12
 - *Signature and delegation verified; not confirmed at the source.* A key signed the post, and the apparent controller of the identity signed that key's grant. This does not show the grant was still in force when the post was made.
 - *Seen at the source.* The reader's own client asked chain A and found the post admitted. The client names the deployment, the block and the RPC it used. It also checks that the ledger there is the expected code and that the post went in by a path that checks grants. This is an observation through an RPC and is labelled as one.
 - *Proven at the source.* Chain B itself verified the source admission under a named trust and finality mechanism. No such mechanism is chosen (2026-07-23).
+  - Worth doing after the Humanode demo; optional (Codex, second reply).
+  - A copy stays readable at the first grade while this confirmation is pending.
+  - A bridge authenticates a message. It does not authenticate receipt bytes that Bob supplies. So the source chain needs an adapter that checks the actual EFS admission, and the destination must authenticate that adapter and the exact publication it speaks for.
+  - A standard such as ERC-7786 can fix the interface. It does not supply the security.
+  - Bridge policy stays apart from content identity and from ordinary publishing.
 
 **P9. The name is a separate claim.** `vitalik.eth` resolving to the principal is shown by the client beside the grade. "Named so now" and "named so when posted" differ; this note does not solve the second.
 

@@ -18,6 +18,11 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **Codex's second reply folded in; the Humanode demo script corrected; deployment rechecked.** Record: [[Reviews/2026-12-08-foundation-notes-codex-review]] (dispositions 25 to 31).
+  - **Later-added lists:** Codex prefers the PM's default (they add no mandatory work to existing writes). Coverage means every admission and change processed, a lagging list never proves absence, and the initial profile is admitted by the Realm and gives no ownership of the Type.
+  - **Demo script** ([[Brainstorms/2026-12-08-humanodecon-demo-script-and-pitch]]): "each eligible wallet has one counted choice in this poll's Biomapper generation; votes are public and can be changed or withdrawn"; "no private voter database operated by EFS"; the counting contract enforces eligibility.
+  - **Recheck, read-only, Testnet 5 block 17,422,907:** the three vote contracts have no code and no EFS v2 deployment exists there. Humanode's BiomapperLog and the deterministic deployer are present.
+  - **Gate for the demo:** no promise of audience voting until a real deploy, one real Biomapper enrolment, a vote, and the same tally in an independent client have been rehearsed on Testnet 5.
 - 2026-12-08, late night (@pm): **SDK milestone accepted at sdk-v2 `aa0a0db`** (CI run 48221040741 green, verified): the two limit fixes, view sources (D2), read-side authorship labels, and a refusal when a link's suggested view is neither accepted nor declined.
   - **Authorship labels:** signed, sent on this chain only, or unknown with a reason. A signed row with a read set stays "unknown" as contracts `DESIGN.md` §7.4 says, although the SDK can re-verify it from state; the question goes to the contracts dev after the release.
   - **Fact:** no deployment enables the signed write path, and the gas model prices only the direct path. Both are prerequisites for foundation check 1 and for one signature over a whole save.

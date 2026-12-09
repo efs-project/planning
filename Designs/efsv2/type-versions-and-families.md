@@ -134,13 +134,14 @@ Proposals:
 Proposals:
 - **X1.** The baseline lists stay automatic for every Type: by Type, by author, by record, links and backlinks, history.
 - **X2.** Extra lists are declared as a list profile with its own id. It is never part of the Type's id (R1).
-- **X3. Chosen when the Type is created:** every record is listed from the first one, and every writer pays for it. The Realm admits the profile only if it fits the Realm's work budget (L1). The cost is known before anyone writes.
-- **X4. Added later: it never raises a writer's cost.** Anyone may declare a later list and pay to build it from history. It reports how far it is filled. Because records never change and are admitted in order, "filled through record N" is exact, and no record before N can be left out.
-- **X5.** A list is never presented as complete when it is not. The first implementation refuses a read beyond its coverage. Returning a result that is plainly marked partial is also allowed.
-- **X6.** Filling handles records admitted and withdrawn while it runs.
-- **X7.** A signed write names the obligations it was signed under. No change to a profile silently changes what an already signed write costs or requires.
+- **X3. The initial profile, admitted by the Realm.** When a Type is first registered in a Realm, the Realm admits one list profile for it, only if it fits the Realm's work budget (L1). Every record is then listed from the first one, and every writer pays for it; the cost is known before anyone writes. This is a one-time bounded choice for that Realm. It is not ownership: afterwards nobody, including the registrant, can add mandatory work to that Type.
+- **X4. Added later: it adds no mandatory work to existing writes.** Anyone may declare a later list and pay to build it from history. Gas prices can still change for other reasons; what is promised is that a later list never changes what a write must do.
+- **X5. What coverage means.** A later list reports a point N. Covered through N means every relevant admission and change up to N has been processed: publications, withdrawals, reuse and binding changes. It does not mean only that the records were scanned.
+- **X6. A later list may lag, and says so.** It is never presented as complete when it is not, and stale coverage never proves that something is absent now. The first implementation refuses a read beyond its coverage; a result plainly marked partial is also allowed. If the builders stop, writes continue and the list visibly falls behind.
+- **X7. What a later list cannot do.** It cannot enforce a fresh rule such as "no overlapping bookings". A consumer that needs that uses an authoritative lookup, a bounded catch-up, or a list in the initial profile.
+- **X8.** A signed write names the obligations it was signed under. No change to a profile silently changes what an already signed write requires.
 
-The alternative to X4, from the review: a Type's publisher may add mandatory lists later, inside a Realm-admitted bound, with an explicit activation point. It gives complete lists sooner. It also lets one party raise the cost of a Type others already depend on, and it needs every Type to have an owner (§4).
+The alternative to X4, from the first review: a Type's publisher may add mandatory lists later, inside a Realm-admitted bound, with an explicit activation point. It gives complete lists sooner. It also lets one party raise the cost of a Type others already depend on, and it needs every Type to have an owner (§4). In its second reply Codex preferred X4 as the default.
 
 ## 8. Acceptance examples
 
@@ -157,12 +158,13 @@ The alternative to X4, from the review: a Type's publisher may add mandatory lis
 10. Two people register the identical unstamped definition. It is one Type with one id, and neither can change anything about it.
 
 **Check 5, a creator's list.**
-1. Bob creates `bookmark/1` with a list keyed on its address-hash field, and writes three bookmarks. A read by that key returns all three.
-2. Carol later declares a second list keyed on the folder field and pays to build it. Bob's cost to write a bookmark is unchanged.
-3. A read of Carol's list beyond its coverage is refused, or is plainly marked partial. Once filled, it returns the three old bookmarks.
-4. A bookmark written, and another withdrawn, while the fill runs are both handled correctly.
-5. The id of `bookmark/1` is the same before and after.
-6. No bookmark can be written that skips the list chosen at creation.
+1. Bob registers `bookmark/1` with an initial profile: a list keyed on its address-hash field. He writes three bookmarks. A read by that key returns all three.
+2. Carol later declares a second list keyed on the folder field and builds part of it.
+3. Bob withdraws one bookmark and publishes another. What his writes must do is the same as before Carol's list existed.
+4. Carol's builder stops. A read of her list beyond its coverage is refused, or is plainly marked partial. It never reports the new bookmark as absent or the withdrawn one as present.
+5. Another builder resumes from where Carol's stopped. Once caught up, the list shows the withdrawal and the new bookmark.
+6. The id of `bookmark/1` is the same throughout.
+7. No bookmark can be written that skips the list in the initial profile.
 
 **Check 6, links.**
 1. A Type with nine link fields is declared, a record of it is admitted, and all nine show in backlinks.
@@ -191,7 +193,7 @@ Family screens, labels and discovery conventions are easy to change.
 1. **One id per Type.** Recommended: yes, as built, with rules R1 to R4.
 2. **Who owns a Type.** Recommended: nobody by default. Identical definitions are the same Type whoever registers them; a publisher may stamp a Type as theirs. This replaces the earlier recommendation to keep the declaring key in the id.
 3. **Who decides what is in a family.** Recommended: the reader's own lens. The family's publisher is offered as a visible source the reader can remove.
-4. **Extra lists.** Recommended: lists chosen when a Type is created are mandatory and paid by writers; lists added later cost writers nothing and say how complete they are. This would close the question left pending on 2026-09-10.
+4. **Extra lists.** Recommended: the lists admitted with a Type are mandatory and paid by writers; lists added later add no work to anyone's writes and say how complete they are. Codex prefers this too. It would close the question left pending on 2026-09-10.
 5. **The link limit.** Recommended: no fixed number. A measured budget per chain, and lists of links allowed.
 
 ## 12. For the contracts dev, after the release
@@ -200,7 +202,7 @@ Family screens, labels and discovery conventions are easy to change.
 - State each rule's dependencies exactly (R3), and move index specs out of the hashed description in the next codec's plan (R1).
 - Confirm whether T3 needs a kernel change, and which list a family read uses.
 - Size L1 to L4: what moves in ids, layouts, the leaf blob and the work model; the measured budget on each price schedule.
-- Size X2 to X7 against `docs/INDEX-BUILD.md`: the profile grammar, a list keyed on a field value, a builder-paid list with exact coverage, and withdrawals during a fill.
+- Size X2 to X8 against `docs/INDEX-BUILD.md`: the profile grammar, how a Realm admits the initial profile for a Type nobody owns, a list keyed on a field value, a builder-paid list whose coverage follows the ordered log of admissions and changes, and a second builder resuming.
 - Correct three documents: `DESIGN.md` §9.2 calls the wrapper version "not identity" while the hash includes it; the reference-cap row says raising it is never a kernel change; `ONE-WAY-DOORS.md` names thirteen list families where the code derives seventeen.
 
 ## 13. Sources

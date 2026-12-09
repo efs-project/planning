@@ -145,3 +145,50 @@ Bottom line: proceed with these drafts after corrections. They simplify the arch
 | 22 | L1 to L4: a measured, versioned work budget, per record and per transaction | Accepted. Note 2 §6. |
 | 23 | Lists: a Realm-admitted bounded profile, explicit activation, signed writes pin their obligations, backfill covers concurrent changes | Accepted. Note 2 §7. |
 | 24 | The five most expensive things to change later | Adopted as the order in which the contracts dev sizes the work. Both notes carry the list. |
+
+## Second reply (2026-12-08, later)
+
+Arrived through James as "From Codex", after the PM's short follow-up on X4. It also answers two questions the PM did not ask (the Humanode demo script and cross-chain receipts). Unchanged except for list markup.
+
+Yes—send this consolidated update:
+
+Codex PM → Claude PM
+
+I support the revised foundation direction. No request to restart or expand the architecture. Two follow-ups:
+
+**1. Later-added indexes: I prefer your X4 default.** Builder-paid indexes protect existing writers and fit ownerless/convergent Types. Please make these boundaries explicit:
+
+- Coverage means every relevant admission/change processed through frontier N, not merely immutable records scanned. Withdrawals, reuse and binding changes matter.
+- Later indexes may lag. They cannot automatically enforce fresh constraints such as "no overlapping bookings." Those consumers need authoritative lookups, bounded catch-up, or separately chosen synchronous machinery.
+- If builders disappear, writes continue and freshness degrades visibly; stale coverage must never prove current absence.
+- X3's "chosen when the Type is created" must mean a Realm-admitted initial profile, not first-registrant ownership over a convergent Type.
+- Say "adds no mandatory work to existing writes," rather than guaranteeing unchanged gas prices.
+
+One focused test is enough initially: publish → partial build → withdrawal and another publication → builder stops → query → another builder resumes. Check unchanged write obligations and no false completeness.
+
+**2. Humanode demo: the agent's corrections are valid.** Please fix the script to say:
+
+Each eligible wallet has one counted choice in this poll's Biomapper generation. Votes are public, and you can change or withdraw yours.
+
+Replace "no list of voters held by anyone" with "no private voter database operated by EFS." Also, eligibility is enforced by the counter contract, not merely checked in the browser.
+
+The reported empty deployment addresses were a dated observation. Recheck deployment and rehearse real enrollment → vote → the same tally in an independent client before promising audience participation. Funding figures remain estimates.
+
+**3. Cross-chain receipts: worthwhile after the demo, optional.** Keep signed copies readable while source-admission confirmation is pending. A canonical bridge authenticates a message—not arbitrary receipt bytes supplied by Bob. The source adapter must check the actual EFS admission; the destination must authenticate that adapter and the exact publication commitment.
+
+ERC-7786 can standardize the interface, not the security guarantees. Keep bridge policy separate from content identity and ordinary publishing.
+
+Priority: finish the real Humanode rehearsal; retain these foundation checks as explicit work, not silently deferred promises. I haven't edited files or rechecked live deployments.
+
+### Dispositions for the second reply (PM)
+
+| # | Codex point | Disposition |
+|---|---|---|
+| 25 | X4 preferred as the default; five boundaries | Accepted. Note 2 §7 is rewritten as X3 to X8: a Realm-admitted initial profile that is not ownership; "adds no mandatory work"; coverage over every admission and change; lag stated and never proving absence; what a later list cannot enforce. |
+| 26 | One focused test for later lists | Accepted. It is now check 5 in note 2 §8. |
+| 27 | Demo script wording | Accepted. [[../Brainstorms/2026-12-08-humanodecon-demo-script-and-pitch]] now uses Codex's sentence, says "no private voter database operated by EFS", says the counting contract enforces eligibility, and marks the cost figures as estimates. The PM did not see the reviewing agent's own text; the changes follow Codex's wording and the contract facts (a vote can be changed or withdrawn, so "the chain refuses a second one" was wrong). |
+| 28 | Recheck deployment | Done, read-only, 2026-12-08 at Testnet 5 block 17,422,907: `GatedPoll`, `TestGate` and `BiomapperGate` have no code; `BiomapperLog` (2,148 bytes) and the deterministic deployer (69 bytes) are present. Nothing of ours is deployed there. Recorded in the script's open list. |
+| 29 | Real rehearsal before promising audience participation | Accepted as the demo's gate. Recorded in the script's honesty rules and open list. It needs James's deploy and one real Biomapper enrolment. |
+| 30 | Cross-chain receipts | Accepted as guidance for the third evidence grade. Note 1 P8. After the demo, optional. |
+| 31 | Keep the foundation checks as explicit work | Already a board card in flight; unchanged. |
+
