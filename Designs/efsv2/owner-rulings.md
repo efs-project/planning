@@ -1045,3 +1045,26 @@ Corrects the PM's reading of the `loadConfig` cascade in the section above.
   stays modern Ethereum and Humanode is a derived edition.
 
 — ruled by @james, 2026-12-08
+
+### One codebase: modern by default, with patches for old or unusual chains (2026-12-08, night)
+
+- **Asked by the PM:** does "one build" mean (A) one bytecode for both chains, with main compiled for the older
+  rules Humanode runs, or (B) one source on main built two ways? The PM recommended (A) until the freeze.
+- **His words, verbatim:** *"B. We might need this infrastructure to support other EVM chains and L2s which are
+  slightly different than Ethereum mainnet. I'd like one codebase that tries hard to fully use all new EVM
+  techniques but also has patches, special builds, or just if statements for specific compatibility with old or
+  weird chains. Let's attempt to do that well without causing a mess, but having a separate humanode branch will
+  definitely cause a mess."*
+- **The ruling:** (B). The PM's recommendation is not taken.
+- **The PM's reading:**
+  - One codebase on main. Its first target is modern Ethereum, and it uses new EVM features freely. This keeps
+    the 2026-12-06 ruling that the core stays modern.
+  - Support for an older or unusual chain is part of that codebase: a patch, a special build, or a runtime
+    check. It is not a branch. This replaces the 2026-12-06 arrangement of a separate edition branch, and the
+    PM's rule "nothing Shanghai on main".
+  - Humanode is the first such chain, not a special case. The same machinery should take another EVM chain or
+    L2 without a redesign.
+  - "Without causing a mess" is a requirement, not a hope: the compatibility code has to stay small, in one
+    place, and tested on every change.
+
+— ruled by @james, 2026-12-08

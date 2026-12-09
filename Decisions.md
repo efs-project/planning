@@ -18,6 +18,18 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, night (@pm, applying James's ruling (B) of the same hour): **Chain compatibility lives in contracts-v2 main as builds of one source; the Shanghai edition branches are retired once their delta is on main.** This closes the question left open in the entry below.
+  - **Brief given to the contracts dev** (a short design note first, then a reviewed branch, then main):
+    - Three kinds of difference, each with one mechanism. Opcodes a chain lacks: a compile target, with each affected primitive behind one small library that has an implementation per target, chosen by the build profile (Solidity has no conditional compilation, and the compiler refuses newer opcodes on an older target, so a runtime switch cannot do this). What can be seen at deployment (the factory, a precompile): a constructor argument or a one-time check. What lives off chain (fee model, gas schedule, limits, RPC quirks): data in a per-chain profile file read by the deploy tool and the SDK.
+    - Source names capabilities and targets, never chains. A chain is a profile file that picks a target and parameters.
+    - The compatibility code sits in one directory. A check fails the build if a gated opcode is used anywhere else.
+    - Every target is built and runs the whole suite in CI on main on every change. A target not in CI is not supported.
+    - The rules that define a Type compile to the same bytes on every target, checked, so Type ids match across chains. Storage layout is kept the same across targets where that is cheap.
+    - One release carries every target's bytecode set and digest; the deploy tool picks by chain profile.
+  - **Tiers, as the PM reads 2026-12-06 and today together:** modern Ethereum is the first target and gets full review; a compatibility target is tested on every change and is best effort.
+  - **Order for contracts:** the gas model to main (approved), then this, then the gateway at a shared path, which is then written once for every target. The Biomapper poll contracts come to main as an optional module.
+  - **SDK and client:** one main each; what the SDK calls an edition becomes chain-profile data from the release.
+
 - 2026-12-08, night (@pm, applying James's "one EFS v2 build … built from the repos main"): **Work lands on main; James's test client is client-v2 main; the Humanode edition stops being a set of branches.**
   - **Withdrawn:** the client preview branch that was to vendor the SDK's places branch. Shared-folder screens are built on client main once sdk-v2 main carries the places work.
   - **SDK:** `feat/2026-12-08-places` lands on main as soon as the gas model (contracts `615b511`) is re-vendored and every gate is green. Later items follow on main in small pushes.
