@@ -74,6 +74,12 @@ Three pieces make it work:
 2. **A door on the second chain that checks that signature** and stores "original author, verified; first published on chain A; brought here by Bob". Reserved as a stub; the contracts' design verifies "under the source domain", which is enough to say who signed it and where it was first addressed.
 3. **Proof that a key speaks for a person**, when the post was signed by a posting key and not the wallet key. A grant signed by the person's root is itself a signature and can travel with the copy. Whether the grant was still in force at that moment is a question only the person's home chain can answer (2026-07-16: data is portable, authority is homed). This is G4.
 
+### What signing every post costs today (SDK dev, from contracts `615b511`)
+
+- One signature covers one publication. Only plain-key accounts verify; a smart wallet can only write directly.
+- A save of N parts: N prompts today (1 with a wallet batch, no author signature); 2N if signed and self-sent (N + 1 with a batch); N if another party sends, which needs a funded relay; 1 for any N with a session key, which is a proposal (contracts-v2 `docs/SESSION-LANE.md`) and not built. A 1 MB file is about 68 parts.
+- So "signed by default" needs one of: a session key (which is also the "posting key that speaks for me" of G4), one signature over a whole save, or a relay. This is the design choice behind the copy test.
+
 ### Type versions: what it takes
 
 - **Find all versions, or one exactly; read shared fields from any version.** No change to the base. Family and successor links as two small Types, a reader that returns a family's Types according to the reader's lens, SDK calls, and a rule for our own Types that an unchanged field keeps its meaning id across versions. The meaning ids are already inside every Type.
