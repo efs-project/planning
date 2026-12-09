@@ -4,6 +4,8 @@ Raw, exploratory, agent-generated content. The place where ideas live before the
 
 **Canonical conventions: [[brainstorm-system]].** This README is the quick reference.
 
+For product ideas, try the [better save system](../MANIFESTO.md) question: **What can the next person start with instead of doing all over again?** In the [arcade story](../MANIFESTO.md#the-web-i-want-to-live-in), someone makes a two-player collection because another person already figured out which games work. What could someone make from your idea without asking you to run it or agreeing with your choices?
+
 ## What goes here
 
 - Use case generation ("10 EFS use cases across industries")

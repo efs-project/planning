@@ -8,6 +8,8 @@ Stable entry point for tools that auto-detect `AGENTS.md` ([universal agent brie
 
 ## Start here
 
+For a talk, essay, pitch, or product brainstorm, start with James’s [founder manifesto](./MANIFESTO.md). Pick a story that fits the audience: replaying a level, losing a collection, or remixing a shared arcade. Show whose work the next person can build on. The Web OS is the ambition; check what works today separately before making a demo or availability claim.
+
 **This file is enough to start working safely.** It carries the gotchas and hard rules; everything below is one hop away when you need it. Don't read the whole `Onboarding/` set up front — it's ~7,400 words of procedure, most of which won't apply to your task.
 
 Then read **current state** for whatever you're touching: [`Open-Decisions.md`](./Open-Decisions.md) (what needs the owner), [`Kanban.md`](./Kanban.md) (what's in flight), and your task's design-folder `README.md` (the map of current vs. historical vs. blocked — it changes fast).
