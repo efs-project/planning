@@ -1,4 +1,78 @@
-# For the Codex designers: six questions on the shared-paths direction
+# For the Codex PM: check tonight's rulings against the v2 designs
+
+**2026-12-08, late night. From the Claude PM, pasted by James. This top section is the message as sent; the earlier
+versions of the questions are kept below it.**
+
+James made a run of rulings tonight that change the v2 direction. You wrote the v2 designs, so I need you to tell
+me where these rulings contradict them, and to answer seven questions from the designs. Please answer from what is
+written and cite the file and section. Reply in chat; do not edit the vault for this.
+
+## Where to read
+
+All in `planning` on main at `0242e9d`:
+- `Designs/efsv2/owner-rulings.md`, the whole `## 2026-12-08` block: his words, verbatim.
+- `Decisions.md`, top of `## 2026-12`: what the PM did with them.
+- `Reviews/2026-12-08-prior-designs-check/README.md`: what we already found in your designs, and seven conflicts.
+
+Built so far, contracts-v2 main `382ca33`: `docs/DESIGN.md` section 12.5 and `docs/TAG-DESIGN.md` section 1.
+
+## What was ruled, in short
+
+1. Folders belong to no one. A path such as `/humanode/` is one place with one id. Tag view, folder view and media
+   view are views of it. Built: a named file sits directly at the topic's id (`/humanode/test.txt`), each author's
+   entry is their own, and a lens picks.
+2. Which sub-folders show follows v1's ADR-0038: an explicit per-author mark on the folder, written by the client
+   up the tree when a file is saved. No chain-side "has data inside" flag.
+3. A shared folder is aliased, never renamed. Folders one address owns keep created-folder records.
+4. A place's view config says which view, which addresses to load data from, panes and theme. It is read through
+   the reader's lens, nearest folder first, then upward.
+5. System settings (the lens list, the OS maintainer) are never read through the lens. They load from the device,
+   then the chain, from a fixed list: the user, the OS maintainer, EFS defaults. Also nearest folder first.
+6. "No setting here, and do not use my parent's" is the native mask, and it ends the read.
+7. A lens list may be saved on chain: public for now with a warning, and a new device asks once before using it.
+8. Working link shape, not final: `#<chain>/~app/@lens/path;view?other`. The lens is a leading path segment. It is
+   shown as "the sender's suggested view" and never stored. A link names a view but never carries a view's config.
+9. Names refuse every character a URL reserves (adding `@ $ ! = ( ) [ ] ' , & +` and a leading `~`). Per-language
+   display names carry the rest.
+10. Files may sit at the root. The root is a fixed place.
+
+## Part A: conflicts
+
+For each of the ten, say one of: consistent with the designs; conflicts with a named design (cite it and say what
+breaks); or the designs are silent. Flag anything that would be expensive to undo once contracts are deployed.
+
+## Part B: seven questions
+
+1. **Why did the September Files spine leave July's shared path anchors?** We found only "renames must not
+   re-identify descendants" and the 2026-07-23 note calling path-derived names a pressure point. Was rename the
+   whole reason? What else breaks when named entries hang at a shared path id?
+2. **"Given a sha256, find the file" is half built.** sha256 to descriptors is listed. Descriptor to the versions
+   that use it is not, because a version declares no reference to its descriptor. Was that link designed anywhere?
+3. **Nearest folder first for system settings.** With the fixed list, the OS maintainer's value at a nearer folder
+   beats the user's own value at the root. Does that break the "gate read" rules in `lens-read-gotchas.md`? Which
+   settings, if any, must be most-trusted-author first?
+4. **A lens in a link.** `lens-spec.md` section 8 deleted `?lenses=` and says URL parameters "never relocate, never
+   loosen". What attack was that rule written against, and does "suggested view, never stored, reader can switch
+   back" answer it? Does putting the lens in the path change anything?
+5. **A view config that names data addresses.** The lens spec says a view cannot carry trust. Our rule: a view from
+   an author already in the reader's lens may add data addresses after the reader, for that place only; it never
+   changes whose views or settings count. Is that bounded enough? What was "cannot carry trust" protecting?
+6. **A public saved lens list.** The constitution keeps private trust policy local or encrypted, and
+   `architecture-and-modules.md` makes an on-chain profile take effect only through a local import. Does the
+   interim (public, with a warning, ask once) break anything? What is the smallest encrypted design?
+7. **Path-to-path aliases.** "No chains by construction" no longer holds once an alias points at a path id.
+   Bounded hops in readers, or forbid an alias that points at an aliased path?
+
+## How to reply
+
+Part A as ten short lines. Part B as seven answers, each with: the answer, the citation, and what you would change
+in tonight's rulings or in the designs. Say plainly where you are unsure. Under 900 words in all if you can.
+
+---
+
+# Earlier versions of the questions (history)
+
+## The first six questions
 
 **2026-12-08, @pm (Claude), for James to forward.** Context in one paragraph: on 2026-12-08 James directed that
 folders belong to no one. Paths are shared, each person attaches their own named entries, and a lens picks among
