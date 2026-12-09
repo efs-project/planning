@@ -18,6 +18,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-09 (@pm): **Shared paths are on client main (`ced521f`, CI run 48272928150 green, verified) and James's test client runs on it.** The demo library is now read at the shared path `/humanode/`, written there by Editor A and Editor B.
+  - **James's copy:** restarted on `ced521f` in two-chain mode. The bare address opens `/humanode/` on its Overview; a Visitor vote and its take-back worked. Baseline for the next restart check: files chain 115 transactions (seed only); counting chain 9 (7 seed, 2 the PM's).
+  - **The last fix:** the save review for a first text file or README at a brand-new shared folder now says it also creates the folder for everyone and for good, and names the whole path.
+  - **Fallback retired as the plan of record:** the demo layout is the shared path. The owned-folder layout at `9c5810b` stays available only if the Dec 12 rehearsal fails.
+  - **Asked of the SDK dev:** a save journal must not carry over to a re-seeded local chain (add the deployment's genesis block hash to the journal's key); and, to be sized only, telling a save as dropped when its block is no longer on the chain.
+  - **Next for the client:** readable links at a path (`feat/path-links`, target Dec 12 morning).
 - 2026-12-09 (@pm): **Client shared-path branch approved for main at `5e7bf0b` with one fix first.** The PM re-ran the fixed branch in a separate copy and read the fix delta.
   - **Verified in the run:** the bare address opens `/humanode/` on its Overview; the first save at a brand-new shared folder shows at once; the Kind filter stays when it filters to zero; the breadcrumb is the path; the tree shows the shared folders the person opened.
   - **The one fix:** the save review for a new text file or a README at a brand-new shared folder did not say that it also creates the folder for everyone and for good (only the upload review did). The dev fixes it with a test, then fast-forwards main.
