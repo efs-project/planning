@@ -1025,3 +1025,23 @@ Corrects the PM's reading of the `loadConfig` cascade in the section above.
     cannot be read stops the walk and is reported.
 
 — ruled by @james, 2026-12-08
+
+### One EFS v2 build, from the repos' main, for both Humanode and Sepolia (2026-12-08, night)
+
+- **Context:** he asked how long until changes show in the client. The PM's answer listed work sitting on an SDK
+  branch, a planned client preview branch, and a `docs` rename done only in the Humanode edition.
+- **His words, verbatim:** *"Lets keep just one EFS v2 build. Should work on both humanode and sepolia. Built from
+  the repos main. Then I test it. We have no real deployments yet so I want to try our latest code and not get
+  caught up in branches and PRs and such. Let's just focus on one client and try to sync it so I can test it
+  regularly."*
+- **He also asked:** *"If I give you feedback on the client I currently see is that actually helpful at all?"*
+- **The PM's reading:**
+  - One stack: contracts-v2 main, sdk-v2 main, client-v2 main. What he tests is client main, kept in step by the
+    PM after every green push.
+  - No preview branches are shown to him, and work does not wait on a branch longer than a review takes.
+  - The same build serves Sepolia and Humanode. No separate Humanode edition is kept on branches.
+- **Open, asked back:** whether "one build" means one bytecode for both chains (main compiles for the older
+  Shanghai rules) or one source on main compiled two ways. This touches his ruling of 2026-12-06 that the core
+  stays modern Ethereum and Humanode is a derived edition.
+
+— ruled by @james, 2026-12-08

@@ -18,6 +18,14 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, night (@pm, applying James's "one EFS v2 build … built from the repos main"): **Work lands on main; James's test client is client-v2 main; the Humanode edition stops being a set of branches.**
+  - **Withdrawn:** the client preview branch that was to vendor the SDK's places branch. Shared-folder screens are built on client main once sdk-v2 main carries the places work.
+  - **SDK:** `feat/2026-12-08-places` lands on main as soon as the gas model (contracts `615b511`) is re-vendored and every gate is green. Later items follow on main in small pushes.
+  - **Contracts:** the edition port of step 1 and the gas model is on hold. The gateway at a shared path goes ahead on main. Whether main becomes one bytecode for both chains, or one source built two ways, is with James; it reopens his 2026-12-06 ruling and the PM's standing rule "nothing Shanghai on main".
+  - **The alpha:** `client-v2-alpha` follows client-v2 main. The client dev sends one line after each green push to main; the PM refreshes it and restarts the local chain when the vendored SDK or the seed changed.
+  - **Branches:** each dev lists its unmerged branches with one line each, land or drop.
+  - Risky changes still go through a short PM-reviewed branch before main, and contract changes that touch stored data or consensus always do. That is review, not a second build.
+
 - 2026-12-08, late night (@pm): **The contracts gas-model fix is approved for main (`615b511`, schema `efs-gas-model/2`); the path-depth figures given earlier tonight are corrected.**
   - **Cause of the under-prediction:** every constant was the cost of the second action of its kind, and the first of each kind costs more. The model carried one median "first use" for a whole publication, so a publication of several kinds was short each further kind's first use ("create file at a new path" has six kinds). A second cause: the index finds a later statement by bisecting the author's list, and the short-tier rows were measured only in lists of one or two entries.
   - **The fix:** `gas = fixed + Σ cost(action) + firstUse + laterProbe × Σ probes`. No contract code changes; tools, `gas/model.json`, test rows and the release files only. The release digest moves to `0x415804b8…5b507c`.
