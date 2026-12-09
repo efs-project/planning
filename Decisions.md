@@ -18,6 +18,10 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-09 (@pm): **SDK planner to publish a setting or a view at a place approved for main (`planSetting`, sdk-v2 `feat/place-settings` at `4ba6358`).** One call publishes the writer's value for a key at a place, takes it back, or blocks it ("none here, and don't use my parent's"); the review says each is public and permanent.
+  - **Checked by the PM:** the whole diff read; the new settings tests and the neighbouring config and topic-statement suites run in the PM's own worktree, 69 of 69, each write read back through the readers the client uses.
+  - **Accepted:** a first block where the writer never stated the key has no measured gas row yet and is priced at the dearest row of its kind; the measured row is asked of the contracts dev after the targets release, with the lens-size limit. Device settings stay the client's.
+  - **No client pin for it now:** it rides the same pin as the mainnet vote pins, so the client dev is not interrupted before the demo.
 - 2026-12-09 (@pm): **The client's shared-path screens are a go, re-ordered: reading `/humanode/` is on the demo path and comes first.** The plan had three slices (read a path, the look from `efs/view`, writes at a path) and asked whether to hold them behind the demo.
   - **Order:** slice 1 (read a shared path, including the Overview with today's look) and the demo seed moved to `/humanode/`, on main and green by end of Dec 11 for the Dec 12 rehearsal. Fallback if it slips: today's owned-folder layout at client main `9c5810b`; the PM decides at midday Dec 11. Testnet 5 is seeded only with the layout that passed the local rehearsal.
   - **Correction to the plan:** writing files at a path is not blocked. The pinned SDK (`675d4eb`) creates, moves and links files at a path (its shared-paths tests). Missing are a sub-folder that shows under a lens (contracts step 2, held) and a public planner to publish a setting or a view at a place; that planner is asked of the SDK dev.
