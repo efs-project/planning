@@ -18,6 +18,13 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **The Codex PM checked tonight's rulings against the v2 designs; the reply, the citation check and the dispositions are in [[Reviews/2026-12-08-prior-designs-check/codex-reply|codex-reply]].**
+  - **Stands:** shared paths (with created folders kept), the mask as a settings block, files at the root, the name rule as a deliberate product change, the public saved lens list (now called publishing).
+  - **Withdrawn:** the PM's "nearest folder first for every setting" of earlier tonight. Order is per kind, as James ruled on 2026-11-25. Looks are nearest first. The order for settings that decide who is trusted is back with James, with the failure case (a maintainer's value at a nearer folder beating the reader's own value at the root).
+  - **Tightened:** a view's extra data addresses go after every author the reader chose (the PM had said "after the reader"), hold for that place only, are never transitive, are shown, and are dropped by Plain view. A lens in a link stays a preview with a banner and is scoped to the linked place for the session, never stored, and never decides a setting or a permission.
+  - **Un-held for design, not for the Dec 15 slice:** a revision declares its content descriptor, so "given a sha256, find the file" works end to end. It goes into the next contracts release with step 2.
+  - **Added to the freeze list:** path and root identity, the name and word rules, and revision reference layouts are finished or versioned before a lasting deployment.
+
 - 2026-12-08, late night (@pm, applying James's rule "I don't like artificial limits without very good reasons"): **The SDK's three path-depth caps come out; every other fixed limit gets listed with its reason.**
   - **Contracts have no depth cap.** The topic ancestor walk is bounded by gas alone (`RealmIndex.sol`). "64 words" in `docs/TAG-DESIGN.md` is the worst case that is tested and priced, taken from James's own example in the tag talk.
   - **The SDK had three caps, found by the PM in the source:** `MAX_PATH_WORDS = 32` (`files/folders.ts`, on the places branch), `MAX_DEPTH = 32` for a settings read (`tags/config.ts`, on the branch), and tag reads that stop at 64 words with `LIMIT_EXCEEDED … "a topic deeper than 64 words"` (`tags/read.ts`, already on sdk-v2 main `f333cec`). The last one is the confirms-but-unreadable shape: the chain accepts a deeper path and the reader refuses it. All three are to be removed on the places branch.

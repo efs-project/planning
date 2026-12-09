@@ -8,6 +8,8 @@ then read the existing designs against tonight's eight topics. The PM spot-check
 - [client-sdk-reviews.md](./client-sdk-reviews.md): the client and SDK designs, `Designs/web-client-os/`, the media
   library, Reviews, Brainstorms, `Ideas.md`.
 - [codex-brief.md](./codex-brief.md): six questions for the Codex designers, for James to forward if he wants.
+- [codex-reply.md](./codex-reply.md): the Codex PM's reply, the PM's check of its citations, and what was done
+  with each point.
 
 Neither agent read every file in full; each file lists what it skipped.
 

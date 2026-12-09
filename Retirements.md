@@ -18,6 +18,8 @@ What rulings have **retired**, and what replaced it. Input to `./scripts/needs-i
 
 | Retired phrase | Replacement | Ruling | Since |
 |---|---|---|---|
+| `principal arrays are` | a lens in a link is back as the sender's suggestion: an `@lens` path segment (in the fragment in the app, in the path at a gateway), previewed with a banner, scoped to the linked place for the session, never stored; `?lenses=` and `?lens=` are still read | 2026-12-08 link rulings (owner-rulings; PM application) | 2026-12-08 |
+| `A View structurally cannot carry trust` | a view cannot change who decides for the reader (settings, the lens list, permissions, what may run); it may name extra data addresses for its own place, added after every author the reader chose, never transitive, shown, dropped by Plain view | 2026-12-08 "one place, many views" (owner-rulings; PM application after the Codex review) | 2026-12-08 |
 | `The fixed Web Awesome Core / Fluent WC v3 / Lion bakeoff` | Web Awesome + Lit + Signals are the selected UI foundation; no control-pack bakeoff | 2026-11-24 client UI foundation | 2026-11-24 |
 | `It should not own the EFS root or guest critical path` | Web Awesome / `<wa-page>` may own the first page; native boot frame + static fallback + 250 KiB gate keep it resilient | 2026-11-24 client UI foundation (PM application) | 2026-11-24 |
 | `One scoped adapter maps them to` | use `--wa-*` tokens directly; EFS themes are a Web Awesome theme; stored settings stay vendor-neutral | 2026-11-24 client UI foundation | 2026-11-24 |
