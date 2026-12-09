@@ -18,6 +18,11 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-09 (@pm): **Client readable links, third review (`feat/path-links` `0ac311c`): no blocker; five small fixes, then main on the PM's read of the new diff.**
+  - **Review:** one independent Opus read and the PM's live run. The second review's ruling and seven fixes hold: a link's suggested view is not used for the name lookup, the file opened, the listing, the folder's look or any write at a shared path.
+  - **Ruling: tag lists on a place link with `@` keep main's behaviour** (they read in the suggested view), with a second line saying the named entries are in the reader's view. Turning them off would break the arcade demo's featured links and is not this branch's job.
+  - **Ruling: Copy link copies what the reader sees.** At a name link with `@` it copies the link without the `@`; at a place link with `@` it keeps it, as on main.
+  - **Fixes:** link comparison must not treat `@L/guide/` and `guide/` as one link; the Overview's cards and README link use the readable link at a shared path, as Entries does; the just-saved file's entry is removed only once it has been opened; a test for the name-link notice; Copy link per the ruling.
 - 2026-12-09 (@pm): **Contracts build targets (`d3b933d`) and the mainnet vote range (`043c67e`) reviewed: no blocker; approved for main after six small fixes and green CI on the new head.**
   - **Review:** two independent Opus reads (kernel source and tests; tools, chain files and the vote deploy tool) and the PM's own read of the lock, the copy call sites, the planned-gas test and the deploy tool. The five kernel claims hold on both targets; the 14 id-bearing units have equal bytes on prague and shanghai.
   - **Fixes before main (no Solidity, artifact, salt or address change):** the `poll` CI job also runs on changes under `tools/` and `docs/`; the vote tool prints each code hash and the Biomapper pin match before it sends, and writes its journal before the send; two runbook cost figures corrected; a stop rule when a mainnet dry-run estimate is more than 2% off the committed one; the Biomapper stand-in prints the no-browser rule whenever the node reports chain id 5234.
