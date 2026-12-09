@@ -132,6 +132,9 @@ Salt: `keccak256("efs.integrations.poll/1")` = `0xcf66970c6b91eff04b4752fa193563
 3. The Testnet 5 poll run stays a precondition but stands alone: it does not wait for the EFS deploy.
 4. The runbook states the most the run can spend, as one HMND figure.
 
-**SDK.** The dev was told to fill the two 5234 pins now (address and code hash, data only). Nothing reads "verified"
-before the deploy, because there is no code at either address. The SDK already labels the test gate's code "Test" on
+**SDK.** The two 5234 pins (address and code hash, data only) are written and held on a local SDK branch. They land
+when the artifact is on contracts main: three SDK tests compare the shipped pins to the vendored artifact, and the PM
+ruled against weakening them or vendoring from a branch. So the order after contracts main is: SDK re-vendor and
+pack, client pin, then the rehearsal on real mainnet. Nothing reads "verified" before the deploy, because there is
+no code at either address. The SDK already labels the test gate's code "Test" on
 every chain by code hash, 5234 included.

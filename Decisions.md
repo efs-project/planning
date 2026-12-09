@@ -22,7 +22,7 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
   - **Addresses known before the deploy:** gate `0xb16A3a4a25B9E120239648F54633b7DbDb452154`, counter `0xA2e2791F822607072ee58CA8F4B1Acb88dAc9de8`. The PM recomputed both and checked the factory's code on chain; the contract bytes are the reviewed ones.
   - **Cost:** 650 HMND measured locally; the tool wants 824 in the account; James holds 1,000.
   - **Order:** dev's full read, rebase on targets, gates, PM approval, main, then James deploys (Dec 11 or 12). His steps end at verify; the dev commits the record.
-  - **SDK:** told to fill the two mainnet pins now, data only. SDK main `3cc5d39` (count on another chain) is green.
+  - **SDK:** main `3cc5d39` (count on another chain) is green. The two mainnet pins are written but held until the artifact is on contracts main: the SDK's tests compare its pins to the vendored artifact, and the PM ruled against weakening them or vendoring from a branch.
   - **Client:** main `f519c67` green; James's test client refreshed to it.
 - 2026-12-08, late night (@pm): **SDK count-chain branch approved for main (sdk-v2 `3cc5d39`): a poll counted on another chain can be read and voted on.** Read in full by the PM; 13 local gates green; CI follows on the main push.
   - **Shape:** `createCountReader({ chainId, rpcs })`; `openPoll(efs, file, { counts: [reader] })` reads the label at one block of the counting chain and returns both bases; the tally and the vote calls take `count: reader`; a wallet on the files chain is refused with nothing sent.
