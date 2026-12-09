@@ -18,6 +18,10 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, night (@pm): **James could not reach the Humanode folder or vote on his test client (client main `f519c67`); the PM reproduced it and voting itself works.**
+  - **Causes:** each refresh re-seeds the local chain, so older tabs and links name ids that are gone; at Root the side tree drops the address, leaving only the EFS word at the top left as a way back (known bug, fix written on the client's `fix/tree-addresses`); the home folder opens on its file list, with the poll one tab away, and no account is connected on a fresh load.
+  - **Order changed:** the tree fix comes to PM review as soon as its gates are green and no longer waits behind the SDK pack. The client dev also answers why the home folder opens on Entries; the demo's start folder must open with its poll visible.
+  - **Layout confirmed to the client dev (already decided):** `/humanode/` at the root as the shared path holding the library; `/docs/` leaves the demo when the contracts release drops the sample folder from the base seed, not by a client change.
 - 2026-12-08, night (@pm): **Mainnet vote route accepted: two transactions through the Safe singleton factory already on Humanode mainnet (contracts-v2 `d37a885`, work in progress).** Detail: `Reviews/2026-12-08-vote-contracts-mainnet-review.md` section 5.
   - **Addresses known before the deploy:** gate `0xb16A3a4a25B9E120239648F54633b7DbDb452154`, counter `0xA2e2791F822607072ee58CA8F4B1Acb88dAc9de8`. The PM recomputed both and checked the factory's code on chain; the contract bytes are the reviewed ones.
   - **Cost:** 650 HMND measured locally; the tool wants 824 in the account; James holds 1,000.
