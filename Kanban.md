@@ -63,6 +63,9 @@ kanban-plugin: board
 
 ## Done
 
+- [x] **Recorded Everything.dev module-composition lessons and Web Awesome 3.16 intake** — [[Reviews/2026-12-09-everything-modularity/README|code-backed module contracts, dependency wiring, substitution and portability review]] plus [[Designs/web-client-os/technology-foundation#Web Awesome 3.16 intake — 2026-12-09|component and version-matched agent-guidance notes]]. Non-UI workflow experiment proposed for after HumanodeCon; no implementation or dependency change. #kind/research #repo/planning #repo/client #repo/sdk
+  — @web-client-os-pm (harness codex, session everything-wa-intake-20261209), completed 2026-12-09
+
 - [x] **client-v2 repository foundation / C0** — October 6 owning readiness closeout accepted the repaired foundation; freshly fetched remote main is `060c9fd` on October 20. Supersedes the older local `c47cdb5` push/review warning. [[Reviews/2026-09-26-client-v2-initialization-plan/README|Initialization review]] and [[Reviews/2026-09-26-client-v2-initialization-plan/handoff-contracts-sdk|Contracts/SDK handoff]] remain inputs to later work. Repository setup only: no EFS reads/writes, C1, protocol approval or deployment follows from this completion. #kind/task #repo/client #repo/planning #repo/contracts #repo/sdk
 
 - [x] **Finish the bounded EFS v2 Files prototype** — [[Reviews/2026-09-12-efs-path-decision/prototype-finish-results-20260917|September 17 handoff]] records Files/Lens/tag/history/release and verified external-content workflows, 37 app/fee checks and the static build. Code `44db867` remains on `codex/efs-warroom-b-run`; docs are on main, both verified remote-visible September 23. This is retained local evidence, not a fresh test rerun, production readiness or paid-storage completion. #repo/planning #kind/task

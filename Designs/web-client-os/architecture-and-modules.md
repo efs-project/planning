@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]], [[Designs/efsv2/hierarchical-files-and-folders]]
 **Standards profile:** [[Designs/web-client-os/web-platform-standards-and-forward-profile]]
 **Reviewers:** @historical-client-architecture (2026-08-14), @current-v2-read-path (2026-08-14), @web-platform-standards (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-08-26
+**Last touched:** 2026-12-09 — added Everything.dev composition evidence; broader draft remains unpromoted
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy
 
@@ -570,6 +570,25 @@ leading portable service/compute lane; and an opaque-origin iframe is the
 full-Web UI lane with explicit egress/DoS residuals. Cordis service realms,
 JavaScript globals, Workers, isolated worlds and Web Components do not become
 security boundaries merely by naming them.
+
+### Everything.dev composition evidence — 2026-12-09
+
+[[Reviews/2026-12-09-everything-modularity/README]] adds source-backed evidence
+for independently published contracts, explicit required slots, generated
+clients, host-supplied dependencies, scoped lifecycle and inspectable exact
+composition. Borrow those patterns; no adoption of its Module Federation,
+Effect/oRPC runtime, shared-library ABI or trusted-plugin authority model is
+implied.
+
+The first experiment should compose a non-UI identity/eligibility/voting
+workflow, replace an eligibility provider and its discovery source, and keep
+the workflow binary and shared data unchanged. Start with exact supported
+contracts and required acyclic dependencies rather than the full optional/live
+resolver vocabulary above. Contract shape, behavioral conformance, exact
+artifact identity, runtime compatibility and state compatibility are separate
+checks. Discovery never grants or activates; private state and external
+effects do not roll back merely because code does. The linked report owns the
+post-HumanodeCon fixture and pass/fail conditions; it has not been run.
 
 ### Dependency and authority rules
 

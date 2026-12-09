@@ -5,9 +5,46 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/product-constitution-and-roadmap]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/web-client-os/privacy-and-agents]], [[Designs/web-client-os/ethereum-standards-and-interop]]
 **Standards profile:** [[Designs/web-client-os/web-platform-standards-and-forward-profile]]
 **Reviewers:** @web-platform-standards (2026-08-14), @historical-client-architecture (2026-08-14), @current-v2-read-path (2026-08-14)
-**Last touched:** 2026-10-01
+**Last touched:** 2026-12-09 — Web Awesome 3.16 intake; dependency pins unchanged
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/web-platform #topic/pwa #topic/i18n #topic/accessibility #topic/performance #topic/wasm #topic/wasi
+
+## Web Awesome 3.16 intake — 2026-12-09
+
+James supplied the publisher's [3.16 announcement](https://x.com/webawesomer/status/2130734778634698773).
+The post was retrieved through X's public syndication response; features were
+checked against the [official changelog](https://webawesome.com/docs/resources/changelog)
+and current component/AI documentation on 2026-12-09. This is release intake,
+not a dependency upgrade or runtime test. The reviewed client at
+`ced521f6d50ee1ee41b3f1faed1473e5c416c86f` uses 3.15.0.
+
+Continue James's direction: use locally bundled Web Awesome components when
+they fit; no CDN or remote autoloader. Raise concrete component problems for
+evaluation instead of replacing suitable controls by default. Experimental
+status calls for a pinned API and relevant checks, not automatic rejection.
+
+| Addition | EFS use to consider | Integration detail |
+|---|---|---|
+| Experimental [`wa-timeline` / `wa-timeline-item`](https://webawesome.com/docs/components/timeline) | Revision, action-receipt, package-update and activity histories | Present qualified recorded events; keep unknown/partial history explicit. It is a history display, not the current-step model or replacement for persistent save status. |
+| Experimental [`wa-ambiance`](https://webawesome.com/docs/components/ambiance/) | Image-derived palettes for media, collections and personal environments | Feed already verified image bytes; palette work is optional and cannot delay useful data. Check contrast/forced colors, fallback and decoding cost. Cross-origin image sampling needs CORS; prefer the existing verified-byte presentation path rather than an extra remote fetch. Keep authority/status chrome legible and independently styled. |
+| Agent skills and `llms.txt` corrections | More accurate component selection and implementation | 3.16 fixes inaccurate API/import examples and deprecated/internal members in guidance. Refresh guidance alongside a deliberate package update. |
+| Pro rich-text-editor table additions | Future rich editing, if selected | Separate licensing, package and content-safety evaluation; not a reason to add Pro to the base client. |
+
+The important workflow correction from the [first-party skills documentation](https://webawesome.com/docs/ai/agent-skills):
+installed skills are copies. A Web Awesome dependency update does not update
+them, and `skills update` skips local-path skills. When updating the library,
+reload/re-copy both `webawesome` and `webawesome-design` from that exact
+package's `dist/skills/`, check their `metadata.version`, and remove stale
+copied guidance. Direct package-relative references avoid that copy drift.
+The development-branch registry copy may describe unreleased APIs; it is not
+the version-matched source. No skill installer was run for this intake.
+
+Use the current [llms.txt](https://webawesome.com/llms.txt) for discovery, not
+as permission to apply its CDN examples or assume 3.16 APIs exist in 3.15.
+At the next authorized dependency refresh, review changes affecting our actual
+registered controls, retain the chosen version, and run the corresponding
+CSP/Trusted Types, accessibility and static/offline checks. No new release
+process or immediate conference-build change is proposed.
 
 ## Decision frame
 

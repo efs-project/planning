@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/efsv2/README]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/sdkv2/mvp-interface]], [[Designs/open-web-app-store/README]]
 **Inputs:** [[Designs/clientv2/README]] (historical requirements and mechanism evidence)
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14), @open-web-app-store-pm boundary review (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-09-03
+**Last touched:** 2026-12-09 — bounded composition and Web Awesome evidence update; historical implementation-status prose below is not current repository status
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/read-path
 
@@ -266,6 +266,15 @@ queue are in
 is to adopt the lifecycle/composition requirements in the trusted host control
 plane without selecting Cordis or another plugin framework as the EFS ABI,
 configuration language, security boundary or runtime.
+
+The 2026-12-09 [[Reviews/2026-12-09-everything-modularity/README|Everything.dev composition review]]
+adds independent module contracts, required-slot wiring, runtime substitution,
+registry/host portability and a non-UI identity/eligibility/voting experiment.
+It supersedes the earlier chat's folder-view experiment, not the architecture.
+It pins current client evidence separately from this historical design draft.
+The [[technology-foundation#Web Awesome 3.16 intake — 2026-12-09|Web Awesome 3.16 intake]]
+records new component candidates and the version-matched agent-skill refresh
+rule. Neither intake changes the conference build or installs dependencies.
 
 ## Documents in this set
 
