@@ -18,6 +18,13 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-09 (@pm): **Two branches reviewed: client readable links (`feat/path-links` `e6ae1d6`) not approved yet; SDK journal fix (`fix/2026-12-09-journal-genesis` `7c87b49`) approved for main after one fix.** Each had an independent Opus reviewer plus the PM's own run.
+  - **Client, what holds:** rows link readably; `#/humanode/getting-started/README.md` opens the file; the name's case is kept; Back does not loop; a file opened by either link shares one draft, and a save keeps the readable address.
+  - **Client, two blockers (both confirmed by the PM):** a link without the trailing `/` under a shared folder nobody has used is a dead-end error; an address link through a folder whose name is not a plain word (`Notes (old)`, `Q&A`) is refused.
+  - **Client, fixes in the same branch:** start-page comparison treats two different names as equal; a lens carried in a link must apply to the whole page (today the file opens in the sender's view while the list beside it uses the reader's); a new file's address should be its readable link; an unused path reached by a mistyped name should say no file has that name; missing tests.
+  - **Client, after the demo:** a readable link is read in each reader's own lens, so it can open a different author's file for someone else; the remedy is a "Copy permanent link" action. Written into the links design doc now.
+  - **SDK, the one fix (confirmed in the code):** a journal lookup by plan id ignores the new scope, so a re-seeded chain could in rare cases answer "already sent" from the old chain's record. Records of another scope are to be treated as absent.
+  - **SDK, sized only:** telling a save as dropped when the chain's head is below its block but later in time. Agreed in principle; after Dec 15.
 - 2026-12-09 (@pm): **Shared paths are on client main (`ced521f`, CI run 48272928150 green, verified) and James's test client runs on it.** The demo library is now read at the shared path `/humanode/`, written there by Editor A and Editor B.
   - **James's copy:** restarted on `ced521f` in two-chain mode. The bare address opens `/humanode/` on its Overview; a Visitor vote and its take-back worked. Baseline for the next restart check: files chain 115 transactions (seed only); counting chain 9 (7 seed, 2 the PM's).
   - **The last fix:** the save review for a first text file or README at a brand-new shared folder now says it also creates the folder for everyone and for good, and names the whole path.
