@@ -82,6 +82,8 @@ opening; historical surfaces alone cannot settle the next cycle.
 
 ## Early strategy note
 
+December 9: James identified the founder story as a likely basis. [A Better Save System for Humanity](ethdenver-2027-talk.md) holds the working outline, audience goals and candidate demo. Keep application status here.
+
 Keep the conference roles distinct:
 
 - **Devcon:** problem-first talk using EFS as the working case study.
