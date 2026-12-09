@@ -18,6 +18,11 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **SDK count-chain branch approved for main (sdk-v2 `3cc5d39`): a poll counted on another chain can be read and voted on.** Read in full by the PM; 13 local gates green; CI follows on the main push.
+  - **Shape:** `createCountReader({ chainId, rpcs })`; `openPoll(efs, file, { counts: [reader] })` reads the label at one block of the counting chain and returns both bases; the tally and the vote calls take `count: reader`; a wallet on the files chain is refused with nothing sent.
+  - **Labels:** decided on the chain that counts. Testnet 5's Biomapper reads TEST. A mainnet poll reads "Verified unique humans" once the two mainnet pins are filled from the contracts artifact; that fill is data only.
+  - **Confirmed choices:** a refusal's words are trusted only from the pinned counter and a gate the open labelled; a stated fixed fee is trusted only when the block shows it (both Humanode chains show exactly 715,000 gwei); a reader takes URL endpoints only; the pinned lists are frozen.
+  - **Queued for after the demo:** a wallet used as a read endpoint can switch chains after its one cached chain check (flagged by the SDK dev; pre-existing).
 - 2026-12-08, late night (@james): **The HumanodeCon demo asks nothing of the audience in real time.** The conference is online and few wallets are verified. The demo shows the vote working with James's own verified wallet, or a vote he cast earlier. His words are in [[Designs/efsv2/owner-rulings]]; the script is updated.
 - 2026-12-08, late night (@pm): **client-v2 pin to sdk-v2 `aa0a0db` approved (`f519c67`); a WebKit failure at the next SDK commit moves to the front of the client queue.**
   - **Pin:** a vendor-only change; tarball hash equal to its record; every unchanged call site opened and none hands the SDK a parsed link.
