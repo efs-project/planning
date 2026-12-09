@@ -30,6 +30,8 @@ These are foundation checks 1 and 2 ([[../../Decisions]], 2026-12-08). Section 6
 | The per-person row holds one nonce and one counter: 96 of 256 bits. Every device a person uses shares that one nonce. | `LedgerStorage.sol:273`; `docs/SESSION-LANE.md:212-215` |
 | `importPublication` reverts. A storage area is reserved for source evidence. | `src/core/LedgerCore.sol:183-190` |
 | The SDK writes only through the direct path. | sdk-v2 `packages/sdk/src/actions/plan.ts` |
+| No deployment switches the signed path on: the deploy plan enables only the read-set guard. The gas model prices only the direct path. | contracts-v2 `tools/deploy-plan.mjs:719-729`; `src/interfaces/Actions.sol:111-112` |
+| The SDK labels each version on read: signed (it re-checks the signature itself), sent on this chain only, or unknown with a reason. Every live row reads "this chain only" today. | sdk-v2 `aa0a0db` (`revisionAuthorship`) |
 | A session-key proposal exists, unbuilt, with five open questions (S-1 to S-5). | contracts-v2 `docs/SESSION-LANE.md` |
 
 Earlier work this note reuses: the September copy prototype (`Reviews/2026-09-12-efs-path-decision/b-portable-evidence-seam-20260914.md`) and the July key-log design's separation of person, key and grant ([[kel]] §§4, 7, 8).
@@ -112,6 +114,8 @@ Earlier work this note reuses: the September copy prototype (`Reviews/2026-09-12
 
 The device key is an ordinary address. It sends its own transactions, so no relay is needed.
 
+Without a device key, one wallet signature over a whole save is also workable (SDK dev, 2026-12-08): every split and re-plan happens before the prompt, and one root is signed over the final parts. It needs the signed path in the gas model first, so the split can be final before the signature.
+
 ## 6. Acceptance examples
 
 **Check 1, copied authorship.**
@@ -161,6 +165,8 @@ Labels and client wording are easy to change.
 - Gas per post under a grant, on both price schedules, with the grant kept once.
 - Whether the mode field of P10 fits the existing row without moving anything.
 - A proposal for the open item in P10: who may switch a principal to managed and what proves it.
+- Switch the signed path on in the deploy plan and price it in the gas model. Until then nothing can be written with a signature on any deployment.
+- `DESIGN.md` §7.4 grades a log-only row's authorship as unknown because "state alone cannot re-verify it". For an ordinary signed row with a read set, the SDK does re-verify it from state. Say whether the rule is meant to cover that row.
 
 ## 11. Sources
 

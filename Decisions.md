@@ -18,6 +18,11 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **SDK milestone accepted at sdk-v2 `aa0a0db`** (CI run 48221040741 green, verified): the two limit fixes, view sources (D2), read-side authorship labels, and a refusal when a link's suggested view is neither accepted nor declined.
+  - **Authorship labels:** signed, sent on this chain only, or unknown with a reason. A signed row with a read set stays "unknown" as contracts `DESIGN.md` §7.4 says, although the SDK can re-verify it from state; the question goes to the contracts dev after the release.
+  - **Fact:** no deployment enables the signed write path, and the gas model prices only the direct path. Both are prerequisites for foundation check 1 and for one signature over a whole save.
+  - **Two small follow-ups asked of the SDK dev:** a Lens accepted from a link's suggestion is marked and refused by `applyViewSources` (PM's conservative reading of "the reader's explicit lens"; reversible); the place check fails loudly if an address place ever carries words.
+  - **client-v2 re-vendor `2c615d1` sent back:** a path link's suggested Lens no longer reached the read after the SDK change. The client address-bar fix is on main at `0532393` (CI green).
 - 2026-12-08, late night (@pm): **Codex reviewed the two foundation-check notes; both revised.** Reply, citation check and 24 dispositions: [[Reviews/2026-12-08-foundation-notes-codex-review]]. Direction supported: "proceed with these drafts after corrections", not a return to the layered design.
   - **Corrected:** "the layered Type form lost in the labs" overstated it. The formal comparison ended with no decision; the layered form's extra ids did not earn their cost.
   - **Copies are two steps:** keeping the checked evidence never depends on publishing the record, and publisher, submitter and payer stay separate. Three reader grades: signature and delegation verified; seen at the source; proven at the source.
