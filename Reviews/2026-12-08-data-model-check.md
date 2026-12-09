@@ -6,7 +6,9 @@
 
 James's words: *"EFS v2 core data model should be cross chain. Support author, publisher, etc splits so we know who said what but also let others copy it around and keep it verified as best we can. … types, subtypes, etc so our data is immutable but also upgradable / extendible for future needs (So base note might just have a 'text' field but note-v2 might have a class field and note-3 might have special tag stuff or something but all 3 types come up when searching 'note type' unless you specifically want note v2s) … EFS data is about coordination and being future proof."*
 
-**Was this covered in the Codex exchange of 2026-12-08?** No. That exchange was about places, views, links and settings. Neither the brief nor the reply mentions cross-chain, the author and publisher split, or Type families.
+**Codex's reply to the message at the end of this file, with the foundation checks the PM adopted from it:** [[2026-12-08-data-model-check-codex-reply]].
+
+**Was this covered in the earlier Codex exchange of 2026-12-08?** No. That exchange was about places, views, links and settings. Neither the brief nor the reply mentions cross-chain, the author and publisher split, or Type families.
 
 ## Result in one table
 
@@ -38,7 +40,7 @@ James's words: *"EFS v2 core data model should be cross chain. Support author, p
 - Built: none of it. Our own readers pin exact Types (`src/readers/FilesPageReader.sol:120`, `src/profiles/FilesFinalValidator.sol:122`), so our own next version (`files-name/4`) has no way to live beside `files-name/3`.
 - **What needs the base layer and what does not:**
   - Family and successor links do not. They can be two small Types and a reader, built on the links and lists that exist. Whose claims count is decided by the reader's lens, as for any other data.
-  - A View that lets an old consumer read a new Type safely does. It has to be committed inside the Type to be trusted. The Type format reserves the space (descriptor bytes 11 and 12 must be zero, `src/types/DescribedCodec.sol`). It can be added later without changing any existing id, but a Type registered before then cannot declare one.
+  - A View that lets an old consumer read a new Type safely may. **Corrected after Codex's reply:** the layered proposal compares a View committed inside the Type with a detached mapping that the consumer pins; it does not conclude the first is required. The Type format reserves the space (descriptor bytes 11 and 12 must be zero, `src/types/DescribedCodec.sol`). It can be added later without changing any existing id, but a Type registered before then cannot declare one.
 
 ### G3. A Type's creator cannot choose its indexes
 
