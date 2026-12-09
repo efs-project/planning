@@ -1106,3 +1106,25 @@ Given in reply to the PM's check of the built v2 against the data model
     has one key, and it does not conflict with any of the above.
 
 — stated by @james, 2026-12-08
+
+### HumanodeCon: votes are counted on Humanode mainnet and labelled verified
+
+Answers the PM's question of the same night, after Humanode told James that Testnet 5's Biomapper is not a real
+check: should the demo's library stay on Testnet 5 while its votes are counted on Humanode mainnet by the real
+Biomapper? Detail in [[Decisions]] (2026-12-08).
+
+- **RULED.** James: *"Yes. And label them verified, don't hem and haw because we are testnet. Biomapper is
+  working. Let's make it look real, because it pretty much is."*
+- **The PM's reading:**
+  - The two vote contracts (the counter and the Biomapper gate) go to Humanode mainnet. James deploys them with
+    his own key. EFS itself stays on Testnet 5.
+  - A poll counted there by the pinned counter and gate carries the full "Verified unique humans" label. The
+    label is decided on the chain that counts. It is not lowered, and no test wording is added to it, because
+    the files are on a test network.
+  - Plain facts stay on screen where they belong: the library's network is named Testnet 5, and the poll says
+    which network counts it.
+  - Unchanged: the test gate always reads "Test"; a local chain never earns the verified label; Testnet 5's own
+    Biomapper, which Humanode says is not a real check, reads as a test. The demo no longer uses it.
+
+— stated by @james, 2026-12-08
+

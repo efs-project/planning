@@ -18,6 +18,10 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@james): **The HumanodeCon votes are counted on Humanode mainnet by the real Biomapper and labelled verified; the library stays on Testnet 5.** His words are in [[Designs/efsv2/owner-rulings]]. This replaces "Humanode Testnet 5 only" for the two vote contracts and nothing else.
+  - **PM directions that follow:** the SDK reads and votes on a poll's own counting chain; the client shows the poll with the full "Verified unique humans" label and no test wording, and asks the wallet to switch networks to vote; the contracts dev adds a mainnet deploy for the two vote contracts only (the EFS deploy tool keeps refusing that chain).
+  - **Before James deploys:** an independent review of `GatedPoll` and `BiomapperGate` (started 2026-12-08), and a rehearsal on two local chains.
+  - **Pins:** the counter and gate on mainnet are pinned by address and code hash. A code-hash-only pin is refused: init code can pre-write storage under the same runtime hash.
 - 2026-12-08, late night (@pm): **Humanode says Testnet 5's Biomapper is not a real check. PM recommends counting the demo's votes on Humanode mainnet while the library stays on Testnet 5. Pending James.**
   - **Source:** James's chat with Victor (Humanode), 2026-12-08, relayed by James. The testnet has no real Biomapper, on purpose, and no mock. Their CTO advises against a testnet stack that reads mainnet Biomapper, because the code would differ from production. Their suggestion: try only the Biomapper part on mainnet.
   - **Verified, read-only, Humanode mainnet block 21,040,611:** `Biomapper` and `BiomapperLog` have code; the fee is 715,000 gwei; the public endpoint answers a browser. The deterministic deployer our vote contracts use is absent there, so they would be deployed plainly and their addresses come from the deploy.
