@@ -81,4 +81,57 @@ an old generation's accounts do not count in the new one.
 - Humanode can upgrade what `BiomapperLog` answers; a code hash pins the proxy only. Known and accepted.
 - Only 60 wallets are verified in mainnet's current generation. Who can vote on the day depends on attendees being
   among them or verifying beforehand (a face scan and about 175 HMND).
-- The SDK and client code that reads and votes on another network is not written yet and gets its own review.
+- The SDK code that reads and votes on another network was reviewed separately and merged (sdk-v2 `3cc5d39`,
+  2026-12-08). The client's part is not written yet and gets its own review.
+
+## 5. The mainnet route (contracts-v2 `fable/2026-12-09-poll-mainnet` at `d37a885706e8`, PM review 2026-12-08 night)
+
+**Accepted as a route; not yet approved for main.** The branch is the dev's work in progress on top of the unfinished
+targets range. Approval comes at the rebased head.
+
+**The route.** Arachnid's factory cannot exist on 5234, but the Safe singleton factory is already there at
+`0x914d7Fec6aaC8cd542e72Bca78B30650d45643d7` with the same 69-byte code. James sends two transactions to it: the
+Biomapper gate, then the counter. No test gate is ever created there. This settles condition 2 of section 3: each
+address follows from the factory, the salt and the published creation code, so creation is proved from chain state
+alone and anyone can repeat the check.
+
+| Contract | Address on 5234 (no code there yet) | Runtime code hash |
+|---|---|---|
+| BiomapperGate | `0xb16A3a4a25B9E120239648F54633b7DbDb452154` | `0x33e4ce92e5f1c5bcb5b5c3529ebefaa1d1309e98acb9111305a42bab06e9734b` |
+| GatedPoll | `0xA2e2791F822607072ee58CA8F4B1Acb88dAc9de8` | `0x762ca740fd15bd78ebc75ef66de3c3f440cd33ef61f8e33242c5c5c8246571c9` |
+
+Salt: `keccak256("efs.integrations.poll/1")` = `0xcf66970c6b91eff04b4752fa193563ee8ba65174df1ba191eafe78ba928a9a34`.
+
+**What the PM verified, independently of the dev.**
+
+- The artifact's creation and runtime bytes for all three contracts are byte-identical to `c8c197e`, the commit the
+  independent review read.
+- On 5234 at block 21,041,139 the factory's code is 69 bytes with hash `0x2fa86add…4989`, byte-identical to
+  Arachnid's proxy on Testnet 5.
+- The salt, both addresses and both init code hashes, recomputed from the artifact's creation code.
+- Every changed line of `deploy.mjs`: 5234 needs a second flag (`--i-understand-this-spends-real-money`), the test gate
+  is refused at planning and before signing, the plan is refused unless its addresses are the predicted ones, the
+  factory and BiomapperLog code hashes are checked before anything is sent, and `--biomapper-log` is refused off a
+  local rehearsal.
+- No constructor reads the sender, the origin or the block. A stranger creating either contract first gives the same
+  contract at the same address.
+- `forge test` in the PM's own checkout: 76 of 76, including the suites that run against the published bytes and the
+  stateful invariant test the review asked for.
+- Not run by the PM: the node tests and the two-chain integration run. Not read: the artifact builder beyond its
+  constants, the two-chain tool, the node test bodies. The dev reads those before the rebase.
+
+**Measured cost** (local chain dressed as 5234): gate 240,545 gas = 171.99 HMND; counter 668,652 gas = 478.09 HMND;
+650.08 HMND in all. The tool refuses to send below 823.05 HMND. James is asked to hold 1,000.
+
+**PM decisions sent to the dev.**
+
+1. James deploys from main, after the dev's full read, the rebase on the final targets head and the repo gates. If
+   targets are not on main by the end of Dec 11, the PM decides on a deploy from the reviewed head.
+2. James's part ends at verify: he copies nothing over a tracked file, commits nothing and pushes nothing. The dev
+   commits the deployment record after running verify against 5234 themselves.
+3. The Testnet 5 poll run stays a precondition but stands alone: it does not wait for the EFS deploy.
+4. The runbook states the most the run can spend, as one HMND figure.
+
+**SDK.** The dev was told to fill the two 5234 pins now (address and code hash, data only). Nothing reads "verified"
+before the deploy, because there is no code at either address. The SDK already labels the test gate's code "Test" on
+every chain by code hash, 5234 included.

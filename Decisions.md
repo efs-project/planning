@@ -18,6 +18,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, night (@pm): **Mainnet vote route accepted: two transactions through the Safe singleton factory already on Humanode mainnet (contracts-v2 `d37a885`, work in progress).** Detail: `Reviews/2026-12-08-vote-contracts-mainnet-review.md` section 5.
+  - **Addresses known before the deploy:** gate `0xb16A3a4a25B9E120239648F54633b7DbDb452154`, counter `0xA2e2791F822607072ee58CA8F4B1Acb88dAc9de8`. The PM recomputed both and checked the factory's code on chain; the contract bytes are the reviewed ones.
+  - **Cost:** 650 HMND measured locally; the tool wants 824 in the account; James holds 1,000.
+  - **Order:** dev's full read, rebase on targets, gates, PM approval, main, then James deploys (Dec 11 or 12). His steps end at verify; the dev commits the record.
+  - **SDK:** told to fill the two mainnet pins now, data only. SDK main `3cc5d39` (count on another chain) is green.
+  - **Client:** main `f519c67` green; James's test client refreshed to it.
 - 2026-12-08, late night (@pm): **SDK count-chain branch approved for main (sdk-v2 `3cc5d39`): a poll counted on another chain can be read and voted on.** Read in full by the PM; 13 local gates green; CI follows on the main push.
   - **Shape:** `createCountReader({ chainId, rpcs })`; `openPoll(efs, file, { counts: [reader] })` reads the label at one block of the counting chain and returns both bases; the tally and the vote calls take `count: reader`; a wallet on the files chain is refused with nothing sent.
   - **Labels:** decided on the chain that counts. Testnet 5's Biomapper reads TEST. A mainnet poll reads "Verified unique humans" once the two mainnet pins are filled from the contracts artifact; that fill is data only.
