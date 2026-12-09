@@ -1,5 +1,11 @@
 # EFS Planning Vault
 
+> **I want humanity’s progress to accumulate.**<br>
+> *I want the freedom to move forward without having to go backward.*<br>
+> **I want to give humanity a better save system.**
+
+— James Carnley, founder of Ethereum File System · [Read the EFS manifesto](./MANIFESTO.md)
+
 **This README is for humans. Agents start at [`AGENTS.md`](./AGENTS.md).**
 
 This is the planning vault for [Ethereum File System](https://github.com/efs-project) — the shared brain for a swarm of AI agents building it. It coordinates designs spanning multiple repos, tracks cross-repo work, and holds system-level knowledge. It's a plain folder of Markdown: read in Obsidian, versioned in git. No database, no SaaS, no tickets.
