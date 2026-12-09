@@ -199,3 +199,8 @@ Collected from tonight's work so the talk has one list. Each has the PM's recomm
 8. **Unicode:** admit code points not yet assigned (recommended) or refuse them.
 9. **Links.** A link names the chain but not the EFS deployment on it; should the permanent form name both? And
    when do the old-link redirects go (they shadow topics named `files` and `r` on the default chain)?
+
+**Closed the same night** (James, [[Designs/efsv2/owner-rulings|owner-rulings]] 2026-12-08): item 1 (one place,
+many views); item 6 (files at the root are allowed); item 7 (it is v1's ADR-0038 rule: an explicit per-author
+mark on a folder). Item 9 is partly settled: the working link shape is `#<chain>/~app/@lens/path;view?other`.
+Still open: 2, 3, 4, 5, 8, and whether a link names the deployment.

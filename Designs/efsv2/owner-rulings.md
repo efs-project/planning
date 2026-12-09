@@ -954,3 +954,34 @@ Corrects the PM's reading of the `loadConfig` cascade in the section above.
 - **Open:** the exact reserved characters; the exact link grammar; files at the root.
 
 — ruled by @james, 2026-12-08
+
+### The link shape for now, every URL delimiter kept free, and files at the root (2026-12-08, late night)
+
+- **Asked by the PM:** (1) is the link shape `#sep/~app/@lens/path;view?other` right; (2) refuse `$ @ ! =` and a
+  leading `~` in names while keeping `( ) ' , & +` legal; (3) allow files at the root.
+- **His words, verbatim, on (1):** *"I guess that shape is fine for now. We can change before finalizing."*
+- **On (2):** *"I want to keep those delimiters for now. () might be needed for bash style chaining data between
+  apps or something or array syntax (though that would likely use []). & is already used by query string. + seems
+  good for chaining. I just want to give us flexibility to allow these sharable URLs to contain everything needed
+  to display the right app, data, view, array, command line args, etc etc in a good way. We can revisit this before
+  freeze. And also when the "OS Drives" agent works on our Windows / Mac / Linux drive connectors and we need to
+  deal with their file name restrictions too."*
+- **On (3):** *"Yes, allow them. If we don't allow them then we need to decide what's special about root. Maybe
+  this is where we split off weird data from EFS data like /addresses/ are ethereum accounts, /ens/ is ens names,
+  /blocks/ show you chain blocks, /attestations/ show you EAS attestations, or something. Haven't thought this out.
+  But we have EFS data and non-EFS data and we need to allow onchain and web client apps to read that stuff too
+  probably. But again... files at root is fine for now but we can change that choice to solve these other problems
+  if needed."*
+- **The PM's reading:**
+  - The link shape is the working form, not final: chain, then `~app`, then `@lens`, then the path, then `;view`,
+    then `?` for minor settings. Each part appears only when needed.
+  - Names refuse every character a URL reserves, so all of them stay free as delimiters. Added to the refused
+    list: `@ $ ! = ( ) [ ] ' , & +`, and `~` at the start of a name. Already refused: `/ \ # ? % < > " | : * ;`.
+    A name that needs one of these gets a plain text id and a display name. To be revisited before the freeze, and
+    when the OS drive connectors meet Windows, macOS and Linux file-name rules.
+  - Files may sit at the root. The root is a place like any other. This can change if the root is later needed
+    to separate EFS data from other data.
+- **Open (his own, not asked):** whether top-level names such as `/addresses/`, `/ens/`, `/blocks/` and
+  `/attestations/` should show non-EFS data. Recorded in [[Ideas]].
+
+— ruled by @james, 2026-12-08

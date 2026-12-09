@@ -18,6 +18,16 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm, applying James's same-night rulings): **Working link shape, a wider reserved-character list, files at the root, and v1's rule for which sub-folders show.**
+  - **Link shape, not final:** `#<chain>/~app/@lens/path;view?other`. The lens moves into the path so that a page served from EFS keeps one person's view for its relative links, which drop everything after `?`. `?lenses=` and `?lens=` are still read; the app writes `@`. A lens in a link stays "the sender's suggested view", and a link names a view but never brings its own config.
+  - **Names refuse every character a URL reserves.** Added: `@ $ ! = ( ) [ ] ' , & +` and a leading `~`. This is a new name rule in contracts-v2 and goes with step 2 in one release. Display names (the per-language label that paths already have) carry the original text, for files too.
+  - **Files may sit at the root.** The root is a fixed place that takes entries and settings.
+  - **Which sub-folders show, from v1 ADR-0038:** a folder shows in a lens only when a lens author has put an explicit mark on it. The SDK adds missing marks up the tree on save, so folders holding the author's data show; an empty folder is the mark alone; with no lens every folder shows. v1 retired the chain's automatic "has data inside" flag for folders (ADR-0010, ADR-0066), so v2 does not build one.
+  - **A saved lens list** is public on chain for now with a warning, and a new device asks once before using it. The same holds for a saved OS maintainer.
+  - **Settings order:** the nearest folder first, as James described it twice. The SDK's option for "most trusted author first" stays unused by the client.
+  - **Release plan proposed to the contracts dev:** the Dec 15 Humanode slice is step 1, the gas model fix and the gateway; step 2 (folder marks, the root, the new name rule) is the next release, aimed at Sepolia.
+  - client-v2 link plan B is on main at `8f89ec5`; it will change again when the SDK carries the shape above.
+
 - 2026-12-08, late night (@pm): **The Sepolia upgrade tool (`tools/efs-upgrade.mjs`, contracts-v2 `5dfdf58`) may land on main as code, and is not cleared for a run against any network until its follow-up lands.**
   - What it does: replaces up to five core parts through one `RealmController.activate`, on Sepolia only; it never touches the index, Types, readers or gateway. Tools and docs only.
   - Review: an independent Opus reviewer found no path that sends to the wrong chain or contract, sends when it should refuse, or exposes the key. The PM confirmed the top finding in the source.

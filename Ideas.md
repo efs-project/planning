@@ -661,3 +661,12 @@ deployment, staking, durable dataset, architecture adoption, Core/Type/profile
 bytes, dependency or product commitment without separate authorization. Keep
 the remotely paged LMDB investigation as a linked mechanism-specific child,
 not a duplicate of this ecosystem pass. Tracked in [[Kanban]].
+
+### Non-EFS data at top-level names
+*(James, 2026-12-08, while allowing files at the root; "haven't thought this out")*
+
+> Maybe this is where we split off weird data from EFS data like /addresses/ are ethereum accounts, /ens/ is ens names, /blocks/ show you chain blocks, /attestations/ show you EAS attestations, or something. Haven't thought this out. But we have EFS data and non-EFS data and we need to allow onchain and web client apps to read that stuff too probably.
+
+**The idea.** Some top-level names would show data that is not EFS data: accounts, ENS names, blocks, EAS attestations. Apps on chain and in the web client could then read both kinds through one path space.
+
+**Things to weigh when this is picked up.** Files are allowed at the root for now ([[Designs/efsv2/owner-rulings|owner-rulings]], 2026-12-08), and he said that choice can change to make room for this. The link shape reserves `~` for apps and the system (`~efs/…`), which is another possible home for these views without taking words out of the shared namespace. No ruling, no work assigned.

@@ -48,3 +48,17 @@ the PM. They narrow three of the questions above:
 
 Questions 3, 4 and 5 are unchanged. On question 3, one thing is now built: a settings block is the native mask
 (`Ideas.md` rule 2), and a block by an earlier author ends the read in either order.
+
+## Ruled since (2026-12-08, late night)
+
+James's words are in `Designs/efsv2/owner-rulings.md`, last three sections of 2026-12-08. In short:
+
+- A path is one place. Tag view, folder view and media view are views of it. A place's config picks the view and
+  its options, including which addresses to load data from. It is looked for in the current folder, then upward.
+- Which sub-folders show follows v1's ADR-0038: an explicit per-author mark, written by the client up the tree.
+- Names refuse every character a URL reserves; display names carry the rest.
+- Working link shape: `#<chain>/~app/@lens/path;view?other`. **Question 4 becomes:** is a lens as a leading path
+  segment safe under the lens spec's "never relocate, never loosen", given that it is shown as the sender's
+  suggested view and never stored?
+- **Question 5 is answered for now:** a saved lens list is public on chain with a warning, and a new device asks
+  once. Is anything in the designs broken by that interim?
