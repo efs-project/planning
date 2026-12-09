@@ -32,7 +32,9 @@ I wouldn’t trust me with that job.
 
 There are things I’m convinced are right that other people find outrageous. I’m sure I’m wrong about some things, too. I just don’t know which ones. If everyone has to get past my judgment to try something new, I’ll never even know what I’ve cost us. Some people won’t argue with me. They’ll quietly decide it’s safer not to try.
 
-I grew up watching *Star Trek: The Next Generation*. What stayed with me about Captain Picard was his willingness to stand up for someone’s rights even when he disagreed with them, even when it was hard. That’s the standard I try to hold myself to. It has to apply when I’m the one with the power to say no.
+I never met my dad. I grew up watching *Star Trek: The Next Generation*, and Captain Picard became a father figure to me.
+
+What stayed with me was how he’d stand up for someone’s rights even when he disagreed with them, even when it was hard. That’s the standard I’ve tried to hold myself to ever since. It has to apply when I’m the one with the power to say no.
 
 I think about the way we share the Earth. We’ve carved out places with wildly different customs and rules, but there’s no ruler of Earth. I want something like that for the world computer: **a place we all share and no one gets to rule.**
 
