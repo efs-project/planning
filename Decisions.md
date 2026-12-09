@@ -18,6 +18,11 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-09 (@pm): **Client shared-path branch approved for main at `5e7bf0b` with one fix first.** The PM re-ran the fixed branch in a separate copy and read the fix delta.
+  - **Verified in the run:** the bare address opens `/humanode/` on its Overview; the first save at a brand-new shared folder shows at once; the Kind filter stays when it filters to zero; the breadcrumb is the path; the tree shows the shared folders the person opened.
+  - **The one fix:** the save review for a new text file or a README at a brand-new shared folder did not say that it also creates the folder for everyone and for good (only the upload review did). The dev fixes it with a test, then fast-forwards main.
+  - **Seen, not blocking:** after a local chain is re-seeded, a save from the previous chain shows as "Saved · confirming" for good. The dev reports what the save journal does with it.
+  - **Next:** links at a path, on its own branch (target Dec 12 morning).
 - 2026-12-09 (@pm): **The client's shared-path branch (`feat/shared-paths` `c166711`) is not approved yet: the main path works, but two writes at a new path fail silently and the start page regressed.** Reviewed by an independent Opus reviewer and by the PM running the branch in a separate copy.
   - **Worked in the PM's run:** the bare address opens `/humanode/`; the Overview shows the README, poll and theme; a Visitor vote was counted on the second chain; a file saved at `/humanode/` appeared in the list; `#/r/…` opens as a plain path.
   - **Before main:** the start page opens on Entries again (a text comparison of `humanode` with `humanode/`); the first save at a new path never shows until the person leaves and returns; upload at a new path does nothing and says nothing; the filter can vanish and trap the person; a bad `lensList` or `osMaintainer` in the site config is dropped without a word; a too-long Lens is blamed on the deployment; the Overview is blank for an absent or unreadable path; the review of a first write must say it also creates the shared path for everyone; the look's poll content and theme must come from one author; the breadcrumb must show the path, not "Tag".
