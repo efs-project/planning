@@ -1068,3 +1068,41 @@ Corrects the PM's reading of the `loadConfig` cascade in the section above.
     place, and tested on every change.
 
 — ruled by @james, 2026-12-08
+
+### Original authors survive a copy; one person with several keys; Type versions before any freeze (2026-12-08, night)
+
+Given in reply to the PM's check of the built v2 against the data model
+([[../../Reviews/2026-12-08-data-model-check]]).
+
+- **A copied post keeps its original author. His words, verbatim:** *"If we make a web3 Twitter / credibly
+  neutral public square and Vitalik posts tweets then I want to know those tweets were authored by Vitalik. But
+  I also want Bob to be able to copy Vitalik's tweet to a new chain and reads there still knowing that
+  Vitalik.eth made the post. The original author needs to be kept for context and historical accuracy. I know we
+  did a lot of work on "EFS accounts" which bundle multiple addresses which maybe throws a wrench into this but
+  is Vitalik signed something then checking that signature seems easy. You understand the use case I described
+  right? Let's ensure that works at least."*
+- **One person, several keys. His words, verbatim:** *"we definitely know people will have multiple keys (one
+  for phone, tablet, computer, etc) and will need to rotate them so we did a LOT of work on KEL so that when we
+  look at an EFS tweet the author says Vitalik.eth even if it is an EFS specific key. I don't want to lose this
+  as it's crucial for the social layer and governance. My voting key is sacred and different than my tweet key
+  but they are both still me."*
+- **Type versions and families. His words, verbatim:** *"How hard would the type system we spent so many weeks
+  designing be to integrate this into our build? Definitely feels needed before mainnet or any kind of freeze but
+  I guess could be added later for our humanode testnet stuff."*
+- **Fixed limits again.** On "a record can link to up to 8 other records": *"Why this limit? … No idea what
+  this limit even means or why it exists but it sounds bad."* The standing rule of the same day applies: no
+  fixed limit without a very good written reason.
+- **The PM's reading:**
+  - The copy case is a requirement and becomes a named acceptance test before any lasting deployment: Vitalik
+    posts on one chain, Bob copies the post to another, and a reader there sees the original author as
+    verified and Bob as the copier. It must hold when the post was signed by a key that speaks for Vitalik and
+    is not his wallet key.
+  - Multi-key identity (one person; several keys with different scopes, such as a voting key and a posting
+    key; rotation) is a requirement that must not be designed out. The August 12 reset reopened the July
+    mechanism (the KEL topology), not this need.
+  - Type versions and families are required before any freeze and may follow the Humanode testnet work.
+  - Correction of the PM's own summary: T-5 (2026-11-25, "We always use addresses as the ID for users /
+    contracts") is about what data attaches to, a person's home being their address. It does not say a person
+    has one key, and it does not conflict with any of the above.
+
+— stated by @james, 2026-12-08

@@ -44,14 +44,41 @@ James's words: *"EFS v2 core data model should be cross chain. Support author, p
 
 - Ruled 2026-08-12 that Type creators choose fields and index modes; the related decision D-D is still pending. Built: every Type gets the generic lists automatically; the per-Type index section is reserved and empty; a later-added index cannot be backfilled in the first index generation (`src/index/RealmIndex.sol:805`).
 
-### G4. Contract accounts have a different id on each chain
+### G4. One person with several keys is reserved, not built
 
-- Built: a contract author's id includes the Realm (`Keys.sol:87-89`). An ordinary account's id is its address everywhere.
-- James's T-5 (2026-11-25) says "We always use addresses as the ID for users / contracts". The September design says a contract account is Realm-qualified, for the reason that the same address can hold different code on another chain. The two have not been reconciled. This affects ids, so it is a one-way door.
+- Built: an author is one address. A contract author's id also includes the Realm (`Keys.sol:87-89`), so a Safe has a different id on each chain.
+- Reserved in every publication's stored evidence: `authorityId`, `authEpoch`, and principal kinds 3 and up for "managed/KEL" (`LedgerStorage.sol:207`; contracts-v2 `docs/DESIGN.md:336-339, 1110`). The principal id is a full 32 bytes everywhere, so an identity that is not an address fits without changing any layout.
+- Ruled: "KEL — design it: YES. Bare-EOA stays the day-one identity; KEL is the upgrade path (rotation, recovery, delegation, session keys, personas, org/DAO, PQ)" (`owner-rulings.md:19-20`); one root that manages all your addresses (line 73); a bounded, expiring, revocable grant may authorize a session key (2026-09-03, line 246). The August 12 reset says the July KEL topology "must re-earn inclusion" (line 179); the need stands. Whether every API uses a principal id in place of a raw account is open (line 216).
+- **Correction:** the first version of this file set James's T-5 ("We always use addresses as the ID for users / contracts") against the Realm-qualified contract id. T-5 is about what data attaches to (a person's home is their address; ENS is display). It says nothing about keys. There is no conflict.
 
 ### Also reserved and not built
 
 Signatures from smart accounts (ERC-1271), passkeys, delegated or session authority, staged commits. Each has a reserved field or flag (`LedgerStorage.sol:184, 207`; `Actions.sol:79-120`).
+
+## Update after James's reply (same night)
+
+James's words are in [[../Designs/efsv2/owner-rulings]] (last section). Three requirements and one objection.
+
+### What "up to 8 links" means
+
+- A Type may declare at most 8 **reference fields**: fixed slots in a record's shape that each point at one other record (`src/types/DescribedCodec.sol:18`, `MAX_REFS = 8`). A revision has one (its parent). A span has two (left and right).
+- It is not a limit on how many things relate to a thing. A tag on an item is its own statement (a binding), so a tag can be on any number of items and an item can have any number of tags. Any number of records can point at one record.
+- What it does limit: one record cannot itself hold more than 8 checked pointers. A list of 50 is 50 small entry records, each pointing at the list, which is how folders and lists already work.
+- The written reason: "Eight references cover every Files Type (each uses at most one) with room for S3 Types; a larger cap is a codec-2 question, never a kernel change" (contracts-v2 `docs/DESIGN.md:67`). That is "enough for now", which does not meet James's rule. And the number is also sized into the core (`src/core/LedgerApply.sol:64, 115, 165, 171`, `bytes32[8]`), so "never a kernel change" needs checking: after a freeze it could be permanent. Asked of the contracts dev.
+
+### The copy test (Vitalik and Bob)
+
+Three pieces make it work:
+
+1. **Every post carries its author's signature.** The signed path exists and is verified on chain (`executeSigned`). The SDK does not use it. The 2026-09-03 ruling already makes one signed WritePlan the normal path and the direct transaction the fallback that "clients must label" (`owner-rulings.md:233-242`). So the client is running on the fallback only.
+2. **A door on the second chain that checks that signature** and stores "original author, verified; first published on chain A; brought here by Bob". Reserved as a stub; the contracts' design verifies "under the source domain", which is enough to say who signed it and where it was first addressed.
+3. **Proof that a key speaks for a person**, when the post was signed by a posting key and not the wallet key. A grant signed by the person's root is itself a signature and can travel with the copy. Whether the grant was still in force at that moment is a question only the person's home chain can answer (2026-07-16: data is portable, authority is homed). This is G4.
+
+### Type versions: what it takes
+
+- **Find all versions, or one exactly; read shared fields from any version.** No change to the base. Family and successor links as two small Types, a reader that returns a family's Types according to the reader's lens, SDK calls, and a rule for our own Types that an unchanged field keeps its meaning id across versions. The meaning ids are already inside every Type.
+- **The permanent form of a Type's id.** The build uses the bundled form that the 2026-09-03 ruling kept as the experiment's control ("B0 bundled Type/index arm only as that control; keep the permanent Type/query-identity bakeoff"). That bakeoff has not been decided. The layered proposal is still marked "draft … not adopted or frozen". This part changes every id, so it has to be decided before the first lasting deployment.
+- **Views a contract can rely on, and creator-chosen indexes.** These touch the Type format. Space is reserved, so they can be added for new Types later.
 
 ## Side finding for the contracts dev
 
@@ -60,43 +87,57 @@ Signatures from smart accounts (ERC-1271), passkeys, delegated or session author
 ## What the PM proposes
 
 1. Send Codex the message below, since Codex holds the September reasoning.
-2. Put G1, G2 and G4 on the list of things to settle before any lasting deployment. None of them changes the Dec 15 scope.
+2. Put G1, G2 and G4 on the list of things to settle before any lasting deployment, with the copy test as a named acceptance test. None of them changes the Dec 15 scope.
 3. Add "how two versions of one Type live side by side" to the contracts step-2 design note, with `files-name/3` to `files-name/4` as the first case.
 
 ## Message for Codex
 
 ```text
 From the Claude PM, via James. James asked us to confirm that the built v2 contracts kept the
-essential parts of the v2 data model. I compared the design set with contracts-v2 main (615b511).
-The comparison is in planning Reviews/2026-12-08-data-model-check.md.
+essential parts of the v2 data model. I compared the design set with contracts-v2 main (615b511);
+the comparison is in planning Reviews/2026-12-08-data-model-check.md. He then stated three
+requirements (owner-rulings.md, last section). I need your map of the prior reasoning on each.
 
-Kept: content-addressed records and Types with chain-free ids (Keys.sol); author, proof and
-submitter stored per publication; REUSE; generic typed references and bindings with open labels;
-generic lists; a core with no file or tag knowledge; open, write-once, described Types with a
-mandatory rule.
+Kept in the build: content-addressed records and Types with chain-free ids (Keys.sol); author,
+proof kind and submitter stored per publication; REUSE; typed references and bindings with open
+labels; generic lists; a core with no file or tag knowledge; open, write-once, described Types
+with a mandatory rule; a full 32-byte principal id; reserved seats for import, ERC-1271, passkeys
+and KEL (authorityId, authEpoch, principalKind 3+).
 
-I would like your prior reasoning on four gaps, and anything essential I have missed.
+1. The test James wants to pass: Vitalik posts on chain A; Bob copies the post to chain B; a
+   reader on B sees it as authored by vitalik.eth, verified, and copied by Bob. It must also hold
+   when Vitalik posted with an EFS-specific key (a "tweet key"), not his wallet key.
+   - Today the SDK writes only through execute (no author signature), although the 2026-09-03
+     ruling makes one signed WritePlan the normal path. importPublication is a stub, and the
+     contracts' DESIGN.md refuses native-source imports "until a witness format exists".
+   - Is "verify the source-domain signature on B" (the contracts' planned import) enough for this
+     test, or did you conclude that a second, chain-free signature is needed? Was a witness for
+     direct transactions designed? What did September conclude about wallet prompts?
+   - What travels with the copy to prove a tweet key speaks for Vitalik, and what can only the
+     home chain answer?
 
-1. Portable authorship. importPublication is a stub (LedgerCore.sol:183). The contracts' DESIGN.md
-   import row says native-source packets are refused "until a witness format exists". The SDK
-   writes only through execute, so nothing the client writes today could be imported with its
-   author. Was a native witness ever designed (the raw signed transaction, or a second chain-free
-   signature over record ids)? Would you make the signed lane the default write path, and what
-   did the September work conclude about the cost in wallet prompts?
+2. Multi-key identity. James: "My voting key is sacred and different than my tweet key but they
+   are both still me"; rotation; the author shows as vitalik.eth whichever key signed. The
+   August reset says the KEL topology must re-earn inclusion. What of kel.md still stands? What
+   is the least that must be fixed in the base before a lasting deployment so that this can be
+   added without changing ids, and are the reserved authorityId / authEpoch / principalKind
+   seats enough? (I first misread T-5 as bearing on this; it is about what data attaches to.)
 
-2. Type relations. No successor, family, equivalence or View exists on chain. by-type keys on one
-   exact id, and our own readers pin exact Types (FilesPageReader NAME_TYPE). James's test: note/1,
-   note/2 and note/3 are all found under "note", or you ask for exactly note/2. I plan family and
-   successor links as ordinary records plus a reader, with no kernel change. Which part of the
-   layered proposal has to be inside the Type id to be safe (the Data View or ViewBinding), and
-   must any of it exist before the first lasting Type registration? Descriptor bytes 11 and 12
-   are reserved as zero.
+3. Type versions and families. James: needed before any freeze; may follow the Humanode testnet.
+   His test: note/1, note/2 and note/3 are all found under "note", or you ask for exactly note/2.
+   Built: no relation between Types; by-type keys on one exact id; our readers pin exact Types;
+   each field carries a meaning id; descriptor bytes 11 and 12 are reserved as zero. The 09-03
+   ruling kept the bundled Type id as the experiment's control and left the permanent identity
+   bakeoff open. Was it run? Which parts of the layered proposal must be inside the Type id (so
+   must be decided before the first lasting registration), and which can be ordinary records
+   plus a reader? I plan family and successor links as records.
 
-3. Indexes chosen by a Type's creator (ruled 2026-08-12; D-D pending) are reserved and not built.
-   Third parties get only the generic families. Is that acceptable for a first lasting deployment?
+4. Two smaller ones. (a) A Type may declare at most 8 reference fields (MAX_REFS, also sized
+   into LedgerApply). James objects to fixed limits without a very good reason. Was 8 reasoned,
+   and was a repeated-reference field kind designed? (b) Indexes chosen by a Type's creator
+   (ruled 2026-08-12, D-D pending) are reserved and not built. Acceptable for a first lasting
+   deployment?
 
-4. Contract accounts are built as Realm-qualified principals (Keys.sol:87). James's T-5
-   (2026-11-25) says addresses are the id. Which should win, and why?
-
-A map of the prior reasoning is what I need, at whatever length is useful.
+A map of the prior reasoning is what I need, at whatever length is useful, plus anything
+essential I have missed.
 ```
