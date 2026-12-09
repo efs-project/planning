@@ -18,6 +18,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **Three client fixes approved for main after a full read: the tree keeps addresses, the WebKit "Try again" root cause, and the vote-cost display.** Branches `fix/tree-addresses` `0ef0821`, `fix/webkit-retry` `bfbcbe6`, `fix/poll-cost` `e2beb9c`, each on main `f519c67`.
+  - **Tree:** every address opened in a tab stays in the side tree beside Root; its node opens the address, never Root. This is the bug that hid the Humanode folder from James.
+  - **WebKit:** Vite preloaded a lazy chunk's dependencies; a failed preload stays in WebKit's memory cache across a reload, so "Try again" never recovered. The build no longer preloads lazy chunks, and a build check enforces it for any chunk split. This unblocks taking newer SDK versions.
+  - **Vote cost:** a cost that is not zero never shows as 0; "at most" rounds up.
+  - **Start page (PM call):** the configured start folder opens on Overview, so its poll is visible; every other folder link still opens on its file list. James can ask for all folders to open on Overview instead.
+  - **Order:** tree and vote cost first, then WebKit with a tripwire on the build check, then the SDK pin to sdk-v2 `675d4eb` on a reviewed branch.
 - 2026-12-08, night (@pm): **James could not reach the Humanode folder or vote on his test client (client main `f519c67`); the PM reproduced it and voting itself works.**
   - **Causes:** each refresh re-seeds the local chain, so older tabs and links name ids that are gone; at Root the side tree drops the address, leaving only the EFS word at the top left as a way back (known bug, fix written on the client's `fix/tree-addresses`); the home folder opens on its file list, with the poll one tab away, and no account is connected on a fresh load.
   - **Order changed:** the tree fix comes to PM review as soon as its gates are green and no longer waits behind the SDK pack. The client dev also answers why the home folder opens on Entries; the demo's start folder must open with its poll visible.
