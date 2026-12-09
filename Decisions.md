@@ -18,6 +18,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-08, late night (@pm): **Codex reviewed the two foundation-check notes; both revised.** Reply, citation check and 24 dispositions: [[Reviews/2026-12-08-foundation-notes-codex-review]]. Direction supported: "proceed with these drafts after corrections", not a return to the layered design.
+  - **Corrected:** "the layered Type form lost in the labs" overstated it. The formal comparison ended with no decision; the layered form's extra ids did not earn their cost.
+  - **Copies are two steps:** keeping the checked evidence never depends on publishing the record, and publisher, submitter and payer stay separate. Three reader grades: signature and delegation verified; seen at the source; proven at the source.
+  - **PM recommendation changed on Type ownership:** identical definitions are the same Type whoever registers them, with an optional publisher stamp that is the stable principal and never a key. James's choice; the contracts dev is to say why the declaring key is mandatory today.
+  - **Lists:** chosen at creation are mandatory; a list added later never raises a writer's cost and reports its coverage. **Links:** a measured, versioned Realm work budget per record and per transaction replaces the fixed 8.
+  - **Open and freeze-sensitive:** who may switch a principal to managed keys and what proves it; recognising one identity's authority across chains (no global recovery is promised).
 - 2026-12-08, late night (@pm): **Two design notes drafted for the foundation checks; client review rulings.**
   - **Drafts, not adopted:** [[Designs/efsv2/posting-keys-and-copied-authorship]] (checks 1 and 2) and [[Designs/efsv2/type-versions-and-families]] (checks 3, 5 and 6). The second recommends keeping the built one-id Type form with four written rules, which would close the Type-id decision stalled since 2026-08-14. Both go to Codex through James, then to the contracts dev for sizing after the Dec 15 release. James's choices are listed at the end of each note.
   - **client-v2 view options are on main at `779fcab`** (CI run 48211237711, four jobs green, verified). James's test client is on it.
