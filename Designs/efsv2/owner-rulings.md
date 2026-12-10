@@ -1141,3 +1141,24 @@ Follows the PM's report that only 60 wallets are verified on Humanode mainnet in
 
 — stated by @james, 2026-12-08
 
+
+### Folders at shared paths: v1 is the reference, and the foundation comes before the timeline (2026-12-10)
+
+Said while testing the client, where "New folder" was missing at a shared path.
+
+- **His words, in order:** *"Why can't we make new folders? That seems simple"*; *"You can also reference how v1
+  does folders"*; then: *"Whatever you do, do it in the best engineered way we can with future proof and highest
+  quality in mind. This foundation will be how things work forever so we need to get it right regardless of today's
+  timelines."* On the Testnet 5 run: *"I don't have a date for the testnet 5 run. After this local dev is done and
+  ready to deploy. Hopefully today."*
+- **The PM's reading:**
+  - How folders work at a shared path is a foundation decision. It is decided on its merits, written down as one
+    rule, and kept in the SDK so every client follows it. No quick client-only version is built first.
+  - v1's worked-out answer (contracts ADR-0038: the folder exists for everyone; showing it in a view is each lens
+    author's own mark; marks are added up the tree on save) is the reference, as in his 2026-12-08 ruling above.
+  - A date for the Testnet 5 run follows the work, not the other way round. The deploy waits for any decision
+    that could change the contracts release, because the loan covers one deploy.
+- **Open:** the form of the mark on the chain (v1's tag on the sub-folder, or a named entry that points at it).
+  The contracts dev is asked to compare them with measured gas; the PM then rules and James can overrule.
+
+— stated by @james, 2026-12-10
