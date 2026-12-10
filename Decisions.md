@@ -17,6 +17,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 ---
 
 ## 2026-12
+- 2026-12-10 (@pm): **Codex's four corrections to the PM's browsable-resources review accepted, each checked in contracts-v2 source** (`Reviews/2026-12-10-browsable-resources-pm-review.md`, section 7).
+  - An app's Type already has its own rule for records (`IAcceptor`); only statement laws for an app's purpose word are unestablished.
+  - Records with a typed reference are already listed for every author by (Type, slot, referenced record), for any Type, from genesis (`reference-position`). Tags add discovery across Types at a place.
+  - "Nine times" is one measurement; the general list is priced on its own before deciding what must exist from the first kept Realm.
+  - The "reviews at a place" experiment reads the reviewer's own current statement, answers "any listed reviewer" and "first in the Lens" separately, and compares discovery by reference with discovery by tag.
+  - The link design is one identity model with three representations, not one parser.
 - 2026-12-10 (@pm): **Layers written down where agents look; devs told to sort their work into four.** James weighs four layers (Data, Graph, File System, App schemas; his words in `Designs/efsv2/owner-rulings.md`, not ruled, PM recommends four).
   - **Glossary:** new entry "Layers (EFS 2.0 data layering)", marked candidate. It is the layering inside Core plus apps, a different cut from the constitution's "System layers"; the constitution is not edited.
   - **Contracts dev:** the layer check sorts every law, list family, Type and unit into the four; says whether the laws become two units (graph, file system) before the release is regenerated; lists the powers the File System has that an app cannot get. First on-chain experiment case: a contract reads a config file at a shared path and uses a value, gas logged.

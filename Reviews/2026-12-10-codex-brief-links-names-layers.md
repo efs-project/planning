@@ -50,6 +50,8 @@
    - Where the line between Graph and File System falls. The PM's sort: places, tags, properties, "same", "broader" and the child mark are Graph; named entries, files, versions, owned folders and carriers are File System. Challenge it, in particular the named entry (a name at a place for a thing) and the settings a place carries.
    - How this cut relates to the constitution's "System layers" (Core, Web Client, OS, Commons). The PM treats them as two different cuts and has not edited the constitution. Say if the constitution should carry the data layering, and where.
 
+**Amended 2026-12-10, night, after Codex's reply to the PM's review:** question 1 asks for one **identity model** (what a link identifies), then its representation in each of the three carriers. The carriers need not share one parser; say where they differ and why. Codex's four corrections to the PM's review are accepted and written into that review's section 7.
+
 ## 4. Rules for the answer
 
 - Split every recommendation into **before the first Realm that is kept** (ids, purpose words, refused characters) and **can wait** (anything an SDK or client release can change).
