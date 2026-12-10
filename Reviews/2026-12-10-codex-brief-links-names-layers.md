@@ -17,6 +17,8 @@
 - "In my mind the Tags app is what we are building and we are starting with the 'file system' View."
 - 2026-11-26, still standing: "I only care about URI safety and us having some delimiters we can use for URL syntax (maybe using < for outgoing edges and > for incoming edges…)".
 
+- Added later the same day: "Root is just the starting node / Topic in the database like any other. Its name is root but the display name is the chain." And: "I expect the Browser app / EFS to display lots of chains at once… The user can browse between chains like they do on Windows between C:\\ and D:\\". So the grammar must say where the chain goes in `efs://` and in the web form, what a link with no chain means, and how one place is named across several chains at once. Today the web form puts the chain first (`#sep/clouds/`, or a chain number; none is the reader's default); ids of the root and of every path are the same on every chain.
+
 ## 2. What exists today (say where you disagree; do not re-derive)
 
 | Thing | State | Where |

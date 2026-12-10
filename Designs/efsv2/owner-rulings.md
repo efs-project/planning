@@ -1264,3 +1264,32 @@ reserved now".
     one constant, until the names design settles it.
 
 — stated by @james, 2026-12-10
+
+### The root is a node like any other, shown as the chain; chains are browsed like drives (2026-12-10, late)
+
+Said after the PM wrote that nothing can be "tagged with the root" because it has no word.
+
+- **His words, on the root:** *"Root is just the starting node / Topic in the database like any other. Its name is
+  root but the display name is the chain. So on Sepolia efs://clouds/ is node root (Display: Sepolia) > node clouds
+  (Display: Clouds ☁️). Does that track?"*
+- **On chains:** *"Also, I expect the Browser app / EFS to display lots of chains at once so the path bar / url bar
+  at the top would display something like: Sepolia + / Humanode + / Ethereum + / Base + … Where the + is just the
+  divot you click to show the files / tags whatever underneath. So the root node of each is displays as the chain.
+  The user can browse between chains like they do on Windows between C:\ and D:\"*
+- **On apps:** *"The client should already be architected to allow for two apps to work already. Just asking if we
+  should have a Files and Tags app? And maybe even a Voting / DAO app?"*
+- **The PM's reading:**
+  - It tracks with what is built. The root is one constant node with the same id on every chain; each chain holds
+    its own contents under it; a path's id is the same on every chain too (the build refuses a release in which a
+    Type id differs between chain targets). The chain is the drive, the path is the same everywhere.
+  - "Like any other" is taken as a rule: every kind of statement that works at a place works at the root. The one
+    exception built today is tags (and "same", "broader"). The PM asks the contracts dev for the cost and any hazard
+    of removing that exception in the places release, and means to remove it.
+  - The root's display name is the chain's name. The client takes it from its network list; a label on the root,
+    read through the reader's trust list, may replace it later.
+  - Several chains shown at once as drives is a client requirement, not built. Links already name the chain
+    (`#sep/clouds/`, or a chain number; none means the reader's default).
+  - Apps: Files and Tags are two Views of one place in one app (his words of the same evening). Voting is the
+    natural second app; its screens live inside Files today.
+
+— stated by @james, 2026-12-10
