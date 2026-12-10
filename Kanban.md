@@ -6,6 +6,9 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] Draft: [[Designs/efsv2/browsable-resources-and-topic-graph|Browsable resources on the shared Topic graph]] — common discovery across apps; explicit place/entry/member traversal; archive, dataset and live-provider interpretations; web-first and lossless host projections. Research and expert review only, no protocol adoption or deployment gate. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
+  — @v2-pm (harness codex, session browsable-graph-20261210), started 2026-12-10; reviewed proposal published with architecture/security/builder corrections; next: Claude/owner review and bounded profile/SDK experiment planning, not Core adoption
+
 - [ ] Draft: [[Designs/efsv2/contracts-repository-and-development|contracts repository and release foundation]] — source-grounded module/upgrade design, Hardhat 3 versus Foundry decision criteria, immutable release artifacts, consumer APIs, CI and shared fixture workflow for Claude's initialization plan. No product creation or deployment. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
   — @v2-pm (harness codex, session contracts-repo-design-20260926), started 2026-09-26; next: review Claude's concrete module/toolchain/initialization plan against the prototype lessons and proposed release gates
 
