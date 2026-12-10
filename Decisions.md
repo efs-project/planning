@@ -18,6 +18,14 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-10 (@pm): **James: v2 is built for real and iterated hard; the Testnet 5 Realm is an experiment that may be reset; size work in agent hours. Open design points are ruled by the PM on the recommendation.**
+  - **His words** are in `Designs/efsv2/owner-rulings.md` (2026-12-10, afternoon). He holds real HMND in his own wallet, so the mainnet vote contracts are no longer waiting on funds.
+  - **Consequences:** the Testnet 5 Realm deploys on the current contracts release (main `cb35766`, release unchanged since the rehearsal). Folder marks need no contract change there, so New folder can arrive in the SDK and client after that deploy. The next contracts release (the root, the mark laws and lists, the renames) starts now on a branch and does not touch main's release until the Testnet 5 run is done.
+  - **Ruled today (PM, James can overrule):** `/` is one constant place on every chain and the seeded root folder goes; the root holds files, folder marks and settings, no tags; no top-level names reserved now; the mark's purpose word is `efs/purpose/subfolder/1`; a tag at a path counts as data inside it. File-name characters wait for the Codex PM's work on names.
+  - **SDK:** the list reader is on sdk-v2 main (`b7ae347`, CI green), and its follow-up (a listing longer than one call can say COMPLETE when the index vouches for every lens author's list) has the PM's yes for main at `ac90c89` (PM's runs: type check clean, unit 7 of 7, integration 70 of 70). The folder calls are being built in slices, each reviewed, from today.
+  - **After the inference reset** all three dev sessions were woken with orders: SDK dev on the folder calls; contracts dev on an upgrade map (what can change in place on a deployed Realm, what cannot) and then the next release on a branch; client dev on James's refinements from his testing, then New folder once the first SDK slices land.
+  - **Questions for Humanode, cut to three:** more test eHMND (one full run uses about 176,500 of the 200,000 loan, so a reset does not fit); anything planned on either network in the next week (an upgrade, a reset, a new Biomapper generation); a second RPC endpoint to list as a fallback.
+
 - 2026-12-10 (@pm): **SDK list reader (`positionsAt`) reviewed: not for main yet. An endpoint could end a listing early and the result would say "complete".**
   - **What arrived:** sdk-v2 branch `feat/2026-12-10-lens-list` (`c8b5057`): a paged listing of any (purpose, subject) through a Lens, the base the folder listing will sit on.
   - **PM's own runs:** unit 7 of 7, type check clean, 51 of 51 integration tests on a local chain. Evidence: `EFS/shots/2026-12-10-folder-marks/pm-review/sdk-lens-list/`.

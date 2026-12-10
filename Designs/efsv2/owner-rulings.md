@@ -1162,3 +1162,41 @@ Said while testing the client, where "New folder" was missing at a shared path.
   The contracts dev is asked to compare them with measured gas; the PM then rules and James can overrule.
 
 — stated by @james, 2026-12-10
+
+### v2 is built for real; the Humanode deployment is an experiment that may be reset; pace (2026-12-10, afternoon)
+
+Said after the PM asked whether the Testnet 5 deployment is a demo to be replaced or kept, and after a list of
+eight questions for Humanode.
+
+- **His words, on the deployment:** *"This EFS v2 work we're doing is intended to be the long term production
+  client. Anything humanode specific should go into a library or maintainable thing we can work on in addition to
+  the real Ethereum stuff. Maybe I mis-read the question. This humanode experiment forced me to get the EFS v2 work
+  done but obviously it's not production ready so I don't want to throw anything away and want to iterate on it hard
+  going forward. Ensure everything is upgradable so we can iterate. Though we can probably do full resets if needed.
+  I honestly don't know if anyone will use this experiment for real, I'm only doing it for my presentation and kind
+  of doubt anyone will actually care. If people do... well... that's a success problem and we should be prepared to
+  run with it. But for now we are building for real but able to move fast and break things."*
+- **On pace:** *"And you guys do move fast... I've noticed yall give really long days long timelines when AI
+  agents / you guys do things in hours at most. So I feel like we can do it."*
+- **On the questions for Humanode:** *"I haven't asked any questions yet. A lot of those seem like edge cases that
+  we can fix quickly if they actually happen. And I can handle the wording. Hopefully I can get feedback from them
+  if I demo it tomorrow. What essential questions do we have?"*
+- **Also:** he now holds real HMND in his own wallet (JamesCarnley.eth). He has the Codex PM looking into file and
+  folder names and into browsing into files, and will pass on the result.
+- **The PM's reading:**
+  - The code (contracts, SDK, client) is the long-term product and is never thrown away. The data on Testnet 5 is
+    an experiment: that Realm deploys on the current release and may be reset.
+  - Humanode-specific parts stay where they are: the SDK's Biomapper integration, the vote contracts' own folder,
+    and build targets in main. No Humanode branch.
+  - "Upgradable" is asked of the design: the contracts dev writes a one-page map of what can change in place on a
+    deployed Realm, what cannot, and where a reset is the honest answer.
+  - Work is sized in agent hours. The SDK dev's "11.5 days" for the folder calls was a human figure; its first
+    piece took about two hours with two review rounds.
+  - Open design points no longer wait on him: the PM rules on the recommendation, records it, and he overrules
+    when he sees something he does not like. Ruled this way today: "/" is one place for everyone on every chain;
+    the root holds files, folders and settings, no tags; no top-level names are reserved now; the folder mark's
+    purpose word is `subfolder`; tagging a thing at a path counts as data inside it.
+  - Questions go to Humanode only when the answer would stop the demo or cannot be fixed quickly by us.
+
+— stated by @james, 2026-12-10
+
