@@ -1293,3 +1293,35 @@ Said after the PM wrote that nothing can be "tagged with the root" because it ha
     natural second app; its screens live inside Files today.
 
 — stated by @james, 2026-12-10
+
+### Three layers or four: is the EFS File System a native layer of its own? (2026-12-10, night; open, PM recommends four)
+
+Said a few hours after the three layers above.
+
+- **His words:** *"On the layers... again maybe we have design files on this, but I did make EFS so that onchain
+  contracts can share config data and other things easily so maybe files at least but maybe files and folders are
+  more core than I made it seem. Not sure if they deserve to be on the same level as tags or still below but EFS
+  provides native file support apps can depend on. I think that might fit the current model we have files and
+  folders are reliable / immutable (but hopefully extensible via our type system) and a base primitive contracts
+  can always rely on... so an "app" that EFS core provides and contracts and clients use like native parts of a
+  system wheras third party apps might not exist on the chain or might be different so are more risky and dynamic.
+  So either: 1. EFS Data 2. EFS Graph 3. App schemas or 1. EFS Data 2. EFS Graph 3. EFS File System 4. App
+  schemas"*
+- **Not ruled.** He set out two options and chose neither.
+- **The PM's recommendation: four layers**, because it is what is built. Every Realm ships the file-system Types
+  and laws at genesis, with the same ids on every chain, checked by the chain, with all-authors lists and an
+  on-chain gateway. A third party's schemas get none of that by default: their statements are admitted unjudged
+  and their readers check.
+  - **What separates layer 3 from layer 4 is the guarantee, not the mechanism.** Both are Types and statements made
+    of layers 1 and 2. Layer 3 is present on every EFS chain, the same everywhere, enforced by the chain and
+    versioned with EFS, so a contract can depend on it. Layer 4 is whatever an app registers, where it registers it.
+  - **Dependencies point down only.** The data layer and the graph never need to know what a file is. The file
+    system is built on places and statements; a tag view works with no file code.
+  - **Where each thing sits:** places (topics), tags, properties, "same", "broader" and the mark of a child place
+    are the graph. Named entries, files, versions, folders owned by an author and content carriers are the file
+    system.
+  - **Known muddles against this picture:** the graph's laws and the file system's laws are one unit named for
+    Files; the mark's purpose word is a file word; no packaged Solidity library reads a file at a path for a
+    contract, and the gateway does not serve shared paths.
+
+— stated by @james, 2026-12-10

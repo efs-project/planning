@@ -19,6 +19,8 @@
 
 - Added later the same day: "Root is just the starting node / Topic in the database like any other. Its name is root but the display name is the chain." And: "I expect the Browser app / EFS to display lots of chains at once… The user can browse between chains like they do on Windows between C:\\ and D:\\". So the grammar must say where the chain goes in `efs://` and in the web form, what a link with no chain means, and how one place is named across several chains at once. Today the web form puts the chain first (`#sep/clouds/`, or a chain number; none is the reader's default); ids of the root and of every path are the same on every chain.
 
+- Later still, and not ruled: he is weighing four layers in place of three: "1. EFS Data 2. EFS Graph 3. EFS File System 4. App schemas", the file system being "a base primitive contracts can always rely on… an 'app' that EFS core provides and contracts and clients use like native parts of a system whereas third party apps might not exist on the chain". The PM recommends four (it is what every Realm ships). Use four for the layer check in question 6, and say where you disagree.
+
 ## 2. What exists today (say where you disagree; do not re-derive)
 
 | Thing | State | Where |
