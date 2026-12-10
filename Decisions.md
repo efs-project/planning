@@ -18,6 +18,13 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-10 (@pm): **Codex's browsable-resources design reviewed against what is built: it fits, the folder work stands, and no new Core machinery is needed.** Review: [[Reviews/2026-12-10-browsable-resources-pm-review]].
+  - **One real gap is ours:** a link with no trailing slash is tried as a name and then silently opened as a place (a PM rule of 2026-12-08, built in the SDK's link notes and the client). Recommended: never switch kind silently; say nothing is named that and offer the place. The text rule waits for Codex's link grammar; not changed before the demo.
+  - **One contract limit is expensive later:** all-authors lists are kept only for tags and named entries (marks after the next release), fixed at genesis. An app's own purpose word is listable through a Lens and not in the everyone view. To decide before the first kept Realm.
+  - **Cheap to change later:** a named entry may point only at a created subject or a folder record; the current-version law admits only Files revisions; the gateway does not serve shared paths.
+  - **A non-file app today:** possible with tags and its own purpose words through raw actions; the SDK lacks a public way to read a record of an arbitrary Type and a plain record target for tags.
+  - **Proposed next experiment (PM scope, about 6 agent hours in all):** "reviews at a place": a second app with a non-UI TypeScript consumer and a Solidity consumer, after the folder slices. ZIP members wait for its result.
+
 - 2026-12-10 (@pm): **After James's words on the three layers (owner-rulings, 2026-12-10 evening): link and name design asked of Codex, the mark's purpose word reopened, a layer check ordered, the sub-folders reader sent back with fixes.**
   - **Asked of Codex:** [[Reviews/2026-12-10-codex-brief-links-names-layers]]: one link grammar, a link for every layer, where a place ends and a thing begins, things that are not EFS data, name rules derived from the grammar, a layer check with names, host paths. It builds on Codex's [[Designs/efsv2/browsable-resources-and-topic-graph]], which leaves the link bytes open on purpose.
   - **Reopened (PM):** the mark's purpose word `efs/purpose/subfolder/1`. It is a file-view word for a graph-layer statement and can never change once a Realm is kept. It stays the working word, in one constant in each repo; the contracts release is not regenerated until the word is final.
