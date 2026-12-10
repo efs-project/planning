@@ -1200,3 +1200,67 @@ eight questions for Humanode.
 
 — stated by @james, 2026-12-10
 
+### EFS is a graph database in three layers; the Tags app with a file-system View; everything has a link (2026-12-10, evening)
+
+Said after the PM wrote "The root holds files, folders and settings, but not tags" and "no top-level names are
+reserved now".
+
+- **His words, on tags and files:** *"These are two different concepts right? Tags are a lower level. Files and
+  folders are built on the tags. To me efs://clouds/ is the clouds tag. But we can also run a Browser app that
+  displays files and folders associated with the clouds tag / location. Is this blowing things up? Do I need to
+  update my mental model? I think we need to keep the layers in mind when making all these decisions."*
+- **On the apps:** *"Having only the Browser app makes this hard for even me to grok. Files can be tagged, yes. But
+  browsing a folder is kind of like viewing everything tagged. The Browser app could display both. Or we could have
+  a Tags app that is dedicated to browsing tags with a Booru / Sankaku type UI. It would display the resulting
+  files and folders similarly to the Browser app but might be displaying data that Browser wouldn't show like Chess
+  games tagged with Cloud. Does this all make sense? We might not be at the right level of abstraction but I'm
+  keeping it in my head. The OS is the long term goal. Tags are general. Files and folders can be used by the Chess
+  app but the Chess app might have all kinds of other data which could be tagged. If we want to just have the
+  Browser app for now we could have a "Tag View" and "File View" toggle. But ultimately maybe they are separate
+  apps. But honestly... no... in my mind the Tags app is what we are building and we are starting with the "file
+  system" View (View as in an EFS thing that loads data and displays it in a specific way) which limits things to
+  files and folders and displays them like Finder."*
+- **On top-level names and links:** *""Are any top-level names kept for non-EFS data" We need to think through ways
+  for apps, clients, and users to access these things alongside EFS tags and EFS files and folders. The URI / URL
+  is one of the ultimate arbiters. It's our UI / API so anything important needs to be linkable via a URL. Even the
+  Windows / Mac / Linux OS drives integrations will ultimately be figuring out a way for mapping our efs:// URI to
+  a file path on those OSs. EFS is hyperlinkable and that's our north star. Everything we design needs to be in the
+  URI either with special syntax for important or really user visible things or query string params. We keep
+  rehashing old design stuff so we may have docs on this already but if not... well... humanode is forcing me to
+  confront all this stuff head on. Codex is also good for designs so be sure to ask Codex to do deep research and
+  designs for things we need and we can wait for the reply to discuss and implement. This seems like one of those
+  cases."*
+- **On names:** *"The list of characters in a file name seems related to above. Whatever we decide for names /
+  Topics / schelling point nodes in the graph database also decides what flexibility we have in the URI. It's all
+  related. And critical. Everything in EFS needs a web hyperlink. We need to ensure that works well. We restrict
+  names based on that requirement plus whatever we need to make our EFS stuff flexible in the future. These IDs are
+  meant to be human readable to an extent but I also assume Display Name properties will be what people actually
+  see, especially in foreign languages as English is less meaningful. These schelling point IDs could just be a
+  GUID but being somewhat readable is a UX nicety we are going for if it doesn't limit us technically."*
+- **On the layers:** *"Another thing to keep in mind for you especially as you are my engineering contact: Keep
+  the EFS layers in mind. 1. EFS Data Model for bytes, types, etc 2. Tags / Edges forming the graph database
+  3. App layer of which File Browser is one and creates Files and Folders on top of above. I hope those layers
+  capture things well. The long term elegance of the engineering and the flexibility we need to support lots of use
+  cases depends on us keeping these layers (or other ones) intact and not muddled too much. The browser app
+  shouldn't lock us into certain implementations. I wish the project was named Ethereum Database or something
+  instead as File System implies so much baggage that is not part of the core."*
+- **The PM's reading:**
+  - **The three layers are a standing test.** Every design decision says which layer it sits in. A need of one app
+    never becomes a limit in layers 1 or 2. This restates his ruling of 2026-11-25 (tags are the system layer; a
+    folder is a Files-app thing) and agrees with the Codex PM's browsable-resources proposal of the same day.
+  - **What is being built is the Tags app; the file-system View is its first View.** A Tag view and a File view of
+    one place are both wanted in time. One app or two is open.
+  - **The link is the north star.** Everything important is linkable. User-visible things get syntax of their own;
+    the rest are query parameters. OS drives map `efs://` to host paths, never the other way.
+  - **Names of shared places are limited by what links need and by what keeps EFS flexible later.** Readable is a
+    nicety, never a technical limit. Display names carry what people see.
+  - **Top-level names and file-name characters are questions of link design.** They go to Codex for research and
+    design; we wait for the reply, then discuss and implement.
+  - **The PM's sentence was loose.** It set app words (files, folders) beside a system word (tags). In layer
+    words: the root is a node with no word, so nothing can be tagged with it; named entries, marks of child places
+    and settings attach to it like to any place.
+  - **Reopened by the PM because of this:** the mark's purpose word `subfolder` is a file-view word in the graph
+    layer, and a purpose word can never change after the first lasting deployment. It stays the working word, in
+    one constant, until the names design settles it.
+
+— stated by @james, 2026-12-10
