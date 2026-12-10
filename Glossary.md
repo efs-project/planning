@@ -119,6 +119,32 @@ Mathematically irreversible state. Includes mainnet contracts, schema field defi
 In v1, the append-only lens-agnostic `EFSIndexer.sol`. In EFS 2.0, “Core” is
 preferred for the whole protocol; exact contract decomposition is not frozen.
 
+## Layers (EFS 2.0 data layering)
+
+**Candidate; three layers stated by James 2026-12-10, a fourth weighed the same
+night and recommended by the PM, not ruled.** The layering of what EFS stores,
+used as a test on every design and code decision: say which layer a thing sits
+in, and never let a higher layer's need become a limit in a lower one.
+
+1. **EFS Data** — records, Types, bytes.
+2. **EFS Graph** — places (Topics), tags, properties, "same", "broader", and the
+   mark of a child place. James's "tags / edges"; in the contracts, statements at
+   a place under any purpose word.
+3. **EFS File System** — named entries, files, versions, owned folders, content
+   carriers. Native: shipped in every Realm with the same ids on every chain and
+   checked by the chain, so a contract can depend on it.
+4. **App schemas** — whatever a third party registers, where it registers it.
+
+Dependencies point down only. Layers 3 and 4 use the same mechanism (Types and
+statements); the difference is the guarantee. The File Browser, a Tags view and
+a Voting app are clients of these layers, not layers themselves.
+
+This is the layering *inside* [[Glossary#EFS Core]] plus apps. It is a different
+cut from the product boundaries in [[Designs/efsv2/system-constitution]]
+("System layers": Core, Web Client, OS, Commons) and does not replace them.
+James's words and the PM's reading: [[Designs/efsv2/owner-rulings]], the three
+sections dated 2026-12-10.
+
 ## Lens
 
 A reader-selected trust policy describing whose authenticated claims contribute

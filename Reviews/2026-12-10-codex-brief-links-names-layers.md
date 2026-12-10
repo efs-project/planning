@@ -45,6 +45,11 @@
 6. **A layer check, with names.** Where does a file-view idea sit in layers 1 or 2 today? Known candidates: the purpose words `folder`, `subfolder` and `head`; one validator unit named for Files that also carries the laws of tags and topics; a named entry that may point only at a file or a folder record. Recommend a layer-neutral word for the mark of a child place (candidates so far: `child`, `shown`, `subfolder`).
 7. **Host paths.** How the grammar projects to Windows, macOS and Linux paths and back without loss, as a projection and never a constraint on names (James overruled refusing Windows device names on 2026-11-26).
 
+8. **The layers themselves (added 2026-12-10, night).** James now weighs four layers: Data, Graph, File System, App schemas ([[Glossary#Layers (EFS 2.0 data layering)]]). Three things to settle, briefly:
+   - Your design says "a filesystem is one useful interface" to the graph. James says files are "a base primitive contracts can always rely on". The PM reads these as compatible: the File System is a native layer with chain-checked rules; the File Browser is an interface. Say whether you agree, and what in your design changes if the File System is a layer of its own.
+   - Where the line between Graph and File System falls. The PM's sort: places, tags, properties, "same", "broader" and the child mark are Graph; named entries, files, versions, owned folders and carriers are File System. Challenge it, in particular the named entry (a name at a place for a thing) and the settings a place carries.
+   - How this cut relates to the constitution's "System layers" (Core, Web Client, OS, Commons). The PM treats them as two different cuts and has not edited the constitution. Say if the constitution should carry the data layering, and where.
+
 ## 4. Rules for the answer
 
 - Split every recommendation into **before the first Realm that is kept** (ids, purpose words, refused characters) and **can wait** (anything an SDK or client release can change).

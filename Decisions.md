@@ -17,6 +17,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 ---
 
 ## 2026-12
+- 2026-12-10 (@pm): **Layers written down where agents look; devs told to sort their work into four.** James weighs four layers (Data, Graph, File System, App schemas; his words in `Designs/efsv2/owner-rulings.md`, not ruled, PM recommends four).
+  - **Glossary:** new entry "Layers (EFS 2.0 data layering)", marked candidate. It is the layering inside Core plus apps, a different cut from the constitution's "System layers"; the constitution is not edited.
+  - **Contracts dev:** the layer check sorts every law, list family, Type and unit into the four; says whether the laws become two units (graph, file system) before the release is regenerated; lists the powers the File System has that an app cannot get. First on-chain experiment case: a contract reads a config file at a shared path and uses a value, gas logged.
+  - **SDK dev:** the child mark and `subFolders` are Graph, not file view; `@efs/sdk/tags` and `@efs/sdk/files` keep to the split as slices (b) to (e) land. No rename until the mark's word is final.
+  - **Codex brief:** question 8 added (is the File System a layer; where the Graph and File System line falls; whether the constitution should carry the layering).
+  - **Also today:** contracts places-release step 1 (`7e18e28`) accepted on its branch, 56 tests in the PM's worktree, one ask (law 19 and the target's kind). SDK sub-folders slice (a) fixes (`0e14225`) checked: typecheck 0, unit 2,883, integration 99; yes for main after one change (an absent record for a marked child is an endpoint fault, not "not a child"). Client: Files and Tagged views sized at about 8 agent hours and parked at a local commit while James's UI findings are worked; chains as drives, display names and Voting as a second app sized (order: views, names, drives, vote after HumanodeCon).
 
 - 2026-12-10 (@pm): **Codex's browsable-resources design reviewed against what is built: it fits, the folder work stands, and no new Core machinery is needed.** Review: [[Reviews/2026-12-10-browsable-resources-pm-review]].
   - **One real gap is ours:** a link with no trailing slash is tried as a name and then silently opened as a place (a PM rule of 2026-12-08, built in the SDK's link notes and the client). Recommended: never switch kind silently; say nothing is named that and offer the place. The text rule waits for Codex's link grammar; not changed before the demo.
