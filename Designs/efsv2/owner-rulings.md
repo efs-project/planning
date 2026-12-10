@@ -1325,3 +1325,32 @@ Said a few hours after the three layers above.
     contract, and the gateway does not serve shared paths.
 
 — stated by @james, 2026-12-10
+
+### Anything vital must work on chain; contracts are first-class users of EFS (2026-12-10, night)
+
+Said after Codex and the PM proposed a minimum file-system guarantee.
+
+- **His words:** *"Also keep in mind another EFS north star which is anything vital to the system must work onchain.
+  Third party contracts need to use this stuff too. We have a lot of fancy web client stuff but onchain clients need
+  to use our SDK to read and write files, use basic folder tasks, and basically use core EFS features as Ethereum is
+  the World Computer and the contracts are apps and will be extremely important in the future and EFS provides them
+  all the important functionality of saving and loading data, coordinating, and other things needed to build
+  hyperstructures."*
+- **The PM's reading:**
+  - A north star beside "everything has a link": a core feature is not done until a contract can use it, with a
+    test where a contract does and a gas figure. A feature that only the TypeScript SDK or the web client can do
+    is either not vital (looks, panes, display) or unfinished.
+  - "Our SDK" for a contract is a Solidity library third parties import, versioned with the contracts release.
+  - It settles the direction of the minimum file-system guarantee (files and basic folder tasks from a contract);
+    the exact contents of the minimum stay open until James picks (PM recommends files, folders and reading a tag).
+- **True today, checked in contracts-v2 at `7e18e28`:** Solidity builders for saving, editing, moving and removing
+  files and folders exist (`src/lib/EfsFiles.sol`, `EfsTopics.sol`, `EfsNative.sol`); the reader contracts can be
+  called from inside a transaction (an all-zero basis is an unpinned read) and take an explicit list of authors
+  (`FilesPageReader.lookupName`, `listDirectory`, `LensReader.resolve`, `list`).
+- **Not true yet:** no test has a contract resolve a file by name under a list of authors and use its bytes; there
+  is no friendly read library and no published Solidity package; gas for a contract's reads is unmeasured;
+  settings nearest-first, "same as" merging and sub-folder listing exist in TypeScript only; the on-chain gateway
+  does not serve shared paths.
+
+— stated by @james, 2026-12-10
+
