@@ -1,0 +1,64 @@
+# EFS v2 parallel work board
+
+**Kept by:** the EFS v2 PM (`pm`). Updated from each dev's report; the top is always the current state.
+**Last updated:** 2026-12-10, night.
+**Rule it serves (James, 2026-12-10):** "The dev agents can use as many parallel subagents as needed… Subagents set at model and thinking level needed for the task. We need to move fast and do lots of things at once… keep everything coordinated."
+
+#status/review #kind/review #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2
+
+## In flight
+
+| Stream | Where | State and what it waits on |
+|---|---|---|
+| **Client** (dev coordinates four Opus builders) | client-v2, main `7b40997` plus merges | |
+| Panes: Overview, Wiki, Governance, File View, Preview | `feat/pane-roles` | Building. Step 1 (widths) to main under the usual rule. James picked dedicated panes |
+| Files and Tagged as two linkable views | `feat/place-views` | Building. Comes to the PM as a branch (it touches links) |
+| Place display names, the root shown as the chain | own branch | Building. One list of view and pane ids shared with the two rows above |
+| Chains as drives, one open at a time, instant switching | own branch | Building |
+| Other chains expandable without switching | not started | Waits on a re-vendor of the SDK (the sub-folders reader with the root is on SDK main) |
+| Vote as its own app | not started | After the panes (Governance is its seam) and after HumanodeCon |
+| **SDK** | sdk-v2, main `80bb3de` | |
+| Sub-folders reader (slice a) | main | Done, CI green |
+| New folder and mark planners (slice b) | branch | Next |
+| Saves that mark their folders (slice c); cascade and repair (d); effects and docs (e) | branches | c needs b's planner shape; d and e after |
+| Entry result gains revision and Lens index; plain record tag target; public record publish and read | not started | Independent; can run beside the slices |
+| Reader over the chain's by-reference and by-Type lists | not started | Independent |
+| The Solidity package as the published on-chain SDK | not started | Packaging now; the read half waits on contracts |
+| "Reviews at a place", TypeScript half | not started | After the contracts half |
+| **Contracts** | contracts-v2, main `a288ce6`; `fable/2026-12-10-places-release` at `7e18e28` | Main's release does not move until the Testnet 5 run is done |
+| Places release steps 2 and 3 (marks in the all-authors lists, readers say when scopes are complete) | release branch | Building. Law 19 target-kind ask open |
+| Contract acceptance tests: two-contract config, folder tasks, reading a tag, gas logged | release branch | Before the release is regenerated |
+| Solidity read library | release branch | With the tests above |
+| Layer check page (four categories, "can a contract use it", leaks, powers an app cannot get) | docs | Owed |
+| Prices: three ways to find an app's data; tags at the root; cost of renaming the four storage Types | tests and a note | Owed; each feeds a PM ruling |
+| Upgrade commands U1 and U3 | tools | Independent of `src/` |
+| **Design (Codex)** | planning vault | Asked 2026-12-10: permanent names first, then its view on the renames, then links and names |
+
+## What waits on what
+
+1. **Regenerating the contracts release** waits on: the child mark's word and the name rules (Codex, then a PM ruling), the contract acceptance tests, and the rename decision.
+2. **The SDK's re-vendor of contracts** waits on 1.
+3. **The client's re-vendor of the SDK** waits on SDK slices b and c. One re-vendor, as a PM-reviewed branch.
+4. **Sepolia** waits on the gas refit and on 1 to 3. **Testnet 5** waits on James.
+
+## Open rulings
+
+| Who | What | Waits on |
+|---|---|---|
+| James | Minimum file-system guarantee: A files only, B files and folders and reading a tag (PM recommends), C everything vital | his pick |
+| PM | The child mark's purpose word | Codex |
+| PM | Tags at the root | contracts dev's cost and hazard answer |
+| PM | Which all-authors lists exist from the first kept Realm | contracts dev's prices |
+| PM | Rename the four storage Types, split the head word | contracts dev's cost, Codex's view |
+
+## Rules for parallel work (all three devs)
+
+- No cap on the number of subagents. Model and effort by task: Opus to build and to review code; Sonnet or Haiku to search, read logs and make mechanical edits. No Fable subagents (one shared limit with the PM and the contracts dev).
+- Every builder has its own worktree in the dev's durable folder (never `/tmp`), commits before every long step, and never pushes to main, calls `gh`, or messages another session. The dev session does those.
+- The dev reads every builder's diff before a merge. One merge to main at a time; CI read after each push.
+- Heavy runs (forge, Playwright, a full test suite) start only when the one-minute load is under 20 on this 10-core machine. WebKit trace screenshots, screencast and video stay off.
+- Shared files have one writer: recorded transcripts and fixtures, the vendored bundles, release files. Builders do not regenerate them.
+- Fixed ports by range. Reserved: James's test client 5390 and chain 18645; the PM's review copy 5391 and 18646. Client dev: 5400 to 5499 and 18700 to 18799. SDK dev: 18800 to 18899. Contracts dev: 18900 to 18999.
+- Still a branch to the PM before main: consensus code, routing and links, stored data, the seed, the SDK pin. Send the branch and keep the other streams moving.
+- A need from another repo goes in the report to the PM; it is not worked around locally.
+- One report per merge or milestone, no acks. Each report ends with the dev's streams in flight: name, branch, blocked on.
