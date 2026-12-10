@@ -18,6 +18,14 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 
 ## 2026-12
 
+- 2026-12-10 (@pm): **SDK list reader (`positionsAt`) reviewed: not for main yet. An endpoint could end a listing early and the result would say "complete".**
+  - **What arrived:** sdk-v2 branch `feat/2026-12-10-lens-list` (`c8b5057`): a paged listing of any (purpose, subject) through a Lens, the base the folder listing will sit on.
+  - **PM's own runs:** unit 7 of 7, type check clean, 51 of 51 integration tests on a local chain. Evidence: `EFS/shots/2026-12-10-folder-marks/pm-review/sdk-lens-list/`.
+  - **The blocker (independent review, checked by the PM in the SDK and the contract):** the chain reader reports the total length of the lens authors' lists on every call, and a scan that really ended has read exactly that many entries. The SDK refused only "read more than the total". So a reply that says "ended" after fewer entries passed every check, and a one-call listing came back COMPLETE with rows missing. Fix asked: the entries read since the start must equal the total at the end, on every call and page, with tests that lie in every read.
+  - **Also asked:** an empty listing that ended over several calls on an index that cannot vouch is UNKNOWN, never "nothing here"; the cursor is bound to the chain id (the same gap is reported in two older readers); three doc corrections; tests for the "silence" policy.
+  - **Open, for the folder listing:** a listing longer than one call can never say "this is all of it" today. The SDK dev is asked whether a coverage read per lens author can settle it, or what the contracts reader must return.
+  - **Ruled (PM):** the per-call budget stands: measured, paged, raisable by the caller, halves when a node refuses, its reason in the limits register. A gas row for the reader is on the contracts refit list.
+
 - 2026-12-10 (@pm): **Folder marks: the spec is reviewed. Lists and the number are ruled; the word and the root wait on James. Six fixes go in before it reaches contracts main.**
   - **What arrived:** contracts-v2 branch `fable/2026-12-10-folder-marks` (`2375549`, no file under `src/` changed): the spec (`docs/design/folder-marks.md`), vectors for the SDK, a kept test on the current release, and a sized plan for the first lasting release (`docs/design/first-lasting-release-plan.md`).
   - **PM's own runs:** the 9 new contract tests pass, the vector tool's 3 tests pass, both proposed constants recomputed. Evidence: `EFS/shots/2026-12-10-folder-marks/pm-review/README.md`.
