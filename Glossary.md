@@ -122,28 +122,36 @@ preferred for the whole protocol; exact contract decomposition is not frozen.
 ## Layers (EFS 2.0 data layering)
 
 **Candidate; three layers stated by James 2026-12-10, a fourth weighed the same
-night and recommended by the PM, not ruled.** The layering of what EFS stores,
-used as a test on every design and code decision: say which layer a thing sits
-in, and never let a higher layer's need become a limit in a lower one.
+night and recommended by the PM and by Codex, not ruled.** Four categories of
+what EFS provides, used as a test on every design and code decision: say which
+one a thing sits in, and never let a higher one's need become a limit in a
+lower one.
 
-1. **EFS Data** — records, Types, bytes.
-2. **EFS Graph** — places (Topics), tags, properties, "same", "broader", and the
-   mark of a child place. James's "tags / edges"; in the contracts, statements at
-   a place under any purpose word.
-3. **EFS File System** — named entries, files, versions, owned folders, content
-   carriers. Native: shipped in every Realm with the same ids on every chain and
+1. **EFS Data** — typed records, content identity, publication and validation;
+   byte storage, commitments and locators.
+2. **EFS Graph** — places (Topics), tags, "same", "broader", the mark of a child
+   place, and the general mechanism of an attributed statement at a place
+   (a named pointer whose head can move). James's "tags / edges".
+3. **EFS File System** — native. The file-specific rules on top of the Graph:
+   file identities and revisions, what a file name may be, what a directory
+   entry may point at, that a file's head selects a valid revision, bounded file
+   operations. Shipped in every Realm with the same ids on every chain and
    checked by the chain, so a contract can depend on it.
 4. **App schemas** — whatever a third party registers, where it registers it.
 
-Dependencies point down only. Layers 3 and 4 use the same mechanism (Types and
-statements); the difference is the guarantee. The File Browser, a Tags view and
-a Voting app are clients of these layers, not layers themselves.
+Dependencies point down only, and these are categories, not steps: an app may
+use Data, Graph or the File System directly and skip the others. Categories 3
+and 4 use the same mechanism (Types and statements); the difference is the
+guarantee. The File Browser, a Tags view and a Voting app are clients, not
+layers. A setting spans three: its value is Data, attaching it to a place is
+Graph, and its meaning and inheritance belong to whoever reads it.
 
-This is the layering *inside* [[Glossary#EFS Core]] plus apps. It is a different
-cut from the product boundaries in [[Designs/efsv2/system-constitution]]
-("System layers": Core, Web Client, OS, Commons) and does not replace them.
-James's words and the PM's reading: [[Designs/efsv2/owner-rulings]], the three
-sections dated 2026-12-10.
+This is a cut *inside* [[Glossary#EFS Core]] plus apps. It is a different cut
+from the product boundaries in [[Designs/efsv2/system-constitution]] ("System
+layers": Core, Web Client, OS, Commons) and does not replace them. Sources:
+James's words in [[Designs/efsv2/owner-rulings]] (three sections dated
+2026-12-10); Codex's answer and the open decision on the minimum file-system
+guarantee in [[Reviews/2026-12-10-codex-answer-layers-q8]].
 
 ## Lens
 

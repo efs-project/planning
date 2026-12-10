@@ -17,6 +17,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 ---
 
 ## 2026-12
+- 2026-12-10 (@pm): **Codex's answer on the layers accepted; the PM's sort corrected in three places; one decision open for James** (`Reviews/2026-12-10-codex-answer-layers-q8.md`).
+  - Four categories, not four steps: an app may use Data, Graph or the File System directly.
+  - A name at a place with a moving head is a Graph mechanism; the File System adds its rules. Byte storage, commitments and locators are Data. A setting's value is Data, its place is Graph, its meaning belongs to the reader.
+  - **Withdrawn:** the PM's suggestion to widen the file-entry law so an entry may point at another app's record. File entries stay strict.
+  - **Open for James:** the minimum file-system guarantee (every full deployment includes the File System at a stated, checkable version, with contract-callable reads and writes). Codex and the PM recommend yes. Missing today: the two-contract acceptance test, a Solidity read library, one version read, a written minimum.
+  - **Found:** four Data-level Types carry a file word in their names (`files-bytes/1`, `files-content/1`, `files-span/1`, `files-external/1`). Cost of renaming asked of the contracts dev; nothing ruled.
 - 2026-12-10 (@pm): **Codex's four corrections to the PM's browsable-resources review accepted, each checked in contracts-v2 source** (`Reviews/2026-12-10-browsable-resources-pm-review.md`, section 7).
   - An app's Type already has its own rule for records (`IAcceptor`); only statement laws for an app's purpose word are unestablished.
   - Records with a typed reference are already listed for every author by (Type, slot, referenced record), for any Type, from genesis (`reference-position`). Tags add discovery across Types at a place.
