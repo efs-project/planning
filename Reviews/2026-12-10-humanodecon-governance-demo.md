@@ -169,3 +169,29 @@ the front-page poll is the right second decision.
 **For Codex** (asked in `[[2026-12-10-pm-to-codex-handoff]]` section 7): the lasting home for polls (A or B);
 whether "a setting's value may be a poll" fits the settings design; the right lasting shape for a comment;
 anything in sections 4 to 7 that we would regret after a lasting deployment.
+
+## 11. After Codex's review (2026-12-10 night)
+
+Codex's reply is `[[2026-12-10-properties-genesis-governance-codex-reply]]` section 3. What changes above:
+
+- **The sentence (section 3)** overstated. Better: *a community home on a shared path, where people Humanode has
+  verified as unique, one vote each, decide how it looks and what it shows; nobody applies the result by hand and
+  no server holds it.* Two parties still matter and the demo says so: the curators who posted the poll and its
+  choices, and Humanode's Biomapper, which decides who counts as one person.
+- **"Who can vote"** names the verifier and the generation: one counted choice per wallet that Biomapper has
+  verified in this generation. Votes are public and can be changed. The page says a vote is public before it is
+  sent.
+- **Who asked and who selected are two facts.** The poll's publisher asked. The curator whose entry the place
+  shows selected it. They are the same account in the seed and need not be.
+- **Proposals (section 6, step 6) leave Tuesday's demo.** "Use this version" adopts a version of the same file;
+  it is not yet a full path from a stranger's poll to the place's poll, and that path deserves its own design.
+- **Comments (section 7) are scaffolding.** Small files under `talk/` are fine to show; they are not the lasting
+  shape, the thread's name is not a lasting identity, and the Hide button is not presented as moderation.
+  A comment costs about 1,350 eHMND on Testnet 5, so the seed carries a handful, not dozens.
+- **Order of work:** one real vote that visibly changes the home, then a second reader seeing the same result;
+  then the front-page poll; then comments. Anything not green on James's test client by Saturday night is cut.
+- **Lasting model, not for Tuesday:** a setting whose value points at a poll, one level deep. Unruled.
+
+Released to the client lead on 2026-12-10: the list with its facts, polls by name, the verified mark, the
+front-page poll, and the comment thread as the last stretch. James can cut any of them.
+

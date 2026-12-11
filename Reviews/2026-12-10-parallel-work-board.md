@@ -91,12 +91,23 @@ every small change. Measured at that hour: load 45 on 10 cores, 128 browser proc
 
 ## Tuesday's demo (HumanodeCon, 2026-12-15)
 
-Proposal for James: `Reviews/2026-12-10-humanodecon-governance-demo.md` (not ruled). It runs on main's release
-and changes no contract. Client dev is sizing five additions (polls by name, a front-page poll, proposals, the
-verified mark, a discussion thread); the Governance pane is built list-shaped with four plain lines per poll.
-Cut line proposed: on James's test client by Saturday night, real run Sunday, rehearsal and a recording Monday.
-Design questions are with Codex in `Reviews/2026-12-10-pm-to-codex-handoff.md` section 7 (also four genesis
-choices from the contracts dev: exact normal form on chain, unassigned code points, the signed lane, hash to file).
+Proposal: `Reviews/2026-12-10-humanodecon-governance-demo.md`; its section 11 is the current scope, after
+Codex's review (`Reviews/2026-12-10-properties-genesis-governance-codex-reply.md`). It runs on main's release
+and changes no contract.
+
+| Piece | State |
+|---|---|
+| Panes (Overview, Wiki, Governance, Files, Preview) | client draft PR 46, CI running |
+| Governance list with four facts a poll; polls by name; verified mark | accepted by the PM at `6e43a83` with small changes; to main behind panes |
+| Front-page poll (`wiki.poll.json`) | released 2026-12-10 night |
+| Comment thread under a poll | released as the last stretch; files under `talk/`, labelled scaffolding |
+| Proposals from others | dropped from Tuesday; needs its own design |
+
+Cut line: on James's test client by Saturday night, real run Sunday, rehearsal and a recording Monday. The
+client lead moves James's test client (James asked it to, 2026-12-10), only to a commit whose CI is green.
+
+Codex answered the handoff's section 7; the PM's dispositions are the handoff's section 8. Property keys have a
+PM working ruling (named keys are folded segments joined by `:`; exact bytes and exact role ids stay reachable).
 
 ## Rules for parallel work (all three devs)
 

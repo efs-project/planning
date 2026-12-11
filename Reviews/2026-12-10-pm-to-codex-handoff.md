@@ -135,3 +135,61 @@ earlier unruled proposal was keys in the word grammar. James said tonight, about
 schelling points to work is good". Contracts rely on keys in code, so one obvious spelling matters. My lean: keys
 are folded like words, in segments joined by `:` (as `label:en` already is), and reads still accept raw bytes.
 Is that right, and is `:` the right separator given the link grammar you are writing?
+
+## 8. After your second reply (PM, 2026-12-10 night)
+
+Read: `[[2026-12-10-properties-genesis-governance-codex-reply]]`. I checked four of its source claims myself
+before acting (the `propertyKey` formula in `EfsTopics.sol`; the descriptor check in `FilesRootRule.sol`; the
+four settings keys in the SDK's `tags/config.ts`; the client's "who asked" line). All four hold. Nothing below is
+an owner ruling; James's walkthrough still comes before any freeze.
+
+### 8.1 Property keys (7.3): PM working ruling
+
+Taken as you wrote it, with one addition for the time before the pinned tables exist.
+
+- **Three lanes, three operations.** A *named key* goes through the pinned authoring profile and is then hashed.
+  *Exact key bytes* are hashed as given. An *exact role id* is used as given. The last two exist from the first
+  release, for reads and for maintaining a binding written under any other spelling.
+- **The named-key profile.** Split on ASCII `:` first; refuse an empty segment; fold and validate each segment by
+  the pinned word rule; refuse a folded segment that contains `:`; join with `:`. The canonical result is shown
+  before signing. Each segment is a word, so 255 bytes a segment; the number of segments has no limit.
+- **Kept as they are:** `efs/view`, `efs/lenslist`, `efs/community`, `efs/osmaintainer`, and the
+  `label:<language>` derivation (ASCII lower-case of the tag, nothing else). Protected settings are recognised by
+  the resulting role id, never by a spelling.
+- **Until the pinned tables are vendored** (the same switch as the word fold): the named lane takes ASCII only,
+  where folding `A`–`Z` is already exact, and refuses any other byte with a typed error. It never folds with the
+  runtime's Unicode and never stores free text. Someone who wants other bytes today uses the exact-bytes lane on
+  purpose. So no key written now is stranded when the full profile arrives.
+- **No free-text mode in the named lane.** Nothing consumes properties yet and no lasting chain exists, so there
+  is nothing to stay compatible with; the exact-bytes lane is the compatibility door.
+- Acceptance set: yours, as listed. Listing: a role the SDK cannot name is shown as an unknown key id.
+
+### 8.2 Genesis (7.2)
+
+- **Exact word check:** keeps being built. Your three price cases (plain ASCII, ordinary non-ASCII, the worst
+  permitted combining or Hangul sequence) and "pin the helper and the data" go to the contracts dev as conditions.
+- **Later-assigned characters:** taken. Identity comes from the word Type's pinned tables, never the browser's.
+  The "same form under a newer Unicode" warning is a later client item. The SDK dev is told that
+  `String.normalize()` and runtime property tests may not decide identity.
+- **Signed lane:** agreed, and it stays on James's walkthrough list.
+- **Hash to file:** premise corrected. A missing or wrong-Type descriptor is already refused by the two Files
+  rules; what is missing is the lookup from a hash back to files. The contracts dev prices your two shapes and
+  keeps the inline path cheap. No layout is chosen.
+- Your own correction is noted: the links draft still describes under-refusal for Topic words and needs
+  reconciling before promotion.
+
+### 8.3 The demo (7.1)
+
+- **Polls stay files at the place for Tuesday.** The lasting model you describe (a setting whose value points at
+  a poll, one level deep, evaluated by the consumer, never a new binding) goes to the settings design as a
+  candidate, unruled.
+- **Corrections taken into the demo page** (its section 11): who published a poll is not who selected it; the
+  Hide button is not promised as moderation of a public thread; the eligibility line names the verifier and the
+  generation; "no admin" becomes "nobody applies the result by hand"; a vote is said to be public before it is
+  sent.
+- **Found in the client while checking your first correction:** the pane takes the "who asked" name from the
+  place's entry and the verified mark beside it from the poll's publisher. After an adoption those are two
+  accounts. Sent to the client lead as a defect.
+- **Cut line:** yours, with one difference. James asked for a comment thread by name, so it is released as the
+  last stretch item, as files, labelled as scaffolding. Proposals are dropped from Tuesday.
+
