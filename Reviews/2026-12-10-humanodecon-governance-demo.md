@@ -195,3 +195,16 @@ Codex's reply is `[[2026-12-10-properties-genesis-governance-codex-reply]]` sect
 Released to the client lead on 2026-12-10: the list with its facts, polls by name, the verified mark, the
 front-page poll, and the comment thread as the last stretch. James can cut any of them.
 
+
+### 11.1 Later the same night: comments are cut from Tuesday
+
+The client lead's first check found that the first release keeps no all-authors list of the entries at a place.
+A thread of files under `talk/` (section 7) would show each reader only their own view's comments and report the
+list as complete. That shape is withdrawn, and a thread limited to the reader's view was refused.
+
+A second shape was spiked on a copy of the Testnet 5 state: a comment as a text file tagged with the thread's
+topic, read through the tags Everyone reader. The read works (five comments by three authors outside the default
+list, in pages, never "none"). It failed the two limits set for it: a comment costs about 1,640 to 1,960 eHMND
+(2,943 for a thread's first), a single save needs an SDK planner that does not exist, and the build is about 7
+agent-hours. So Tuesday shows the vote, the second reader and the front-page poll. Comments get their own design
+afterwards; the spike's scripts and figures are in the workspace under `shots/2026-12-10-comments-spike/`.
