@@ -134,6 +134,20 @@ agreed it (reported 2026-12-10 late): the tidy-up also stops at a mark the same 
 unknown, never empty, for an index recipe it cannot name, on tag lists as on mark lists. The SDK's slice (d), draft
 PR #44, is being rebuilt to match and stays off main until the recipe check ships with it.
 
+A real window, found by the review of the contracts tidy-up and proved by the SDK dev with a failing test (2026-12-10
+night): a save sent in parts lands its folder marks first; a tidy-up from the same author's other device, between the
+parts, releases those still-empty marks; the data then lands in a folder that does not show. The read-set guard did
+not cover it. Being built in slice (d): each later part checks, at send, the marks an earlier part wrote and it relies
+on, refuses unsent with a named code when one moved (the save is planned again), and otherwise pins them so the chain
+refuses a move in between. PM conditions: it never refuses for depth; the refusal names the part and the place; the
+failing test becomes the passing proof. A contract avoids the window by running the walk in the same transaction as
+the data.
+
+Cost to carry to James when the new release is rehearsed: with folder marks, a comment that also makes its thread uses
+3,630,066 gas (three new words and three marks), against 2,577,826 without marks; each new author pays for their own
+marks at the thread's levels on their first comment there. The SDK dev owes the figure for a later author's first
+comment at an existing thread.
+
 Pane layout rule (PM, 2026-12-10 night, from a run at 1512 px where the Wiki's box was 226 px and two dividers
 moved 22 px and 0 px): a pane stands alone only when every pane then on screen gets its ideal width. If they do
 not fit, Overview shares a pane with Wiki as tabs, then Governance joins. Minimums are what a drag may go down to,
