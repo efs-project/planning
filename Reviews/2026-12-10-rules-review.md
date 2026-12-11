@@ -58,8 +58,8 @@ The client's order: comments, the SDK update with the named accounts (one restar
 | Held item | What it blocks | The PM's read |
 |---|---|---|
 | "Everyone" for folder listings (v1-parity T9) | Seeing what people outside your view put in a folder | James ruled on 2026-12-03 that everyone is one more lens, last. The hold looks stale; what is left is the wider all-authors list on chain |
-| Display names (T10 ENS, T11 EFS names) | Everything public shows hex addresses | James's v1 order is on file: ENS, then EFS name, then address. ENS needs a mainnet read (a privacy choice); EFS names are the name property he called core |
-| PDF and HTML preview (F17) | Whitepapers and web games open only as "Save a copy" | A design note with three asks is waiting (`client-v2 docs/design/untrusted-previews.md`) |
+| Display names (T10 ENS, T11 EFS names) | Everything public shows hex addresses | **RULED 2026-12-10:** ENS, then EFS name, then a list built into the client (the cypherpunk names), then the address. The list is being built now; EFS names are being sized |
+| PDF and HTML preview (F17) | Whitepapers and web games open only as "Save a copy" | **RULED 2026-12-10: yes to all three** (PDF in the browser's viewer; web pages with scripts off; scripts on after a press). Top priority beside Start a poll |
 | Files at a publisher's own https address need a click per host | Seamless web-hosted files | The harm is real but small: that host sees the reader's IP. One click is cheap; James's call |
 | Offline use and install (two questions queued) | An installable app | Deferred on purpose |
 | Phone wallets (WalletConnect) | Mobile | Needs a third-party relay; James's call |
