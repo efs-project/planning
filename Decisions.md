@@ -17,6 +17,12 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 ---
 
 ## 2026-12
+- 2026-12-10 (@pm): **Full test suites run on GitHub's machines, not on the laptop; builders run only the tests for what they changed** (`Reviews/2026-12-10-parallel-work-board.md`, "Where tests run").
+  - James, 2026-12-10: "Testing seems like the bottleneck right? Maybe we turn off tests and only run them periodically. I know tests are good but do we know how much slack time is waiting on tests to run for every little change vs running them on main every so often and just handling what comes up? I've noticed AI agents write tons of tests, maybe not all needed, and running them takes a huge amount of time with not a ton of benefit for average changes."
+  - Measured the same hour: load 45 on 10 cores with 128 browser processes and 6 forge runs; CI takes 22 min (client), 9 min (SDK) and 52 min (contracts) on GitHub and nothing here; each change was getting the full suite about three times, twice on the laptop.
+  - Client and SDK: no full suite locally; quick checks plus the test files for the change, then push; CI on main is the full gate; a red main is fixed by the next push. James's test client still refreshes only from a green commit.
+  - Contracts (permanent code): nothing tested less, but the full two-target suite runs only when a step comes for review, before regeneration and in CI; builders run the matching test files on one target.
+  - This replaces the PM's own earlier rule "full local gates before every push, docs included". Heavy local runs that remain go through `EFS/.heavy-slot/slot.sh`, which now logs wait and run time.
 - 2026-12-10 (@pm): **Permanent names ruled after Codex's reply; James answered the guarantee and named properties core** (`Reviews/2026-12-10-codex-permanent-names-reply.md`, `Designs/efsv2/owner-rulings.md`).
   - The folder mark's purpose word is `efs/purpose/child-mark/1`, replacing the working word `efs/purpose/subfolder/1`. Meaning and laws unchanged. Closes contracts Q57. James may still name another word before anything lasting is deployed.
   - The four carrier Types keep their serialized names (`files-bytes/1`, `files-content/1`, `files-span/1`, `files-external/1`) and `efs/purpose/head/1` keeps its strict file meaning; neutral names go in docs and library aliases only.

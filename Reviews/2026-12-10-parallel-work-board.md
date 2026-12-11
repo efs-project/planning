@@ -64,6 +64,24 @@
 | James | Unassigned code points in words: admit them (the working default, asked 2026-11-26, unanswered; it is inside the word Type's id for good) | his deep walkthrough |
 | James | The final refused list for file names: the 2026-12-08 list everywhere in a name, or reserved by position (Codex's alternative). Real names it would refuse: `icon@2x.png`, `[id].js`, `Tom's notes (final).pdf` | the PM brings it as a plain options question with the use-case matrix |
 
+## Where tests run (from 2026-12-10, 18:40)
+
+James asked whether testing is the bottleneck and whether suites should run on main now and then instead of for
+every small change. Measured at that hour: load 45 on 10 cores, 128 browser processes, 6 forge runs.
+
+| Repo | Full suite in CI | Pushes to main, last 3 days | Local rule now |
+|---|---|---|---|
+| client-v2 | 22 min (39 spec files in three browsers) | 88 | Quick checks, plus the spec files for the change in Chromium only. No full suite locally |
+| sdk-v2 | 9 min | 75 | Lint, types, unit tests, plus the integration files for the change. No full gates locally |
+| contracts-v2 | 52 min (two build targets) | 29 | Builders: matching test files on one target. Full suite only at a review step, before regeneration, and in CI |
+
+- CI runs on GitHub's machines (the repos are public, so it costs nothing) and cancels a superseded run on main.
+- A red main is fixed by the next push, before new feature merges. A failure still gets a cause from evidence.
+- A branch that needs the full suite before main gets it from a draft PR, not from a local run.
+- `EFS/.heavy-slot/slot.sh report` shows how long heavy local runs waited and ran, so the next answer to "how much
+  time goes to tests" is a number.
+- Not decided: trimming tests. Each dev owes a list of its 15 slowest test files from an existing CI log.
+
 ## Rules for parallel work (all three devs)
 
 - No cap on the number of subagents. Model and effort by task: Opus to build and to review code; Sonnet or Haiku to search, read logs and make mechanical edits. Fable subagents only where the task needs the extra power, such as a second read of a law, the index or the kernel (James, 2026-12-10: "if we think something needs Fable then we should just do it"); Opus otherwise, since the PM and the contracts dev share one Fable limit.
