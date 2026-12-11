@@ -100,7 +100,7 @@ and changes no contract.
 
 | Piece | State |
 |---|---|
-| Panes (Overview, Wiki, Governance, Files, Preview) | **on main `f2c7eaf`** with governance and the vote-flow fixes; James's test client moved to it and he has a test card (`shots/2026-12-10-vote-flow/TEST-CARD.md` in the workspace). The pane layout rule is draft PR #50: the PM's run at `8dc378f` passed at 1280 to 1920 px with no file open (at 1512 both dividers moved the 100 px dragged; before, 22 and 0), but CI is **red** (11 tests): with a file open at 1280 px the file list went behind a tab. The rule is amended (below) and the branch is being fixed forward; #49 and #51 wait behind it |
+| Panes (Overview, Wiki, Governance, Files, Preview) | **on main `f2c7eaf`** with governance and the vote-flow fixes; James's test client moved to it and he has a test card (`shots/2026-12-10-vote-flow/TEST-CARD.md` in the workspace). The pane layout rule is draft PR #50: the PM's run at `8dc378f` passed at 1280 to 1920 px with no file open (at 1512 both dividers moved the 100 px dragged; before, 22 and 0), but CI was **red** (11 tests): with a file open at 1280 px the file list went behind a tab. The rule is amended (below). Fixed at `5025887`: the PM's second run, with a file open, passes at 1280, 1366 and 1440 px (file list and preview each in a pane; dividers moved 64 and 63 px). Main on a green full run after the under-40-rem rule is in; then #49 and #51 |
 | Governance list with four facts a poll; polls by name; verified mark | accepted by the PM; "who asked" is the publisher; on main `f2c7eaf` |
 | One vote changes the look | the PM ran it at `f4b831f`: vote, change of vote, the look changing with no reload, the refusal for an account not let in. Seed changed so the two editors disagree (Dawn gradient, Paper); the same state was added to James's running chains by four transactions, no reset |
 | Narrow windows (1280 to 1512 px) | three PM findings fixed on main `f2c7eaf`: the Wiki in front where it shares a pane, the themed README wraps to its pane, a vote's status goes when the account changes |
@@ -140,6 +140,9 @@ Preview never join the reading group while the window holds the reading group, F
 floors; the shortage comes out of the reading group first, then the Preview, then Files. Floors are the last resort
 before anything a person is working in goes behind a tab. Which tab is in front when the person has not chosen:
 the start folder's poll, else the README's Wiki, else a poll's Governance, else the Overview.
+Under 40 rem of pane area there is one pane at a time, every pane a tab (measured at 600 px: a 14 rem Preview beside
+a 23 rem tab group left neither readable). A divider's travel never wins over keeping Files and the Preview in
+their own panes.
 
 Re-read rule for a setting poll (PM, 2026-12-10 night): a winner read successfully stays shown while a re-read
 is in flight; if that re-read fails for now, it still stays, labelled as what the chain last said, with Try
