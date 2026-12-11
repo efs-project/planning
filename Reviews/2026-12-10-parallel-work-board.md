@@ -48,7 +48,7 @@
 2. **The SDK's re-vendor of contracts** waits on 1.
 3. **The client's re-vendor of the SDK** waits on SDK slices b, c and d (Unpin without its cascade must not reach a user). One re-vendor, as a PM-reviewed branch.
 4. **Sepolia** waits on the gas refit and on 1 to 3. **Testnet 5** waits on James.
-5. **Any freeze** (a lasting deployment, or a permanent name, shape, list or law called final) waits on James's deep walkthrough of how v2 works inside (his words, 2026-12-10). The PM owes the walkthrough page; a reader is gathering the facts from source.
+5. **Any freeze** (a lasting deployment, or a permanent name, shape, list or law called final) waits on James's deep walkthrough of how v2 works inside (his words, 2026-12-10). The walkthrough page is written: `Reviews/2026-12-10-v2-walkthrough-for-a-v1-mind.md` (section 11 lists the permanent choices for that conversation).
 
 ## Open rulings
 
