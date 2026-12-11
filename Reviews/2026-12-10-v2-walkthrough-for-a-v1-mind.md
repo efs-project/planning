@@ -227,6 +227,13 @@ Each is permanent at the first lasting deployment.
 3. "Not this" by an earlier Lens author hides later authors' answers.
 4. The word rule for topics and the folding rule. (Unassigned Unicode characters: you ruled "admit" on
    2026-12-10; the consequence is written in owner-rulings.)
+   One more part of it, found in the PM's review of the names work (2026-12-10): the chain admits 93
+   punctuation-like characters that every app writer refuses today (the middle dot `·` used in Catalan and in
+   Chinese names, its Japanese cousin, two Hebrew marks, a Tibetan one, and letters some languages list that
+   Unicode files as symbols). They were left open on purpose: allowing one later on chain would make a new word
+   Type and move every word's id, while the app can loosen its own rule in any release. The cost is that only
+   the app guards them. A contract, or anyone writing without the SDK, can register a word such as `l·l` or a row
+   of dots, and the app then hides it. Is that the trade you want, or should the chain refuse them too?
 5. The refused characters in file names (your 2026-12-08 list is not in the chain's rule yet).
 6. Which key declares the built-in Types on every chain, since ids are shared only under one key.
 7. Which "by anyone" lists exist from the start (properties, `same`, app words).
