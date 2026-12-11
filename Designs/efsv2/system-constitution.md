@@ -5,7 +5,7 @@
 **Authority input:** [[owner-rulings]]
 **Supersedes:** the EFS 1.5 bridge target and the July five-kind/native-envelope architecture as automatic baselines
 **Reviewers:** —
-**Last touched:** 2026-09-10
+**Last touched:** 2026-12-10 — native filesystem/property floor draft; final scope awaits the on-chain use-case matrix
 
 #status/draft #kind/spec #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/requirements #topic/lenses #topic/onchain
 
@@ -66,6 +66,52 @@ The protocol and contracts that make EFS useful to Ethereum applications. A
 fresh qualifying L3 must be able to deploy Core, author and read local data, execute
 bounded smart-contract queries, and reconstruct the admitted graph without an
 EFS Commons account, canonical EFS chain, EFS OS, or EFS-operated indexer.
+
+#### Native filesystem and property floor — December draft
+
+James's Dec 10 direction makes contracts first-class EFS users: **B for now,
+with properties, and without freezing out C**. The following is draft requirement
+wording for the PM's on-chain use-case matrix, not a claim the current contracts
+already pass it or a final freeze checklist.
+
+A full conforming EFS deployment provides a versioned native filesystem and
+property capability, with chain-checked laws and bounded contract-callable
+reads/writes. A third-party contract can save a small native file at a named
+place; another can resolve it under explicit author-selection policy, identify
+its revision and consume bounded native payload. Contracts can perform the
+supported basic folder operations (list, create, rename/move owned entries,
+remove a placement and check a name), read a tag, and set/read a property.
+Ownerless shared places are marked/aliased, not renamed as owned folders.
+Mask, absence, unknown and unsupported remain distinct. A property read checks
+the returned target/value Type; arbitrary properties are not all text labels.
+
+This is a dependable minimum interface and behavior, not one giant contract,
+a mandatory browser, or a File wrapper imposed on application data. It does
+not imply an EVM can fetch IPFS/Arweave, decrypt private payloads, or run every
+resource interpreter. Local/native bounded content consumption must be tested
+as such, not inferred from a raw record-body getter or a browser preview.
+
+The PM's matrix must account for existing v1 contract capabilities and the
+planning vault's on-chain use cases, including settings inheritance, SAME
+composition, public discovery and large-file ranges. Each row distinguishes
+an addable reader/library from a required law, identity field, history source
+or genesis-maintained index. **B is not permission to omit a prerequisite
+that would make a known C capability impossible or require an unwanted state
+reset later.** Contract-to-contract tests and gas measurements demonstrate
+the minimum; final wording follows the reviewed matrix.
+
+Data, Graph, native File System and app schemas are useful capability
+categories inside this platform, not replacements for the product/deployment
+layers here. Reusable content descriptors belong to Data; shared places,
+tags, properties and child marks to Graph; strict file entries, file heads,
+revisions and owned directories to Files. Apps may consume Data/Graph
+directly. A File Browser is one interface to the native filesystem and graph.
+Settings span categories but keep their consuming system's trust rules.
+
+Sources: [[owner-rulings]] (Dec 10 minimum guarantee and properties);
+[[../../Reviews/2026-12-10-pm-to-codex-handoff]] §6;
+[[links-names-and-reference-profiles]] §9. This draft is deliberately pending
+the matrix and does not independently authorize a lasting deployment.
 
 ### EFS Web Client and shared Files modules
 

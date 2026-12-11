@@ -6,6 +6,9 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] Draft: [[Designs/efsv2/links-names-and-reference-profiles|EFS links, names and reference profiles]] — explicit place/entry/member targets, native/HTTPS/gateway representations, display properties and reversible OS projections; B + properties constitutional draft pending the PM's on-chain matrix. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
+  — @v2-pm (harness codex, session links-names-20261210), started 2026-12-10; priority name reply dispositioned by PM; full grammar independently reviewed with structural probes; matrix corrections delivered; next: owner/PM ergonomics review and engineering dispositions, not protocol adoption
+
 - [ ] Draft: [[Designs/efsv2/browsable-resources-and-topic-graph|Browsable resources on the shared Topic graph]] — common discovery across apps; explicit place/entry/member traversal; archive, dataset and live-provider interpretations; web-first and lossless host projections. Research and expert review only, no protocol adoption or deployment gate. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
   — @v2-pm (harness codex, session browsable-graph-20261210), started 2026-12-10; reviewed proposal published with architecture/security/builder corrections; next: Claude/owner review and bounded profile/SDK experiment planning, not Core adoption
 

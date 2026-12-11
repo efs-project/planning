@@ -10,6 +10,8 @@ without passing the greenfield requirements and product traces.
 
 ## Read this on a phone
 
+**December10 — links, names and the native floor (review):** [[links-names-and-reference-profiles|One reference model, explicit place/entry/member operations and three URI carriers]] proposes readable durable links without confusing shared Topics and authored files; Lens-read display properties; reversible host mounts. [[../../Reviews/2026-12-10-codex-permanent-names-reply|Priority release reply]] is dispositioned in the PM handoff. [[system-constitution#Native filesystem and property floor — December draft|B plus properties draft]] awaits the on-chain use-case matrix before final wording. No URI/profile bytes or deployment approved by these drafts.
+
 **December10 — graph-first browsable resources (new proposal):** [[browsable-resources-and-topic-graph|Shared Topics, many applications, and browsable resource interiors]] preserves common discovery while separating shared-place traversal, authored entries and interpreted members. Archives, datasets, live contract values, agents and OS-drive projections; no new Core kind or permanent URI adopted. Uses December rulings and current folder-mark semantics. [[../../Reviews/2026-12-10-browsable-resources-design-review|Research and review evidence]].
 
 **September26 — contracts repository design input:** [[contracts-repository-and-development|Module boundaries, toolchain decision, release artifacts and development workflow]] turns the prototype's caller-context, required-index, upgrade, storage and build-identity lessons into a concrete clean-repo proposal. Hardhat 3 versus Foundry remains an initialization choice to validate; no product repository or permanent protocol is selected by this draft.

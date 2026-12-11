@@ -11,7 +11,9 @@
 
 ## Read this first
 
-**EFS is a shared, attributed graph. A filesystem is one useful interface to it.**
+**EFS is a shared, attributed graph with a native filesystem capability. The File Browser is one useful interface to both.**
+
+James's Dec 10 direction is guarantee B for now, plus properties, with C kept possible. Contracts are first-class users, not clients of a browser implementation. The [[system-constitution#Native filesystem and property floor — December draft|draft native floor]] includes bounded native-content consumption and awaits the PM's on-chain use-case matrix before final wording. This does not make a File wrapper compulsory for every app or move arbitrary archive interpreters into Core.
 
 A Topic such as `/games/doom` is a common place to discover releases, maps, reviews, source code, collections and discussion. An arcade, research tool, social app, contract and file browser can use the same data without one app owning the place or everyone re-entering it into separate databases.
 
@@ -43,7 +45,7 @@ Initial planning basis: `b058ab3` on `main`, fetched and inspected 2026-12-10. A
 | Source | Retain | Do not inherit accidentally |
 |---|---|---|
 | [[owner-rulings]], Dec 8 | Shared places; authored entries; many app Views; Lens-controlled content; separate trusted settings cascade | A path granting authority, or an archive member becoming a settings ancestor |
-| [[owner-rulings]], Dec 10 afternoon; [[../../Decisions]], Dec 10 | One chain-free root; files, marks and settings there, no root tags; no reserved top-level names; `subfolder` purpose; tags at a path count as data | Reopening these through the earlier T/A2/M comparison |
+| [[owner-rulings]], Dec 10; [[../../Decisions]], Dec 10 | One chain-free root; files, marks and settings there, no root tags; no reserved top-level names; tags at a path count as data. PM subsequently selected `child-mark` for the reopened purpose word. | Reopening these through the earlier T/A2/M comparison, or treating the earlier working `subfolder` spelling as permanent |
 | [Folder-mark spec at the reviewed revision](https://github.com/efs-project/contracts-v2/blob/cb35766af52749149d5d4ad1a84578f5decdc3f0/docs/design/folder-marks.md) | Separate marks; PINNED bit 0; preserve unknown bits; raw author heads for CAS; parent/role/target checks; qualified pages | Earlier always-zero recommendation; claims that proposed laws/all-authors indexes already shipped |
 | [[hierarchical-files-and-folders]] | Pinned reads, explicit mutations, qualified results, reversible mount projection | Its exclusive File/Directory object model as the limit of every resource or a replacement for December places |
 | [[mountable-filesystem-semantics]] | Useful read-only mounts on three hosts; graph-to-tree adapters | POSIX as native EFS, or universal writable mounts |
@@ -118,7 +120,7 @@ Never mint a permanent id from a display breadcrumb. For reproducible selection,
 
 Selectors may be archive member ids, JSON Pointer, stable dataset keys, media time ranges, graph edge ids or contract fields. Duplicate archive names require disambiguation or an ambiguity result. Array positions are stable only within pinned input. Rendered paragraphs are not raw document-package parts.
 
-Readable routes must round-trip to typed targets. No final delimiter or shared `_efs_browse_file` reservation is selected here. Existing links keep their meaning; interpretation is explicit and opt-in. The first cross-app member-link encoding must be versioned before others depend on it.
+Readable routes must round-trip to typed targets. [[links-names-and-reference-profiles]] now proposes explicit place/entry routes, three carrier mappings and a versioned member-reference extension. It remains a reviewed proposal, not adopted URI bytes. No shared `_efs_browse_file` reservation is selected. Existing links keep their meaning; interpretation is explicit and opt-in. The first cross-app member-link encoding must be versioned before others depend on it.
 
 Pure interpretation declares all data dependencies and has no unrecorded time, locale, randomness or network input. A changing ranked feed, OCR service or live getter plus an index is not an exact member: offer a policy-scoped following link, or cite a retained observation with its inputs, result commitment and evidence. A block number alone is insufficient for caller-sensitive contract results.
 
