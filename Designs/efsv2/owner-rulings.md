@@ -1410,3 +1410,22 @@ Said while the client's display-names work was in flight.
   where the work is consensus-critical. No count cap (his earlier message the same night).
 
 — stated by @james, 2026-12-10
+
+### Nothing freezes before James has walked through how v2 works inside (2026-12-10, night)
+
+Said after asking what "child mark" means and what makes a purpose word permanent.
+
+- **His words:** *"Okay, that sort of makes sense. I will need to have a deep chat before we freeze anything on how
+  EFS v2 works internally as I honestly have no idea and my mental model is still v1"*
+- **The PM's reading:**
+  - A gate on every freeze: no lasting deployment, and no permanent name, shape, list or law treated as final,
+    until James has had that conversation and says he is satisfied. Local chains and resettable test networks are
+    not a freeze.
+  - PM rulings on permanent names made before that conversation (the child mark's word, the carrier Type names)
+    are working rulings. He confirms or changes them in it.
+  - New terms reach James with a plain explanation before agents use them in what he reads.
+- **Owed:** a walkthrough written for someone who knows v1: what v2's pieces are, the same three saves traced
+  record by record, a v1-to-v2 map, and the list of what cannot change after a lasting deployment. Built from the
+  contracts source, checked by the PM.
+
+— stated by @james, 2026-12-10
