@@ -81,7 +81,7 @@ The client's order: comments, the SDK update with the named accounts (one restar
 ## 6. Lifts with the new contracts release (target: Saturday night)
 
 - "New folder isn't available at a shared path yet": folder marks ship with it.
-- Tags, topics and named keys outside ASCII are refused by the SDK writer today. The fold rule was ruled on 2026-11-26; the refusal goes when the release's fold data is vendored. The SDK dev is asked to confirm that the re-vendor switches it on.
+- A tag, topic or named key outside ASCII is refused by the SDK writer today when it has capitals, is not in normal form, or would be changed by the fold ("École"); a named property key outside ASCII is refused outright. The fold rule was ruled on 2026-11-26. At the re-vendor of the release's fold data such a word is folded and saved, not refused, and the key refusal ends (SDK dev, 2026-12-10).
 
 ## 7. Kept, each with the harm it prevents
 
@@ -108,3 +108,5 @@ The client's order: comments, the SDK update with the named accounts (one restar
 - A Shanghai chain whose deployment document states no cap is planned at 2^24 gas per transaction; such chains allow more.
 - A save stops at 64 parts by default (about 1 MiB).
 - No authoring as a contract account.
+- A label's language tag must look like a standard language code; one-letter private tags are refused. Caution only: being relaxed to the chain's own word rule.
+- The 93 punctuation-like characters the chain admits (the middle dot and others): the SDK writer admits them too, and no refusal is being added.

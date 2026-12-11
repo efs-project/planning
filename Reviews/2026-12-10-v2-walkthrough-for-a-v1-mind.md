@@ -228,13 +228,13 @@ Each is permanent at the first lasting deployment.
 4. The word rule for topics and the folding rule. (Unassigned Unicode characters: you ruled "admit" on
    2026-12-10; the consequence is written in owner-rulings.)
    One more part of it, found in the PM's review of the names work (2026-12-10): the chain admits 93
-   punctuation-like characters that every app writer refuses today (the middle dot `·` used in Catalan and in
-   Chinese names, its Japanese cousin, two Hebrew marks, a Tibetan one, and letters some languages list that
-   Unicode files as symbols). They were left open on purpose: allowing one later on chain would make a new word
-   Type and move every word's id, while the app can loosen its own rule in any release. The cost is that only
-   the app's writer guards them. A contract, or anyone writing without the SDK, can register a word such as `l·l`
-   or a row of dots, and the app shows it as written (checked in the SDK's readers; the PM first wrote "hides",
-   from a design note that was wrong). Is that the trade you want, or should the chain refuse them too?
+   punctuation-like characters (the middle dot `·` used in Catalan and in Chinese names, its Japanese cousin,
+   two Hebrew marks, a Tibetan one, and letters some languages list that Unicode files as symbols). Nothing
+   refuses them: not the chain, and not the app's writer either (the SDK dev ran all 93 on 2026-12-10; an earlier
+   note, and this page, said the writer refuses them, which was true at no version). So anyone can register a
+   word such as `l·l` or a row of dots, and every reader shows it as written. The PM's working position: add no
+   refusal, because the only harm anyone has named is look-alike words, and that is a matter of how a word is
+   shown. Is that what you want, or should the chain or the app refuse them?
 5. The refused characters in file names (your 2026-12-08 list is not in the chain's rule yet).
 6. Which key declares the built-in Types on every chain, since ids are shared only under one key.
 7. Which "by anyone" lists exist from the start (properties, `same`, app words).
