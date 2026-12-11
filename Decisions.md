@@ -17,6 +17,10 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 ---
 
 ## 2026-12
+- 2026-12-10 (@pm): **Comments are cut from Tuesday's demo; a pane stands alone only at its ideal width** (`Reviews/2026-12-10-parallel-work-board.md`, "Tuesday's demo").
+  - Comments: the first release keeps no all-authors list of the entries at a place, so a thread of files shows only the reader's own view. A Lens-only thread was refused. The tag-based shape was spiked and failed both limits: one comment costs about 1,640 to 1,960 eHMND on the Testnet 5 reference (2,943 for a thread's first), a single save needs an SDK planner that does not exist, and the build is about 7 agent-hours.
+  - After Tuesday, for the SDK: a write-plus-tag planner, the cheaper text-record comment with its duplicate and length cases, and an all-authors read of the entries at a place (with the places release).
+  - Panes: if every pane on screen cannot have its ideal width, Overview shares a pane with Wiki as tabs, then Governance joins; minimums are for dragging only.
 - 2026-12-10 (@pm): **Property keys, PM working ruling: a named key is folded segments joined by `:`; exact key bytes and exact role ids stay reachable; the four `efs/…` settings keys and `label:<language>` are unchanged** (`Reviews/2026-12-10-pm-to-codex-handoff.md` section 8.1, on Codex's recommendation in `Reviews/2026-12-10-properties-genesis-governance-codex-reply.md`).
   - Until the pinned Unicode tables are vendored the named lane takes ASCII only and refuses the rest; it never folds with the runtime's Unicode and never stores free text.
   - Not an owner ruling: it is on the list for James's walkthrough, and nothing freezes before that.

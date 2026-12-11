@@ -103,7 +103,7 @@ and changes no contract.
 | One vote changes the look | the PM ran it at `f4b831f`: vote, change of vote, the look changing with no reload, the refusal for an account not let in. Seed changed so the two editors disagree (Dawn gradient, Paper); the same state was added to James's running chains by four transactions, no reset |
 | Narrow windows (1280 to 1512 px) | three PM findings fixed in draft PR #48: the Wiki in front where it shares a pane, the themed README wraps to its pane, a vote's status goes when the account changes |
 | Front-page poll (`wiki.poll.json`) | accepted by the PM at `8dab0a2` (draft PR #49, stacked on #48) after a second run at 1280, 1440 and 1512; main after #48 and the pane layout rule |
-| Comment thread under a poll | STOPPED at its first check (2026-12-10 night): the first release keeps no all-authors list of the entries at a place, so a thread of files under `talk/` would show only the reader's own view and call it complete. A Lens-only thread is refused. Spike released (90 agent-minutes, local only): a comment as a text file tagged with the thread's topic, read through the tags Everyone reader. Built on Friday only if at most about 4 agent-hours and 1,500 eHMND a comment; otherwise after Tuesday. The all-authors read of entries comes with the places release |
+| Comment thread under a poll | CUT from Tuesday (2026-12-10 night). The first release keeps no all-authors list of the entries at a place; a Lens-only thread was refused; the tag-based spike failed both limits (about 1,640 to 1,960 eHMND a comment, 2,943 for a thread's first; a single save needs a new SDK planner; about 7 agent-hours). After Tuesday, for the SDK: a write-plus-tag planner, the cheaper text-record comment, an all-authors read of the entries at a place. Spike results: `shots/2026-12-10-comments-spike/` in the workspace |
 | Proposals from others | dropped from Tuesday; needs its own design |
 
 Cut line: on James's test client by Saturday night, real run Sunday, rehearsal and a recording Monday. The
@@ -127,7 +127,7 @@ again; only with no successful read does the place show its default. A poll or L
 are read again when the window regains focus, never on a timer.
 
 Testnet 5 budget (PM, 2026-12-10 night): the front-page poll and its two pages add about 7,900 eHMND to the real
-run (approved); seeded comments are capped at five (about 6,750). That leaves roughly 9,000 above one full run.
+run (approved). Comments are cut, so that is all the real run adds: roughly 16,000 stays above one full run.
 
 Turnout ("2 of 60 verified humans") is dropped: Biomapper has no count read. The poll's own count is shown.
 
