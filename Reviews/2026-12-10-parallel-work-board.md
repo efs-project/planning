@@ -27,14 +27,18 @@
 | A general property surface (set, read and list any key on any subject), labels as thin callers | to report | Asked 2026-12-10 after James's statement on properties |
 | The ruled word fold (NFKC_Casefold plus the white-space step) from one pinned generator | to size | Shares its generator with the contracts' refused-character table; before the release is regenerated |
 | "Reviews at a place", TypeScript half | not started | After the contracts half |
-| **Contracts** | contracts-v2, main `a288ce6`; `fable/2026-12-10-places-release` at `7e18e28` | Main's release does not move until the Testnet 5 run is done |
-| Places release steps 2 and 3 (marks in the all-authors lists, readers say when scopes are complete) | release branch | Building. Law 19 target-kind ask open |
-| Contract acceptance tests: two-contract config, folder tasks, reading a tag, reading and setting a property (a display name and an address value), gas logged | release branch | Before the release is regenerated. `examples/OnchainFiles.sol` started |
+| **Contracts** | contracts-v2, main `a288ce6`; `fable/2026-12-10-places-release` at `6b6a4b5` | Main's release does not move until the Testnet 5 run is done |
+| Places release steps 2 and 3 (marks in the all-authors lists, the everyone view of marks, readers say when scopes are complete, law 19 also asks for a record) | release branch `6b6a4b5` | Pushed for PM review. Source diff read; targeted tests and an independent reviewer running. Dev's gate: prague 1,741 passed, shanghai 1,735 passed |
+| The recipe rule (a generation may not carry a list it files differently; found by the dev) and the rename to `Purpose.CHILD_MARK` | local, suites running | Next to the PM; the recipe rule is Etched |
+| Contract acceptance tests: two-contract config, folder tasks, reading a tag, reading and setting a property (a display name and an address value), gas logged | release branch, two builders (`consumer-props`, `consumer-folders`) | Six tests pass, first figures on prague from another contract: save a 32-byte file at a shared place 1,898,127; resolve its name under one author and read it 230,678; make a folder 1,421,768; list a folder of two 417,286; rename 1,129,527; tag 775,388. Properties, the path walk, the byte-range read and the Solidity twins in flight |
 | Solidity read and write library, with twins of the two rules only TypeScript runs today (New folder's walk and Unpin's data rule; the child check when listing sub-folders) | release branch | With the tests above |
 | Layer check page (four categories, "can a contract use it", leaks, powers an app cannot get) | docs | Owed |
-| Prices: three ways to find an app's data; tags at the root | tests and a note | WIP on the release branch (`9838b71`, local); each feeds a PM ruling |
-| Word-fold generator: one committed generator, one pinned Unicode version, Solidity table and JS copy and vectors from the same run | to confirm | Before the release is regenerated (the word Type's id covers the table) |
-| Upgrade commands U1 and U3 | tools | Independent of `src/` |
+| Prices: three ways to find an app's data; tags at the root; G1, G2 and G7 of the use-case matrix | builder `prices` | First figures (20 authors at one place): typed reference write 732,376, page 1,114,820; tag write 830,140, page 1,540,428; a first statement filed in the two all-authors lists 803,829 against 743,172 in neither |
+| Facts for G3 to G10 (expiry, rule side effects, authorship, import stub, list coverage, names, what is replaceable) | an Opus reader | In flight |
+| The reviews experiment (an app's own Type, rule and word) | dev | First run in flight |
+| Word-fold generator: Unicode 18.0.0 pinned, Solidity table, JS copy, vectors and one fold JSON from one run; owned by the contracts dev, agreed with the SDK dev | builder `unicode` | **Blocked on James:** his yes to download the seven Unicode 18.0.0 data files from unicode.org. Being written against synthetic fixtures meanwhile |
+| Upgrade commands: U1 and U2 as one `--swap index` command, U3 rehearsal | builder `upgrade-tools` | Written; being brought to green |
+| Not started: the seed makes the first statement; the single "File System N" version read; the written minimum | | |
 | **Design (Codex)** | planning vault | Permanent names answered (`Reviews/2026-12-10-codex-permanent-names-reply.md`); links and names design next; constitution edit after the guarantee wording is final |
 | **PM** | planning vault | On-chain use-case matrix written (`Reviews/2026-12-10-onchain-use-case-matrix.md`): 92 use cases, 32 needs, ten genesis-sensitive questions (G1 to G10) for the contracts dev's layer check |
 
@@ -56,6 +60,8 @@
 | PM | Which all-authors lists exist from the first kept Realm | contracts dev's prices |
 | PM | Rename the four storage Types, split the head word | **Ruled 2026-12-10: keep both.** Neutral names in docs and library aliases only; stands unless the layer check shows a concrete harm |
 | PM | Should PROPERTY stay unjudged by the chain | contracts dev's case in the layer check |
+| James | Yes or no to downloading the seven Unicode 18.0.0 data files from unicode.org (blocks the word-fold generator) | his answer |
+| James | Unassigned code points in words: admit them (the working default, asked 2026-11-26, unanswered; it is inside the word Type's id for good) | his deep walkthrough |
 | James | The final refused list for file names: the 2026-12-08 list everywhere in a name, or reserved by position (Codex's alternative). Real names it would refuse: `icon@2x.png`, `[id].js`, `Tom's notes (final).pdf` | the PM brings it as a plain options question with the use-case matrix |
 
 ## Rules for parallel work (all three devs)
