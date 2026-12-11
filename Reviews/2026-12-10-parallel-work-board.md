@@ -40,7 +40,7 @@
 
 ## What waits on what
 
-1. **Regenerating the contracts release** waits on: places steps 2 and 3, the contract consumer pack with its acceptance tests, the word-fold generator, and anything the on-chain use-case matrix shows must be in at genesis. (The mark's word and the Type names are ruled.)
+1. **Regenerating the contracts release** waits on: places steps 2 and 3, the contract consumer pack with its acceptance tests, the word-fold generator, the final refused list for file names (James said "revisit before freeze"; the 2026-12-08 additions `@ $ ! = ( ) [ ] ' , & +` and a leading `~` are not in the chain's name rule at `7e18e28`, and adding them is a new name Type), and anything the on-chain use-case matrix shows must be in at genesis. (The mark's word and the Type names are ruled.)
 2. **The SDK's re-vendor of contracts** waits on 1.
 3. **The client's re-vendor of the SDK** waits on SDK slices b, c and d (Unpin without its cascade must not reach a user). One re-vendor, as a PM-reviewed branch.
 4. **Sepolia** waits on the gas refit and on 1 to 3. **Testnet 5** waits on James.
@@ -55,6 +55,7 @@
 | PM | Which all-authors lists exist from the first kept Realm | contracts dev's prices |
 | PM | Rename the four storage Types, split the head word | **Ruled 2026-12-10: keep both.** Neutral names in docs and library aliases only; stands unless the layer check shows a concrete harm |
 | PM | Should PROPERTY stay unjudged by the chain | contracts dev's case in the layer check |
+| James | The final refused list for file names: the 2026-12-08 list everywhere in a name, or reserved by position (Codex's alternative). Real names it would refuse: `icon@2x.png`, `[id].js`, `Tom's notes (final).pdf` | the PM brings it as a plain options question with the use-case matrix |
 
 ## Rules for parallel work (all three devs)
 
