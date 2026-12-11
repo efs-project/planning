@@ -35,17 +35,23 @@ James, verbatim: "there have been many times today where something I've had to f
 
 ## 3. Gaps, not rules: what would make it more useful and interesting
 
-| Gap | Size | State |
+| Gap | Size (agent hours) | State |
 |---|---|---|
-| Start a poll from the app | 5 to 6 agent hours | Next after comments and the named accounts; ahead of several-file upload |
-| Several files in one upload, one review | 4 to 5 | After Start a poll |
-| A lens editor: add, remove, reorder whose view you read | Small (v1-parity L1) | Being sized |
-| A time on each comment | SDK dev sizing | |
-| Comments on a poll that is not at a shared place, then on any file or folder | SDK dev sizing | |
+| Start a poll from the app | 5 to 6 | Next after comments and the named accounts |
+| Over the 1 MiB default: show the cost, the person decides | 2 | After Start a poll |
+| README tables | 2 | Queued |
+| README images, when the image is a verified EFS file | 4 | After tables; no change to the page's security policy is needed |
+| "Copy permanent link" on a file | 2 | Queued |
+| Several files in one upload, one review | 4 to 5 | Queued |
+| A lens editor: add, remove, reorder whose view you read; "Add to my view" wherever an account is named | 6 to 8 | Queued; every read depends on the lens, so it gets a full test run of its own |
+| A time on each comment | 2 to 3 in the SDK, 1 in the client | Sized; no contracts change |
+| Comments that follow the poll (keyed on the file, not the place), so they work in homes and created folders too | 1 to 2 in the SDK, 2 in the client plus a re-seed | Go given; the PM reviews the key's shape; switch before the public run |
 | Longer, multi-line comments | Two ways being sized | See section 5 |
-| Polls with a description or a closing date | Not sized | The poll file admits a question and choices only |
+| Polls with a description or a closing date | Not sized | The poll file admits a question and choices only; it needs the format first |
 | Authoring as a Safe or other contract account | Not sized | The SDK writer assumes a key account |
 | A new folder several levels deep in one step; "Link to my collection" | Not sized | v1 had the first; the SDK has the second |
+
+The client's order: comments, the SDK update with the named accounts (one restart), Start a poll, the cost confirm, tables, images, Copy permanent link, several-file upload, the lens editor, then the switch to comments that follow the poll.
 
 ## 4. Held for James: old holds that block features
 
