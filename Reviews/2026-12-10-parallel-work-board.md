@@ -61,7 +61,7 @@
 | PM | Rename the four storage Types, split the head word | **Ruled 2026-12-10: keep both.** Neutral names in docs and library aliases only; stands unless the layer check shows a concrete harm |
 | PM | Should PROPERTY stay unjudged by the chain | contracts dev's case in the layer check |
 | James | Unicode download: answered yes (to the contracts dev, 2026-12-10). Still his: the signed lane before a lasting Realm | his walkthrough |
-| James | v1 SDK: merge sdk#31 (skip `web3://` mirrors that name a path, a query or another chain; the SDK half of contracts #74) | asked in chat 2026-12-10 night. A 2026-12-04 note says it ships only after he approves; his "merge all five" was given to the contracts PRs. sdk#32 (refuse a write the SDK could never read back) is stacked on it. Both held, green and ready; the merge publishes nothing |
+| James | v1 SDK: merge sdk#31 (skip `web3://` mirrors that name a path, a query or another chain; the SDK half of contracts #74) | asked in chat 2026-12-10 night. A 2026-12-04 note says it ships only after he approves; his "merge all five" was given to the contracts PRs. sdk#32 (refuse a write the SDK could never read back) and sdk#33 (the same guard for removing a mirror and for the link and pin checks) are stacked on it. All held; the merge publishes nothing |
 | James | Unassigned code points in words | **Ruled 2026-12-10: admit** (owner-rulings) |
 | James | The final refused list for file names: the 2026-12-08 list everywhere in a name, or reserved by position (Codex's alternative). Real names it would refuse: `icon@2x.png`, `[id].js`, `Tom's notes (final).pdf` | the PM brings it as a plain options question with the use-case matrix |
 
@@ -102,8 +102,8 @@ and changes no contract.
 | Governance list with four facts a poll; polls by name; verified mark | accepted by the PM; "who asked" is the publisher; in draft PR #48 |
 | One vote changes the look | the PM ran it at `f4b831f`: vote, change of vote, the look changing with no reload, the refusal for an account not let in. Seed changed so the two editors disagree (Dawn gradient, Paper); the same state was added to James's running chains by four transactions, no reset |
 | Narrow windows (1280 to 1512 px) | three PM findings fixed in draft PR #48: the Wiki in front where it shares a pane, the themed README wraps to its pane, a vote's status goes when the account changes |
-| Front-page poll (`wiki.poll.json`) | built; the PM ran it at `1736cf9` and accepted it with three changes (the Wiki line's link scrolls to its poll; another person's vote never moves a tab or focus; the wrap test covers the page). Rebase onto #48, then its own draft PR |
-| Comment thread under a poll | released as the last stretch; files under `talk/`, labelled scaffolding; starts when the front-page branch has its draft PR; at most five seeded comments on the real run |
+| Front-page poll (`wiki.poll.json`) | accepted by the PM at `8dab0a2` (draft PR #49, stacked on #48) after a second run at 1280, 1440 and 1512; main after #48 and the pane layout rule |
+| Comment thread under a poll | STOPPED at its first check (2026-12-10 night): the first release keeps no all-authors list of the entries at a place, so a thread of files under `talk/` would show only the reader's own view and call it complete. A Lens-only thread is refused. Spike released (90 agent-minutes, local only): a comment as a text file tagged with the thread's topic, read through the tags Everyone reader. Built on Friday only if at most about 4 agent-hours and 1,500 eHMND a comment; otherwise after Tuesday. The all-authors read of entries comes with the places release |
 | Proposals from others | dropped from Tuesday; needs its own design |
 
 Cut line: on James's test client by Saturday night, real run Sunday, rehearsal and a recording Monday. The
@@ -115,6 +115,11 @@ Two rules that protect the demo (PM, 2026-12-10 night):
   next slices write folder marks; the release going to Testnet 5 keeps none.
 - SDK main is safe against the first release at every commit. The folder-walk and cascade slices stay on their
   branches until the check that reads what the live index keeps is in the same merge.
+
+Pane layout rule (PM, 2026-12-10 night, from a run at 1512 px where the Wiki's box was 226 px and two dividers
+moved 22 px and 0 px): a pane stands alone only when every pane then on screen gets its ideal width. If they do
+not fit, Overview shares a pane with Wiki as tabs, then Governance joins. Minimums are what a drag may go down to,
+never what the default is built from. Every divider shown has real travel and a name that says what it resizes.
 
 Re-read rule for a setting poll (PM, 2026-12-10 night): a winner read successfully stays shown while a re-read
 is in flight; if that re-read fails for now, it still stays, labelled as what the chain last said, with Try
