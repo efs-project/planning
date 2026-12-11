@@ -17,6 +17,10 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 ---
 
 ## 2026-12
+- 2026-12-10 (@pm): **James put comments back in Tuesday's demo and asked that the v2 client keep up with the v2 SDK; the pin freeze and the release hold are lifted** (`Reviews/2026-12-10-parallel-work-board.md`).
+  - His words, late evening: *"I would like to have some sort of comment system on the votes for the demo. It doesn't have to be perfect."* and *"The v2 client uses the v2 SDK and isn't... using an old version until Tuesday right? We need to keep iterating especially with all of our data model changes"*. He also asked that the conversation with him stay on v2 for now.
+  - PM working rulings that follow: a comment is a short text record tagged at the thread's topic, one save; the client re-vendors the SDK at every milestone; contracts main's release moves once the places line and the names are accepted; the demo is protected by the tag `demo-fallback-1`, and Sunday's run uses the new release only if it is rehearsed green by Saturday night.
+  - This replaces the entry below on cutting comments, and the PM's two holds of the same day (the client's SDK pin, and contracts main's release until the Testnet 5 run).
 - 2026-12-10 (@pm): **Comments are cut from Tuesday's demo; a pane stands alone only at its ideal width** (`Reviews/2026-12-10-parallel-work-board.md`, "Tuesday's demo").
   - Comments: the first release keeps no all-authors list of the entries at a place, so a thread of files shows only the reader's own view. A Lens-only thread was refused. The tag-based shape was spiked and failed both limits: one comment costs about 1,640 to 1,960 eHMND on the Testnet 5 reference (2,943 for a thread's first), a single save needs an SDK planner that does not exist, and the build is about 7 agent-hours.
   - After Tuesday, for the SDK: a write-plus-tag planner, the cheaper text-record comment with its duplicate and length cases, and an all-authors read of the entries at a place (with the places release).

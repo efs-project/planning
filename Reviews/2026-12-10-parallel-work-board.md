@@ -27,7 +27,7 @@
 | A general property surface (set, read and list any key on any subject), labels as thin callers | to report | Asked 2026-12-10 after James's statement on properties |
 | The ruled word fold (NFKC_Casefold plus the white-space step) from one pinned generator | to size | Shares its generator with the contracts' refused-character table; before the release is regenerated |
 | "Reviews at a place", TypeScript half | not started | After the contracts half |
-| **Contracts** | contracts-v2, main `a288ce6`; `fable/2026-12-10-places-release` at `6b6a4b5` | Main's release does not move until the Testnet 5 run is done |
+| **Contracts** | contracts-v2, main `1a08a23`; the places line `fable/2026-12-10-places-recipe` at `877b0f9` (draft PR #16), in PM review; the names branch (exact name check) stacked on it | Main's release moves once, when the places line and the names are both accepted (2026-12-10 night, after James's "keep iterating"). The SDK and the client re-vendor at once. Sunday's run uses the new release only if the whole chain is rehearsed green by Saturday night; otherwise the first release, from the commit tagged `demo-fallback-1` |
 | Places release steps 2 and 3 (marks in the all-authors lists, the everyone view of marks, readers say when scopes are complete, law 19 also asks for a record) | release branch `6b6a4b5` | **Accepted on the branch** by the PM (source read in full; an independent reviewer found no blocker). Dev's gate: prague 1,741 passed, shanghai 1,735 passed. Owed before regeneration: readers refuse a purpose the live index does not keep lists for (with the recipe rule), a twelve-transition table test, built-against-live equality for the mark lists, a paged everyone test |
 | The recipe rule (a generation may not carry a list it files differently; found by the dev) and the rename to `Purpose.CHILD_MARK` | local, suites running | Next to the PM; the recipe rule is Etched |
 | Contract acceptance tests: two-contract config, folder tasks, reading a tag, reading and setting a property (a display name and an address value), gas logged | release branch, two builders (`consumer-props`, `consumer-folders`) | Six tests pass, first figures on prague from another contract: save a 32-byte file at a shared place 1,898,127; resolve its name under one author and read it 230,678; make a folder 1,421,768; list a folder of two 417,286; rename 1,129,527; tag 775,388. Properties, the path walk, the byte-range read and the Solidity twins in flight |
@@ -103,18 +103,22 @@ and changes no contract.
 | One vote changes the look | the PM ran it at `f4b831f`: vote, change of vote, the look changing with no reload, the refusal for an account not let in. Seed changed so the two editors disagree (Dawn gradient, Paper); the same state was added to James's running chains by four transactions, no reset |
 | Narrow windows (1280 to 1512 px) | three PM findings fixed in draft PR #48: the Wiki in front where it shares a pane, the themed README wraps to its pane, a vote's status goes when the account changes |
 | Front-page poll (`wiki.poll.json`) | accepted by the PM at `8dab0a2` (draft PR #49, stacked on #48) after a second run at 1280, 1440 and 1512; main after #48 and the pane layout rule |
-| Comment thread under a poll | CUT from Tuesday (2026-12-10 night). The first release keeps no all-authors list of the entries at a place; a Lens-only thread was refused; the tag-based spike failed both limits (about 1,640 to 1,960 eHMND a comment, 2,943 for a thread's first; a single save needs a new SDK planner; about 7 agent-hours). After Tuesday, for the SDK: a write-plus-tag planner, the cheaper text-record comment, an all-authors read of the entries at a place. Spike results: `shots/2026-12-10-comments-spike/` in the workspace |
+| Comment thread under a poll | BACK IN (James, 2026-12-10 night: "some sort of comment system on the votes for the demo. It doesn't have to be perfect."). Shape: a comment is a short text record tagged with the thread's topic `<place>/talk/<folded poll name>`, one save (the spike measured about 880 eHMND). The SDK builds a general planner and read (`planTextTag`, `textsAt`); the client calls it a comment and shows "Discussion (preview)" under each poll. Plain text, at most 255 bytes, newest first, no Hide, nothing claimed that is not true. Three seeded comments. The earlier cut (file-per-comment costs and the missing all-authors list of entries) stands as the reason for this shape |
 | Proposals from others | dropped from Tuesday; needs its own design |
 
 Cut line: on James's test client by Saturday night, real run Sunday, rehearsal and a recording Monday. The
 client lead moves James's test client (James asked it to, 2026-12-10), only to a commit whose CI is green.
 
-Two rules that protect the demo (PM, 2026-12-10 night):
+How the demo is protected (PM, 2026-12-10 late night; replaces the pin freeze after James's "We need to keep
+iterating especially with all of our data model changes"):
 
-- The client's SDK pin does not move before Tuesday except for a demo-blocking fix the PM has reviewed. The SDK's
-  next slices write folder marks; the release going to Testnet 5 keeps none.
-- SDK main is safe against the first release at every commit. The folder-walk and cascade slices stay on their
-  branches until the check that reads what the live index keeps is in the same merge.
+- The client follows SDK main: a re-vendor at every SDK milestone, at least once a day while the data model
+  moves. Each is a PM-reviewed branch with a full CI run. The first goes to `3b5b6e4` and wires nothing new.
+- The demo is protected by a tag, not by a freeze: the client commit with the first re-vendor, green on main, is
+  tagged `demo-fallback-1`. It runs on the first release.
+- SDK main is safe against the release on contracts main at every commit. The folder-walk and cascade slices
+  stay on their branches until the check that reads what the live index keeps is in the same merge.
+- No client surface calls the folder-mark writers until those slices land.
 
 Pane layout rule (PM, 2026-12-10 night, from a run at 1512 px where the Wiki's box was 226 px and two dividers
 moved 22 px and 0 px): a pane stands alone only when every pane then on screen gets its ideal width. If they do
@@ -127,7 +131,8 @@ again; only with no successful read does the place show its default. A poll or L
 are read again when the window regains focus, never on a timer.
 
 Testnet 5 budget (PM, 2026-12-10 night): the front-page poll and its two pages add about 7,900 eHMND to the real
-run (approved). Comments are cut, so that is all the real run adds: roughly 16,000 stays above one full run.
+run (approved). Three seeded comments come on top (about 880 each, the thread's first dearer; the seed's plan
+total is owed to the PM). Roughly 16,000 stays above one full run before them.
 
 Turnout ("2 of 60 verified humans") is dropped: Biomapper has no count read. The poll's own count is shown.
 

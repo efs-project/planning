@@ -208,3 +208,13 @@ list, in pages, never "none"). It failed the two limits set for it: a comment co
 (2,943 for a thread's first), a single save needs an SDK planner that does not exist, and the build is about 7
 agent-hours. So Tuesday shows the vote, the second reader and the front-page poll. Comments get their own design
 afterwards; the spike's scripts and figures are in the workspace under `shots/2026-12-10-comments-spike/`.
+
+### 11.2 Later still: comments are back, in the tagged-text shape
+
+James asked for "some sort of comment system on the votes for the demo. It doesn't have to be perfect." So the
+thread returns in the cheapest shape the spike measured: a comment is a short text record (at most 255 bytes, no
+line breaks) tagged with the thread's topic, `<place>/talk/<folded poll name>`, in one save. Everyone's comments
+are read through the tags Everyone reader, newest first, in pages. On a poll gated by verified humans the default
+shows verified accounts and a switch shows everyone. There is no Hide and no moderation wording, and the composer
+says a comment is public and permanent. The heading reads "Discussion (preview)". Section 7's file-per-comment
+shape stays withdrawn; the lasting design for comments is still to come after Tuesday.
