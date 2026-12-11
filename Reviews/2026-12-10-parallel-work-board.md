@@ -61,6 +61,7 @@
 | PM | Rename the four storage Types, split the head word | **Ruled 2026-12-10: keep both.** Neutral names in docs and library aliases only; stands unless the layer check shows a concrete harm |
 | PM | Should PROPERTY stay unjudged by the chain | contracts dev's case in the layer check |
 | James | Unicode download: answered yes (to the contracts dev, 2026-12-10). Still his: the signed lane before a lasting Realm | his walkthrough |
+| James | v1 SDK: merge sdk#31 (skip `web3://` mirrors that name a path, a query or another chain; the SDK half of contracts #74) | asked in chat 2026-12-10 night. A 2026-12-04 note says it ships only after he approves; his "merge all five" was given to the contracts PRs. sdk#32 (refuse a write the SDK could never read back) is stacked on it. Both held, green and ready; the merge publishes nothing |
 | James | Unassigned code points in words | **Ruled 2026-12-10: admit** (owner-rulings) |
 | James | The final refused list for file names: the 2026-12-08 list everywhere in a name, or reserved by position (Codex's alternative). Real names it would refuse: `icon@2x.png`, `[id].js`, `Tom's notes (final).pdf` | the PM brings it as a plain options question with the use-case matrix |
 
@@ -97,10 +98,12 @@ and changes no contract.
 
 | Piece | State |
 |---|---|
-| Panes (Overview, Wiki, Governance, Files, Preview) | going up with the governance commits as one draft PR for a three-browser CI run, then main |
-| Governance list with four facts a poll; polls by name; verified mark | accepted by the PM at `6e43a83` with small changes; to main behind panes |
-| Front-page poll (`wiki.poll.json`) | released 2026-12-10 night |
-| Comment thread under a poll | released as the last stretch; files under `talk/`, labelled scaffolding |
+| Panes (Overview, Wiki, Governance, Files, Preview) | in draft PR #48 (`710dda8`) with governance and the vote-flow fixes, for one three-browser CI run; main fast-forwards to it when it and main are green |
+| Governance list with four facts a poll; polls by name; verified mark | accepted by the PM; "who asked" is the publisher; in draft PR #48 |
+| One vote changes the look | the PM ran it at `f4b831f`: vote, change of vote, the look changing with no reload, the refusal for an account not let in. Seed changed so the two editors disagree (Dawn gradient, Paper); the same state was added to James's running chains by four transactions, no reset |
+| Narrow windows (1280 to 1512 px) | three PM findings fixed in draft PR #48: the Wiki in front where it shares a pane, the themed README wraps to its pane, a vote's status goes when the account changes |
+| Front-page poll (`wiki.poll.json`) | built; the PM ran it at `1736cf9` and accepted it with three changes (the Wiki line's link scrolls to its poll; another person's vote never moves a tab or focus; the wrap test covers the page). Rebase onto #48, then its own draft PR |
+| Comment thread under a poll | released as the last stretch; files under `talk/`, labelled scaffolding; starts when the front-page branch has its draft PR; at most five seeded comments on the real run |
 | Proposals from others | dropped from Tuesday; needs its own design |
 
 Cut line: on James's test client by Saturday night, real run Sunday, rehearsal and a recording Monday. The
@@ -112,6 +115,14 @@ Two rules that protect the demo (PM, 2026-12-10 night):
   next slices write folder marks; the release going to Testnet 5 keeps none.
 - SDK main is safe against the first release at every commit. The folder-walk and cascade slices stay on their
   branches until the check that reads what the live index keeps is in the same merge.
+
+Re-read rule for a setting poll (PM, 2026-12-10 night): a winner read successfully stays shown while a re-read
+is in flight; if that re-read fails for now, it still stays, labelled as what the chain last said, with Try
+again; only with no successful read does the place show its default. A poll or Lens change keeps nothing. Polls
+are read again when the window regains focus, never on a timer.
+
+Testnet 5 budget (PM, 2026-12-10 night): the front-page poll and its two pages add about 7,900 eHMND to the real
+run (approved); seeded comments are capped at five (about 6,750). That leaves roughly 9,000 above one full run.
 
 Turnout ("2 of 60 verified humans") is dropped: Biomapper has no count read. The poll's own count is shown.
 
