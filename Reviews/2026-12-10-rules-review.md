@@ -51,7 +51,7 @@ James, verbatim: "there have been many times today where something I've had to f
 | Authoring as a Safe or other contract account | Not sized | The SDK writer assumes a key account |
 | A new folder several levels deep in one step; "Link to my collection" | Not sized | v1 had the first; the SDK has the second |
 
-The client's order: comments, the SDK update with the named accounts (one restart), Start a poll, the cost confirm, tables, images, Copy permanent link, several-file upload, the lens editor, then the switch to comments that follow the poll.
+The client's order (changed 2026-12-10 night after James asked where the lens picker is, and ruled previews): comments, the SDK update with the named accounts (one restart), then PDF and web-page previews, Start a poll and the lens editor as the top three, then the cost confirm, tables, images, Copy permanent link, several-file upload, and the switch to comments that follow the poll.
 
 ## 4. Held for James: old holds that block features
 
