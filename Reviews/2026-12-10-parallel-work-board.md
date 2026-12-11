@@ -36,7 +36,7 @@
 | Word-fold generator: one committed generator, one pinned Unicode version, Solidity table and JS copy and vectors from the same run | to confirm | Before the release is regenerated (the word Type's id covers the table) |
 | Upgrade commands U1 and U3 | tools | Independent of `src/` |
 | **Design (Codex)** | planning vault | Permanent names answered (`Reviews/2026-12-10-codex-permanent-names-reply.md`); links and names design next; constitution edit after the guarantee wording is final |
-| **PM** | planning vault | On-chain use-case matrix: every contract use case in planning and everything v1 gave a contract, against v2, marking what must be in at genesis. Sweeps running |
+| **PM** | planning vault | On-chain use-case matrix written (`Reviews/2026-12-10-onchain-use-case-matrix.md`): 92 use cases, 32 needs, ten genesis-sensitive questions (G1 to G10) for the contracts dev's layer check |
 
 ## What waits on what
 

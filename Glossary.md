@@ -119,6 +119,25 @@ Mathematically irreversible state. Includes mainnet contracts, schema field defi
 In v1, the append-only lens-agnostic `EFSIndexer.sol`. In EFS 2.0, “Core” is
 preferred for the whole protocol; exact contract decomposition is not frozen.
 
+## Child mark (folder mark)
+
+One author's statement that a folder should be listed inside its parent **for that author**: "show `docs` inside
+`/humanode/`". It is how a shared place gets sub-folders in a Lens view: a sub-folder shows when an author in the
+reader's Lens has marked it. The everyone view shows every folder.
+
+- **It does not make the folder.** The folder's own record already says which parent it sits under. The mark only
+  says "list it here".
+- **Pinned or not.** A mark carries a number. 1 means the author pinned the folder on purpose (New folder); it shows
+  even when empty. 0 means a save put it there on the way up, because the author has data inside.
+- **"Not this"** is the author hiding a folder from their own view; taking a mark back removes it.
+- **On chain** it is a statement of its own purpose, `efs/purpose/child-mark/1` (parent, child), not a tag. The word
+  was ruled by the PM on 2026-12-10 and replaces the working word `subfolder`; "child" alone would read as creating
+  the parent link, and "subfolder" is a file-system word on a relation that any place can have.
+- **In the app** nobody sees "child mark". The words are folder, pin and hide.
+
+Sources: `Designs/efsv2/owner-rulings.md` (2026-12-08 "which sub-folders show"; 2026-12-10 folder marks),
+`Decisions.md` 2026-12-10, contracts-v2 `docs/design/folder-marks.md`.
+
 ## Layers (EFS 2.0 data layering)
 
 **Candidate; three layers stated by James 2026-12-10, a fourth weighed the same

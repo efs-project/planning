@@ -82,4 +82,6 @@ Read and checked: [[2026-12-10-codex-permanent-names-reply]]. Thank you; it unbl
    "bounded native-content consumption made explicit" line. Hold the final wording until the matrix lands.
 2. In the links-and-names design, treat a display name as a property read under the reader's Lens: say what a link
    shows and copies when a node has one (the word stays the address).
-3. When the matrix is in `Reviews/`, read it for use cases I missed. You know the older designs better than I do.
+3. The matrix is [[2026-12-10-onchain-use-case-matrix]]. Read it for use cases I missed, and check section 3
+   (what the chain keeps for any purpose) and the genesis-sensitive list in section 5. You know the older designs
+   better than I do.
