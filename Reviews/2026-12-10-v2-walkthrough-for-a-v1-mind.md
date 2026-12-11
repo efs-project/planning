@@ -3,7 +3,7 @@
 **Date:** 2026-12-10
 **Status:** PM explainer for James's walkthrough before any freeze; not a design and not a ruling
 **From:** `pm`, Claude Fable 5.2, session `v2-m1-integration`
-**Basis:** contracts-v2 places branch `7e18e28` (step 1). An Opus reader gathered the facts with file and line (the appendix); the PM spot-checked the ids, the Lens rule and the validator call in source. Tonight's later steps are noted where they change something.
+**Basis:** contracts-v2 places branch `7e18e28` (step 1). An Opus reader gathered the facts with file and line (the appendix); the PM spot-checked the ids, the Lens rule and the validator call in source. The contracts dev then read sections 2 to 9 against the code on 2026-12-10 and three corrections are in (the word rule covers every script; shortcuts exist but are switched off; two more things that are fixed). Tonight's later steps are noted where they change something.
 
 #status/review #kind/review #repo/planning #repo/contracts #topic/efsv2 #topic/human-overview
 
@@ -68,8 +68,14 @@ it, not by its path: renaming or moving it changes one statement and nothing els
 
 **In shared space.** A shared place is a **topic**: a path made of registered words, like `/humanode/docs/`. Its id
 is computed from its words alone. It belongs to nobody, it cannot be renamed (a different word is a different
-place), and anyone may file things there. Words are strict: lowercase letters, digits, `-`, `_` and `.`. Anything
-fancier is a display name, which is a property.
+place), and anyone may file things there.
+
+Words are strict, in every language, not only English. Letters and digits of any script are allowed in their
+plain lower-case form, so `café`, `москва` and `日本語` are valid words, along with `-`, `_` and `.`. The chain
+itself refuses: capitals in every script that has them (Greek, Cyrillic, Armenian and the rest), full-width and
+other look-alike forms, punctuation, symbols, spaces, and invisible or direction-changing characters. It also
+refuses a word ending in `.`, a word shaped like an address, and anything over 255 bytes. Anything fancier is a
+display name, which is a property.
 
 **The root** is a fixed constant above every one-word path. It can hold files, settings and folder marks, but no
 tags.
@@ -142,6 +148,10 @@ file versions it also keeps "by anyone" lists (everyone at a slot, everything at
 release adds folder marks to those. Properties, `same`, `broader` and an app's own words have no "by anyone" list
 by slot today; that is one of the open genesis questions.
 
+A reader now asks the live index which lists it keeps before answering about folder marks, and says
+"unsupported" on a release that never kept them. On the release going to Testnet 5, the everyone view of
+sub-folders does not exist yet.
+
 **Readers** are separate contracts that anyone, including another contract, can call. They can be replaced or
 added at any time, even after a freeze. The `web3://` gateway is one of them; today it serves homes and direct
 links, and does not serve shared paths.
@@ -163,7 +173,7 @@ a contract about 0.2 to 0.4 million (the dev's first figures, 2026-12-10).
 | PIN | A named entry, or `head` | No separate pin primitive |
 | Mirror | One off-chain link per content record | No per-Lens list of mirrors |
 | Whiteout | "Not this" | A built-in state, not a schema |
-| Redirect / alias | `same`, `broader`, a "moved-to" property | Nothing follows a redirect on chain |
+| Redirect / alias | A shortcut Type exists (`directory-alias/1`: a target and whether it is a folder or a file); also `same`, `broader`, a "moved-to" property | Shortcuts were not dropped, but they are switched off: today's rules do not let a named entry point at one, and no reader or gateway follows one |
 | Lists, sort overlays | Nothing | Not in v2 |
 | Indexer | The index, inside every write | No separate "index this" call; nothing can be written unindexed |
 | FileView | Reader contracts | Replaceable; answers carry a status |
@@ -182,6 +192,12 @@ a contract about 0.2 to 0.4 million (the dev's first figures, 2026-12-10).
   at a cost. As designed today, after the freeze nothing can be switched; the exact end state of the freeze is
   itself still an open question (contracts Q3).
 - **The signing domain** for signed writes.
+- **The laws** (what the chain refuses for files, tags and marks). They are one unit tied to the index, so a law
+  changes only while the index can still be switched. A law can be added later, but never applied to what was
+  already said: taking back or rejecting an old statement is always allowed.
+- **The Realm's switches.** A Realm has ten numbered capabilities (signed writes, contract-wallet signatures,
+  passkeys, importing from another chain, and others reserved). What each number means is fixed. Which are
+  switched on is a setting until the freeze.
 
 Replaceable at any time: readers, the gateway, the SDKs, the apps. Possible forever: new Types, new purpose words,
 new readers.
