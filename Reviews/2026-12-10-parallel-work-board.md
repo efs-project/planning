@@ -97,7 +97,7 @@ and changes no contract.
 
 | Piece | State |
 |---|---|
-| Panes (Overview, Wiki, Governance, Files, Preview) | client draft PR 46, CI running |
+| Panes (Overview, Wiki, Governance, Files, Preview) | going up with the governance commits as one draft PR for a three-browser CI run, then main |
 | Governance list with four facts a poll; polls by name; verified mark | accepted by the PM at `6e43a83` with small changes; to main behind panes |
 | Front-page poll (`wiki.poll.json`) | released 2026-12-10 night |
 | Comment thread under a poll | released as the last stretch; files under `talk/`, labelled scaffolding |
@@ -105,6 +105,15 @@ and changes no contract.
 
 Cut line: on James's test client by Saturday night, real run Sunday, rehearsal and a recording Monday. The
 client lead moves James's test client (James asked it to, 2026-12-10), only to a commit whose CI is green.
+
+Two rules that protect the demo (PM, 2026-12-10 night):
+
+- The client's SDK pin does not move before Tuesday except for a demo-blocking fix the PM has reviewed. The SDK's
+  next slices write folder marks; the release going to Testnet 5 keeps none.
+- SDK main is safe against the first release at every commit. The folder-walk and cascade slices stay on their
+  branches until the check that reads what the live index keeps is in the same merge.
+
+Turnout ("2 of 60 verified humans") is dropped: Biomapper has no count read. The poll's own count is shown.
 
 Codex answered the handoff's section 7; the PM's dispositions are the handoff's section 8. Property keys have a
 PM working ruling (named keys are folded segments joined by `:`; exact bytes and exact role ids stay reachable).
