@@ -80,7 +80,14 @@ every small change. Measured at that hour: load 45 on 10 cores, 128 browser proc
 - A branch that needs the full suite before main gets it from a draft PR, not from a local run.
 - `EFS/.heavy-slot/slot.sh report` shows how long heavy local runs waited and ran, so the next answer to "how much
   time goes to tests" is a number.
-- Not decided: trimming tests. Each dev owes a list of its 15 slowest test files from an existing CI log.
+- Trimming, from the slowest-files lists (2026-12-10, no test dropped):
+  - **contracts:** three gas-measuring suites are 94% of all test time (1,261 of 1,343 CPU seconds); the other 160
+    suites take 82 seconds together. They move behind a profile and run when the diff touches `src/` or the gas
+    model, on every main push, at a review step and before a regeneration. Compiling costs more than testing
+    (15 to 19 minutes a build, and the Shanghai job builds twice): one build instead of two, and a CI build cache
+    that release-producing jobs never use. Approved by the PM; comes as one small branch after the places line.
+  - **SDK:** 463 seconds for the whole integration run, no file over 35 seconds. Nothing to trim.
+  - **client:** list owed.
 
 ## Tuesday's demo (HumanodeCon, 2026-12-15)
 
