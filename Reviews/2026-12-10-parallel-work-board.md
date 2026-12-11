@@ -100,12 +100,12 @@ and changes no contract.
 
 | Piece | State |
 |---|---|
-| Panes (Overview, Wiki, Governance, Files, Preview) | **on main `f2c7eaf`** with governance and the vote-flow fixes; James's test client moved to it and he has a test card (`shots/2026-12-10-vote-flow/TEST-CARD.md` in the workspace). The pane layout rule is draft PR #50: the PM's run at `8dc378f` passed at 1280 to 1920 px with no file open (at 1512 both dividers moved the 100 px dragged; before, 22 and 0), but CI was **red** (11 tests): with a file open at 1280 px the file list went behind a tab. The rule is amended (below). Fixed at `5025887`: the PM's second run, with a file open, passes at 1280, 1366 and 1440 px (file list and preview each in a pane; dividers moved 64 and 63 px). Main on a green full run after the under-40-rem rule is in; then #49 and #51 |
+| Panes (Overview, Wiki, Governance, Files, Preview) | **on main `f2c7eaf`** with governance and the vote-flow fixes; James's test client moved to it and he has a test card (`shots/2026-12-10-vote-flow/TEST-CARD.md` in the workspace). The pane layout rule is draft PR #50: the PM's run at `8dc378f` passed at 1280 to 1920 px with no file open (at 1512 both dividers moved the 100 px dragged; before, 22 and 0), but CI was **red** (11 tests): with a file open at 1280 px the file list went behind a tab. The rule is amended (below). Fixed at `5025887`: the PM's second run, with a file open, passes at 1280, 1366 and 1440 px (file list and preview each in a pane; dividers moved 64 and 63 px). The under-40-rem rule and the 2 rem squeezed-divider test are in at `1f030e0` (the PM read the diff: the rule file, its tests, the design note and two specs only); main on a green full run; then #49 and the re-vendor |
 | Governance list with four facts a poll; polls by name; verified mark | accepted by the PM; "who asked" is the publisher; on main `f2c7eaf` |
 | One vote changes the look | the PM ran it at `f4b831f`: vote, change of vote, the look changing with no reload, the refusal for an account not let in. Seed changed so the two editors disagree (Dawn gradient, Paper); the same state was added to James's running chains by four transactions, no reset |
 | Narrow windows (1280 to 1512 px) | three PM findings fixed on main `f2c7eaf`: the Wiki in front where it shares a pane, the themed README wraps to its pane, a vote's status goes when the account changes |
 | Front-page poll (`wiki.poll.json`) | accepted by the PM at `8dab0a2` (draft PR #49, stacked on #48) after a second run at 1280, 1440 and 1512; main after #48 and the pane layout rule |
-| Comment thread under a poll | BACK IN (James, 2026-12-10 night: "some sort of comment system on the votes for the demo. It doesn't have to be perfect."). Shape: a comment is a short text record tagged with the thread's topic `<place>/talk/<folded poll name>`, one save (the spike measured about 880 eHMND). The SDK builds a general planner and read (`planTextTag`, `textsAt`); the client calls it a comment and shows "Discussion (preview)" under each poll. Plain text, at most 255 bytes, newest first, no Hide, nothing claimed that is not true. Three seeded comments. The earlier cut (file-per-comment costs and the missing all-authors list of entries) stands as the reason for this shape |
+| Comment thread under a poll | BACK IN (James, 2026-12-10 night: "some sort of comment system on the votes for the demo. It doesn't have to be perfect."). Shape: a comment is a short text record tagged with the thread's topic `<place>/talk/<folded poll name>`, one save (the spike measured about 880 eHMND). The SDK builds a general planner and read (`planTextTag`, `textsAt`); the client calls it a comment and shows "Discussion (preview)" under each poll. Plain text, at most 255 bytes, newest first, no Hide, nothing claimed that is not true. Three seeded comments. The earlier cut (file-per-comment costs and the missing all-authors list of entries) stands as the reason for this shape. **SDK part on SDK main `b3f9792`** (PR #45, CI green on that commit): the PM read it whole and planted four faults; the fast tests caught three, and the fourth (a partly read page reported as whole) is now a pure function with its own test, re-checked by the PM on main. A row whose authors were not all read carries a way to read on (`textAuthorsAt`). A first post on a new thread is 0.156 of the single-send cap. The quoted price runs 1 to 3% under the real cost; that gap is with the contracts dev for the gas-model refit. Client part: being wired on a local stack; it moves shared transcripts, so it gets a draft PR and a full run before main |
 | Proposals from others | dropped from Tuesday; needs its own design |
 
 Cut line: on James's test client by Saturday night, real run Sunday, rehearsal and a recording Monday. The
@@ -115,8 +115,10 @@ How the demo is protected (PM, 2026-12-10 late night; replaces the pin freeze af
 iterating especially with all of our data model changes"):
 
 - The client follows SDK main: a re-vendor at every SDK milestone, at least once a day while the data model
-  moves. Each is a PM-reviewed branch with a full CI run. The first goes to `3b5b6e4` and wires nothing new.
-  It is draft PR #51 at `a6e3b7c`, accepted on a green run: its two tarballs equal the SDK dev's own pack.
+  moves. Each is a PM-reviewed branch with a full CI run. The first goes straight to `b3f9792`
+  (text tags) and wires nothing new: the accepted call-site commit `a6e3b7c` plus one vendor-only commit, pushed as one
+  branch after the front-page vote, so James's chains restart once, not twice. The SDK tarball's hash the lead reports
+  equals the SDK dev's own pack; the PM checks the tarball itself on the pushed branch.
 - The demo is protected by a tag, not by a freeze: the client commit with the first re-vendor, green on main, is
   tagged `demo-fallback-1`. It runs on the first release.
 - SDK main is safe against the release on contracts main at every commit. The folder-walk and cascade slices
@@ -127,7 +129,10 @@ Folder marks, the tidy-up after a remove or move (PM, 2026-12-10 late, on the SD
 finding): releases that follow are never stored ahead. Each step is planned from a fresh read, deepest first; a
 repair read plans the next one; depth never refuses. A stored release could hide a file saved in between. The
 invariant, tested by name: between any two sends of a plan, no entry sits in a folder that does not show because
-of that plan. The contracts library's twin (`EfsFolders.cascade`) gets the same shape.
+of that plan. The contracts library's twin (`EfsFolders.cascade`) gets the same shape. The SDK dev and the contracts dev have
+agreed it (reported 2026-12-10 late): the tidy-up also stops at a mark the same publication states, and a reader answers
+unknown, never empty, for an index recipe it cannot name, on tag lists as on mark lists. The SDK's slice (d), draft
+PR #44, is being rebuilt to match and stays off main until the recipe check ships with it.
 
 Pane layout rule (PM, 2026-12-10 night, from a run at 1512 px where the Wiki's box was 226 px and two dividers
 moved 22 px and 0 px): a pane stands alone only when every pane then on screen gets its ideal width. If they do
