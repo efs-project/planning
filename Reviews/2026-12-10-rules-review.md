@@ -73,6 +73,7 @@ The client's order (changed 2026-12-10 night after James asked where the lens pi
 | A name may not end with a full stop or start with `~efs` | | Not James's ruling |
 | A tag or folder word uses only `a-z 0-9 - _ .` from ASCII | No capitals, spaces or other punctuation in the word itself; a label carries those | James ruled it |
 | A word may not start with `-`, end with `.`, or look like an address | | Defaults, "not a ruling" |
+| A word drops invisible joiners and emoji style marks | A joined emoji typed as a word (rainbow flag, a family) is saved as its parts, and a Persian or Indic word typed with its joiner is saved without it. The typed form can live on in the word's name. Two spellings that differ only by a joiner are one word | James's ruled fold (Unicode's matching rule, 2026-11-26) does this; the chain refuses a joiner in a stored word. PM working ruling 2026-12-10 night: keep it, since refusing instead would refuse correct Persian plurals and every joined emoji. Alternative for the walkthrough: a word rule that admits a joiner where it shows (between emoji, after a virama, between joining Arabic letters), as domain names have done since 2008; the contracts dev writes its cost |
 | 64 actions per publication; 8 reference fields and 16 fields per described Type | | Designer; the contracts' own register calls the reasons weak |
 | A lens holds at most 64 accounts | | Reader limit; changeable by a new reader |
 | A folder entry cannot be an alias, so a rename leaves no working old name | | Open question 39 |
