@@ -46,7 +46,7 @@ James, verbatim: "there have been many times today where something I've had to f
 | A lens editor: add, remove, reorder whose view you read; "Add to my view" wherever an account is named | 6 to 8 | Queued; every read depends on the lens, so it gets a full test run of its own |
 | A time on each comment | 2 to 3 in the SDK, 1 in the client | Sized; no contracts change |
 | Comments that follow the poll (keyed on the file, not the place), so they work in homes and created folders too | 1 to 2 in the SDK, 2 in the client plus a re-seed | Go given; the PM reviews the key's shape; switch before the public run |
-| Longer, multi-line comments | Two ways being sized | See section 5 |
+| Longer, multi-line comments | About 9 on contracts, then SDK and client | Next release; see section 5 |
 | Polls with a description or a closing date | Not sized | The poll file admits a question and choices only; it needs the format first |
 | Authoring as a Safe or other contract account | Not sized | The SDK writer assumes a key account |
 | A new folder several levels deep in one step; "Link to my collection" | Not sized | v1 had the first; the SDK has the second |
@@ -68,7 +68,7 @@ The client's order: comments, the SDK update with the named accounts (one restar
 
 | Rule | Value | Source |
 |---|---|---|
-| A short text (`text/1`) is one line, at most 255 bytes | Comments use it today, so a comment is one line of 255 bytes | Designer's choice: "a label is one line". Right for a label, wrong for a comment. Two fixes being sized: a second text Type that admits line feeds (contracts), or a comment saved as a small tagged file (SDK, no chain change) |
+| A short text (`text/1`) is one line, at most 255 bytes | Comments use it today, so a comment is one line of 255 bytes | Designer's choice: "a label is one line". Right for a label, wrong for a comment. **PM, 2026-12-10 night: longer, multi-line comments come as a second text Type in the next release.** It is additive on a live deployment, so waiting loses nothing, and its grammar is permanent with four questions for James (which line breaks, direction marks, normal form, plain or marked up); the contracts dev writes the note. Measured alternatives, not taken: a comment as a small file costs 2.1 to 3.4 times as much and two wallet prompts; a bare bytes record costs the same as text but the chain checks nothing about it |
 | File and folder names refuse `/ \ # ? %` and seven more (`< > " : * ;` and the vertical bar) | | James ruled the principle; which seven is the designer's pick. A longer proposed list (`@ $ ! = ( ) [ ] ' , & +`) is not built |
 | A name may not end with a full stop or start with `~efs` | | Not James's ruling |
 | A tag or folder word uses only `a-z 0-9 - _ .` from ASCII | No capitals, spaces or other punctuation in the word itself; a label carries those | James ruled it |
