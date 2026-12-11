@@ -36,7 +36,7 @@
 | Prices: three ways to find an app's data; tags at the root; G1, G2 and G7 of the use-case matrix | builder `prices` | First figures (20 authors at one place): typed reference write 732,376, page 1,114,820; tag write 830,140, page 1,540,428; a first statement filed in the two all-authors lists 803,829 against 743,172 in neither |
 | Facts for G3 to G10 (expiry, rule side effects, authorship, import stub, list coverage, names, what is replaceable) | an Opus reader | In flight |
 | The reviews experiment (an app's own Type, rule and word) | dev | First run in flight |
-| Word-fold generator: Unicode 18.0.0 pinned, Solidity table, JS copy, vectors and one fold JSON from one run; owned by the contracts dev, agreed with the SDK dev | builder `unicode` | **Blocked on James:** his yes to download the seven Unicode 18.0.0 data files from unicode.org. Being written against synthetic fixtures meanwhile |
+| Word-fold generator: Unicode 18.0.0 pinned, Solidity table, JS copy, vectors and one fold JSON from one run; owned by the contracts dev, agreed with the SDK dev | builder `unicode` | Done on the real files (James said yes to the download, 2026-12-10); byte-identical to the SDK's four tables on the first run. Next: the exact normal-form check in the word rule (PM working ruling, 8 to 10 agent hours), then wiring into the word rule |
 | Upgrade commands: U1 and U2 as one `--swap index` command, U3 rehearsal | builder `upgrade-tools` | Written; being brought to green |
 | Not started: the seed makes the first statement; the single "File System N" version read; the written minimum | | |
 | **Design (Codex)** | planning vault | Permanent names answered (`Reviews/2026-12-10-codex-permanent-names-reply.md`); links and names design next; constitution edit after the guarantee wording is final |
@@ -60,7 +60,7 @@
 | PM | Which all-authors lists exist from the first kept Realm | contracts dev's prices |
 | PM | Rename the four storage Types, split the head word | **Ruled 2026-12-10: keep both.** Neutral names in docs and library aliases only; stands unless the layer check shows a concrete harm |
 | PM | Should PROPERTY stay unjudged by the chain | contracts dev's case in the layer check |
-| James | Yes or no to downloading the seven Unicode 18.0.0 data files from unicode.org (blocks the word-fold generator) | his answer |
+| James | Answered yes (to the contracts dev, 2026-12-10). Still his: unassigned code points; the signed lane before a lasting Realm (both on the walkthrough list) | his walkthrough |
 | James | Unassigned code points in words: admit them (the working default, asked 2026-11-26, unanswered; it is inside the word Type's id for good) | his deep walkthrough |
 | James | The final refused list for file names: the 2026-12-08 list everywhere in a name, or reserved by position (Codex's alternative). Real names it would refuse: `icon@2x.png`, `[id].js`, `Tom's notes (final).pdf` | the PM brings it as a plain options question with the use-case matrix |
 
@@ -81,6 +81,15 @@ every small change. Measured at that hour: load 45 on 10 cores, 128 browser proc
 - `EFS/.heavy-slot/slot.sh report` shows how long heavy local runs waited and ran, so the next answer to "how much
   time goes to tests" is a number.
 - Not decided: trimming tests. Each dev owes a list of its 15 slowest test files from an existing CI log.
+
+## Tuesday's demo (HumanodeCon, 2026-12-15)
+
+Proposal for James: `Reviews/2026-12-10-humanodecon-governance-demo.md` (not ruled). It runs on main's release
+and changes no contract. Client dev is sizing five additions (polls by name, a front-page poll, proposals, the
+verified mark, a discussion thread); the Governance pane is built list-shaped with four plain lines per poll.
+Cut line proposed: on James's test client by Saturday night, real run Sunday, rehearsal and a recording Monday.
+Design questions are with Codex in `Reviews/2026-12-10-pm-to-codex-handoff.md` section 7 (also four genesis
+choices from the contracts dev: exact normal form on chain, unassigned code points, the signed lane, hash to file).
 
 ## Rules for parallel work (all three devs)
 
