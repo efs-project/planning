@@ -1,0 +1,104 @@
+# Rules review: what limits the product, and whether it should
+
+**Date:** 2026-12-10 (night). **By:** the PM, at James's request. **Status:** working list; James decides anything marked "James".
+
+James, verbatim: "there have been many times today where something I've had to fix was because of a random rule you made. What other rules are there? Try not to make rules unless they are really justified. I want this to work well and be useful AND INTERESTING. So let's review the rules and ensure we are kneecapping ourselves needlessly".
+
+**The test from now on.** A rule that refuses, hides, hedges or renames something stays only if someone can name the concrete harm it prevents: lost money, spoofing, a privacy leak, or a write that confirms and never shows. Caution and taste are not reasons. The PM does not add a rule on top of something James asked for.
+
+**How this list was made.** Three independent readers went through client-v2 (about 290 places that cite a PM rule, plus limits with no citation), sdk-v2 and contracts-v2 at their mains. Their full tables are local files beside the repos: `shots/2026-12-10-rules-review/client-sweep.md`, `sdk-sweep.md`, `contracts-sweep.md`. The PM spot-checked the rows used below in the code. The SDK and contracts also keep their own registers of numeric limits (`sdk-v2 docs/design/limits-0.1.md`, `contracts-v2 docs/LIMITS.md`).
+
+## 1. Reversed by James on 2026-12-10
+
+| Rule | Whose | Now |
+|---|---|---|
+| Generic "Editor A", "Editor B" in the demo; nobody real named | PM, 2026-12-06 | v1's cypherpunk names; five more accounts vote and comment |
+| No seeded comments under Hal Finney or Tim May; the library's text names no person | PM, 2026-12-10 | Withdrawn: "Hal Finney is in. He's important and it's actually honoring him." |
+| A line saying the votes and words are not those people's | PM, 2026-12-10 | Dropped: "Just a list of cypherpunk names is fine. People aren't dumb." |
+| Comments cut from Tuesday's demo | PM | Back in |
+| The client's SDK version frozen until Tuesday | PM | Lifted; the client follows SDK main |
+| A pane stands alone only at its ideal width | PM | Amended; Files and the Preview keep their own panes |
+| Ask James before every restart of his test client | PM | Standing yes: "A reset / restart is okay. Okay in the future too without waiting on me." |
+
+## 2. PM rules withdrawn in this review (no concrete harm named)
+
+| Rule | Where it bites | Now |
+|---|---|---|
+| The themed page sits in a dashed frame under a caption explaining it | The folder's front page | Frame and caption go; in build. The real control stays: a theme cannot load from outside, paint outside its area, or hold the app's buttons and costs |
+| On a verified-humans poll, comments show verified people only by default | A thread looks empty | Everyone by default, a Verified badge, the filter kept; in build |
+| "Posted by more people than shown" with no way to read on | Discussion | "Show more"; in build |
+| "Copy permanent link" put off until after the demo | A readable link can open a different file for another reader | Being sized (small) |
+| README Markdown: images show as their alt text, no tables | READMEs | Verified EFS images and tables; raw HTML stays text. Being sized |
+| Over the 1 MiB default a file is refused unless a setting is raised | Uploads | Show the cost, the person decides; about 2 agent hours |
+| A suggested view (`@…` link) is ignored at a shared path | Sharing "see it as I do" | Not a rule any more; it is unbuilt work. To be sized after Tuesday. What stays: a sender's view never silently becomes the reader's own |
+| Shared-path links off by default in the SDK "until James confirms the model" | Any app using the SDK | He ruled places on 2026-12-08: default on at the next SDK change |
+
+## 3. Gaps, not rules: what would make it more useful and interesting
+
+| Gap | Size | State |
+|---|---|---|
+| Start a poll from the app | 5 to 6 agent hours | Next after comments and the named accounts; ahead of several-file upload |
+| Several files in one upload, one review | 4 to 5 | After Start a poll |
+| A lens editor: add, remove, reorder whose view you read | Small (v1-parity L1) | Being sized |
+| A time on each comment | SDK dev sizing | |
+| Comments on a poll that is not at a shared place, then on any file or folder | SDK dev sizing | |
+| Longer, multi-line comments | Two ways being sized | See section 5 |
+| Polls with a description or a closing date | Not sized | The poll file admits a question and choices only |
+| Authoring as a Safe or other contract account | Not sized | The SDK writer assumes a key account |
+| A new folder several levels deep in one step; "Link to my collection" | Not sized | v1 had the first; the SDK has the second |
+
+## 4. Held for James: old holds that block features
+
+| Held item | What it blocks | The PM's read |
+|---|---|---|
+| "Everyone" for folder listings (v1-parity T9) | Seeing what people outside your view put in a folder | James ruled on 2026-12-03 that everyone is one more lens, last. The hold looks stale; what is left is the wider all-authors list on chain |
+| Display names (T10 ENS, T11 EFS names) | Everything public shows hex addresses | James's v1 order is on file: ENS, then EFS name, then address. ENS needs a mainnet read (a privacy choice); EFS names are the name property he called core |
+| PDF and HTML preview (F17) | Whitepapers and web games open only as "Save a copy" | A design note with three asks is waiting (`client-v2 docs/design/untrusted-previews.md`) |
+| Files at a publisher's own https address need a click per host | Seamless web-hosted files | The harm is real but small: that host sees the reader's IP. One click is cheap; James's call |
+| Offline use and install (two questions queued) | An installable app | Deferred on purpose |
+| Phone wallets (WalletConnect) | Mobile | Needs a third-party relay; James's call |
+
+## 5. Chain choices a person would feel (nothing is frozen; all for the walkthrough)
+
+| Rule | Value | Source |
+|---|---|---|
+| A short text (`text/1`) is one line, at most 255 bytes | Comments use it today, so a comment is one line of 255 bytes | Designer's choice: "a label is one line". Right for a label, wrong for a comment. Two fixes being sized: a second text Type that admits line feeds (contracts), or a comment saved as a small tagged file (SDK, no chain change) |
+| File and folder names refuse `/ \ # ? %` and seven more (`< > " : * ;` and the vertical bar) | | James ruled the principle; which seven is the designer's pick. A longer proposed list (`@ $ ! = ( ) [ ] ' , & +`) is not built |
+| A name may not end with a full stop or start with `~efs` | | Not James's ruling |
+| A tag or folder word uses only `a-z 0-9 - _ .` from ASCII | No capitals, spaces or other punctuation in the word itself; a label carries those | James ruled it |
+| A word may not start with `-`, end with `.`, or look like an address | | Defaults, "not a ruling" |
+| 64 actions per publication; 8 reference fields and 16 fields per described Type | | Designer; the contracts' own register calls the reasons weak |
+| A lens holds at most 64 accounts | | Reader limit; changeable by a new reader |
+| A folder entry cannot be an alias, so a rename leaves no working old name | | Open question 39 |
+| A poll has at most 256 choices | | Designer |
+
+## 6. Lifts with the new contracts release (target: Saturday night)
+
+- "New folder isn't available at a shared path yet": folder marks ship with it.
+- Tags, topics and named keys outside ASCII are refused by the SDK writer today. The fold rule was ruled on 2026-11-26; the refusal goes when the release's fold data is vendored. The SDK dev is asked to confirm that the re-vendor switches it on.
+
+## 7. Kept, each with the harm it prevents
+
+| Rule | Harm |
+|---|---|
+| A test poll says "Test"; only a Biomapper poll says verified humans | The demo's claim would be false |
+| A link cannot apply a look, a front page or a lens from someone the reader does not follow | A link could dress a page up as something else |
+| A theme cannot load from outside, paint outside its area, or draw text | A fake vote button, a fake cost, tracking |
+| The second local chain never uses Humanode's real chain id | A wallet would send real HMND |
+| Read-only on a shared IPFS or Swarm path gateway | Every site on that origin can read and change the app's storage |
+| Never "Saved" before the chain says so; a damaged save record is discarded, not re-sent | A save that never landed, or one sent twice |
+| A linked address is read back before it is published; mutable names and encrypted Swarm references are refused | A file that confirms and never opens; a published key |
+| Nothing is sent without a gas estimate; writes refused on a chain with no measured gas model | Gas lost on a revert |
+| Folder-mark writes stay off main until the check ships in the same release | Folders that confirm and never show |
+| Dev accounts exist only for a chain on this computer | Test keys on a real network |
+| Site settings are read only from a fixed list of authorities | A stranger could set your configuration |
+| No Swarm gateway or upload by default (James, 2026-12-01) | His own rule |
+| Rename, move and remove act only on your own entries | How the chain works |
+| No live network, no public upload, no download without James's yes; nothing freezes before his walkthrough | His own rules |
+
+## 8. SDK choices the SDK dev is asked to confirm or correct
+
+- The writer publishes only schemes an SDK reader can fetch (https, http, ipfs, ar, bzz, data, web3). The chain has no such list.
+- A Shanghai chain whose deployment document states no cap is planned at 2^24 gas per transaction; such chains allow more.
+- A save stops at 64 parts by default (about 1 MiB).
+- No authoring as a contract account.
