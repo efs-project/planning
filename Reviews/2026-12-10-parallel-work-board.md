@@ -24,12 +24,14 @@
 | Entry result gains revision and Lens index; plain record tag target; public record publish and read | `feat/2026-12-10-records-surface` | Building; straight to main |
 | Reader over the chain's by-reference and by-Type lists | `feat/2026-12-10-reference-reader` | Building; straight to main |
 | The Solidity package as the published on-chain SDK | `feat/2026-12-10-solidity-package` | Building; the read half waits on contracts |
-| A general property surface (set, read and list any key on any subject), labels as thin callers | to report | Asked 2026-12-10 after James's statement on properties |
+| A general property surface (set, read and list any key on any subject), labels as thin callers | **on main `3b5b6e4`** (PR #43), accepted by the PM with four changes, all in | Three key lanes (named, exact bytes, role id); an unusable label ends its own language only; the runtime's lower-casing no longer decides a key |
 | The ruled word fold (NFKC_Casefold plus the white-space step) from one pinned generator | to size | Shares its generator with the contracts' refused-character table; before the release is regenerated |
 | "Reviews at a place", TypeScript half | not started | After the contracts half |
 | **Contracts** | contracts-v2, main `1a08a23`; the places line `fable/2026-12-10-places-recipe` at `877b0f9` (draft PR #16), in PM review; the names branch (exact name check) stacked on it | Main's release moves once, when the places line and the names are both accepted (2026-12-10 night, after James's "keep iterating"). The SDK and the client re-vendor at once. Sunday's run uses the new release only if the whole chain is rehearsed green by Saturday night; otherwise the first release, from the commit tagged `demo-fallback-1` |
 | Places release steps 2 and 3 (marks in the all-authors lists, the everyone view of marks, readers say when scopes are complete, law 19 also asks for a record) | release branch `6b6a4b5` | **Accepted on the branch** by the PM (source read in full; an independent reviewer found no blocker). Dev's gate: prague 1,741 passed, shanghai 1,735 passed. Owed before regeneration: readers refuse a purpose the live index does not keep lists for (with the recipe rule), a twelve-transition table test, built-against-live equality for the mark lists, a paged everyone test |
-| The recipe rule (a generation may not carry a list it files differently; found by the dev) and the rename to `Purpose.CHILD_MARK` | local, suites running | Next to the PM; the recipe rule is Etched |
+| The places line: the recipe rule, the reader gate, the on-chain packs (EfsRead, EfsProperties, EfsFolders), the price suites, `--swap index` | draft PR #16 at `877b0f9` | **PM review sent 2026-12-10 late: not accepted yet.** Two independent reviewers and the PM's own run (9 files, 106 tests pass). No fault in the index, the gate, the laws or the carried check. One blocker: `EfsFolders.cascade` counts what a publication removes and not what it adds, so a move to a sibling releases a parent's mark while the file sits below it. Before the regeneration: a recipe the reader cannot name answers UNKNOWN, never UNSUPPORTED; the gate also covers the lists read for TAG. The recipe rule is Etched |
+| The exact name check (a word must be its own NFC, code 14; all three topic Type ids move) | draft PR #18 at `c1ad37b`, on the places line | Read after #16's new head; one regeneration after both |
+| CI speed | draft PR #17 at `6e7434f` | Read last; it edits the repo's AGENTS.md pre-commit line |
 | Contract acceptance tests: two-contract config, folder tasks, reading a tag, reading and setting a property (a display name and an address value), gas logged | release branch, two builders (`consumer-props`, `consumer-folders`) | Six tests pass, first figures on prague from another contract: save a 32-byte file at a shared place 1,898,127; resolve its name under one author and read it 230,678; make a folder 1,421,768; list a folder of two 417,286; rename 1,129,527; tag 775,388. Properties, the path walk, the byte-range read and the Solidity twins in flight |
 | Solidity read and write library, with twins of the two rules only TypeScript runs today (New folder's walk and Unpin's data rule; the child check when listing sub-folders) | release branch | With the tests above |
 | Layer check page (four categories, "can a contract use it", leaks, powers an app cannot get) | docs | Owed |
@@ -61,7 +63,7 @@
 | PM | Rename the four storage Types, split the head word | **Ruled 2026-12-10: keep both.** Neutral names in docs and library aliases only; stands unless the layer check shows a concrete harm |
 | PM | Should PROPERTY stay unjudged by the chain | contracts dev's case in the layer check |
 | James | Unicode download: answered yes (to the contracts dev, 2026-12-10). Still his: the signed lane before a lasting Realm | his walkthrough |
-| James | v1 SDK: merge sdk#31 (skip `web3://` mirrors that name a path, a query or another chain; the SDK half of contracts #74) | asked in chat 2026-12-10 night. A 2026-12-04 note says it ships only after he approves; his "merge all five" was given to the contracts PRs. sdk#32 (refuse a write the SDK could never read back) and sdk#33 (the same guard for removing a mirror and for the link and pin checks) are stacked on it. All held; the merge publishes nothing |
+| James | v1 SDK: merge sdk#31 (skip `web3://` mirrors that name a path, a query or another chain; the SDK half of contracts #74) | asked in chat 2026-12-10 night. A 2026-12-04 note says it ships only after he approves; his "merge all five" was given to the contracts PRs. sdk#32 (refuse a write the SDK could never read back) and sdk#33 (the same guard for removing a mirror and for the link and pin checks) are stacked on it. All held; the merge publishes nothing. **Parked:** James asked late on 2026-12-10 to keep his conversation on v2; do not raise it again until he returns to v1. sdk#31 to #33 stay held |
 | James | Unassigned code points in words | **Ruled 2026-12-10: admit** (owner-rulings) |
 | James | The final refused list for file names: the 2026-12-08 list everywhere in a name, or reserved by position (Codex's alternative). Real names it would refuse: `icon@2x.png`, `[id].js`, `Tom's notes (final).pdf` | the PM brings it as a plain options question with the use-case matrix |
 
@@ -98,10 +100,10 @@ and changes no contract.
 
 | Piece | State |
 |---|---|
-| Panes (Overview, Wiki, Governance, Files, Preview) | in draft PR #48 (`710dda8`) with governance and the vote-flow fixes, for one three-browser CI run; main fast-forwards to it when it and main are green |
-| Governance list with four facts a poll; polls by name; verified mark | accepted by the PM; "who asked" is the publisher; in draft PR #48 |
+| Panes (Overview, Wiki, Governance, Files, Preview) | **on main `f2c7eaf`** with governance and the vote-flow fixes; James's test client moved to it and he has a test card (`shots/2026-12-10-vote-flow/TEST-CARD.md` in the workspace). The pane layout rule is draft PR #50 at `8dc378f`, **accepted** after the PM's run at 1280 to 1920 px (at 1512 both dividers moved the 100 px dragged; before, 22 and 0); main on green, then #49 |
+| Governance list with four facts a poll; polls by name; verified mark | accepted by the PM; "who asked" is the publisher; on main `f2c7eaf` |
 | One vote changes the look | the PM ran it at `f4b831f`: vote, change of vote, the look changing with no reload, the refusal for an account not let in. Seed changed so the two editors disagree (Dawn gradient, Paper); the same state was added to James's running chains by four transactions, no reset |
-| Narrow windows (1280 to 1512 px) | three PM findings fixed in draft PR #48: the Wiki in front where it shares a pane, the themed README wraps to its pane, a vote's status goes when the account changes |
+| Narrow windows (1280 to 1512 px) | three PM findings fixed on main `f2c7eaf`: the Wiki in front where it shares a pane, the themed README wraps to its pane, a vote's status goes when the account changes |
 | Front-page poll (`wiki.poll.json`) | accepted by the PM at `8dab0a2` (draft PR #49, stacked on #48) after a second run at 1280, 1440 and 1512; main after #48 and the pane layout rule |
 | Comment thread under a poll | BACK IN (James, 2026-12-10 night: "some sort of comment system on the votes for the demo. It doesn't have to be perfect."). Shape: a comment is a short text record tagged with the thread's topic `<place>/talk/<folded poll name>`, one save (the spike measured about 880 eHMND). The SDK builds a general planner and read (`planTextTag`, `textsAt`); the client calls it a comment and shows "Discussion (preview)" under each poll. Plain text, at most 255 bytes, newest first, no Hide, nothing claimed that is not true. Three seeded comments. The earlier cut (file-per-comment costs and the missing all-authors list of entries) stands as the reason for this shape |
 | Proposals from others | dropped from Tuesday; needs its own design |
@@ -114,11 +116,18 @@ iterating especially with all of our data model changes"):
 
 - The client follows SDK main: a re-vendor at every SDK milestone, at least once a day while the data model
   moves. Each is a PM-reviewed branch with a full CI run. The first goes to `3b5b6e4` and wires nothing new.
+  It is draft PR #51 at `a6e3b7c`, accepted on a green run: its two tarballs equal the SDK dev's own pack.
 - The demo is protected by a tag, not by a freeze: the client commit with the first re-vendor, green on main, is
   tagged `demo-fallback-1`. It runs on the first release.
 - SDK main is safe against the release on contracts main at every commit. The folder-walk and cascade slices
   stay on their branches until the check that reads what the live index keeps is in the same merge.
 - No client surface calls the folder-mark writers until those slices land.
+
+Folder marks, the tidy-up after a remove or move (PM, 2026-12-10 late, on the SDK dev's design and its reviewer's
+finding): releases that follow are never stored ahead. Each step is planned from a fresh read, deepest first; a
+repair read plans the next one; depth never refuses. A stored release could hide a file saved in between. The
+invariant, tested by name: between any two sends of a plan, no entry sits in a folder that does not show because
+of that plan. The contracts library's twin (`EfsFolders.cascade`) gets the same shape.
 
 Pane layout rule (PM, 2026-12-10 night, from a run at 1512 px where the Wiki's box was 226 px and two dividers
 moved 22 px and 0 px): a pane stands alone only when every pane then on screen gets its ideal width. If they do
