@@ -209,7 +209,8 @@ Each is permanent at the first lasting deployment.
 1. The seven purpose words, including `child-mark`.
 2. Two kinds of folder (home folders by identity, shared folders by path): is that the model you want?
 3. "Not this" by an earlier Lens author hides later authors' answers.
-4. The word rule for topics, the folding rule, and whether unassigned Unicode characters are allowed.
+4. The word rule for topics and the folding rule. (Unassigned Unicode characters: you ruled "admit" on
+   2026-12-10; the consequence is written in owner-rulings.)
 5. The refused characters in file names (your 2026-12-08 list is not in the chain's rule yet).
 6. Which key declares the built-in Types on every chain, since ids are shared only under one key.
 7. Which "by anyone" lists exist from the start (properties, `same`, app words).

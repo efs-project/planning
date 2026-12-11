@@ -114,12 +114,11 @@ The dev's words are in its report to me tonight; the short form:
    nothing. The dev recommends building it (8 to 10 agent hours). James said tonight that names must be validated
    on chain because the web client cannot be trusted. **My working ruling: build it.** Do you see a simpler exact
    rule, or a reason not to?
-2. **Unassigned code points in words: admit or refuse.** Open with James since 2026-11-26; working default
-   "admit". My worry: a code point admitted while unassigned can later be assigned with a case or
-   normal-form mapping, and the frozen table then disagrees with every newer library for good. Refusing is what
-   IDNA and Unicode's identifier rules do, but after a freeze it shuts new scripts out of words for good unless
-   the table can grow. Which would you choose, and is there a safe way for the table to grow that does not move
-   word ids?
+2. **Unassigned code points in words: RULED by James the same evening, admit** ("Definitely admit as it would be
+   really cruel to people or agents 50 years from now using new languages that can't be used in EFS", in
+   owner-rulings). No recommendation needed. One thing I would still like from you: the best way for tools to treat
+   a word holding a code point that a later Unicode assigns with a case or composed form (the chain's fixed table
+   will call it plain; newer libraries will fold it).
 3. **Copies to another chain that prove their author.** Only the signed lane keeps a proof of authorship in
    state, and the deploy plan leaves it off. The dev recommends off for Testnet 5 and a ruling before any Realm
    meant to last. I agree; it joins James's walkthrough list. Say if you think it cannot wait.
@@ -127,3 +126,12 @@ The dev's words are in its report to me tonight; the short form:
    existing reference list answer it from the first write and makes the kernel refuse a revision that names a
    descriptor that does not exist. It changes two Type ids, so it is free only before regeneration. The dev is
    pricing it. I lean yes if the price is small. Your view?
+
+### 7.3 Property keys (from the SDK dev's properties branch)
+
+The chain takes any bytes as a property key and hashes them; it does not judge properties. The SDK has to pick
+what it writes and how two spellings of one key compare. The SDK dev built free-text keys (NFC, case kept). The
+earlier unruled proposal was keys in the word grammar. James said tonight, about words: "making it easier for
+schelling points to work is good". Contracts rely on keys in code, so one obvious spelling matters. My lean: keys
+are folded like words, in segments joined by `:` (as `label:en` already is), and reads still accept raw bytes.
+Is that right, and is `:` the right separator given the link grammar you are writing?

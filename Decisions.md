@@ -17,6 +17,7 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 ---
 
 ## 2026-12
+- 2026-12-10 (@pm): **James ruled unassigned code points (admit) and gave the go-ahead for checking a word's spelling on chain; both recorded verbatim** (`Designs/efsv2/owner-rulings.md`, last two sections). He also asked that design questions go to Codex as well as the PM ("Be sure to ask Codex any design questions"); they are in `Reviews/2026-12-10-pm-to-codex-handoff.md` section 7. Tuesday's demo proposal is `Reviews/2026-12-10-humanodecon-governance-demo.md` (not ruled).
 - 2026-12-10 (@pm): **Full test suites run on GitHub's machines, not on the laptop; builders run only the tests for what they changed** (`Reviews/2026-12-10-parallel-work-board.md`, "Where tests run").
   - James, 2026-12-10: "Testing seems like the bottleneck right? Maybe we turn off tests and only run them periodically. I know tests are good but do we know how much slack time is waiting on tests to run for every little change vs running them on main every so often and just handling what comes up? I've noticed AI agents write tons of tests, maybe not all needed, and running them takes a huge amount of time with not a ton of benefit for average changes."
   - Measured the same hour: load 45 on 10 cores with 128 browser processes and 6 forge runs; CI takes 22 min (client), 9 min (SDK) and 52 min (contracts) on GitHub and nothing here; each change was getting the full suite about three times, twice on the laptop.

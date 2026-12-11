@@ -60,8 +60,8 @@
 | PM | Which all-authors lists exist from the first kept Realm | contracts dev's prices |
 | PM | Rename the four storage Types, split the head word | **Ruled 2026-12-10: keep both.** Neutral names in docs and library aliases only; stands unless the layer check shows a concrete harm |
 | PM | Should PROPERTY stay unjudged by the chain | contracts dev's case in the layer check |
-| James | Answered yes (to the contracts dev, 2026-12-10). Still his: unassigned code points; the signed lane before a lasting Realm (both on the walkthrough list) | his walkthrough |
-| James | Unassigned code points in words: admit them (the working default, asked 2026-11-26, unanswered; it is inside the word Type's id for good) | his deep walkthrough |
+| James | Unicode download: answered yes (to the contracts dev, 2026-12-10). Still his: the signed lane before a lasting Realm | his walkthrough |
+| James | Unassigned code points in words | **Ruled 2026-12-10: admit** (owner-rulings) |
 | James | The final refused list for file names: the 2026-12-08 list everywhere in a name, or reserved by position (Codex's alternative). Real names it would refuse: `icon@2x.png`, `[id].js`, `Tom's notes (final).pdf` | the PM brings it as a plain options question with the use-case matrix |
 
 ## Where tests run (from 2026-12-10, 18:40)

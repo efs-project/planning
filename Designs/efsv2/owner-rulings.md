@@ -1429,3 +1429,47 @@ Said after asking what "child mark" means and what makes a purpose word permanen
   contracts source, checked by the PM.
 
 — stated by @james, 2026-12-10
+
+### Unassigned code points in words are admitted (2026-12-10, evening)
+
+Said to the contracts dev, in its chat, when asked "characters Unicode has not assigned yet: admit or refuse?".
+The PM read the message in that chat's record before writing it here. This closes the ask open since 2026-11-26.
+
+- **His words:** *"Definitely admit as it would be really cruel to people or agents 50 years from now using new
+  languages that can't be used in EFS."*
+- **What it settles:** the chain's word table is the "admit" one (1,183 ranges). The "refuse unassigned" table is
+  dropped. The chain never refuses a word for holding a code point Unicode has not assigned.
+- **What it leaves, stated plainly so nobody rediscovers it:** a code point admitted while unassigned may later be
+  assigned with an upper-case or composed form. The chain's table is fixed, so the chain will treat that character
+  as plain for good, while a newer library folds it. Tools must then treat such a word as a look-alike of the
+  folded one. James chose reach for future languages over that risk.
+
+— stated by @james, 2026-12-10
+
+### Words: URL safety and reserved delimiters first; one spelling per word is checked on chain (2026-12-10, evening)
+
+Said to the contracts dev the same evening, in two messages. The first prompted the question; the second
+answered the dev's proposal to check a word's normal form on chain.
+
+- **His words, first message:** *"Yes you may download files as needed, Unicode for sure. Also, names are validated
+  on chain right? So this unicode stuff isn't super useful there. Not sure how we handle that. We can't trust the
+  web client to send us valid names."*
+- **His words, second message:** *"This sounds good but I don't know the details. The main thing I care about is
+  URI / URL safety and enabling us to reserve delimiters for special syntax in our efs:// URI. Upper and lower case
+  is fine and seems good but I also know this only works for english and there's no way we can do good upper lower
+  on foreign names... so it won't be perfect. English is a good target though. And making it easier for schelling
+  points to work is good imho."*
+- **The PM's reading:**
+  - The chain itself must refuse a bad word; a rule that only the client applies does not count.
+  - His priorities for the word rule, in order: safe in a URL, with the delimiters EFS links need kept free; then
+    one obvious spelling so people land on the same word; perfect handling of every language's case is not
+    required.
+  - "Sounds good" is a go-ahead for the exact normal-form check, not a detailed ruling. The contracts dev builds
+    it before the release is regenerated (PM working ruling the same evening). He confirms the details in his
+    walkthrough.
+  - A fact for that conversation: the table already refuses capitals in every script that has them, not only
+    English.
+  - The download permission covers the seven Unicode 18.0.0 data files; they are in the contracts repo with their
+    hashes.
+
+— stated by @james, 2026-12-10
