@@ -19,41 +19,46 @@
 | Vote as its own app | not started | After the panes (Governance is its seam) and after HumanodeCon |
 | **SDK** | sdk-v2, main `80bb3de` | |
 | Sub-folders reader (slice a) | main | Done, CI green |
-| New folder and mark planners (slice b) | branch | Next |
-| Saves that mark their folders (slice c); cascade and repair (d); effects and docs (e) | branches | c needs b's planner shape; d and e after |
-| Entry result gains revision and Lens index; plain record tag target; public record publish and read | not started | Independent; can run beside the slices |
-| Reader over the chain's by-reference and by-Type lists | not started | Independent |
-| The Solidity package as the published on-chain SDK | not started | Packaging now; the read half waits on contracts |
+| New folder and mark planners (slice b) | `feat/2026-12-10-folder-plans` `2fad908` | PM review done: one must-fix (a level the plan relies on but does not write has no guard) and two that go in with it; then main without a second review |
+| Saves that mark their folders (slice c); cascade, repair and remove-mine (d) | `feat/2026-12-10-folder-walk`, `feat/2026-12-10-folder-cascade` | Building in parallel on b's shapes; each to the PM as a branch. Effects and docs (e) after |
+| Entry result gains revision and Lens index; plain record tag target; public record publish and read | `feat/2026-12-10-records-surface` | Building; straight to main |
+| Reader over the chain's by-reference and by-Type lists | `feat/2026-12-10-reference-reader` | Building; straight to main |
+| The Solidity package as the published on-chain SDK | `feat/2026-12-10-solidity-package` | Building; the read half waits on contracts |
+| A general property surface (set, read and list any key on any subject), labels as thin callers | to report | Asked 2026-12-10 after James's statement on properties |
+| The ruled word fold (NFKC_Casefold plus the white-space step) from one pinned generator | to size | Shares its generator with the contracts' refused-character table; before the release is regenerated |
 | "Reviews at a place", TypeScript half | not started | After the contracts half |
 | **Contracts** | contracts-v2, main `a288ce6`; `fable/2026-12-10-places-release` at `7e18e28` | Main's release does not move until the Testnet 5 run is done |
 | Places release steps 2 and 3 (marks in the all-authors lists, readers say when scopes are complete) | release branch | Building. Law 19 target-kind ask open |
-| Contract acceptance tests: two-contract config, folder tasks, reading a tag, gas logged | release branch | Before the release is regenerated |
-| Solidity read library | release branch | With the tests above |
+| Contract acceptance tests: two-contract config, folder tasks, reading a tag, reading and setting a property (a display name and an address value), gas logged | release branch | Before the release is regenerated. `examples/OnchainFiles.sol` started |
+| Solidity read and write library, with twins of the two rules only TypeScript runs today (New folder's walk and Unpin's data rule; the child check when listing sub-folders) | release branch | With the tests above |
 | Layer check page (four categories, "can a contract use it", leaks, powers an app cannot get) | docs | Owed |
-| Prices: three ways to find an app's data; tags at the root; cost of renaming the four storage Types | tests and a note | Owed; each feeds a PM ruling |
+| Prices: three ways to find an app's data; tags at the root | tests and a note | WIP on the release branch (`9838b71`, local); each feeds a PM ruling |
+| Word-fold generator: one committed generator, one pinned Unicode version, Solidity table and JS copy and vectors from the same run | to confirm | Before the release is regenerated (the word Type's id covers the table) |
 | Upgrade commands U1 and U3 | tools | Independent of `src/` |
-| **Design (Codex)** | planning vault | Asked 2026-12-10: permanent names first, then its view on the renames, then links and names |
+| **Design (Codex)** | planning vault | Permanent names answered (`Reviews/2026-12-10-codex-permanent-names-reply.md`); links and names design next; constitution edit after the guarantee wording is final |
+| **PM** | planning vault | On-chain use-case matrix: every contract use case in planning and everything v1 gave a contract, against v2, marking what must be in at genesis. Sweeps running |
 
 ## What waits on what
 
-1. **Regenerating the contracts release** waits on: the child mark's word and the name rules (Codex, then a PM ruling), the contract acceptance tests, and the rename decision.
+1. **Regenerating the contracts release** waits on: places steps 2 and 3, the contract consumer pack with its acceptance tests, the word-fold generator, and anything the on-chain use-case matrix shows must be in at genesis. (The mark's word and the Type names are ruled.)
 2. **The SDK's re-vendor of contracts** waits on 1.
-3. **The client's re-vendor of the SDK** waits on SDK slices b and c. One re-vendor, as a PM-reviewed branch.
+3. **The client's re-vendor of the SDK** waits on SDK slices b, c and d (Unpin without its cascade must not reach a user). One re-vendor, as a PM-reviewed branch.
 4. **Sepolia** waits on the gas refit and on 1 to 3. **Testnet 5** waits on James.
 
 ## Open rulings
 
 | Who | What | Waits on |
 |---|---|---|
-| James | Minimum file-system guarantee: A files only, B files and folders and reading a tag (PM recommends), C everything vital | his pick |
-| PM | The child mark's purpose word | Codex |
+| James | Minimum file-system guarantee | **Answered 2026-12-10: B for now**, on the condition that nothing frozen shuts C out and every known on-chain use case is accounted for. Properties are part of the floor |
+| PM | The child mark's purpose word | **Ruled 2026-12-10: `efs/purpose/child-mark/1`** (James may still name another word before anything lasting is deployed) |
 | PM | Tags at the root | contracts dev's cost and hazard answer |
 | PM | Which all-authors lists exist from the first kept Realm | contracts dev's prices |
-| PM | Rename the four storage Types, split the head word | contracts dev's cost, Codex's view |
+| PM | Rename the four storage Types, split the head word | **Ruled 2026-12-10: keep both.** Neutral names in docs and library aliases only; stands unless the layer check shows a concrete harm |
+| PM | Should PROPERTY stay unjudged by the chain | contracts dev's case in the layer check |
 
 ## Rules for parallel work (all three devs)
 
-- No cap on the number of subagents. Model and effort by task: Opus to build and to review code; Sonnet or Haiku to search, read logs and make mechanical edits. No Fable subagents (one shared limit with the PM and the contracts dev).
+- No cap on the number of subagents. Model and effort by task: Opus to build and to review code; Sonnet or Haiku to search, read logs and make mechanical edits. Fable subagents only where the task needs the extra power, such as a second read of a law, the index or the kernel (James, 2026-12-10: "if we think something needs Fable then we should just do it"); Opus otherwise, since the PM and the contracts dev share one Fable limit.
 - Every builder has its own worktree in the dev's durable folder (never `/tmp`), commits before every long step, and never pushes to main, calls `gh`, or messages another session. The dev session does those.
 - The dev reads every builder's diff before a merge. One merge to main at a time; CI read after each push.
 - Heavy runs (forge, Playwright, a full test suite) start only when the one-minute load is under 20 on this 10-core machine. WebKit trace screenshots, screencast and video stay off.

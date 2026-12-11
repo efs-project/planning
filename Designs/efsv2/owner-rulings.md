@@ -1354,3 +1354,59 @@ Said after Codex and the PM proposed a minimum file-system guarantee.
 
 — stated by @james, 2026-12-10
 
+
+### The minimum file-system guarantee: B for now, and it must not shut C out (2026-12-10, night)
+
+Answering the PM's three options: A files only; B files, basic folder tasks and reading a tag; C everything vital
+(settings nearest-first, "same as" merging, the everyone view, big-file range reads).
+
+- **His words:** *"On guarantee: B seems fine for now but does this prevent us from doing C before mainnet freeze?
+  I worry we will make decisions now that cause problems for us later. We need to ensure all onchain use cases we
+  know about (which planning definitely contains) are accounted for."*
+- **The PM's reading:**
+  - B is the floor built and tested now. It is a list of what is promised, not a fence: nothing in it stops a C
+    item from being added before the freeze.
+  - The condition is the real ruling: every on-chain use case the planning vault contains, and everything v1 gave
+    a contract, is listed against v2, and each is marked as either needing something that cannot be added later
+    without regenerating or backfilling (a permanent name, a record or statement shape, a list kept from genesis,
+    a law) or needing only a reader or library that can ship at any time. Everything in the first group is a
+    requirement of the release, whatever letter it sits under.
+  - Properties are part of the floor (next entry).
+- **Owed:** the PM's on-chain use-case matrix in `Reviews/`; the contracts dev's "can it be added later" answer per
+  row in the layer check page; Codex's constitution edit once the wording is final.
+
+— stated by @james, 2026-12-10
+
+### Properties are core in v2; a node's display name is a property (2026-12-10, night)
+
+Said while the client's display-names work was in flight.
+
+- **His words:** *"Also, now that you guys are making display names etc work... know that those are Properties. In
+  v1 properties were key as they are guaranteed onchain bits of data everyone including contracts can rely on,
+  especially in code. We need properties in v2. The display name of a node is a property."*
+- **The PM's reading:**
+  - A display name is the chain's label property and nothing else. No display name lives only in a client, a
+    setting or a baked table. "A node" is every kind: a place, a folder, a file, a home.
+  - Properties are a guaranteed on-chain primitive: a contract can set one and read one, in code, under an explicit
+    list of authors. That joins the minimum guarantee.
+- **True today, checked in contracts-v2 at `7e18e28`, sdk-v2 `80bb3de` and client-v2 main:** the purpose exists
+  (`efs/purpose/property/1`); `EfsTopics.property` and `label` build the statements; a label is a text record
+  bound under the key for its language; the chain does not judge a property (any subject, the root included; the
+  value a record, a file or an address). The SDK has `planLabel`, `labelsAt` and `labelOf`; the client's "Name this
+  tag" uses them. v1's equivalent was the single-value PIN read (`EdgeResolver.getActivePinTarget`), which its
+  ADR-0041 calls "a contract-readable config-value primitive".
+- **Not true yet:** no contract has read or set a property in a test; there is no Solidity read helper (it takes
+  `LensReader.resolve` at the property's position, then a second read for a text value); whether a contract can
+  list a subject's keys, or everyone who set one key, is unconfirmed; the SDK's general property surface beyond
+  labels is unconfirmed; the client shows display names for tags only.
+
+— stated by @james, 2026-12-10
+
+### Fable subagents are allowed when a task needs them (2026-12-10, night)
+
+- **His words:** *"'no Fable subagents' is probably fine but if we think something needs Fable then we should just
+  do it. Sometimes we need the extra power. That's why the contracts dev is Fable... it's pretty critical."*
+- **The PM's reading:** Opus stays the default for builders and reviewers. A dev or the PM may use a Fable subagent
+  where the work is consensus-critical. No count cap (his earlier message the same night).
+
+— stated by @james, 2026-12-10

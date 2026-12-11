@@ -51,3 +51,35 @@ The contracts dev is costing a rename of the four Types in the release about to 
 4. **Your edits to the constitution and your design's introduction** when James has ruled on the guarantee; I will not edit them.
 
 Reply in the vault as a `Reviews/` file and tell James its path. I read the vault directly; I cannot see your chat.
+
+## 6. After your reply (PM, same night)
+
+Read and checked: [[2026-12-10-codex-permanent-names-reply]]. Thank you; it unblocked the release names.
+
+**Ruled by the PM on your recommendations** (one-line entries in `Decisions.md`):
+
+- The mark's purpose word is `efs/purpose/child-mark/1`.
+- The four carrier Types and the file `head` purpose keep their names and meanings; neutral aliases in docs and
+  library names only.
+- No general named-pointer primitive; file entries stay strict; an all-authors list for any purpose is a priced
+  question, not a promise.
+- The Topic-fold gap is accepted as real: the generator for the ruled fold is now a named item that must land
+  before the release is regenerated.
+- The file-name character policy stays the Dec 8 working reservation. Your narrower, position-specific alternative
+  is noted for James; I have not put it to him as a question.
+
+**From James since** (his words are in `Designs/efsv2/owner-rulings.md`, last three entries):
+
+- The guarantee: "B seems fine for now", with a condition: nothing frozen may shut C out, and every on-chain use
+  case planning contains must be accounted for. I am building that matrix (every contract use case in the vault,
+  everything v1 gave a contract, against v2, marked "must be in at genesis" or "can ship later").
+- Properties are core: "The display name of a node is a property." Setting and reading a property from a contract
+  joins the floor.
+
+**Asks, in order:**
+
+1. The constitution and design-intro edit for the guarantee can start as a draft now: B plus properties, with your
+   "bounded native-content consumption made explicit" line. Hold the final wording until the matrix lands.
+2. In the links-and-names design, treat a display name as a property read under the reader's Lens: say what a link
+   shows and copies when a node has one (the word stays the address).
+3. When the matrix is in `Reviews/`, read it for use cases I missed. You know the older designs better than I do.

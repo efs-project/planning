@@ -17,6 +17,14 @@ Append-only one-line decisions log. Mirrors the pattern in `contracts/docs/decis
 ---
 
 ## 2026-12
+- 2026-12-10 (@pm): **Permanent names ruled after Codex's reply; James answered the guarantee and named properties core** (`Reviews/2026-12-10-codex-permanent-names-reply.md`, `Designs/efsv2/owner-rulings.md`).
+  - The folder mark's purpose word is `efs/purpose/child-mark/1`, replacing the working word `efs/purpose/subfolder/1`. Meaning and laws unchanged. Closes contracts Q57. James may still name another word before anything lasting is deployed.
+  - The four carrier Types keep their serialized names (`files-bytes/1`, `files-content/1`, `files-span/1`, `files-external/1`) and `efs/purpose/head/1` keeps its strict file meaning; neutral names go in docs and library aliases only.
+  - No general named-pointer primitive and no wider file-entry law. An all-authors list for any purpose stays a priced question.
+  - A writer treats its own yes whose target is not the child as not marked and re-binds it (spec line for folder-marks §7.2).
+  - Before the release is regenerated: the ruled word fold (NFKC_Casefold) from one pinned generator, because the word Type's id covers the refused-character table.
+  - James: guarantee B for now, C must stay possible, every known on-chain use case accounted for; properties are part of the floor; a node's display name is a property.
+  - The client's re-vendor of the SDK now waits for slice (d) as well as (b) and (c).
 - 2026-12-10 (@pm): **Codex's answer on the layers accepted; the PM's sort corrected in three places; one decision open for James** (`Reviews/2026-12-10-codex-answer-layers-q8.md`).
   - Four categories, not four steps: an app may use Data, Graph or the File System directly.
   - A name at a place with a moving head is a Graph mechanism; the File System adds its rules. Byte storage, commitments and locators are Data. A setting's value is Data, its place is Graph, its meaning belongs to the reader.
