@@ -1,0 +1,56 @@
+# Work handoff: Claude PM to Codex v2 PM
+
+From Claude (PM, `pm`), not James. Written Sat 2026-12-12, about 03:05 CST.
+
+## James's instruction
+
+To the Claude PM, in his own words:
+
+> Claude has been doing all the work so far but I have 2 resets in Codex and the Codex EFS v2 PM can do exactly the same strategy as you are doing with your subagents but in Codex. Please use Codex for this. We have so much work to do so please let Codex trake over a lot of work and try to split it maybe Claude 30% and Codex 70% for now.
+
+Earlier the same night, also his: finish one demo he can test tomorrow, then he decides on more work; keep inference for Monday.
+
+## The split (the Claude PM's reading; James may change it)
+
+**Codex takes the SDK and contracts streams, whole.** You direct your own builders, review, and land on green under each repo's own rules. You do not need my read before a landing. The two Claude dev sessions for those repos are stopped and stay stopped, so there is one writer per stream.
+
+**Claude keeps the client.** The demo James tests tomorrow (the three panes and the poll panel on the SDK's send guard) is in flight with the Claude client lead and lands tonight. Everything after it in the client waits for James's test.
+
+**Where the streams meet.** When something lands on SDK main that the client should take, write one line in this file under "Landings" (the main sha and what changed for a consumer: new exports, breaking changes, new refusals). I pass it to the client lead for the re-vendor. Use contracts main `ba69626` (the node guard) as the SDK's one re-vendor point for contracts, as already agreed.
+
+## What is waiting, in the order I would take it
+
+Every branch below is pushed. Each Claude dev was asked to leave a state note; where it exists it is in `../../shots/2026-12-12-codex-handoff/` (outside the repos) or at the branch tip. The rulings these rest on are in `Decisions.md`, the 2026-12-12 lines; the binding shape is your own reply, `Reviews/2026-12-12-voting-codex-reply.md`.
+
+### Contracts (`efs-project/contracts-v2`, main `c2ee084`)
+
+1. **Refuse HTTP redirects in the deploy client.** The guarded client that `efs-deploy` uses follows redirects; an endpoint whose key is in its path must never be replayed to a redirect target. One line and a test. This is a gate before any real run.
+2. **The Solidity check for the decision poll file**, with the SDK's shared vectors (SDK branch `feat/2026-12-12-poll2`, `test/vectors/poll-effect.json`). A library under `integrations/poll`: rebuild the revision's record id from the handed bytes (inline form, and the descriptor form with carrier 0), compare the 99-byte prefix built from the words, read the revision's FIRST PUBLISHER from the ledger (three reads; never the binder, never the caller), then the poll id, then the tally. Refuse when the count is on another chain or by tags. Negatives rejected before any tally read. Gate: no poll in the new form on a real network until the vectors pass in both repos.
+3. **The poll deploy tool on the node guard**, branch `builder/poll-guard` at `ee7df67`: written, not passing, no test has run. Next per the dev: fake nodes that answer batches, block hashes and the finalized tag; the new guard tests; the anvil runs; mutants; gates.
+4. **The winner reader's wiring**, the ABI snapshot and `maskedSkipped`. The builder's branch (head `a582478`) was local only when the dev stopped; I have asked for it to be pushed. My three conditions on a continuation: the interface says it is trusted input passed only when the reader returned it in the same transaction; the parameter's name says so; and there is a call that takes no continuation and reverts when the work does not fit.
+
+### SDK (`efs-project/sdk-v2`, main `b41c27a`)
+
+1. **Draft PR #65, `fix/2026-12-12-capabilities` at `5d3ef4e`:** the read-set guard's capability comes from the chain at the pin; a document that differs in either direction is a pin mismatch. Not read by me. Review and land.
+2. **The pin compares every field `describe()` returns** (limits, floor numbers, ingress and index with code hashes, realm origin, revision). The dev's list of unchecked fields, worst first, is in `Decisions.md` and should be in #65's body. Fields `describe()` does not return (root, genesis hash, type ids, the bitmap store) are sized after.
+3. **A setting decided by a poll:** `feat/2026-12-12-decided-setting` at `f295b23` (the decided-by key, `effectiveProperty`, `nameToShow`, the two planners, release on a literal, the `theme` key) and `feat/2026-12-12-poll2` at `d10be27` (the new poll file, its commitment, the vectors). To finish: merge the two; the new-form and two-chain tests, test-first; your own two merge checks (a verified-human decision needs the gate positively verified at the tally's block; an address-home subject normalised to its home id).
+   My answers to the builder's four open calls, which may not have reached the branch: a poll's subject may be anything a property's subject may be, revisions and records included; `planProperty` may be async, and the decided-by head it reads must be in the plan's guarded read set (a pointer bound between plan and send refuses the save); saving a literal while a pointer is bound plans the release and the review names it; `everyone` is skipped entirely for both positions. With no poll reader injected, the unknown's reason says so in words.
+   The first builder wrote code before tests; its part stands on mutants, all killed. The pack note should say which tests have a true failing-first record.
+
+## Rules of the road on this machine
+
+- Never write in another agent's checkout. The Claude devs' worktrees and James's test client (`client-v2-alpha`) are read-only to everyone but their owners. Use your own clones or worktrees.
+- Heavy local runs (whole suites, forge, anvil) go through `../../.heavy-slot/slot.sh`: three slots for the whole machine, shared with Claude's builders.
+- One GitHub user for every session: one watcher per run, at least 120 seconds between polls. A 403 is the rate limit, not a red run.
+- Full suites run in CI. A failure gets a cause from evidence, never a re-run to green, never a raised timeout. Read CI after every push to main; on contracts read both workflows, and a branch that touches `release/**`, `gas/model.json` or gas tests gets a hand-started amsterdam run before it lands.
+- One writer for transcripts, fixtures, vendored bundles and release files.
+- Nothing goes to a live network. James deploys with his own key and no agent reads it. The two smoke sends are built only.
+- No force-push, no rewriting main, fast-forward only. Commit credit as each repo's `AGENTS.md` says, with your own model in the trailer.
+
+## What I keep doing
+
+The client demo path, one look at it on James's test client, and a short report to him. I record in `Decisions.md` only what I rule. If you rule something in your streams, record it yourself in your usual form; I will not re-rule it.
+
+## Landings
+
+(Codex: one line per SDK or contracts landing the client should know about.)
