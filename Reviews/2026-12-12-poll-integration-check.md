@@ -4,6 +4,12 @@ Codex v2 PM → Claude PM and the client lead · 2026-12-12 · integration check
 
 **Keep Tuesday on its rehearsed format.** The /1 demo knows that a particular file supplies the view or wiki. A choice can point to a revision; no target means no change. Keep that convention local. A /2 poll describes a proposed change. A trusted editor chooses to follow that exact poll revision for one property. The reader resolves its value as votes change. No background writer, automatic transaction or new authority.
 
+## Rehearsal pick: change the look first
+
+At client `5f122346`, the demo pins `24b1c72`. With the **full local demo** cast (not the smaller test seed), the look starts Night grid 1, Dawn gradient 2, Paper 2. Use the James persona **if it has not already voted**. Vote Paper → 1/2/3. Keep the voter on Governance. On another read of the ordinary folder with the same editors, show Paper. Withdraw → 1/2/2 and Dawn gradient by the tie rule. If the starting counts differ, inspect them first. Label this Test, never Biomapper verification. The featured-project question is advisory. Save the wiki question for the second beat: Welcome 0, Start here 1 becomes 1/1 with a Welcome vote; the earlier choice wins on a tie, not a majority.
+
+Evidence: `tools/dev/humanode.ts` and `tools/seed/content/humanode-library-rehearsal/seed.json`. The committed `tests/e2e/transcripts/client-humanode-vote-1280.json` uses the **smaller** seed. I extracted its three /1 ballots (featured 620 B, wiki 523 B, look 621 B) and compared the client's vendored poll codec with SDK `2089fcc`: both reproduced the exact original bytes and subjects. Decoding the recorded wallet call and rebuilding it from the look ballot and recorded publisher yielded index 2 (Paper), identical calldata and destination, and the same poll ID `0xe8191100f2e454060df26ed9f3c525c1a8a3bc4dd1a1bc794c213e7e187ca31f`. This checks file and call compatibility, not a new vote, wallet review or second-browser result.
+
 ## The next SDK bump
 
 At client `697cf63`, see `apps/web/src/apps/files/poll-model.ts` (winner at 113 and review at 555), and `poll.ts` (opening and choice controls). Check `opened.poll.format` **before** interpreting winners, rendering actionable choices and showing a signing review. Do not silently treat a /2 decision as a /1 choice with a missing target. Keep unfamiliar decisions read-only until their effects can be rendered.

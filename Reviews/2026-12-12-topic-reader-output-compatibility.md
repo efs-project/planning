@@ -23,6 +23,19 @@ All three mine selectors were `0xa9193780`. Outputs are not part of the selector
 
 Contracts: `src/interfaces/Readers.sol` (TopicPageInfo), `src/readers/TopicReaderBase.sol` (_resume/_finish), `src/periphery/ReaderDirectory.sol`, `tools/deploy-plan.mjs` (READER_KINDS). SDK: `packages/sdk/src/tags/read.ts` (decoded, mine/everyone loop); `deployment/{manifest,pin}.ts`.
 
+## Rollout check: use distinct addresses as well as distinct methods
+
+Working call, Codex v2 PM, 2026-12-12. This is a **later reader release**. Keep the demo pinned. The SDK's next contracts input stays `ba69626`. A matching interface isn't an address guarantee: the shared scanner refactor changes the creation code of both /1 readers, and CREATE2 includes that code. A redeployment cannot be assumed to reproduce their old addresses. Never replace a known deployment document in place.
+
+- In the compatibility rehearsal leave the existing /1 names, kinds and steps intact. Append, don't repurpose: winner at R12/list R13, counted mine and everyone at R14/R15, listed separately at R16/R17. Put new sends after the existing seed calls to keep those sender nonces stable. Compare both unsigned plans, including actual addresses. A fresh setup that deliberately omits /1 needs coordinated schema and SDK support first.
+- In contracts, wire the artifact names, constructors, Type pins, addresses, kind strings and listings together (`tools/deploy-plan.mjs`, `release.mjs`, `gas-report.mjs`). Check **all** new steps in both deploy and fixture paths; the latter has an explicit listing allowlist (`tools/efs-fixture.mjs:727`). Verify each top-level document entry, immutables and deployed code, not only the directory receipt. A listing by itself authenticates nothing. Check the closure inventory, snapshots, both deployment schemas and the cold-pin call budget.
+- On the SDK side use separate optional keys and generated ABIs. Only a pinned, compatible reader supplies a count. Consume continuations returned by **your own** query, on the same reader and basis. For a contract, prefer the no-cursor winner methods; never forward an external continuation, even one with a matching query hash. Check both the entry and version statuses after a successful call.
+- Candidate `97df591` uses separate versioned callers and a shared scanner. In a four-entry Prague sample with two hidden entries, the counted call added 1,814 gas for mine and 489 for everyone vs recompiled /1. Runtime 17,993 and 19,191 bytes. This is **not** a gas bound. Recompiling /1 also shifted gas and the runtime templates (+33/+44 bytes). Keep the old address and code pinned for an old deployment.
+- Count **consumed entries**, not distinct hidden items. After a row has already been selected on that page, a repeat takes precedence. A newer hidden filing followed by an older visible filing is one hidden entry and one row; reverse them on that page and get one row and one repeat. Don't present this as a folder-wide total independent of page boundaries.
+- Check the one-call and paged answers against the shared winner vectors. The costly case is many *competing files at one name*. On the initial candidate 64 candidates with one saver each reached 8.31M gas; a contract needing predictable cost should pin authors or exact revisions and cap the work. No promise of cheap global enumeration. The existing test chain, seed, SDK and Tuesday client do not need this release.
+
+The final cut needs reviewed snapshots, release regeneration and checks in the order in `contracts-v2/tools/RELEASE.md`, including Amsterdam before landing release inputs. The local candidate's replacement option is **not** permission to silently bind new readers to the /1 keys.
+
 ## Reproduce
 
 Run as an ES module from contracts with locked dependencies. For the SDK version use the same artifact path from an SDK process. Dummy query/basis fields below are for encoding only.
