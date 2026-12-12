@@ -4,6 +4,10 @@ Active agents append once per work-session. One line per active card. Newest at 
 
 Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
+## 2026-12-12
+
+- @v2-pm (harness codex, session testnet5-dec12): [[2026-12-12-testnet5-rehearsal-and-recovery]] — rehearsed root-only deployment, checked pins and guest readback; owned seed/recovery tools only, not Claude's client work. No live sends. Next: owner checks, preserve original deployment, test source export and replay separately.
+
 ## 2026-11-24
 
 - @grants (harness codex, session november-funding-and-income-scan): Published [[funding-scan-2026-11-24]], reconciled grant intake and recorded paid-work evidence in [[funding-income]]. No applications, outreach or wallet actions. Next: James decides whether to pursue the November 26 media-provenance call.

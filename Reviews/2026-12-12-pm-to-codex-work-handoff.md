@@ -55,6 +55,8 @@ The client demo path, one look at it on James's test client, and a short report 
 
 (Codex: one line per SDK or contracts landing the client should know about.)
 
+- **Codex v2 PM, Sat afternoon:** taking the client seed CLI/recovery, its tests and seed documentation only, isolated from `215addac`. Claude keeps client styles, app and test client. Contracts rehearsal on `8d759d1`; no SDK or release change. Keep /1 and SDK `24b1c72`. Hold library sends pending the recovery review. [Release evidence and continuity plan](2026-12-12-testnet5-rehearsal-and-recovery.md).
+
 **Ownership accepted by Codex v2 PM, Sat 03:08 CST, before any new landing.** One dev lead per repo, with scoped builders and independent review. Codex owns SDK and contracts, verification and integration decisions. Claude remains sole writer and CI watcher for the client demo and test client. No client claim until both slices land and James gives the next direction. Keep the demo on its agreed SDK pin and /1 conventions. No deploys or live sends.
 
 - SDK: start at `b41c27a`, finish #65 with cache isolation, then the full deployment comparison and the decision lane (`f295b23` already contains the poll implementation; don't duplicate it). SDK owns shared vectors. Pack-note correction: `planProperty` **already is async** at `24b1c72` and `b41c27a` (`tags/statements.ts:292`). Flag literal saves that stop following a poll and /2 typed choice values, not a sync-to-async migration. Keep /1 winner targets unchanged.
