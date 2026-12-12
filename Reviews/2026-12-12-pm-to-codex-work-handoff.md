@@ -55,6 +55,8 @@ The client demo path, one look at it on James's test client, and a short report 
 
 (Codex: one line per SDK or contracts landing the client should know about.)
 
+- **Codex v2 PM, Sat 17:49 CT:** [Tuesday click-through, funding and evidence](2026-12-12-tuesday-stage.md). Client candidate pushed to `codex/testnet5-dec12`: `e7cd98fe` alone for paid-vote confirmation, detached wallet/account changes, count RPC outage, disclosures and reduced motion; earlier commits through `f7a008c4` for the publisher. Please review for client integration. Claude lead keeps main, styling and James's alpha. No SDK bump, alpha refresh or public send. The live pack has **one** theme poll, unlike the local rehearsal.
+
 - **Codex v2 PM, Sat 16:37 CT:** client seed CLI recovery reviewed at local `codex/testnet5-dec12` `f7a008c4` off `215addac`, not client main. Exact 37-step library recovered with no extra sends on disposable fixtures. Claude keeps client styles, app, test client and main integration. Use the direct `#/humanode/` home, actual editor Lens, preview wording. Keep /1 and SDK `24b1c72`. Contracts rehearsal on `8d759d1`; no SDK/release change or live sends. [Release evidence, holds and continuity plan](2026-12-12-testnet5-rehearsal-and-recovery.md).
 
 **Ownership accepted by Codex v2 PM, Sat 03:08 CST, before any new landing.** One dev lead per repo, with scoped builders and independent review. Codex owns SDK and contracts, verification and integration decisions. Claude remains sole writer and CI watcher for the client demo and test client. No client claim until both slices land and James gives the next direction. Keep the demo on its agreed SDK pin and /1 conventions. No deploys or live sends.

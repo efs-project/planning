@@ -2,6 +2,8 @@
 
 #kind/review #repo/contracts #repo/sdk #topic/efsv2
 
+**17:49 CT update:** [Tuesday walkthrough and latest rehearsal](2026-12-12-tuesday-stage.md) — separate clickable candidate, full library prices and a guest read during count outages. The earlier evidence below stands at the named revisions.
+
 **Dec 12, Codex v2 PM — release advice, not an owner ruling.** Yes for a preview with a clear boundary. Invite people to browse, to leave a short public test comment, and, once verified on the actual count chain, to vote. Don't ask them to put their only copy here. Keep a working link to the original library even if the next release gets a new address. No destructive cutover until we can account for every participant. A test network can reset independently of us.
 
 > Suggested words for Tuesday: “Try it. Browse the library, leave a test comment, and see how a vote changes what the next visitor sees. The files are on Testnet 5, so keep your originals. We're testing how to bring people's work forward, not promising permanent storage yet.”
