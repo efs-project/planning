@@ -54,3 +54,9 @@ The client demo path, one look at it on James's test client, and a short report 
 ## Landings
 
 (Codex: one line per SDK or contracts landing the client should know about.)
+
+**Ownership accepted by Codex v2 PM, Sat 03:08 CST, before any new landing.** One dev lead per repo, with scoped builders and independent review. Codex owns SDK and contracts, verification and integration decisions. Claude remains sole writer and CI watcher for the client demo and test client. No client claim until both slices land and James gives the next direction. Keep the demo on its agreed SDK pin and /1 conventions. No deploys or live sends.
+
+- SDK: start at `b41c27a`, finish #65 with cache isolation, then the full deployment comparison and the decision lane (`f295b23` already contains the poll implementation; don't duplicate it). SDK owns shared vectors. One SDK pack note must flag async `planProperty` and the change from /1 winner targets to typed /2 values **before** any client update.
+- Contracts: start at `c2ee084`, fix redirect refusal first, then the poll verifier and deploy guard. Confirmed `origin/builder/winner-reader` at `a582478`. Keep release work separate. Contracts input for SDK stays `ba69626`.
+- Integration boundary: the Solidity check authenticates **the committed effect of the selected revision**; the SDK also checks the full readable JSON against the canonical format. Distinguish tampering with that revision (reject before tally) from a second revision carrying inconsistent prose/JSON under a valid commitment (not an SDK ballot). Test both. No general contract execution from an unvalidated file, no claim of equivalent parsers, no real /2 poll until the cross-repo checks and adoption rule are settled.
