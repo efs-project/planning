@@ -4,6 +4,8 @@
 
 #kind/review #status/review #repo/planning #repo/contracts #repo/sdk #repo/client #topic/governance
 
+**Demo scope after the quota hold ([[Decisions]], `abdf967`).** The general property design below is for when work resumes. The client already interprets two names under the current Lens: `wiki.poll.json` selects a front page; `view.poll.json` selects a look. An ordinary poll asks a question. See client `adfd1f9c`, `apps/web/src/apps/files/polls.ts` and `poll-model.ts`: a winning choice without a target sets nothing. This is an app convention, not a contract writing a property. Present it as **“This folder uses the vote to choose what to show first.”** Don't rename or replace those files mid-demo, claim votes carry into /2, or describe a Test tally as verified-human. No new work needed for this distinction.
+
 **Update after PM review (`5d5ca8c`):** [[Decisions]] adopted the correction below. /2 commits the typed decision **inside** the canonical file, retaining the existing exact-file hash as counter subject. The look uses `theme`, never `efs/view`. The selector is checked without scanning the listing. The recommendations below document why. See [[2026-12-12-data-pane-and-voting-demo|the one-screen rehearsal and View card]] for the expert follow-up.
 
 **PM fast path:** see [[#Contract correction after e84ddbf|the wrong-tally test]] before fixing /2, [[#After the PM's 78e7893 and James's View clarification|theme vs View]] before seeding, [[#10. The Data pane — select, load, display|the View recipe]] for the client, and [[#Part 4 — Tuesday, December 15 — the next visitor|the live script]] for James.

@@ -4,6 +4,8 @@
 
 #kind/review #status/review #repo/planning #repo/sdk #repo/client #topic/governance
 
+**Demo cutoff ([[Decisions]], `abdf967`):** Wiki, Data and Selected item with the existing front-page and look conventions. The general selector, /2, name, thumbnail and theme across panes are not prerequisites. The sketch illustrates a future state; for Tuesday use only the rows actually wired, and the actual gate label. The two SDK checks below are for resumption.
+
 ## The one shot I would rehearse
 
 “Who gets to choose what the next visitor sees?” Share the **ordinary folder address before voting**. Open Governance from the Wiki's **See the vote**. Show one real change of mind, if rehearsed. This is the frame immediately afterwards (illustrative counts, no invented live votes):
