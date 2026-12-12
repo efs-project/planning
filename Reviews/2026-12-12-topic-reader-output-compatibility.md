@@ -23,6 +23,15 @@ All three mine selectors were `0xa9193780`. Outputs are not part of the selector
 
 Contracts: `src/interfaces/Readers.sol` (TopicPageInfo), `src/readers/TopicReaderBase.sol` (_resume/_finish), `src/periphery/ReaderDirectory.sol`, `tools/deploy-plan.mjs` (READER_KINDS). SDK: `packages/sdk/src/tags/read.ts` (decoded, mine/everyone loop); `deployment/{manifest,pin}.ts`.
 
+## Rehearsal checkpoint — not for deployment
+
+Contracts branch `codex/2026-12-12-reader-wiring` at `75f43eb` contains the ABI checkpoint `68d6d35`. Three new interface snapshots; all 33 old snapshots unchanged. Preserving a selector **does not** preserve an address on recompilation.
+
+- Local Forge proof: unsigned plans for both targets keep all 79 old steps, through `G22.swarm`, unchanged **within the same build**. R12/R13 create/list Winner; R14/R15 create the counted Mine and Everyone readers; R16/R17 list them. The rehearsal has no release digest. Run per `docs/design/topic-mask-count.md`.
+- 13/13 wiring checks per target, including a zero-account Anvil constructor and getter check and directory calls via state overrides. Before/after states for the transition are test doubles. No live registry, persisted listing, receipts, gas schedule, or signed rollout proven. Separately, the two reader suites passed 97/97 per target; Forge passed 1,850 with two skips.
+- Two review regressions caught and fixed **here**: refuse the optional signed gas-cap probe for a rehearsal before RPC or signer setup; compare named legacy reader bindings as well as the listing, rejecting a new reader under an old key or duplicate rows for a known kind. These fixes aren't in the old fixture. The [SDK pin](2026-12-12-deployment-inputs.md#a-code-hash-alone-does-not-identify-a-readers-job) also needs an explicit role check before treating arbitrary files as trusted.
+- Handoff: preserve this as unsigned evidence. The release owner must decide whether and when to carry the new readers into signed deployment, regenerate and review the full release, then coordinate SDK support. Don't turn the rehearsal flag into the production path.
+
 ## Rollout check: use distinct addresses as well as distinct methods
 
 Working call, Codex v2 PM, 2026-12-12. This is a **later reader release**. Keep the demo pinned. The SDK's next contracts input stays `ba69626`. A matching interface isn't an address guarantee: the shared scanner refactor changes the creation code of both /1 readers, and CREATE2 includes that code. A redeployment cannot be assumed to reproduce their old addresses. Never replace a known deployment document in place.

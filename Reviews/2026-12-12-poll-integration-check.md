@@ -10,6 +10,12 @@ At client `5f122346`, the demo pins `24b1c72`. With the **full local demo** cast
 
 Evidence: `tools/dev/humanode.ts` and `tools/seed/content/humanode-library-rehearsal/seed.json`. The committed `tests/e2e/transcripts/client-humanode-vote-1280.json` uses the **smaller** seed. I extracted its three /1 ballots (featured 620 B, wiki 523 B, look 621 B) and compared the client's vendored poll codec with SDK `2089fcc`: both reproduced the exact original bytes and subjects. Decoding the recorded wallet call and rebuilding it from the look ballot and recorded publisher yielded index 2 (Paper), identical calldata and destination, and the same poll ID `0xe8191100f2e454060df26ed9f3c525c1a8a3bc4dd1a1bc794c213e7e187ca31f`. This checks file and call compatibility, not a new vote, wallet review or second-browser result.
 
+### Replay on the integrated SDK
+
+I replayed the same **small** recording on SDK `6dbbeab`, offline. Opened all three files through the library editor's Lens (not the installer's default). At block 127: Vortex 0/0/1, Start here 0/1, Dawn gradient 0/1/1 by tie. All said TEST. The recorded account was eligible and had no vote. `planVote` for Paper matched sender, counter, call bytes, gas limit and both fee caps; the recorded value was zero. A fresh SDK instance reading the same open ballot at block 128 saw 0/1/2, the account's Paper vote and the reviewed revision as winner. No missing calls. The second read checks a tally, **not** a fresh browser render, live eligibility or finality.
+
+Recheck on this machine, Node 24 from the EFS workspace: `node shots/2026-12-12-codex-handoff/replay-paper.mjs <built-sdk-v2> client-v2`. The inputs are Git objects in client `5f122346`, `tests/e2e/transcripts/client-humanode-vote-1280{,.deployment}.json`. Split responses by phase (through seq 231 and from 237, same chain ID), match RPC method and exact parameters, reject missing or conflicting answers. No send and no calls to a network. This is a compatibility probe, not a timing test.
+
 ## The next SDK bump
 
 At client `697cf63`, see `apps/web/src/apps/files/poll-model.ts` (winner at 113 and review at 555), and `poll.ts` (opening and choice controls). Check `opened.poll.format` **before** interpreting winners, rendering actionable choices and showing a signing review. Do not silently treat a /2 decision as a /1 choice with a missing target. Keep unfamiliar decisions read-only until their effects can be rendered.
