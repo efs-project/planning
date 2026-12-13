@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**Pre-genesis hold · Dec 13, following James's clarification.** No real deployment or data yet. Previous inputs and amounts below are the comparison baseline, **not an instruction to fund or send**. [Cross-team brief](2026-12-12-pm-to-codex-work-handoff.md#landings). Reopen the release selection after checking identity, permanent Type declarations, graph discovery and replay, SDK name and save compatibility, and the five known kernel findings. Repeat the rehearsal for any changed inputs. Claude retains client; Codex owns the other two streams and integration evidence.
+
 - [x] **Local integration · Codex:** exact publisher and web build, resume either side of broadcast, guest reads, vote and third-party comment, offline extraction. See [results](#local-rehearsal).
 - [ ] **Network · test operator + independent checker:** record actual controller, curators, 14853 release and finalized ledger, second read-back and deployment SHA below. Verify one read through the shipped SDK. Until then: rehearsal only.
 - [ ] **Guest preview · client lead + Devnet when released:** pin exact site revision and config, verify the served build and direct link `#/humanode/` from an unrelated device. Check slow and unavailable counts. Confirm a small, staggered rehearsal on the actual service with permission. Never rely on opening the root. If overloaded: one projected guest and a clearly labeled local fallback, not repeated retries by the room.
