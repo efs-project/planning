@@ -56,7 +56,7 @@
 ### 2. Before contributions · operator + independent reviewer
 
 - [x] [Negative controls on completed deployment journals](2026-12-13-pre-genesis-engineering.md#what-qualifies-a-deployment-receipt): independently check the actual 78 signed calls; show where block + state checks still accept wrong receipt links.
-- [ ] Before handing out the manifest, bind each claimed successful step to its mined call and receipt, including seed publication numbers and both activations. Check correct and mixed journals, absent evidence, recovered and replaced sends, seeded and root-only runs. Keep current SDK inputs and public network policy unchanged.
+- [x] Before handing out the manifest, bind each claimed successful step to its mined call and receipt, including seed publication numbers and both activations. Check correct and mixed journals, absent evidence, recovered and replaced sends, seeded and root-only runs. Keep current SDK inputs and public network policy unchanged. [Local fix and independent controls](2026-12-13-pre-genesis-engineering.md#checked-deployment-references-on-both-cuts). Adoption in the actual runner still required.
 
 - [x] Rehearse the **new** release with a native-root walk, two authored names in conflict, the same file at two paths, outsider tag and comment, correction and release. Stop the node and independently check every visited name, both cuts and all direct signatures. [Recovery and negative controls](2026-12-13-pre-genesis-engineering.md#what-a-reader-can-recover-after-the-node-stops). Separate from finalized capture on a deployed ledger.
 
@@ -83,7 +83,8 @@
 - [x] Confirm pending client `2f36e9c9` carries both exact paired archives and their lock integrities. Not yet an integrated main or the shared-root switch.
 - [x] [Reproduce Everyone collision](2026-12-13-pre-genesis-engineering.md#listed-place-versus-everyone) on paired SDK with nested child, mask, pin, comment and direct-entry controls.
 - [ ] Repair ambiguous `openPlaceLink` on an isolated SDK branch. Check the selected parent→place mark and immediate listed rows before Everyone, respecting masks and bounded continuations. Verify the original matrix plus an incomplete read. Do not change the paired vendor during client rehearsal.
-- [ ] **Later SDK, after the paired pin:** record the first admission when caching a record or coalesce identical in-flight reads. Verify warm vs cold overlap in the three-poll comments fixture; do not cache across incompatible bases or let a missing response become absence.
+- [ ] **SDK credit before relying on publisher labels.** [Contradictory first-admission and evidence cases](2026-12-13-pre-genesis-engineering.md#first-publisher-is-not-in-the-content-hash) must not return an affirmative publisher; preserve normal adoption and signed reads. Compare an exact pinned one-entry record posting and measure cost. No full history scan.
+- [ ] **Later SDK, after the paired pin:** coalesce identical in-flight reads at one endpoint and block. Verify warm vs cold overlap in the three-poll comments fixture. No first-admission reuse just because the bytes are identical; don't turn unavailable data into absence.
 - [ ] Re-vendor with exact artifacts after the [input and word folding checks](2026-12-12-deployment-inputs.md#next-input-after-the-demo-one-update-with-the-name-rules); rerun the guest walk on old and new files before a client release. Don't infer prior owned directories became shared paths.
 
 ### 4. Before the first upgrade · contracts lead + independent SDK reader
