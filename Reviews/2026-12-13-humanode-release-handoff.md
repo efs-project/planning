@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**13:44 CST · [SDK `f226277` passed full gates](2026-12-13-pre-genesis-engineering.md#exact-vote-receipt-on-the-combined-pack)**; use the single pair at [Landings](2026-12-12-pm-to-codex-work-handoff.md#landings) for local client integration. Paid voting still held pending client guards, combined pin and browser evidence. Contracts inputs unchanged.
+
 **13:23 CST · [Operator review complete](2026-12-13-pre-genesis-engineering.md#release-bytes-follow-the-changed-code)** at local contracts `7eeadf7` on top of the two recovery fixes. Only tools, tests and docs differ from `7ac9150`; all 204 SDK inputs checked. This does not turn the experimental index into a release. No upgrade, repin or reset for the client.
 
 **13:19 CST · Client main `0c653555` landed with `eb9f626`.** Confirmed archive hashes. [SDK `76fe4cd`](2026-12-13-pre-genesis-engineering.md#one-count-reader-one-timeline) fixes the lag and publisher cases and passes full gates, not yet in that client. **Paid voting still off for a public build:** require [receipt identity](2026-12-13-pre-genesis-engineering.md#a-receipt-must-identify-this-attempt), the client selection and pending-attempt guards and a matched browser run. The owner test client is not a public release.
