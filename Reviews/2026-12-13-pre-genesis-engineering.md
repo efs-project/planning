@@ -479,3 +479,14 @@ The first local fix `1b2e236` uses the revision reader's independent record head
 **Review found two follow-ups.** On both the text branch and the paired `17942f0` poll reader, an isolated test endpoint returning an out-of-width publication ordinal or nonce threw an encoding error instead of returning unknown or trying the next endpoint. It did **not** produce a different vote plan. Keep the pre-wallet refusal on any failure. Also keep the file reader's immediate stop when the first guarded batch refuses the pin. Do not change the client pin for this work mid-rehearsal.
 
 Local controls: `shots/core-cut-1213.IiDCzlxA/{credit-text.mjs,credit-text-Foonks/results.json,credit-text-UWhfMA/results.json,publisher-bounds.mjs,publisher-bounds-b2iT4T/results.json,ballot-width.mjs,ballot-width-GOqjgy/results.json}`.
+
+### Review correction · 12:15 CST
+
+SDK `729af50` on the local text branch passed independent scoped re-review. The writer reproduced seven regressions first; 61 focused unit and 34 integration checks passed after correction. The earlier full run was for `1b2e236`, **not** for this fix. The new complete run is in progress.
+
+I unpacked the corrected SDK and fixture, checked the source files, all 204 contract inputs against `7ac9150`, and exercised those packages on disposable local chains:
+
+- The thread keeps its own posters; the by-ID reader still reports A. In both the by-ID and ballot readers, eight conflicting histories and three oversized quantities per reader returned unknown, not a replacement author, vote plan or exception. The honest vote plan matched byte for byte. No vote sent.
+- The guarded reader stopped on headers 1 and 3 respectively when the endpoint refused there. Previously both got to 9. With fallback it discarded the first refusal and independently read all 9 on the alternate. The honest historical file credit stayed A across every withdrawal, including when no occurrences remained. This says nothing about current endorsement or topic visibility.
+
+Local evidence in `shots/core-cut-1213.IiDCzlxA/`: `pack-VTgoql`, `credit-text-dpokW7`, `publisher-bounds-oZKCfT`, `credit-ballot-8PRLx7`, `ballot-width-JhycZq`, `guard-cut-aD8Qpn` → `guard-cut-0TDXXM`, `credit-life-UOJWkX`, `text-gates-VX6t30`. No client repin. In client `c05883f1`, the SDK and payment flow are unchanged from `8072e223`.
