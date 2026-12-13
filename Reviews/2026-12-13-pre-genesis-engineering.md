@@ -435,3 +435,47 @@ Reproduce with `shots/core-cut-1213.IiDCzlxA/` against unpacked local archives: 
 After node shutdown a separate offline check compared independently pinned inventories, not a continuation across execution sets. Identical contents through activation, then exactly one revised head. All 13 Types, historical and current bytes, both withdrawals and the independent binding checked. Eleven mutated snapshots refused per cut. Before/after the rebuild: 23 direct signed calls, then 24 after the edit. The other publication has only the outer transaction signature and a fixture-specific reconstruction of the contract action. No proof of the inner caller from a trace, independent inclusion or permission to import.
 
 **Scope.** Same-process operator re-invocations against the same node, not power loss, reorg, public RPC behavior or a different future implementation. `NETWORK_HOLD` stays. On the exact merge tree `06d66fed62a962465de8442e7e4d8d68542290e0`: checks, formatting, sizes and release comparison passed; Foundry 1,762 passed / two skipped; tools 347 passed / two skipped including both upgrade suites in the run. Local evidence under `shots/core-cut-1213.IiDCzlxA/`: `operator-gates-rPpfvI/checks.json`, `operator-walk.mjs`, `operator-pair-1ZufID/{observations.json,paired.json,offline-result.txt}` and `operator-offline.mjs`. Local journals and synthetic signing fixtures are not release inputs.
+
+## Three polls during Connect
+
+**Keep the client rehearsal's wait before Connect.** The guest and connected readers agree on the choices; they need not ask the node identical questions. In a disposable Shanghai run with the comments seed code from client `8072e223`, SDK archive `17942f0` and local contracts checkout `cd09ecb`, all three TEST polls opened. The view tally was 0/1/1, featured 0/0/1 and wiki 0/1. The connected account had no vote and was ineligible. Two posters wrote the same sentence at the featured discussion. The second only needed to attach the text, and the two-author `textsAt` read was complete with both posters and one text ID. This was a direct SDK experiment, **not** a browser pass, a paid vote or evidence that the client adopted this SDK.
+
+The experiment opened and read the three tallies concurrently at one fixed block, then repeated the reads with a voter, varying when the guest read could finish. The figures count HTTP requests / raw JSON-RPC entries, including guards, for those reads together. Each row starts with a fresh SDK. The second column is a scratch transport sharing pending, identical guarded body reads at that endpoint and block, not a product change.
+
+| Schedule in the paired run | Independent | Shared |
+|---|---:|---:|
+| Guest settles before Connect | 76 / 164 | 76 / 164 |
+| Guest overlaps without cancellation | 91 / 194 | 75 / 162 |
+| Cancel guest before wiki body enters cache | 60 / 128 | 59 / 126 |
+| Cancel after it enters cache | 63 / 135 | 63 / 135 |
+
+The early cancellation saved **one** request (511 bytes sent, 2,802 received). Holding back the first wiki response showed the cost: the independent replacement finished during an 800 ms hold; the joined one waited until release. Both eventually returned the same answers. These are controlled orderings, not latency estimates. The larger savings in uncancelled overlap are not Connect savings. When a body was already cached the reader asked for its header instead. Changing only its first admission made that poll unknown before tally; its siblings survived. Don't cache publisher facts by content ID. Sharing alone doesn't make a recording deterministic. Revisit only with a measured need, caller cancellation, deadlines, endpoint failover and block isolation.
+
+Local evidence in `shots/core-cut-1213.IiDCzlxA/`: `poll-overlap.mjs` and `poll-overlap-vtQ1Rt/`; `poll-join.mjs` and `poll-join-9hzxeJ/` (paired counts in `report.json`). No client, production cache or archive change.
+
+## A different index and a write before recovery
+
+**A changed implementation passed the interruption test; it was not a second release.** On `cd09ecb` with SDK archive `17942f0`, the local operator activated a different Shanghai RealmIndex and rebuilt both stores. Its signed transaction hash was in the journal. The broadcast response was lost after mining. A different account then published a new, execution-bound directory record with no binding change **before** the operator retried.
+
+| Local point | Block | Admissions | Publications | Binding heads |
+|---|---:|---:|---:|---:|
+| Original populated ledger | 97 | 77 | 24 | 33 |
+| Revision 3 activated | 109 | 77 | 24 | 33 |
+| Late write, before retry | 110 | 78 | 25 | 33 |
+| Replanned SDK edit | 111 | 80 | 26 | 33 |
+
+One activation, no recovery sends with either the original or empty journal, no missing gas in the original. The activation event and `builtThrough` stayed at 77; current progress was 78. Missing or contradictory evidence refused. The old bound plan and both stale cursors failed. The fresh edit and a subsequent read of the late record worked. After shutdown, the independent replay checked all three retained cuts, the original publication prefix, exactly one appended direct write before recovery, then one revised binding, 13 Types and eleven negative controls per cut. Contract-origin evidence is still top-level only. This exercises a write **after** activation, not a catch-up race.
+
+**Provenance finding.** Comparing the two full artifact sets before and after, only `RealmIndex.json` changed. Independently removing and checking the runtime's immutable values gave two distinct code hashes. A substituted runtime hash produced SDK `MISMATCH`. But in a loopback rehearsal, `artifactsMode: release` can describe just the directory format. With an unverified scratch override, the upgrade record and per-revision manifest still stamped the tool checkout's *predecessor* digest. See `tools/deploy-plan.mjs:67–92` and `tools/efs-upgrade.mjs:381–384,728,977`. This is **not** a failure of the network guard, nor a release-digest test in the SDK. Preserve genesis evidence. For unverified scratch inputs prefer a null per-upgrade digest with an explicit rehearsal warning, and test the verified case separately. Do not qualify a real successor without that successor's own pinned release. No change to the public hold.
+
+Local only: `shots/core-cut-1213.IiDCzlxA/mixed-pin.mjs` (run from contracts), `mixed-offline.mjs`, `mixed-pin-chfS3h/{scratch-artifact-pins.json,independent-code.json,audit.json,observations.json,late.json,offline.txt}`. The temporary index is the earlier frame experiment, not a nominated release.
+
+## First publication of a text versus who posted it
+
+Two authors attaching the same words to a discussion both appear under `textsAt`. A by-ID caller asking `textsOf` a different question should get the **first** publisher of those bytes. A published, B attached and reused, C republished the same bytes. On SDK `17942f0` the honest result was A. A contradictory first-admission answer could substitute C or inconsistent publication evidence could substitute B. This affects by-ID text credit, **not** the discussion's own posters (`client 8072e223`, `thread-model.ts:129`).
+
+The first local fix `1b2e236` uses the revision reader's independent record header, exact leaf and reverse publication checks. A stayed A; eight separate contradictions were withheld. In this repeated-ID example that cost 7 HTTP requests / 15 raw RPC entries instead of 6 / 12. One consistent endpoint is still not proof of chain inclusion.
+
+**Review found two follow-ups.** On both the text branch and the paired `17942f0` poll reader, an isolated test endpoint returning an out-of-width publication ordinal or nonce threw an encoding error instead of returning unknown or trying the next endpoint. It did **not** produce a different vote plan. Keep the pre-wallet refusal on any failure. Also keep the file reader's immediate stop when the first guarded batch refuses the pin. Do not change the client pin for this work mid-rehearsal.
+
+Local controls: `shots/core-cut-1213.IiDCzlxA/{credit-text.mjs,credit-text-Foonks/results.json,credit-text-UWhfMA/results.json,publisher-bounds.mjs,publisher-bounds-b2iT4T/results.json,ballot-width.mjs,ballot-width-GOqjgy/results.json}`.

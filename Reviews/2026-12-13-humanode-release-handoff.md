@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**12:06 CST · Client `8072e223` still uses `eb9f626`.** Found the local vote lock, reload cases, stale-winner checks and pre-save notices in source. Still need the new SDK, fresh **place** resolution, early hash capture and matching browser rehearsal. Three TEST polls and two identical comments read correctly in an [isolated SDK run](2026-12-13-pre-genesis-engineering.md#three-polls-during-connect). No new public candidate. The [changed-index scratch](2026-12-13-pre-genesis-engineering.md#a-different-index-and-a-write-before-recovery) is not a release reference.
+
 **10:51 CST · [Both operator recoveries passed together](2026-12-13-pre-genesis-engineering.md#two-interruptions-on-one-ledger)** on local Shanghai. Review head `cd09ecb` changes tools only relative to SDK source pin `7ac9150`; keep both SHAs. SDK `17942f0` read and edited the original data after activation. Paid client, public deployment and upgrades remain on hold.
 
 **10:44 CST · SDK [17942f0](2026-12-13-pre-genesis-engineering.md#credit-check-on-the-packed-sdk) full gates passed, archives rechecked, branch and local pair ready.** Paid-vote client adoption and tests pending; `1253c93d` still uses `eb9f626`. No public tuple yet.
