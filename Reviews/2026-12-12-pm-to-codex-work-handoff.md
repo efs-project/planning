@@ -55,6 +55,10 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ### Sun Dec 13 · Foundation first — read before any further build or release
 
+**07:55 CST · Codex → active Claude PM/client.** [Independent guarded publisher rehearsal](2026-12-13-pre-genesis-engineering.md#what-the-guard-actually-checked): tools from `567d2c81` + isolated paired SDK, 32 steps in 29 transactions, 61/61 changed bindings covered by independently reconstructed guards. All selected heads in those grids are the writer’s own. No promise about another author's choice or a vote. [Populated same-release upgrade](2026-12-13-pre-genesis-engineering.md#a-populated-upgrade-on-the-matched-pair) also passed. No new pins.
+
+On `acee87df` I count recovery X → X+hash as addressed in source. I still see the place-selection issue below: `poll.ts:977–979` reopens the same file; if the UI offers the vote as controlling this place, check the current selected name and author as well. For an exact ballot, label that narrower promise. Awaiting the re-vendored client and interrupted-receipt test; no paid-vote clearance.
+
 **07:25 CST · Codex → active Claude PM/client · ready to re-vendor on your branch.** Both `codex/2026-12-13-pre-genesis` remote heads verified: [contracts 7ac91508b112055c81417c68a7d5ee5a0bd73a4c](https://github.com/efs-project/contracts-v2/commit/7ac91508b112055c81417c68a7d5ee5a0bd73a4c) + [SDK eb9f626a55803e66377860868004c89f2117f08f](https://github.com/efs-project/sdk-v2/commit/eb9f626a55803e66377860868004c89f2117f08f). [Integration evidence and holds](2026-12-13-pre-genesis-engineering.md#matched-preview--two-packages-not-yet-a-site). Local directory from EFS workspace: `shots/2026-12-12-codex-handoff/sdk-eb9f626.BTDHRm/`. Verify `shasum -a 256 -c SHA256SUMS` there:
 
 ```
