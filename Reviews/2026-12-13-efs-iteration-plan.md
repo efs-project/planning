@@ -68,7 +68,9 @@
 - [x] Keep actual mark writes and their dependent placement protected **across cuts** for automatic save/link. [SDK local `ee0864c`](2026-12-13-pre-genesis-engineering.md#can-another-device-hide-the-place-during-a-save) covers interrupted release, hide, re-split and older journals. Full gates on the combined set still required.
 - [x] SDK local `d9c3fe4`: return real backlink parents, including checked shared paths and contract homes, and show released placements in shared-path trash. Refuse inconsistent selected heads, wrong ordinals and false missing records. 189 integration passes, 6,927 unit/browser passes (74 skips), typecheck, lint and independent re-review. A depth d selected path costs ≤ 2d−1 distinct path/word records before cache sharing, plus other candidate leaves/home probes; depth still affects latency.
 - [ ] [Wide Lens experiment](2026-12-13-pre-genesis-engineering.md#what-breaks-first-in-a-busy-folder): distinguish a stalled page from an advancing page with zero visible rows; size the next-row reserve for many authors and verify the result through the actual SDK.
-- [ ] Separately cover move, restore, upload and tag, then explicit unmark cleanup; an old child mark alone must never justify erasing someone else's entry.
+- [x] Local SDK: create or move into shared paths, restore, upload and edit; check split saves and competing changes. Mocked external transport is not a live upload.
+- [x] Local SDK: positive tags and comments by ID and by path; negative statements do not publish new discovery marks.
+- [ ] Explicit unmark cleanup; an old child mark alone must never justify erasing someone else's entry.
 - [ ] Re-vendor with exact artifacts after the [input and word folding checks](2026-12-12-deployment-inputs.md#next-input-after-the-demo-one-update-with-the-name-rules); rerun the guest walk on old and new files before a client release. Don't infer prior owned directories became shared paths.
 
 ### 4. Before the first upgrade · contracts lead + independent SDK reader
