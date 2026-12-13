@@ -500,3 +500,53 @@ The file lookup and poll agreed. `integrations/biomapper/count.ts:162` supplied 
 Keep the two clocks separate. On `openPoll`, the caller's `atLeast` concerns the file. A reader for a different count chain needs **its own** last seen height. For a new count-side plan or tally, the caller’s explicit minimum belongs to the count chain. A historical tally at an exact old basis remains valid as history. If the chain reorganized, reconcile before spending; if its node is behind, try another and then report unknown, not zero. A successful receipt is distinct from a fresh tally; keep the client’s attempt and receipt floor.
 
 Reproducer: `shots/core-cut-1213.IiDCzlxA/count-floor.mjs`. Real historical block and estimate via a local fetch shim, not a claim about a live endpoint. `count-floor-boJAzK/facts.json` (paired `17942f0`) and `count-floor-96zNTw/facts.json` (`729af50`) failed the expected refusal. The same-height wrong-hash probe also lacked the reorg marker. The first harness attempt stopped before the probe because receipt arrival was asynchronous; bounded receipt waiting fixed the harness.
+
+## Three tags, one moment
+
+**An EFS gallery can answer “clouds AND beach AND towel” directly. It can also invent a match by asking three correct questions at different times.** This is the [Foundations example](../Designs/efsv2/efs-foundations.md#what-look-here-for-everything-promises), tested on small local data without an indexer. It needs a better SDK read helper before use in a busy gallery, not another mandatory ledger write.
+
+Three authors made statements about Files and a specific earlier revision in `/efs/gallery/`. The two named authors had opposite opinions about one File. With A first we found two results; B first gave three. Adding Everyone after A and B admitted another author's item but didn't undo A's denial. Releasing that denial let B's positive stand. A visitor's negative counted only when that visitor was earlier in the Lens. The old revision qualified; its replacement and the File itself did **not** inherit its three tags. The files were tiny byte fixtures, not a test of image rendering.
+
+We compared paged exact-topic listings, a single listing plus point checks for the other two tags, a scratch batched variant, and reverse lookups on six exact IDs. Five Lens/state cases agreed. A pretend service offered two false hits and omitted a true one. The point checks removed both false hits but could not tell that a match was missing. Even a correct service watermark wouldn't find it. No hosted service or large catalog was tested.
+
+| Fresh read on the same library | List all three | One list + SDK `tagAt` | One list + experimental pinned batch |
+|---|---:|---:|---:|
+| A, B | 17 / 46 | 19 / 36 | 8 / 25 |
+| A, B, Everyone | 35 / 82 | 29 / 62 | 14 / 47 |
+| A, B, Everyone · two entries/page | 67 / 136 | 42 / 84 | 27 / 69 |
+
+HTTP requests / logical RPCs, including basis checks, not gas or latency. First two rows use up to 50 entries and 50 returned rows per page. The chosen seed, towel, wasn't guaranteed the smallest list. Sequential point lookups can actually cost **more** round trips. The experimental path uses the SDK's internal guarded calls, up to 16 requested calls per batch plus guard work (heads and counts separately), checks first stance and exact target, and rejects omitted or duplicate replies; it accepted reversed replies by request ID. No public batch API yet. Forward walks required final COMPLETE on one block and continued through empty `UNFINISHED` pages. `lensTagsOf` reports exhaustion and deduplication, not a coverage certificate.
+
+**Counterexample for any new View.** The File had towel the entire time. It had clouds but not beach. Remove clouds. Then add beach. The two point checks, one made before the first change and one after the second, both honestly said yes. No single state had all three. Guarded calls pinned to each of those three blocks excluded it, including a historical retry after the last write. Separately, a resumed Everyone page stayed at its original block when a new `tagAt` read advanced. A minimum height is not an exact snapshot.
+
+**SDK recommendation:** pin the seed and all checks to one verified deployment and canonical block hash; bind the exact Lens, target level, query and cursor. Never silently switch to latest on a missing historical block. Return matches with evidence, continuation and coverage. A verified subset is still partial. Use broad search to find candidates, not to turn omissions into absence.
+
+Local evidence: `shots/core-cut-1213.IiDCzlxA/gallery-check.mjs` on SDK `729af50` and `76fe4cd`, contracts inputs `7ac9150`, `gallery-check-{Y0s1sA,wTshQb}/facts.json`. Small pages: `gallery-batch-t5EWvj`, `gallery-jf5bkE` on `729af50`. Early harness runs expected a nonexistent reverse coverage field or used a wire-manifest key for a normalized reader address. Corrected the probes, not the product. No client change.
+
+## One count reader, one timeline
+
+Local SDK `76fe4cd4c69227c044d31359135c8ec786a628c7` on `729af50`, includes first-publisher checks, not the separate ambiguous-link experiment. Task review and independent branch review approved the code. **The matched browser still has to adopt and rehearse it.** With SDK and fixture unpacked from the candidate, same 204 inputs pinned to contracts `7ac9150`:
+
+- [The old failure](#a-vote-remembered-on-one-chain-forgotten-on-the-other) now returns UNKNOWN / BEHIND on the stale endpoint for the next tally, repeat plan and caller-specified minimum. With a good second endpoint the plan immediately returns UNCHANGED at count block 2. At the explicitly requested **historical** block 1 the total is still 0. A wrong expected hash raises the reorg marker. If all counters lag, the file itself is still PRESENT with unknown gate and no count basis. No count ID, entry, receipt or ballot format changed.
+- With one lagging node and one wrong-chain or unreachable node, in both orders, the result kept the other error and both attempts without polling or estimating (the branch review's follow-up). The eight contradictory first-author cases were still refused; normal poll cost unchanged at 25 logical calls / 11 HTTP here.
+- The floor belongs to one reader, not every instance, browser or device. Preserve the count receipt block **and hash**, and supply that minimum on the count-side read after reload. Passing it into the file open would constrain the wrong chain. Supplying an explicit old basis is intentionally a historical read. It is **not** a fresh check. A new plan at a different count block needs matching eligibility and choice again or another review.
+
+### Before spending on a poll in a shared place
+
+The key test uses two local Anvils, a synthetic voter, a TEST gate, an author’s theme poll and a higher-priority author putting the **same bytes under the same name** in `/efs/votes/`. It uses the public SDK in a scratch client, not a production browser.
+
+1. Re-read the exact name in the original folder under the full ordered, listed Lens. Open the selected target under its entry author for this shared path. Require the same canonical file block hash or restart. Check entry author, binding revision, file subject, chosen HEAD author, exact revision, first publisher and poll ID. Reopening the old File alone *still* produced the old plan when the place had switched.
+2. Recheck the count chain, counter and gate (including code and label), voter eligibility and prior choice at the open’s count basis. Replan with a count minimum, check the same basis and no reorg marker, and compare choice, account, calldata and fee bounds. Changed option, too-small prior gas limit, lost eligibility, a reorg even after eligibility returned, the competing name and a stale count source **each stopped before a wallet request**.
+3. Fresh consent to the new selection: one simulated send. The early hash callback interrupted the wait, returned SUBMITTED, and a second reader with the receipt floor saw the new ballot 1, old ballot 0. Same choice UNCHANGED; change of choice still plannable. No automatic retry. This does not close the browser's pre-hash lock or reload problem, or make two chains and an intervening wallet prompt atomic. It does not check real fees or a human credential.
+
+Evidence: `shots/core-cut-1213.IiDCzlxA/`, `pack-OMQSOw`, `count-floor-RBWvbk`, `count-mixed-zYN3px`, `credit-ballot-ZEvxSF`, `review-boundary-11Zm3w`; scripts named after each run's prefix. `count-gates-kw9RXg` · `pnpm gates` passed at the clean SHA, including 6,958 unit/browser (74 skipped), 1,318 integration (one expected failure, three skipped), eight fixture, 15 Solidity tests and packed consumers. Rebuilt hashes match the pair in Landings. No permission to spend.
+
+**Client compatibility, not adoption.** Checked the two committed archives at client `0c653555` (still `eb9f626`) by SHA-256. The `76fe4cd` SDK exports, dependencies and 14 public declaration entry files matched. Ran TypeScript 7.0.2 on `apps/web` and `tools` including test sources, against an isolated export of that commit with the new SDK and fixture substituted. Both passed (`type-consumer.mjs`, `consume-01ztOk`); the first two scratch layouts omitted workspace-specific dependencies. This is not a fresh install, browser run, or transcript test. The named client commit does not yet use the early hash callback.
+
+### A receipt must identify this attempt
+
+**Separate from stale reads.** On the exact `76fe4cd` pack, a mock wallet returned hash D. A mock RPC returned a receipt for **E**. With status zero the SDK returned REVERTED **for D**; with status one it returned COMMITTED **for D**. A missing transaction hash, wrong sender or counter, short hash and invalid block hash also passed. `send.ts:69–95` takes the block number and status but not the transaction identity. At client `0c653555`, `poll.ts:1125` clears the attempt on REVERTED. A contradictory reply could therefore unlock a prompt that should still be held. This did not send funds or reproduce a failure on a real endpoint.
+
+The early callback carries the **transaction** hash. Today's terminal return includes the height but **not the block hash**. The scratch test above read the receipt separately. Keep those two hashes distinct. Require correspondence before clearing a lock; contradictory evidence must retain the original hash and claim. A matching receipt is not finality, proof against an entirely dishonest RPC, or evidence of a visitor's current choice.
+
+Evidence: `shots/core-cut-1213.IiDCzlxA/receipt-correlation.mjs` and `receipt-correlation-bE7Dtf/facts.json` (18 synthetic cases, no network). SDK follow-up, no contract changes.

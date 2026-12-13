@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**13:19 CST · Client main `0c653555` landed with `eb9f626`.** Confirmed archive hashes. [SDK `76fe4cd`](2026-12-13-pre-genesis-engineering.md#one-count-reader-one-timeline) fixes the lag and publisher cases and passes full gates, not yet in that client. **Paid voting still off for a public build:** require [receipt identity](2026-12-13-pre-genesis-engineering.md#a-receipt-must-identify-this-attempt), the client selection and pending-attempt guards and a matched browser run. The owner test client is not a public release.
+
 **12:54 CST · Keep paid voting off.** An isolated [two-chain run](2026-12-13-pre-genesis-engineering.md#a-vote-remembered-on-one-chain-forgotten-on-the-other) got a stale zero and a second plan for an already-counted choice when a counter endpoint fell one block behind. No duplicate sent. `729af50` passed the full publisher checks but reproduces this different problem, as does `17942f0`. No upgrade to the ledger needed.
 
 **12:06 CST · Client `8072e223` still uses `eb9f626`.** Found the local vote lock, reload cases, stale-winner checks and pre-save notices in source. Still need the new SDK, fresh **place** resolution, early hash capture and matching browser rehearsal. Three TEST polls and two identical comments read correctly in an [isolated SDK run](2026-12-13-pre-genesis-engineering.md#three-polls-during-connect). No new public candidate. The [changed-index scratch](2026-12-13-pre-genesis-engineering.md#a-different-index-and-a-write-before-recovery) is not a release reference.
