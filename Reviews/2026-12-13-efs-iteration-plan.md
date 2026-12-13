@@ -1,5 +1,7 @@
 # EFS v2 · keep what people made — Implementation Plan
 
+[Dec 13 engineering results](2026-12-13-pre-genesis-engineering.md): two-chain Type reuse, shared root vs seeded directory, tag and Lens checks, measured discovery costs and replay limits. Baseline experiments, not release clearance.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Each new release should improve the experience of a person who already published something. Start the next rehearsal with yesterday's data.

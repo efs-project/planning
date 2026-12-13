@@ -1,5 +1,7 @@
 # Explore relationships: what to index before the first lasting write
 
+[Dec 13 engineering results](2026-12-13-pre-genesis-engineering.md): two-chain Type reuse, shared root vs seeded directory, tag and Lens checks, measured discovery costs and replay limits. Baseline experiments, not release clearance.
+
 **2026-12-13 · Engineering comparison and review · v2-pm / Codex.** Read [[../Designs/efsv2/efs-foundations|EFS foundations]] first. [[../Designs/efsv2/owner-rulings#Explore relationships|James decided the capability]], not the layout, count semantics, or gas budget. This is a proposal for a comparison, not three implementations, a deployment approval or a new Humanode gate.
 
 #kind/review #status/review #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2
