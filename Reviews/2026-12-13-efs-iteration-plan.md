@@ -83,6 +83,7 @@
 - [x] Confirm pending client `2f36e9c9` carries both exact paired archives and their lock integrities. Not yet an integrated main or the shared-root switch.
 - [x] [Reproduce Everyone collision](2026-12-13-pre-genesis-engineering.md#listed-place-versus-everyone) on paired SDK with nested child, mask, pin, comment and direct-entry controls.
 - [ ] Repair ambiguous `openPlaceLink` on an isolated SDK branch. Check the selected parent→place mark and immediate listed rows before Everyone, respecting masks and bounded continuations. Verify the original matrix plus an incomplete read. Do not change the paired vendor during client rehearsal.
+- [ ] **Later SDK, after the paired pin:** record the first admission when caching a record or coalesce identical in-flight reads. Verify warm vs cold overlap in the three-poll comments fixture; do not cache across incompatible bases or let a missing response become absence.
 - [ ] Re-vendor with exact artifacts after the [input and word folding checks](2026-12-12-deployment-inputs.md#next-input-after-the-demo-one-update-with-the-name-rules); rerun the guest walk on old and new files before a client release. Don't infer prior owned directories became shared paths.
 
 ### 4. Before the first upgrade · contracts lead + independent SDK reader

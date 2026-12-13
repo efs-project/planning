@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**09:57 CST · [recomputed local costs](2026-12-13-pre-genesis-engineering.md#one-deployment-and-one-library).** The root-only release plus one live-shaped library is 164,916 padded **test** units at the rehearsal fee, including the poll file, excluding separate expenses. No mainnet costs. No funds requested. Do not reuse the prior 202,000 comparison or plan transfers around it. Confirm candidate and current prices first.
+
 **09:04 CST · integration follow-up.** Client `2f36e9c9` has both exact archives on a **separate** branch. Integrate with the client vote guard and shared-root navigation; rerun the selected site. Before handing off a deployment file, [bind reported transactions to the intended steps](2026-12-13-pre-genesis-engineering.md#what-qualifies-a-deployment-receipt). A resumption with a damaged journal passed 917 checks while referring to different genuine transactions. Preserve the journal privately; verify the manifest separately. No change to the preview bytecode or permission to send.
 
 **Dec 13 · new integration input, no approved public tuple.** [Contracts `7ac9150` and SDK `eb9f626`](2026-12-13-pre-genesis-engineering.md#matched-preview--two-packages-not-yet-a-site) passed local checks. [Exact packages](2026-12-12-pm-to-codex-work-handoff.md#landings). The checked box below records an **earlier** site. Client adoption, guard and reprice, actual site tests and network gates remain open.
