@@ -64,6 +64,8 @@ A fresh B author posted the bytes read from A. Same text Record `0x94e17d7a4d6ac
 
 Local evidence under the EFS workspace: `shots/native-portability-1213.XzaCc7hI/` (README, two-chain.json, contracts-v2/portability.mjs and the planner diff). The public-declaration input is experimental, not in the deployer.
 
+**Repeat against contracts `0557458` (Prague → Shanghai, local).** Same 0/13 by default, 13/13 with the experimental declaration reuse, 72 setup transactions each. Within this pair both chains derived `/efs/notes` as `0xe5ff2e22209f9929b5dc0317b9b9124bff35365235abbdb3e68beacc8dc87022`. That is **different from the earlier experiment above** even though the text Record stayed identical. A path string alone is not a cross-release identity guarantee: check the Types that define its words and place. A second native author is still a second author. The same run checked competing placements, root, child marks, mask/release, tag targets and paged reads. Local evidence: `shots/portability-final-1213.aER0re2E/{run.mjs,portability.mjs,two-chain.json}`. The runner applies the experimental planner change in memory only.
+
 ## The cost of “what points here?”
 
 [Discovery alternatives](2026-12-13-relationship-discovery.md). Instrumented Foundry lab, not shipping code. Prague marginal frame gas: subject directory A +52,584 for a cold binding; B+ (directions, author scopes, exact membership and structural references) +168,833, same-target strength change +6,070; live bitmap control +212,200. The smaller five-leaf File example rose 1,627,705 → 1,889,065 (+16%); nine saves 11,788,558 → 14,136,930. This is a different recipe from the two-chain run. **Don't charge every writer solely on these numbers.**
