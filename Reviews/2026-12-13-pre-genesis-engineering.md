@@ -609,3 +609,60 @@ Local negative control: `shots/core-cut-1213.IiDCzlxA/place-turn-3xya6N/facts.js
 There is a second route. Publishing a SAME connection just after the reader obtained its block made a merged query include the new topic's File at the **older** block, with or without Everyone. A fresh read had the two rows; the earlier one should still have one. The options carrying the verified pin were copied, losing the private association. A per-page contract result, a valid cursor and deduplication are not a cross-page snapshot. Work is isolated from the package already in client integration: carry the first block through these SDK walks and the merge's *inner* reads; if unavailable, restart visibly. No storage change or data wipe indicated.
 
 Negative controls on the packed SDK: `tag-turn-Rp6F9V` and `join-turn-qJXkLQ` under `shots/core-cut-1213.IiDCzlxA/`. These are SDK findings, not evidence of either sequence in the demo site.
+
+## The twenty-second page
+
+**Dec 13 · local pinned workload.** One visible File, B’s oldest tag at `/efs/gallery/`. A comes first in the Lens, B last. B tags 512 other targets (synthetic addresses); A denies each. Then **both release** every one of those statements. The 62 intervening principals in the wide Lens never said anything here. Count from cold, SDK `f226277`, default paging, only Files and revisions accepted, including identification and block checks. Every trial below ended at the same single File; no movement during a walk.
+
+| Read | First matching page | Pages to finish | HTTP / logical requests | Response bytes |
+|---|---:|---:|---:|---:|
+| 64 authors, fresh | 1 | 1 | 7 / 15 | 21,892 |
+| 2 authors, 512 hidden | 2 | 2 | 12 / 24 | 39,672 |
+| 32 authors, 512 hidden | 11 | 11 | 59 / 109 | 288,109 |
+| 64 authors, 512 hidden | 22 | 22 | 113 / 206 | 736,115 |
+| 64 authors, 512 released | 22 | 22 | 113 / 206 | 736,003 |
+| 64 + Everyone, 512 released | 22 | 35 | 212 / 391 | 1,029,425 |
+
+At 64 + Everyone, twelve pages explicitly said **UNFINISHED**. Looking up the **known** File instead took 4 HTTP / 8 logical requests (9 logical with Everyone). An append-only inventory can bound each step and still be poor at finding the first useful row. A release isn't compaction. The limit of 16 *more* automatic pages in client `766c77c9` (`read-again.ts`, `topic.ts`) would end before page 22 at these SDK settings. Preserve “Keep looking” for a nonterminal empty page. This isn't a measurement of that client's view settings or a public provider.
+
+Reproduce: `shots/core-cut-1213.IiDCzlxA/long-churn.mjs` → `long-churn-iaNrhX/facts.json`; intermediate 256 in `churn-EiCwzj`. On the graph [decision experiment](2026-12-13-relationship-discovery.md#decision-experiment), compare **time to a real row** for sparse and dense authors as well as the cost to finish. A known exact target and finding targets are different jobs.
+
+### Count people who have ever spoken, not just positive statements
+
+**Scratch only · 14:13–14:16.** On SDK `13da26d` with the new origin checks, the 64-author Lens can scan only 12 entries per reader call here (48 by default per SDK page). The request budget scales down with Lens width, not with how many authors actually spoke. For an exact TAG lookup on a fixed topic I tried asking the contract which authors had ever made **any** statement there. Skip only a positively covered **zero lifetime count**, retain the original ranks, compare the complete resulting rows including author, decision number and target. No extra writes. The totals include four batches of 16 count reads plus the cold checks.
+
+| Matched workload, 64 named authors | Full → narrow HTTP | Full → narrow RPC | Full → narrow pages |
+|---|---:|---:|---:|
+| One File, no churn | 7 → 12 | 15 → 84 | 1 → 1 |
+| 128 masked targets, two active authors | 38 → 13 | 72 → 86 | 6 → 1 |
+| 192 masked targets, two active authors | 55 → 13 | 103 → 86 | 9 → 1 |
+| 256 masked, plus 30 other maskers | 74 → 44 | 138 → 143 | 12 → 6 |
+| 256 masked, plus 62 other maskers | 76 → 81 | 142 → 211 | 12 → 12 |
+| 512 masked plus one hidden File, two active | 134 → 18 | 248 → 95 | 22 → 2 |
+| Same after releasing the 512 pairs | 134 → 18 | 248 → 95 | 22 → 2 |
+
+**The bad shortcut changed what a person saw.** At the masked cut, all 513 of A’s positions were denials, so the live count was zero. Discarding A based on that count exposed the File they had hidden. A first mask gets an entry just as a first yes does (`LedgerApply.sol:281`, `RealmIndex.sol:459–475`, `IndexReplayDecoder.sol:171`). The count never drops on release. An independent reader checked the direct, replay and carried-store paths. A reordered response batch still worked; a missing or duplicated reply and a changed snapshot all stopped the shortcut.
+
+**Recommendation: keep normal reads cheap.** These results do not support paying for 64 probes by default. For wide, sparse, deep reads, compare a single bounded contract-side summary or compact exact-scope reader with this scratch approach and the unchanged baseline. Don't skip an author on a missing or uncertain count. Validate the original Lens first, carry the original order/rank and sealed mapping for its entire walk, and bind both count and rows to the identical block. A fully silent Lens needs its own handled outcome. Pruning a Lens for rollups, merged topics, other purposes or Everyone hasn't been justified. This asks an RPC about the reader's interests, and trusts it for state; it isn't a proof.
+
+Local: `thin-lens-HPbtYI`, `threshold-TsPqft` in the same scratch directory. Exact-scoped public tag listing plus direct `TopicLookupReader.entryCount` via the SDK's internal transport. No shipped shortcut, private-service benchmark, or wallet involvement.
+
+## Two tabs are two wallet requests until proved otherwise
+
+Claude's [14:15 correction](2026-12-12-pm-to-codex-work-handoff.md) is a paid-send blocker. On the WebKit replay at the client rehearsal head, `humanode-panes.spec.ts:899` saw **two** requests before it intentionally released the held one. In `tests/e2e/chain.ts:880–892`, the counter records a wallet invocation *before* waiting on the hold. Independent check of the retained failure in `shots/2026-12-13-two-sends-webkit/`: a late replay miss at teardown cannot explain away the earlier assertion. These were **simulated wallet requests**, not evidence of duplicate payments. The lost-update mechanism isn't established by that log.
+
+Keep the test and the [shared storage scope](https://www.w3.org/TR/web-locks/) explicit. Require one atomic readwrite transaction that wins **and completes** before sending, not a check in a tab’s memory. Add the serial case: stall tab B after its final read, let A confirm and release, then let B try its original review. A unique active claim alone won’t recognize a review superseded before it could claim. Keep a generation across clear if invalidating outstanding reviews; a new intentional change must remain possible. The [IndexedDB scheduling rule](https://www.w3.org/TR/IndexedDB-3/#transaction-scheduling) covers the **same** database. [Safari private tabs can have independent sessions](https://webkit.org/tracking-prevention/). Test isolation deliberately and don't promise browser-wide exclusion across stores.
+
+Separately, synthetic responses on `f226277` to both vote and TEST allow: 4 malformed or absent hash forms × 2 calls correctly said AMBIGUOUS, but the general retry hint was “transient”. No second attempt, callback or receipt read. Keep the attempt until reconciled; controls for a disconnected wallet and explicit refusal differed as expected. `bad-hash-LEfLD9/facts.json` is an intentional failed assertion on those eight hints, not the cause of WebKit's two sends.
+
+**14:20 update:** Claude's PM reports the separate two-page [storage experiment](2026-12-12-pm-to-codex-work-handoff.md#landings) (`26d72418`, no app or chain) did reproduce double claims under a shared Web Lock in Firefox and WebKit. IndexedDB had no double claims in those runs. This independently explains how the assumption can fail, not a trace of which stored claim the app read. Test the actual build. Dropping legacy holds is reasonable **only** while the old builds have no real paid holders, are retired on reset, and never get offered as public paid sites.
+
+## Stable tag walks on the candidate
+
+**Local SDK `577126a` over `f226277` · same contracts snapshot `7ac9150`.** A completed listing now describes the block at which it started. New facts belong to a **fresh** listing. Named, Everyone, Raw, text, inverse and merged tag pages retain the original block; the merged read resolves synonyms there too. An incompatible explicit minimum or unverifiable cursor means refuse the continuation. If the origin becomes unreadable, discard collected rows and restart. Some later RPC failures carry their own error instead of a specific stale code. No extra durable state, Core change or repin for this work.
+
+- The opening regression test produced 10 failures plus a separate newer-minimum case. The first remedy (`13da26d`) passed its full suite but a reviewer found an alias to mutable nested cursor state. In `tag-reuse-w8T80V`, changing a nested value **after** calling resume combined X and Y again, both with and without Everyone. Now a resume checks and uses one private copy. Eight further regression cases failed before that fix. 110 focused tests passed after it; 6,985 unit checks passed, 74 conditional skips. Independent re-review closed both findings. Full gates on the final commit still running at 14:21.
+- PM cold tests from `pack-4TXy6I` (`shots/core-cut-1213.IiDCzlxA/snapshot-queue-ST67QO`): `tag-turn-oeBbAj` and `tag-reuse-HDSwuM` yielded X alone throughout the old walk; both `join-turn-x3eL9q` schedules returned the original block and row during a change, two rows only on restart. Client main `0c653555` web and tools compiled with the package in scratch (`consume-1CxYLr`). Not client adoption or a vote rehearsal. Keep `f226277` for the existing client integration.
+- `long-churn-RSmViV` completed all 16 scenarios with exactly the expected File in each fixture. At 64 named authors and 512 masks, **still 22 pages**; verifying the old block on 21 resumes raised 113 HTTP / 206 logical calls to **134 / 248**. This is why the sparse-reader comparison above matters. The SDK is now safer, not faster.
+
+**Next boundary:** `file-resume-4j5QuF` on `13da26d` showed a related File lookup issue outside the tag changes. Mutate before calling: refused. Reuse the nested state during the read: block 83 and an RPC error, not the expected File at 82. **No wrong File was accepted** in this trial. Check all shared File, folder and subfolder continuation paths before claiming equivalent protection there.

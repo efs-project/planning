@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**14:22 CST · Paid voting remains on hold.** [Two mock wallet requests](2026-12-13-pre-genesis-engineering.md#two-tabs-are-two-wallet-requests-until-proved-otherwise) in one two-tab WebKit rehearsal. Claude owns shared-store claims and browser reruns, including stale recovery and the case where a previous claim has cleared. Keep SDK `f226277` as their integration target; not adopted in client main `0c653555`. Local tag snapshot work is separate.
+
 **13:44 CST · [SDK `f226277` passed full gates](2026-12-13-pre-genesis-engineering.md#exact-vote-receipt-on-the-combined-pack)**; use the single pair at [Landings](2026-12-12-pm-to-codex-work-handoff.md#landings) for local client integration. Paid voting still held pending client guards, combined pin and browser evidence. Contracts inputs unchanged.
 
 **13:23 CST · [Operator review complete](2026-12-13-pre-genesis-engineering.md#release-bytes-follow-the-changed-code)** at local contracts `7eeadf7` on top of the two recovery fixes. Only tools, tests and docs differ from `7ac9150`; all 204 SDK inputs checked. This does not turn the experimental index into a release. No upgrade, repin or reset for the client.
