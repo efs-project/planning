@@ -106,7 +106,8 @@
 - [x] Force concurrent writes before activation and during read-back on the populated pair. One activation, zero recovery sends, both publications accounted for. Bad code, unexpected layout or unexplained changes refused; historical boundary stayed fixed.
 - [x] [Recover a lost activation reply](2026-12-13-pre-genesis-engineering.md#recovering-a-mined-activation-without-sending-again) from the revision block, signed call and receipt. Reviewed operator branch `aab7206`, no resend. Initial deployment provenance tracked separately.
 - [ ] Repeat with actually different compatible code and the eventual release candidate. A custom structural Type needs the disabled wrapper; rehearse separately **before enabling that profile**, not as a reason to enable it for a demo.
-- [ ] Run `node --test tools/test/efs-upgrade.test.mjs tools/test/upgrade-rehearsal.test.mjs` with the required local builds. Commit rehearsal and smallest tool fix separately. Require two independent read-backs, no orphaned writes, an old reader or explicit compatibility route and a tested next-revision repair. **Keep NETWORK_HOLD.** Today the post-hold list is Sepolia only. No switch to 14853 by flag. Failed transaction rollback ≠ reverting a successful release; freeze ends upgrades, not writes.
+- [x] [Run both upgrade suites and exercise both operator recoveries together](2026-12-13-pre-genesis-engineering.md#two-interruptions-on-one-ledger) on `cd09ecb` via `pnpm test:tools`. Same release on a populated Shanghai ledger; next SDK edit worked. No public operation.
+- [ ] For any eventual release: require two independent read-backs, no orphaned writes, an old reader or explicit compatibility route and a tested next-revision repair. **Keep NETWORK_HOLD.** Today the post-hold list is Sepolia only. No switch to 14853 by flag. Failed transaction rollback ≠ reverting a successful release; freeze ends upgrades, not writes.
 
 ## What still has to earn permanence
 
