@@ -29,6 +29,28 @@ Each was one local transaction; one sequential prompt **projected**, not observe
 
 **Contracts source checkpoint `3c89bad`**, not yet a matching bundle. Fixed expired-transition cooldown and low-gas refusals, enforced supported limits and predecessor compatibility even when keeping an index. Layout and ABI checks unchanged. Ordinary Prague/Shanghai suites 1,762/1,756 passed (2/1 skipped); gas suites 271 per target. Both initial runs found a stale predecessor double: the test now distinguishes a broken readiness response from corrupted code. The word description correction changes word and path Type IDs, not the folding rule. Rebuild and measure before pinning. K-1 signed freeze canary and K-2 custom rule after chain ID change remain open. No freeze or chain ID change.
 
+## Can another device hide the place during a save?
+
+**Yes. The save must then stop.** SDK local `ee0864c` supersedes the create/link warning above. Reproduced on disposable Anvil: after the first part marked an ancestor, device B of that same author could remove the mark, and device A would finish, reporting success for an unlisted file. A guard on just the first write cannot fix that.
+
+- In one publication the original compare-and-set protects the save. Across publications the dependent placement checks **the exact state the earlier part produced**, derived from its admission evidence, never a refreshed head. One extra evidence read per distinct earlier producer in the dependent part, batched at one block. A changed mark stops the dependent write; already published parts remain. Review and replan the remainder. Never auto-unhide.
+- Keep the mark and its producer information through retries. The SDK refuses an unsafe split, raw flattening of deferred parts and unprotected old automatic walks. Some older multipart explicit marks may conservatively require replanning. Use sequence execution and recovery. No change to the contract or signed format.
+- 67 local integration tests passed across shared paths, sequences, sequence-once and signed-as-recorded; 6 re-split cases, unit/browser suite (6,927 passed, 74 skipped), typecheck and lint passed. Independent review after fixing dropped registration effects, journal checks and mutable caller inputs. This is not a new client pack. Move, restore, tags, cascade and old-content repair are separate checks.
+
+## What can a second contract afford to read?
+
+Shanghai on `0557458`: `FOUNDRY_PROFILE=shanghai forge test --offline --match-path 'test/consumer/*.t.sol' -vv`, 146 passed in 22 suites. Local contract call gas, not whole transactions or network prices. The two-contract example writes a 32-byte fee setting under a name and a separate consumer uses the value in its calculation.
+
+| Action | Gas |
+|---|---:|
+| Save in existing folder / revise | 1,835,768 / 943,097 |
+| Resolve + read the value, one author / check name | 236,366 / 199,043 |
+| List two names with revisions | 425,840 |
+| Move / remove placement | 1,165,153 / 508,735 |
+| Tag / check under one or two authors | 1,651,504 / 117,508 or 133,147 |
+
+This supports occasional shared configuration. It does not make a filesystem read a good substitute for a hot local variable, or imply a many-author scan costs the same.
+
 ## Local release rehearsal
 
 **Supersedes the source-only status above.** Local contracts branch `codex/2026-12-13-pre-genesis` at `adc7a11e15fa9f7663d0e7b6b0f5df05281332de`; SHA-256 of `release/release.json`: `e43e11f995a0dc8d3851881b7ab55e19372430cfd39b71dd75d0038ba2098e07`. Not a public deployment manifest. Model check: 567 cases per target. ABI/layout, both build variants, generated bundles and local deployment tables checked. SDK `9f694be` cleared its full gates on the old pin. New SDK `1b4f2cb` imported 204 files and regenerated both consumers. Its first gate found four gas assumptions to recheck, including a 64-entry remove that now splits 55 + 9 instead of 54 + 10. No approved re-vendor yet.
