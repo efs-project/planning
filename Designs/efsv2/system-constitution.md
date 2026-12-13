@@ -5,11 +5,13 @@
 **Authority input:** [[owner-rulings]]
 **Supersedes:** the EFS 1.5 bridge target and the July five-kind/native-envelope architecture as automatic baselines
 **Reviewers:** —
-**Last touched:** 2026-12-10 — native filesystem/property floor draft; final scope awaits the on-chain use-case matrix
+**Last touched:** 2026-12-13 — item-first graph discovery; native filesystem/property floor and exact mechanism still under review
 
 #status/draft #kind/spec #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/requirements #topic/lenses #topic/onchain
 
 ## What this document is
+
+For the plain-language model and worked examples see [[efs-foundations]] and [[../../Glossary]]. This document covers the requirements behind them.
 
 This is the requirements center of EFS 2.0. The shorter phone entry point is
 [[README]]. This draft consolidates promises and boundaries that candidate
@@ -223,6 +225,7 @@ may coexist; choosing a default is client policy rather than protocol truth.
 
 - Core is a graph database, not just a data bucket. Required smart-contract
   reads work in bounded gas from Realm state.
+- **Start with the item, not the app.** [[owner-rulings#Explore relationships|James's Dec 13 answer]] makes discovery of unfamiliar relationship kinds fundamental. Proposed test: navigate public authored links and declared references in both directions from an item, in bounded pages without an app catalog or service. Knowing a purpose or Type in advance is not a substitute. This neither places anything in a folder nor grants authority. See [[../../Reviews/2026-12-13-relationship-discovery]] for count semantics, open costs and gaps in the build.
 - Baseline automatic reads separately cover exact Types, Records, authored
   Occurrences, admission receipts, global admission order, unique Records by
   Type, and Occurrences by Type, Record, and Principal.

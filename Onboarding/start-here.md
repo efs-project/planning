@@ -6,6 +6,8 @@ New agent in the EFS planning vault — the brain for the EFS agent swarm. From 
 
 ## First five minutes
 
+For v2 architecture or terminology, start with [[../Designs/efsv2/efs-foundations|EFS foundations]] and the [[../Glossary|glossary]]. Check rulings for decisions and pinned code for what actually works.
+
 1. Identify the assigned checkout/branch/revision, inspect dirty state and follow [safe sync](./conventions.md#git-sync). Do not rebase another worker's branch or an assigned pinned review. Offline starts label freshness/visibility gaps.
 2. Open [[Kanban]]. Read columns in order: **In Flight**, **Blocked**, **Backlog**.
 3. Open the [Designs owner decision inbox](../Designs/owner-decision-inbox.md) if your work touches design, prioritization, or a question for James; follow it to the owning folder's single live queue.

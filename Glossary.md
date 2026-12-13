@@ -1,5 +1,12 @@
 # Glossary
 
+**EFS v2 in one example:** [[Designs/efsv2/efs-foundations|one place, many ways to use it]]. Quick paths:
+
+- **What is it?** [[#Type Schema|Type]] · [[#Record]] · [[#Occurrence]] · [[#Principal]] · [[#Realm]]
+- **How is it connected?** [[#Graph]] · [[#Node]] · [[#Topic]] · [[#Edge]] · [[#Reference]] · [[#Binding]] · [[#Purpose]] · [[#TAG]]
+- **What am I opening?** [[#Place]] · [[#Folder]] · [[#Child mark (folder mark)|Child mark]] · [[#Named entry]] · [[#File]] · [[#Revision]] · [[#PROPERTY]]
+- **Why do we see different things?** [[#Lens]] · [[#View]] · [[#Mask]] · [[#Release]] · [[#Withdrawal]] · [[#Basis]] · [[#Coverage]]
+
 Single-file alphabetical glossary of EFS terms. Each term is an `## H2` anchor so wiki-links can target it precisely: `[[Glossary#TAG]]`.
 
 **Growth rule.** A term whose definition exceeds ~300 words graduates to its own `Architecture/<term>.md` page; the Glossary entry becomes a 2-line stub linking to the page. Do NOT split this file into `Glossary-A-F.md` etc — section markers (`## A`, `## B`) are the splitting tool if scrolling becomes annoying.
@@ -60,6 +67,22 @@ a guest File Browser/verified-content path that can open an explicit Realm or
 exact EFS link without Commons, an account, a wallet prompt, or EFS OS. “Guest”
 does not mean network-anonymous.
 
+## Backlink
+
+The incoming direction of a link. “Which reviews point to this game?” is different from “which review does this person stand behind now?” An index entry can be historical. See [[#Reference]] and [[#Binding]].
+
+## Basis
+
+The snapshot and context a read is about: which deployment, block and applicable rules/index generation. Combine pages only for the same question and basis. See [[#Coverage]].
+
+## Binding
+
+One [[#Principal]]'s changeable answer at a [[#Position]]. Can point to a target, explicitly say “not this” or be released. Two people can give different answers in the same position. The author changes their own answer using its current revision, not the revision of a Lens winner.
+
+## Coverage
+
+How much of the requested question the evidence covers. Complete for Alice at one place does not mean complete for everyone. An empty page with a continuation isn't proof of absence. See [[#UNKNOWN]].
+
 ## DATA
 
 **V1 frozen schema.** EAS attestation representing standalone file content
@@ -81,12 +104,14 @@ Ethereum Attestation Service. It is the carrier for deployed EFS v1. EFS 2.0
 does not assume EAS Core; a loss-aware import/export/projection adapter may be
 added if a concrete interoperability benefit earns it.
 
+## Edge
+
+A connection between [[#Node|nodes]]. The two main forms for v2 exploration are declared [[#Reference|references]] inside immutable data and authored [[#Binding|Bindings]]. A tag assertion is one kind of edge. Not every hash, cursor or inferred connection is one.
+
 ## Edge (PIN, TAG)
 
 **V1 term.** EAS attestation linking entities. PIN has cardinality one; TAG has
-cardinality many. EFS 2.0 preserves the semantic distinction through generic
-Binding/current slots versus many authored membership Occurrences; exact names
-and physical representation remain candidate.
+cardinality many. In the v2 build, many tag memberships are many [[#Binding|Bindings]], one position per thing at a Topic.
 
 ## EFS
 
@@ -114,6 +139,22 @@ Surfaces that change next commit. Includes the Scaffold-ETH-based debug UI in `c
 
 Mathematically irreversible state. Includes mainnet contracts, schema field definitions (field strings hash into UIDs — change orphans prior attestations), append-only index shapes, ABI-visible function/event signatures. Subject to the 50-year test. See `contracts/docs/agent-workflow.md`.
 
+## File
+
+The thing whose contents can change without losing its identity. A [[#Named entry]] gives it a name here; an author's [[#Head|HEAD]] selects a [[#Revision]]. Read those answers separately. The writer of the entry, selector of the revision and publisher of the bytes needn't be the same.
+
+## Folder
+
+In ordinary shared navigation, a [[#Topic]] (or root) seen through Files. **New folder** says “list this path for me”, not “reserve this name”. An older created directory reached by object ID is different, not a competing meaning for the shared path. See [[Decisions|Dec 13 clarification]].
+
+## Graph
+
+Identifiable things and connections between them. EFS shares the public evidence, not one universal interpretation. See [[#Node]], [[#Edge]] and [[#Topic]]. An index is a way to find the evidence, not a vote for its truth. [[Designs/efsv2/owner-rulings#Explore relationships|Explore relationships]] starts at an item even when the app is unknown.
+
+## Head
+
+The latest state of one author's Binding, including whether it points somewhere, masks or has been released. Uppercase `HEAD` is also the particular purpose that selects a File revision. Don't confuse either with the head block of a chain.
+
 ## Kernel
 
 In v1, the append-only lens-agnostic `EFSIndexer.sol`. In EFS 2.0, “Core” is
@@ -123,13 +164,13 @@ preferred for the whole protocol; exact contract decomposition is not frozen.
 
 One author's statement that a folder should be listed inside its parent **for that author**: "show `docs` inside
 `/humanode/`". It is how a shared place gets sub-folders in a Lens view: a sub-folder shows when an author in the
-reader's Lens has marked it. The everyone view shows every folder.
+reader's ordered Lens gives the first decisive yes, not a higher-priority mask. The broader Everyone listing can show other authors' positive marks, subject to its stated filter. Registered paths and marks are different lists.
 
 - **It does not make the folder.** The folder's own record already says which parent it sits under. The mark only
-  says "list it here".
+  says "list it here". For a top-level word the parent is the fixed root.
 - **Pinned or not.** A mark carries a number. 1 means the author pinned the folder on purpose (New folder); it shows
   even when empty. 0 means a save put it there on the way up, because the author has data inside.
-- **"Not this"** is the author hiding a folder from their own view; taking a mark back removes it.
+- **"Not this"** masks the position for readers who follow that answer; releasing it lets the next author speak.
 - **On chain** it is a statement of its own purpose, `efs/purpose/child-mark/1` (parent, child), not a tag. The word
   was ruled by the PM on 2026-12-10 and replaces the working word `subfolder`; "child" alone would read as creating
   the parent link, and "subfolder" is a file-system word on a relation that any place can have.
@@ -150,12 +191,12 @@ lower one.
    byte storage, commitments and locators.
 2. **EFS Graph** — places (Topics), tags, "same", "broader", the mark of a child
    place, and the general mechanism of an attributed statement at a place
-   (a named pointer whose head can move). James's "tags / edges".
+   or another node ([[#Binding]]), plus traversal of declared [[#Reference|references]].
 3. **EFS File System** — native. The file-specific rules on top of the Graph:
    file identities and revisions, what a file name may be, what a directory
    entry may point at, that a file's head selects a valid revision, bounded file
-   operations. Shipped in every Realm with the same ids on every chain and
-   checked by the chain, so a contract can depend on it.
+   operations. A versioned, chain-checked guarantee for full deployments;
+   test support explicitly, not just by comparing Type IDs.
 4. **App schemas** — whatever a third party registers, where it registers it.
 
 Dependencies point down only, and these are categories, not steps: an app may
@@ -169,8 +210,7 @@ This is a cut *inside* [[Glossary#EFS Core]] plus apps. It is a different cut
 from the product boundaries in [[Designs/efsv2/system-constitution]] ("System
 layers": Core, Web Client, OS, Commons) and does not replace them. Sources:
 James's words in [[Designs/efsv2/owner-rulings]] (three sections dated
-2026-12-10); Codex's answer and the open decision on the minimum file-system
-guarantee in [[Reviews/2026-12-10-codex-answer-layers-q8]].
+2026-12-10); [[Reviews/2026-12-10-codex-answer-layers-q8]]. Update: James chose [[Designs/efsv2/system-constitution#Native filesystem and property floor — December draft|B plus properties]]; see [[Designs/efsv2/efs-foundations]].
 
 ## Lens
 
@@ -192,26 +232,35 @@ generic representation. See ADR-0044/0046/0047 for v1.
 **V1 frozen schema.** A single membership record in a [[Glossary#LIST]]—pure
 identity; per-entry metadata was deliberately removed (ADR-0046).
 
+## Mask
+
+An explicit “not this” at a position (`UNBIND`). Stops fallback under the standard ordered, mask-stops policy. Not the same as [[#Release]]. The display-name convenience reader can look for another usable label; don't use that behavior for authority.
+
 ## MIRROR
 
 **V1 schema.** A retrieval URI for DATA. EFS 2.0 uses generic Locator claims:
 locations, exact content, provenance, availability, and independent custody are
 separate facts, and bytes verify against already-selected exact identity.
 
+## Named entry
+
+An author's answer to “what goes by this filename here?” Called `FOLDER` in the contracts. Not a [[#Child mark (folder mark)|child mark]], [[#TAG]] or claim over a public path.
+
+## Node
+
+A thing with an identity that relationships can refer to. A Topic is a named node; a File or Record can also be a node. Different link forms support different endpoints. Not an RPC server or a new universal storage row.
+
 ## Occurrence
 
-**EFS 2.0 candidate.** One authored publication of one semantic Record, named
-by its signed Envelope plus the Record leaf's zero-based index. Several authors
-may publish the same RecordId while preserving distinct Occurrences,
-withdrawals, replies, admission receipts, and provenance.
+One publication of one Record by a Principal in a particular Realm. Alice and Bob can publish identical Records. Count the Record once and the publications separately. Older drafts describe a signed [[#Envelope]] plus leaf index; don't assume every native write carries a portable signature.
+
+## Position
+
+**[[#Purpose]] + [[#Subject]] + [[#Role]].** For a named entry: “what goes by this name, here?” For TAG: “does this thing belong here?” One answer per author, not one winner for the world.
 
 ## Principal
 
-A stable semantic author/trust-list identifier, distinct from submitter,
-relayer, and payer. EFS 2.0 is testing a uniform `PrincipalId` API where a local
-EOA or ERC-1271 account is an intrinsic zero-setup Realm-qualified account
-Principal and later managed Principals add rotation/recovery/delegation. That
-specific representation is candidate, not frozen.
+The identity whose statement this is. Distinguish the person or account, key acting for them, submitter, payer and any source author evidenced by a copy. Count Principals, not necessarily humans. Rotation, delegation and copied authorship are design goals: see [[Designs/efsv2/posting-keys-and-copied-authorship]].
 
 ## Owner (project role)
 
@@ -219,7 +268,7 @@ The person holding decision authority over some part of this vault — currently
 
 ## Owner (EFS resource)
 
-The Principal or authority controlling a container, gate, namespace, or device.
+The Principal or authority controlling a particular resource, gate or device. Public path Topics have no owner.
 EFS 2.0 has not frozen which stable objects are Principal-qualified or their ID
 formula. Always possessive-qualified in prose ("the container's owner", "gate
 owner"). Not to be confused with [[Glossary#Owner (project role)]].
@@ -228,6 +277,10 @@ owner"). Not to be confused with [[Glossary#Owner (project role)]].
 
 **V1 term.** See [[Glossary#Edge (PIN, TAG)]]. EFS 2.0's candidate generic
 Binding/current slot carries the surviving cardinality-one semantics.
+
+## Place
+
+Somewhere people can attach information. In the shared path tree that's a [[#Topic]] or the fixed root. An account Home is a separate context with its own supported operations. Same spelling on different deployments doesn't imply shared evidence. See [[#Schelling point]].
 
 ## Planning vault
 
@@ -244,15 +297,25 @@ kind`, expresses canonical/sameAs/supersededBy/symlink relations. EFS 2.0 keeps
 explicit successor/redirect evidence as a requirement but has not inherited
 this schema or resolver taxonomy.
 
+## Role
+
+In a [[#Position]], the slot inside a purpose: a filename key, the thing tagged or a property key, for example. Not an access grant. The purpose determines how to interpret the slot.
+
 ## Resolved view
 
 The deterministic tree/value projection produced by applying a lens, basis, evidence set, and explicit limits. A read-only EFS mount exposes a resolved view; it does not mount a blockchain as if the chain were literally a block device. See [[mountable-filesystem-semantics]].
 
+## Revision
+
+A File revision is a specific version of the File's contents, distinct from the File itself. A Binding revision is a counter used to reject stale edits, not a File version or a Type version.
+
 ## PROPERTY
 
-**V1 schema.** A free-floating string value placed by PIN. EFS 2.0 is testing
-generic typed Records and optional ownerless typed literal/value identity
-instead of inheriting PROPERTY.
+**V2:** a standard [[#Binding]] for one key on a subject per author, e.g. a display label for a language. Check the target and expected Type. The consuming app defines what the value means; system settings keep their own authority rules. **V1:** a free-floating string placed by PIN.
+
+## Purpose
+
+The kind of question a Binding answers (named entry, tag, app review, etc.). An ID can be discovered without knowing its meaning. A description helps people read it but doesn't enforce a rule.
 
 ## Realm
 
@@ -264,10 +327,19 @@ completeness remain Realm-qualified.
 
 ## Record
 
-**EFS 2.0 candidate.** Immutable author-neutral typed semantic content—roughly
-`TypeSchemaId + canonical body`—whose RecordId does not depend on Envelope,
-Realm admission, carrier, author, or transaction. Authorship lives in an
-[[Glossary#Occurrence]].
+Immutable typed data identified by its exact Type and canonical contents. The same data can be published by many authors across deployments with matching identity rules. Identity alone proves neither authorship nor availability.
+
+## Reference
+
+Here, a declared, checked link inside a Record. Changing it changes the Record. In the reviewed build it points to a Record, not an arbitrary endpoint. In a URL discussion “reference” can instead mean a link a reader follows.
+
+## Release
+
+As a Binding action: “I no longer give an answer here.” Preserves history and allows the next author under ordered fallback. It doesn't [[#Withdrawal|withdraw]] a publication.
+
+## Schelling point
+
+Somewhere people independently think to look without a private invitation. A shared path provides an identity for coordination, not a globally agreed meaning, owner or canon.
 
 ## Sort overlay
 
@@ -275,31 +347,29 @@ Realm admission, carrier, author, or transaction. Authorship lives in an
 overlay on `EFSIndexer`. It is evidence, not the EFS 2.0 index design. See
 `contracts/specs/07-Sort-Overlay-Architecture.md`.
 
+## Subject
+
+What a statement is about, e.g. the Topic under which an author places a file. Compare [[#Target]]. In contract code “created subject” has a narrower meaning, such as a File identity, not every possible graph node.
+
 ## SORT_INFO
 
 **Deferred, never frozen.** Proposed during the schema freeze and explicitly left out (all deferrals are additive, so nothing is orphaned by adding it later). Docs that list it among the frozen schemas are stale — the frozen set is the 9 registered 2026-06-11 plus WHITEOUT.
 
 ## TAG
 
-**V1 term.** See [[Glossary#Edge (PIN, TAG)]]. EFS 2.0 preserves
-cardinality-many membership/tag semantics as generic typed authored
-Occurrences plus bounded enumeration rather than inheriting this schema.
+**V2:** the place you pick as a tag is a shared [[#Topic]] in ordinary navigation. Tagging means making an attributed assertion of membership there. Many things can belong; each author can change their own answer for each thing. No filename required. The current profile also supports Homes. **V1:** see [[#Edge (PIN, TAG)]].
+
+## Target
+
+The answer a positive Binding points to, e.g. the File named by an entry. An explicit mask has a subject and role but no positive target.
 
 ## Type Schema
 
-**EFS 2.0 candidate developer term.** Immutable portable definition of one
-Record's semantic meaning, canonical body shape, constraints, typed reference
-roles, structural validation commitment, and bounded canonical index
-declarations. Changing a meaning-affecting field creates a new TypeSchemaId;
-successor/equivalence is explicit evidence, never mutation. Older drafts call a
-similar object `TypeRevision`.
+**V2: exact Type.** Specifies what a Record's bytes mean, their shape, declared references and validation rule. Different meaning or shape needs a new exact Type. A family groups versions for discovery, not automatic compatibility. Which commitments belong in a lasting ID is a separate decision; don't assume later indexes or Views redefine data. See [[Designs/efsv2/type-versions-and-families]].
 
 ## Topic
 
-Human-facing concept for a stable, linkable subject such as `/Arcade/` or
-`Music`. In v1, James chose “Topic” as the user term for [[Glossary#Anchor]];
-that same-primitive implementation is historical. EFS 2.0 must preserve
-universal linkable Topics but has not frozen their Type, path grammar, or ID.
+A shared, ownerless place identified by a path of words. `/cars/tesla/` and `/people/tesla/` are different Topics using the same final word. A word page can show both without merging their contents. A place in one Realm does not include other Realms' data by default. The fixed root `/` is a place, not a taggable Topic in the reviewed contracts.
 
 ## Tombstone
 
@@ -313,11 +383,19 @@ The rule that a design's status must agree across three locations: prose `**Stat
 
 An EFS resolver result meaning the available evidence is insufficient to prove presence or absence at the requested lens and basis. It is not a POSIX errno. A strict mount maps it to an explicit retry/I/O failure and never to [[Glossary#ENOENT]], a missing xattr, or silent lower-priority lens fallthrough. See [[mountable-filesystem-semantics]].
 
+## View
+
+A recipe for **which Types and relationships**, **what to load for each result**, and **how to display it**. Files, Gallery and Governance can look at the same place. A [[#Lens]] selects whose statements count; the [[#Resolved view|result]] is not the recipe. A proposed Type-level “Data View” is a compatibility interface, not this UI concept. See [[Reviews/2026-12-12-data-pane-and-voting-demo]].
+
 ## WHITEOUT
 
 **V1 frozen schema.** Additive 10th schema (ADR-0055), a cross-lens per-name
 negative mask that hides without mutating what it shadows. Negative masks remain
 Lens/filesystem evidence; EFS 2.0 has not frozen this schema or fold.
+
+## Withdrawal
+
+Ends the active status of one publication. Doesn't erase the Record, other publications or history. Does **not** release the author's Binding. See [[Reviews/2026-12-07-collective-moderation-contract-audit]].
 
 ## Worktree
 

@@ -10,6 +10,8 @@ without passing the greenfield requirements and product traces.
 
 ## Read this on a phone
 
+**Start here · December 13:** [[efs-foundations|EFS foundations: one place, many ways to use it]] and the [[../../Glossary|glossary]]. Use this review draft for the common vocabulary across contracts, SDK and apps. For the unknown-app discovery requirement, read [[owner-rulings#Explore relationships|James's answer]] and [[../../Reviews/2026-12-13-relationship-discovery|the three index options]]. The dated entries below describe their own snapshots, not today's release.
+
 **December10 — links, names and the native floor (review):** [[links-names-and-reference-profiles|One reference model, explicit place/entry/member operations and three URI carriers]] proposes readable durable links without confusing shared Topics and authored files; Lens-read display properties; reversible host mounts. [[../../Reviews/2026-12-10-codex-permanent-names-reply|Priority release reply]] is dispositioned in the PM handoff. [[system-constitution#Native filesystem and property floor — December draft|B plus properties draft]] awaits the on-chain use-case matrix before final wording. No URI/profile bytes or deployment approved by these drafts.
 
 **December10 — graph-first browsable resources (new proposal):** [[browsable-resources-and-topic-graph|Shared Topics, many applications, and browsable resource interiors]] preserves common discovery while separating shared-place traversal, authored entries and interpreted members. Archives, datasets, live contract values, agents and OS-drive projections; no new Core kind or permanent URI adopted. Uses December rulings and current folder-mark semantics. [[../../Reviews/2026-12-10-browsable-resources-design-review|Research and review evidence]].

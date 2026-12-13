@@ -8,6 +8,8 @@
 
 #status/draft #kind/design #repo/contracts #repo/planning #topic/graph-queries
 
+> **December reading guide:** this is a July comparison, not today's implementation inventory. See [[efs-foundations]] and [[../../Reviews/2026-12-13-relationship-discovery]] for the current distinction between a known backlink and discovering unfamiliar relationships from an item.
+
 ## 0. The constraint (ruled by James, 2026-07-10)
 
 > **All core functionality must work on-chain. EFS must not depend on The Graph (or any off-chain indexer) for core graph queries. Basic graph functionality — "which records point here" — is a basic index and must work on-chain.**
@@ -46,7 +48,7 @@ The keep/demote line (deterministic-ids §12, ported verbatim to native-kernel �
 
 **The regression:** the kept reverse read is `referencingByAuthor[targetId][author]` — **author-scoped**: you must already know *who* the referencing author is. The general "who — anyone — points at X?" (v1's `getAllReferencing`) is **demoted to off-chain.** The v2 forward discovery index `discover(tagId)` is **container-keyed** (what's *in* this container), not target-keyed (what points *at* this object) — a different index. The target-keyed reverse index (`discoverByTarget`, R1) is a **separate, un-ratified surface** (fs-pass-freeze-reservations B3, ⚖ NEEDS-JAMES), framed as new/optional, with the synthesis backlinks row reading *"NATIVE if the target index lands … else indexer-lane."*
 
-**Verdict:** against §0, the general reverse/backlink query is the one core graph capability that, in the current pre-ratification design, sits off-chain. Regression confirmed.
+**Verdict:** against §0, the general reverse/backlink query is the one core graph capability that, in the current pre-ratification design, sits off-chain. Regression confirmed. <!-- @historical -->
 
 ## 4. Required on-chain graph queries (the spec §0 demands)
 

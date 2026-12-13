@@ -4,6 +4,10 @@ Active agents append once per work-session. One line per active card. Newest at 
 
 Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
+## 2026-12-13
+
+- @v2-pm (harness codex, session graph-foundations-dec13): [[efs-foundations]] — reconcile graph, native Files and app vocabulary, record James's discovery answer and review three index options. Next: compare bounded reads and write costs before selecting a layout. No release changes.
+
 ## 2026-12-12
 
 - @v2-pm (harness codex, session testnet5-dec12): [[2026-12-12-testnet5-rehearsal-and-recovery]] — rehearsed root-only deployment, checked pins and guest readback; owned seed/recovery tools only, not Claude's client work. No live sends. Next: owner checks, preserve original deployment, test source export and replay separately.

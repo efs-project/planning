@@ -18,8 +18,6 @@ What rulings have **retired**, and what replaced it. Input to `./scripts/needs-i
 
 | Retired phrase | Replacement | Ruling | Since |
 |---|---|---|---|
-| `principal arrays are` | a lens in a link is back as the sender's suggestion: an `@lens` path segment (in the fragment in the app, in the path at a gateway), previewed with a banner, scoped to the linked place for the session, never stored; `?lenses=` and `?lens=` are still read | 2026-12-08 link rulings (owner-rulings; PM application) | 2026-12-08 |
-| `A View structurally cannot carry trust` | a view cannot change who decides for the reader (settings, the lens list, permissions, what may run); it may name extra data addresses for its own place, added after every author the reader chose, never transitive, shown, dropped by Plain view | 2026-12-08 "one place, many views" (owner-rulings; PM application after the Codex review) | 2026-12-08 |
 | `The fixed Web Awesome Core / Fluent WC v3 / Lion bakeoff` | Web Awesome + Lit + Signals are the selected UI foundation; no control-pack bakeoff | 2026-11-24 client UI foundation | 2026-11-24 |
 | `It should not own the EFS root or guest critical path` | Web Awesome / `<wa-page>` may own the first page; native boot frame + static fallback + 250 KiB gate keep it resilient | 2026-11-24 client UI foundation (PM application) | 2026-11-24 |
 | `One scoped adapter maps them to` | use `--wa-*` tokens directly; EFS themes are a Web Awesome theme; stored settings stay vendor-neutral | 2026-11-24 client UI foundation | 2026-11-24 |
@@ -29,6 +27,9 @@ What rulings have **retired**, and what replaced it. Input to `./scripts/needs-i
 
 | Retired phrase | Ruling | Cleared |
 |---|---|---|
+| `principal arrays are` | Dec 8 link suggestions, preview only; see [[Designs/efsv2/lens-spec#8. Views, links, and the guest (chapter owner: VL)]]. | 2026-12-13 |
+| `A View structurally cannot carry trust` | Dec 8 working rule: visible last-place data sources, never authority; same §8. | 2026-12-13 |
+| `the general reverse/backlink query is the one core graph capability` | July snapshot only. Item-first discovery includes unknown kinds in both directions; see [[Designs/efsv2/owner-rulings#Explore relationships]]. | 2026-12-13 |
 | `agent-role.sh` | 2026-09-03 owner-requested simplification: plain directory and optional profile notes | 2026-09-03 |
 | `James promotes it via the usual ceremony` | 2026-09-03 portable-role process: name-stable living ops docs, no promotion | 2026-09-03 |
 | `bash 4+` | 2026-09-03 portable-role process: preserve the existing macOS bash 3.2 script requirement | 2026-09-03 |

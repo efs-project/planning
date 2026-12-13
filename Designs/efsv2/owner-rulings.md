@@ -1473,3 +1473,15 @@ answered the dev's proposal to check a word's normal form on chain.
     hashes.
 
 — stated by @james, 2026-12-10
+
+## 2026-12-13
+
+### Explore relationships
+
+In the Codex v2 PM conversation, asked: “If you right-click any item in EFS and select **Explore relationships**, would you consider it a fundamental EFS capability to discover all the different kinds of connections people have made to that item, including ones invented by applications you've never installed?”
+
+> My answer is Yes. Discoverability is important and one of the reasons Schelling Points are so dear to me. "Look here for everything" is akin to "Here's a list of everything". So having an index of relationships seems like a slam dunk and probably isn't even too expensive as I already had something similar drawn on my notepads. A list of edge types and the total number of them. It just got complicated as I also wanted to keep the number per user as well. More gas but easy lookups and iteration. Right?
+
+**Decision:** discovery from the item without already knowing the app or relationship kinds is fundamental. The numbers James wants to see (totals and per user) are design inputs. What counts, what the chain maintains, cost and the mechanism are not settled by that yes. See [[efs-foundations]] and [[../../Reviews/2026-12-13-relationship-discovery]].
+
+— ruled by @james, 2026-12-13

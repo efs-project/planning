@@ -6,6 +6,9 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] Draft: [[Designs/efsv2/efs-foundations|EFS foundations and relationship discovery]] — one vocabulary from shared places to apps; [[Reviews/2026-12-13-relationship-discovery|compare three index options]] before committing to a layout. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
+  — @v2-pm (harness codex, session graph-foundations-dec13), started 2026-12-13; design review only, separate from Humanode release work
+
 - [ ] Draft: [[Designs/efsv2/links-names-and-reference-profiles|EFS links, names and reference profiles]] — explicit place/entry/member targets, native/HTTPS/gateway representations, display properties and reversible OS projections; B + properties constitutional draft pending the PM's on-chain matrix. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
   — @v2-pm (harness codex, session links-names-20261210), started 2026-12-10; priority name reply dispositioned by PM; full grammar independently reviewed with structural probes; matrix corrections delivered; next: owner/PM ergonomics review and engineering dispositions, not protocol adoption
 

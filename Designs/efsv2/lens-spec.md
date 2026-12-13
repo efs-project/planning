@@ -3,7 +3,7 @@
 **Status:** draft seed — the successor entry point for the reopened [[read-lens-spec]]; produced by the 2026-07-28 lens pass ([[lens-pass-synthesis]] is the ruling record; [critic.md](../../Reviews/2026-07-25-lens-pass-corpus/critic.md) is the binding repair ledger)
 **Target repos:** contracts, sdk, client, planning
 **Supersedes:** [[read-lens-spec]] as the routing entry point (its section-by-section dispositions: [critic §3.1](../../Reviews/2026-07-25-lens-pass-corpus/critic.md)); consumes [FS-LENS/1](../../Reviews/2026-07-25-joined-fs-pass-corpus/filesystem-core.md) unmodified as chapter one
-**Last touched:** 2026-07-28
+**Last touched:** 2026-12-13 — §8 reading guide; July seed retained as evidence
 
 #status/draft #kind/design #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/lenses
 
@@ -83,8 +83,10 @@ The **6+1 axes**: the joined pass's six-part tuple — authorization / existence
 
 ## 8. Views, links, and the guest (chapter owner: VL)
 
-1. **ViewV1** = lens-ref + location + presentation + completeness policy — a partial application of the five-part view identity; opening it completes the identity. A View structurally cannot carry trust (decoder-enforced).
-2. **Link grammar** (successor of [[read-lens-spec]] §6; classifier + `~` prefixes carried unchanged): three forms — ambient / sender-hinted / exact citation. `?lenses=`/`?deny=` principal arrays are **deleted**; trust-adjacent keys ride the **fragment**; the param law: **URL params may narrow, pin, or decorate; never relocate, never loosen** (a path outside a View's location subtree makes the View inapplicable; `asof=` vs `basisPin` conflict is an error).
+> **December 2026 precedence for items 1–3:** [[owner-rulings|Dec 8]] and [[../../Decisions|the PM's application]] supersede July on these points. A [[../../Glossary#View|View]] selected from the reader's own Lens or the site's default list may add visible data sources **last**, here only, not transitively; Plain view removes them. Never take them from a link-suggested Lens. They cannot decide settings, Lens membership, grants or code execution. A link names a View, not its configuration. The sender's suggested Lens is a bannered, place-scoped session preview, never persisted or promoted to authority. Working form `@lens` in the path (inside the SPA fragment); read legacy `?lenses=` and `?lens=` as suggestions. Neither syntax nor automatic network fetches are a permanent promise. See [[efs-foundations]] and [[links-names-and-reference-profiles]].
+
+1. **ViewV1** = lens-ref + location + presentation + completeness policy — a partial application of the five-part view identity; opening it completes the identity. A View structurally cannot carry trust (decoder-enforced). <!-- @historical -->
+2. **Link grammar** (successor of [[read-lens-spec]] §6; classifier + `~` prefixes carried unchanged): three forms — ambient / sender-hinted / exact citation. `?lenses=`/`?deny=` principal arrays are **deleted**; trust-adjacent keys ride the **fragment**; the param law: **URL params may narrow, pin, or decorate; never relocate, never loosen** (a path outside a View's location subtree makes the View inapplicable; `asof=` vs `basisPin` conflict is an error). <!-- @historical -->
 3. **Hints are offered, never applied:** one uniform fetch-always path (network-indistinguishable), preview-with-banner, session-scoped, never persisted past promotion; name-form Views get diff-on-open; the share sheet defaults to pinned form; promotion offers only explicitly-saved Views, nothing pre-checked.
 4. **Citations split** `[LP-9]`: object/claim citations carry no policy reference by default; view citations carry the disclosure preview.
 5. **The guest ladder** G0 (gateway word, labelled) → **G1 (default `[LP-5]`: client-verified authorship/bytes; absence never claimed)** → G2 (light-verified) → G3 (own node); grades ratchet up in place; promotion never converts an offer into trust; guest→account ceremonies never start from page content (and "unlock" is banned vocabulary).
