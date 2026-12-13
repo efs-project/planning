@@ -44,6 +44,18 @@ Each repeat sent zero transactions. A separate interrupted full run completed as
 
 The first tools run exposed a stale execution split and stale expectations after a populated index upgrade. Tests now assert the measured split and the **exact** remaining ingress/control changes, perform a second kernel upgrade and verify that another activation sends nothing. Rerun: 284 passed, two skipped. This is a populated Prague rehearsal from an older build, not recovery from a future destructive reset. Network upgrade hold remains.
 
+**Matching SDK preview.** SDK `a9342e3` passed the full local `pnpm gates`: 6,924 unit/browser, 15 Solidity, 8 fixture and 1,196 SDK integration passes plus packed consumers. 77 skipped, one expected failure: the row selected by direct lookup lacks the Type ID the listing carries (`listing-ids.test.ts`). The guard encoding did not change. The refitted Prague guard fixed term rose by 58; the 55th removal fits by 50 gas and the 56th fails the planning floor. Updated the boundary tests, not the transaction cap. The SDK package embeds `adc7a11`; later contracts changes through `0557458` are docs, upgrade tool and tests only. Check the SDK archive's embedded commit, not a moving branch.
+
+## What if a person publishes during an upgrade?
+
+**Local Shanghai, seeded index replacement.** A visitor published just before activation. Estimation refused the switch because the new index was one admission behind. The old revision still served the visitor's data. One further build walk made the switch possible. A second write arrived after activation but before verification. Three counter comparisons **correctly failed**: the tool did not issue a verified manifest. The switch had already happened.
+
+The independent reader checked the live revision, code, exact author and records. Retrying against the confirmed target recovered the manifest with **zero sends**. There was only one activation. A subsequent write advanced live coverage again; the old execution-bound plan failed and the new simulation succeeded. Do not generalize that refusal to unbound writes.
+
+Two corrections in `055745895e981bad22c6953d3bb90e029c0c5ee8`: (1) the historical build boundary now stays at admission 32 instead of drifting to 33 then 34 on rechecks; (2) a recovery checks the actual runtimes of the new generation and its components and never attempts to recreate them. An artificial mismatched generation and mismatched or missing deployer each failed without producing a manifest. This tests the verifier, not a claim that deployed code changed. Both upgrade suites passed (17/17).
+
+**Operator limitation:** a retry checks a fresh baseline. Keep the original failed report and reconcile any counter change before retrying. This does not automate that comparison, prove the full user corpus round-trips, or lift the network hold. Local evidence under `shots/upgrade-race-1213.0VKb7rk6/`: initial `run-3YyJaW`, fixed `verify-fixed.mjs` → `run-yCAHAd`, see `recovery.json` and `probes.json`.
+
 ## The same data on another chain
 
 Changing the operator using the default planner gave **0 of 13** identical standard Type IDs. Not a chain ID problem: the declaring key matters. In a local planner fork, B independently recomputed the Types, using A’s public declarations recovered from the actual registry and descriptor blobs. Descriptor, signer, signature hash and installed rule-code checks passed. Swapped signatures and a substituted descriptor failed. B installed **13 of 13** under its own controller with no A secret. Each stack used 72 setup transactions. Poster keys were distinct from the deployers.

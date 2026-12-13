@@ -71,6 +71,8 @@
 
 ### 4. Before the first upgrade · contracts lead + independent SDK reader
 
+- [x] [Shanghai concurrent author & retry](2026-12-13-pre-genesis-engineering.md#what-if-a-person-publishes-during-an-upgrade): index catch-up before activation, verification refusal after activation, independently reconciled recovery, one activation total. `0557458` fixes two tool errors; both suites 17/17. The broader corpus and automatic cross-attempt delta reconciliation below are not covered.
+
 - [x] [Local cross-release rehearsal](2026-12-13-pre-genesis-engineering.md#local-release-rehearsal) to `adc7a11`: populated Prague index swap followed by ingress/control upgrade and duplicate-send check. Distinct from the Shanghai next-release and concurrent-write exercises below.
 
 **Files** (contracts-v2): `tools/test/upgrade-rehearsal.test.mjs`, `tools/test/efs-upgrade.test.mjs`, `tools/efs-upgrade.mjs`, `test/upgrade/PopulatedUpgrade.t.sol` and `test/index/BuildWalk.t.sol`. **Interface:** use existing controller, pinned executable set, source counters, deployment output and SDK reader. No network enablement.
