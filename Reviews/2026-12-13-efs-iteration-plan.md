@@ -55,6 +55,9 @@
 
 ### 2. Before contributions · operator + independent reviewer
 
+- [x] [Negative controls on completed deployment journals](2026-12-13-pre-genesis-engineering.md#what-qualifies-a-deployment-receipt): independently check the actual 78 signed calls; show where block + state checks still accept wrong receipt links.
+- [ ] Before handing out the manifest, bind each claimed successful step to its mined call and receipt, including seed publication numbers and both activations. Check correct and mixed journals, absent evidence, recovered and replaced sends, seeded and root-only runs. Keep current SDK inputs and public network policy unchanged.
+
 - [x] Rehearse the **new** release with a native-root walk, two authored names in conflict, the same file at two paths, outsider tag and comment, correction and release. Stop the node and independently check every visited name, both cuts and all direct signatures. [Recovery and negative controls](2026-12-13-pre-genesis-engineering.md#what-a-reader-can-recover-after-the-node-stops). Separate from finalized capture on a deployed ledger.
 
 **Files** (local evidence, not shipped): `../../shots/testnet5-dec12.X68Sz6Mm/recovery/{README.md,snapshot.mjs,inspect.mjs,extract.mjs,signed-calls.mjs}` and `../../shots/iteration-20261213.q6nSILcd/README.md`. **Interface:** authenticated deployment + finalized block → state snapshot and separate receipt coverage. [What the scanner cannot restore](2026-12-12-testnet5-rehearsal-and-recovery.md#plan-for-a-deployment-people-actually-use).
