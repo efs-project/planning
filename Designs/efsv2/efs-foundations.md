@@ -14,14 +14,14 @@ EFS is a shared, programmable knowledge graph of typed, verifiable data with a n
 
 ## Start here
 
-**How the design should work:** imagine opening `/humanode/`. There isn't a folder owned by its first visitor, a tag owned by somebody else and a hidden database for each app. **There is one named place.** People independently file information there. They can disagree without overwriting each other.
+**How the design should work:** imagine opening `/ethereum/`. There isn't a folder owned by its first visitor, a tag owned by somebody else and a hidden database for each app. **There is one named place.** People independently file information there. They can disagree without overwriting each other.
 
 | At the same place… | What happened | What did **not** happen |
 |---|---|---|
-| Alice clicks **New folder → photos** | She makes the shared child path available if needed and says “list this child here for me.” | She didn't buy `/humanode/photos/` or take it away from Bob. |
-| Bob places `logo.png` here | He gives a File a name here. Alice can have her own answer for that name. | He didn't automatically tag it or reserve the shared path `/humanode/logo.png/`. |
-| Carol tags that File with `/ocean/` | The File can turn up alongside games, images and articles about the ocean. | No copy, move or new filename. She doesn't speak for Bob. |
-| A community publishes a poll here | A Governance View can list it, load choices and results, and show a voting card. | Discovering it doesn't give it the power to change anyone's settings. |
+| Alice clicks **New folder → devcon** | She makes the shared child path available if needed and says “list this child here for me.” | She didn't buy `/ethereum/devcon/` or take it away from Bob. |
+| Bob places `unicorn.png` here | He names a drawing of an EFS unicorn here. Alice can have her own answer for that name. | He didn't automatically tag it or reserve the shared path `/ethereum/unicorn.png/`. |
+| Carol tags that File with `/efs/` | Someone browsing `/efs/` can find the unicorn alongside specs and demos. | No copy, move or new filename. She doesn't speak for Bob. |
+| Someone asks “Which sticker should we print for Devcon?” | A Governance View can list it, load choices and results, and show a voting card. | Discovering it doesn't give it the power to change anyone's settings. |
 | An app invented in 2040 adds a new kind of connection | An older explorer should be able to find the kind and inspect the evidence. | It needn't understand, endorse or run the new app. **This is the design target, not yet generally built.** |
 
 **New here?** Keep the [[../../Glossary|glossary]] handy. For “who decided?” read [[owner-rulings]]. For “what must contracts support?” read [[system-constitution]]. For “what's missing and what will it cost?” read [[../../Reviews/2026-12-13-relationship-discovery|the index comparison]]. Check the actual release separately.
@@ -51,9 +51,9 @@ This is the proposed four-category reading of [[../../Glossary#Layers (EFS 2.0 d
 
 A **node** is anything identifiable. A **Topic** is the special kind of named node where strangers can independently agree to look: a *Schelling point*. A **tag** in the picker names that place; **tagging** is someone's statement connecting a thing to it. A **folder** in ordinary path navigation is that same place viewed through Files. A **child mark** says to list one immediate child. A **named entry** says what goes by a particular name. Tagging, listing a child and naming a File are independent statements.
 
-- `/cars/tesla/` and `/people/tesla/` are different Topics. The word *tesla* can show both uses grouped by place. A translation, alias or “same as” claim doesn't change either ID. An exact tag on the first doesn't assert the parent tag `/cars/`. “Include descendants” is a separate query.
+- `/ethereum/merge/` and `/git/merge/` are different Topics. The word *merge* can show both uses grouped by place. A translation, alias or “same as” claim doesn't change either ID. An exact tag on the first doesn't assert the parent tag `/ethereum/`. “Include descendants” is a separate query.
 - The place `/` is fixed. It can have entries, properties and marks. In the reviewed contracts it isn't itself a Topic you can tag. A person's Home is also addressable; don't confuse the home associated with an account with controlling the spelling `/james/`.
-- A name, the thing named and a particular version are different link targets. `/humanode/logo.png/` is a shared place even if someone names a File `logo.png` in the parent. An entry lookup follows the reader's selected author; a link to the File follows its identity; a link to a revision stays put. Failure to find one never rewrites a link to another. Browsing **inside** a ZIP is an explicit interpretation of its contents, not creation of public Topics or settings ancestors. See [[links-names-and-reference-profiles]] and [[browsable-resources-and-topic-graph]].
+- A name, the thing named and a particular version are different link targets. `/ethereum/unicorn.png/` is a shared place even if someone names a File `unicorn.png` in the parent. An entry lookup follows the reader's selected author; a link to the File follows its identity; a link to a revision stays put. Failure to find one never rewrites a link to another. Browsing **inside** a ZIP is an explicit interpretation of its contents, not creation of public Topics or settings ancestors. See [[links-names-and-reference-profiles]] and [[browsable-resources-and-topic-graph]].
 - **New folder** at `/james/` means a path plus my mark, not minting a directory I own. Existing created directories may still be opened by object ID. Rename my entry, not everybody's path. Recommend another path with an attributable alias if people move. See [[../../Decisions|Dec 13 folder clarification]] and [[owner-rulings|Nov 25 and Dec 8–10]].
 
 ### Two ways to connect things
@@ -69,15 +69,15 @@ A **position** is a purpose, subject and role. The author gets one answer there 
 
 ```text
                      purpose       subject          role          → answer
-Bob says             FOLDER        /humanode/       logo.png      → File F
+Bob says             FOLDER        /ethereum/       unicorn.png   → File F
 Alice says           HEAD          File F           head slot     → Revision R
-Carol says           TAG           /ocean/          File F        → File F
-Carol says           TAG           /clouds/         Revision R    → Revision R
-Alice says           PROPERTY      /humanode/       label:en      → text record
-Alice says           CHILD_MARK    /humanode/       photos place  → photos place
+Carol says           TAG           /efs/            File F        → File F
+Carol says           TAG           /rainbows/       Revision R    → Revision R
+Alice says           PROPERTY      /ethereum/       label:en      → text record
+Alice says           CHILD_MARK    /ethereum/       devcon place  → devcon place
 ```
 
-In the contracts, **`FOLDER` is a named entry**, not the act of showing a subfolder. **`TAG` is one standard relationship, not a synonym for edge.** Here Bob named the File and Alice selected a revision. [Resolve those positions separately](https://github.com/efs-project/contracts-v2/blob/8d759d1726284ede4f363c7f2ded4ea3a9708f38/src/readers/FilesPageReader.sol#L567-L602); credit both. A tag on F follows the File across a rename or revision. The clouds in R might disappear from the next image. Neither tag automatically follows a replacement File at the same name. A standing instruction about the slot itself would need to identify that slot explicitly.
+In the contracts, **`FOLDER` is a named entry**, not the act of showing a subfolder. **`TAG` is one standard relationship, not a synonym for edge.** Here Bob named the File and Alice selected a revision. [Resolve those positions separately](https://github.com/efs-project/contracts-v2/blob/8d759d1726284ede4f363c7f2ded4ea3a9708f38/src/readers/FilesPageReader.sol#L567-L602); credit both. A tag on F follows the File across a rename or revision. Only revision R has the rainbow. Carol can tag that exact image without tagging every future unicorn. Neither tag automatically follows a replacement File at the same name. A standing instruction about the slot itself would need to identify that slot explicitly.
 
 A review brings both edges together. The Record points **to** the game it reviews. The reviewer points **from** the game to their current review. A backlink finds the old critique; a current selection can tell you they changed their mind. Tags are optional. The [contracts example](https://github.com/efs-project/contracts-v2/blob/8d759d1726284ede4f363c7f2ded4ea3a9708f38/examples/Reviews.sol#L16-L34) checks ratings on admission and asks the consumer to check the review really concerns this game. Alice and Bob can independently select identical review data. Alice withdrawing her publication doesn't undo her selection. Releasing her answer does; Bob's survives.
 
@@ -101,7 +101,7 @@ A review brings both edges together. The Record points **to** the game it review
 
 Our proposed test: give an old explorer just an item and a particular EFS deployment. It can ask what points **out**, what points **in**, inspect unfamiliar public kinds by ID and follow the pages to the evidence. For authored Bindings it can start with the authors it cares about without reading a stranger's entire contribution. Finding just Alice's citations in a sea of immutable references is a separate, harder question. A missing description is not a missing relationship. Restrict the promise to explicitly represented public connections: don't search arbitrary bytes, infer private links, or claim to know other chains' contents.
 
-Alice and Bob tag the **same** picture with `/ocean/`. That's **two positive statements**, **one distinct picture**, and possibly **zero visible pictures** if a higher-priority author masks that position. An incomplete read is none of those totals. Label which number you're showing, whose statements you used and what you actually covered.
+Now Bob also tags the **same** unicorn File with `/efs/`. Carol and Bob each made one assertion. That's **two positive statements**, **one distinct picture**, and possibly **zero visible pictures** if a higher-priority author masks that position. An incomplete read is none of those totals. Label which number you're showing, whose statements you used and what you actually covered.
 
 **What I would want to click.** Suppose you open a chess replay. These are illustrative rows, not current UI, measured totals or a prediction about its readers.
 

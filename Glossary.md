@@ -163,7 +163,7 @@ preferred for the whole protocol; exact contract decomposition is not frozen.
 ## Child mark (folder mark)
 
 One author's statement that a folder should be listed inside its parent **for that author**: "show `docs` inside
-`/humanode/`". It is how a shared place gets sub-folders in a Lens view: a sub-folder shows when an author in the
+`/efs/`". It is how a shared place gets sub-folders in a Lens view: a sub-folder shows when an author in the
 reader's ordered Lens gives the first decisive yes, not a higher-priority mask. The broader Everyone listing can show other authors' positive marks, subject to its stated filter. Registered paths and marks are different lists.
 
 - **It does not make the folder.** The folder's own record already says which parent it sits under. The mark only
@@ -369,7 +369,7 @@ The answer a positive Binding points to, e.g. the File named by an entry. An exp
 
 ## Topic
 
-A shared, ownerless place identified by a path of words. `/cars/tesla/` and `/people/tesla/` are different Topics using the same final word. A word page can show both without merging their contents. A place in one Realm does not include other Realms' data by default. The fixed root `/` is a place, not a taggable Topic in the reviewed contracts.
+A shared, ownerless place identified by a path of words. `/ethereum/merge/` and `/git/merge/` are different Topics using the same final word. A word page can show both without merging their contents. A place in one Realm does not include other Realms' data by default. The fixed root `/` is a place, not a taggable Topic in the reviewed contracts.
 
 ## Tombstone
 
