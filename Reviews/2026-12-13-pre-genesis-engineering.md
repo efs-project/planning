@@ -51,6 +51,21 @@ Shanghai on `0557458`: `FOUNDRY_PROFILE=shanghai forge test --offline --match-pa
 
 This supports occasional shared configuration. It does not make a filesystem read a good substitute for a hot local variable, or imply a many-author scan costs the same.
 
+### What breaks first in a busy folder?
+
+**The width of the Lens mattered more than old names in this sample.** Same Shanghai candidate. In a one-author folder, renaming one file through 512 names increased the single-live-row listing from 274,679 to 288,594 gas. This is a sparse bitmap check, not a constant-time promise. Releasing a higher priority name exposed the lower author's file; hiding the name instead returned no file. A rename between pages refused the old cursor with `BASIS_STALE`.
+
+| Lens size, only last author has data | Resolve → read 32 bytes | Name miss | List one file |
+|---:|---:|---:|---:|
+| 1 | 233,740 | 118,961 | 276,624 |
+| 8 | 369,005 | 194,501 | 520,505 |
+| 32 | 838,548 | 456,260 | 1,365,943 |
+| 64 | 1,478,555 | 811,960 | 2,515,519 |
+
+**A real SDK assumption broke.** We simulated the two reader calls (`listDirectory`, then `resolveManyAt`) with controlled gas per cold call. For 64 files the current 1M reserve let a new candidate start without enough gas to finish. Of 48 tested width/budget pairs, 48 authors at 16M reverted without data; 64 at 5M and 10M failed in `headsAt`. A larger call limit is not by itself a correction. A 2M reserve passed the same 48 cases but slowed narrow reads. Too little gas can return a repeated nonterminal cursor and zero progress even with one author.
+
+**Candidate policy, not yet an SDK result:** keep 1M through 32 authors and 2M above. With 64 long names (197–198 bytes each), all revised, all 49 tested width/cap pairs completed in order with the same authors and targets. Widths 1, 8, 31, 32, 33, 48, 64 × caps 4, 5, 8, 10, 12, 16, 30M. At 64 authors it still took **64 pages at 4M** versus four at 30M, plus attribution. A smaller author list or faster optional data source helps; never truncate the user's Lens silently. Require an advancing cursor, not a visible result on every page. Try another endpoint or report unknown if stuck. Local evidence `shots/contract-consumers-1213.0SF84U5H/`: MatrixTest + `raw-matrix-01.log`, `tight-gas.log`, `wide-policy.log`. These are Foundry call frames, not live-RPC latency or transaction fees; the 512 renames were setup, not one feasible user transaction.
+
 ## Local release rehearsal
 
 **Supersedes the source-only status above.** Local contracts branch `codex/2026-12-13-pre-genesis` at `adc7a11e15fa9f7663d0e7b6b0f5df05281332de`; SHA-256 of `release/release.json`: `e43e11f995a0dc8d3851881b7ab55e19372430cfd39b71dd75d0038ba2098e07`. Not a public deployment manifest. Model check: 567 cases per target. ABI/layout, both build variants, generated bundles and local deployment tables checked. SDK `9f694be` cleared its full gates on the old pin. New SDK `1b4f2cb` imported 204 files and regenerated both consumers. Its first gate found four gas assumptions to recheck, including a 64-entry remove that now splits 55 + 9 instead of 54 + 10. No approved re-vendor yet.
