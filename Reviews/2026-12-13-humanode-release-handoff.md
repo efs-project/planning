@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**10:11 CST · [paid voting HOLD on SDK `eb9f626`](2026-12-13-pre-genesis-engineering.md#one-revision-two-ballots).** Inconsistent test RPC credit changed the ballot ID and planned calldata without changing the file. No reported public failure. Require a checked SDK and client re-rehearsal before enabling paid submissions. Continue local UI testing.
+
 **10:08 CST · [deployment references fixed and reviewed separately](2026-12-13-pre-genesis-engineering.md#checked-deployment-references-on-both-cuts)** at contracts `5d83f4a`. Select this operator fix with the rehearsal runner; no new SDK pack required for it. [Credit check](2026-12-13-pre-genesis-engineering.md#first-publisher-is-not-in-the-content-hash) on the paired SDK: honest local node passed, contradictory replies can falsely credit another publisher. Don't present RPC-reported first publisher as verified authorship.
 
 **09:57 CST · [recomputed local costs](2026-12-13-pre-genesis-engineering.md#one-deployment-and-one-library).** The root-only release plus one live-shaped library is 164,916 padded **test** units at the rehearsal fee, including the poll file, excluding separate expenses. No mainnet costs. No funds requested. Do not reuse the prior 202,000 comparison or plan transfers around it. Confirm candidate and current prices first.

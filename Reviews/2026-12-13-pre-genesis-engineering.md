@@ -370,3 +370,18 @@ Local reproduction: `shots/core-cut-1213.IiDCzlxA/credit.mjs`, output `credit-o7
 - Root-only: 73 synthetic transactions on a local Shanghai chain. The node withheld G1 lookup six times; the command now reported **73 sent**, the journal, and how to resume. No manifest. After recovery: **zero** new sends, 836 final checks, ten mismatched receipts/claims refused. Seeded: all 78 calls matched the independent plan; rejected eleven bad references and three more contradictions (outcome inverted, missing outcome, missing height).
 - A real revert is still a revert, not the successful reference. Missing journal rows don't invent receipts. Nonterminal entries can be reconciled from chain. The deliberate wrong fee annotation remained acceptable: this checks which transaction ran which step, **not** arbitrary journal metadata, consensus or the operator's accounting. Full outputs still need an independent second read-back for the actual network.
 - Local reproduction under `shots/core-cut-1213.IiDCzlxA`: `pin-root.mjs` → `pin-root-only-HkPKWZ`, `pin-status.mjs` → `pin-status-1FWVfU`, final `pin-gates-ZmlE5c`: tooling 317 passed / 2 skipped, contracts 1,762 passed / 2 skipped. Two findings from review corrected and independently rechecked. No public sends.
+
+## One revision, two ballots
+
+**10:11 CST · affects Tuesday, not merely a byline.** In [openPoll](https://github.com/efs-project/sdk-v2/blob/eb9f626a55803e66377860868004c89f2117f08f/packages/sdk/src/integrations/biomapper/open.ts#L323) the **first publisher of the revision** helps determine the poll ID. This is intentional: two people can pose the same question independently. Do not substitute the current head author. But the old reader did not sufficiently check the publication path. I tested on an isolated chain with a mock eligible account. Same file, revision, place, head, contents and choices for all reads. **No vote submitted.**
+
+| RPC input at one pinned block | Paired `eb9f626` | Required |
+|---|---|---|
+| A first; B reuses; C republishes; replies unchanged | Same ballot and planned calldata as before | Keep A |
+| One file header says first was B's REUSE or C's later PUBLISH | Different ballot, different planned calldata | Retry elsewhere or UNKNOWN |
+| One evidence reply substitutes zero, B's principal only, or both B's principal and corresponding address | Different ballot, different planned calldata | Retry elsewhere or UNKNOWN |
+| Evidence outside the leaf range, wrong leaf, or contradictory nonce | Still planned, original ballot | Retry elsewhere or UNKNOWN |
+
+This is a deliberately inconsistent **local node response**, not a report of a public chain error or a successful wrong vote. A fully fabricated, consistent endpoint is beyond these checks. Reproduction: `shots/core-cut-1213.IiDCzlxA/credit-ballot.mjs` and `credit-ballot-ZtFKQ6/results.json`. Baseline open 22 logical calls in 10 HTTP requests on this fixture.
+
+**Correction to the earlier proposed check:** use the required batched `LedgerViews.records` alongside `admission`, not a dependency on the optional by-record index. Match the principal/nonce backlink and digest via `publicationAt` as the existing location reader does. Compare the selected ballot after re-opening too: the [legitimate selection change](#same-words-different-ballot) is a different failure. Require the SDK correction and integrated walk before clearing paid voting on this basis; keep rehearsing with synthetic voters.
