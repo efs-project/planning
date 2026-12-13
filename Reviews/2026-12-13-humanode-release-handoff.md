@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**15:11 CST · Hold public writes; client main `a821dd79` still uses `eb9f626`.** Keep `f226277` for local integration, not public selection. [Correct save identity before unlocking another attempt](2026-12-13-pre-genesis-engineering.md#checking-the-actual-transaction-before-freeing-a-save). [File continuation issue](2026-12-13-pre-genesis-engineering.md#a-correct-folder-made-to-look-empty) triggered by changing progress while a read is pending. Fix in SDK, no data reset. Vote claims still require client evidence; no public tuple.
+
 **14:22 CST · Paid voting remains on hold.** [Two mock wallet requests](2026-12-13-pre-genesis-engineering.md#two-tabs-are-two-wallet-requests-until-proved-otherwise) in one two-tab WebKit rehearsal. Claude owns shared-store claims and browser reruns, including stale recovery and the case where a previous claim has cleared. Keep SDK `f226277` as their integration target; not adopted in client main `0c653555`. Local tag snapshot work is separate.
 
 **13:44 CST · [SDK `f226277` passed full gates](2026-12-13-pre-genesis-engineering.md#exact-vote-receipt-on-the-combined-pack)**; use the single pair at [Landings](2026-12-12-pm-to-codex-work-handoff.md#landings) for local client integration. Paid voting still held pending client guards, combined pin and browser evidence. Contracts inputs unchanged.
