@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**10:44 CST · SDK [17942f0](2026-12-13-pre-genesis-engineering.md#credit-check-on-the-packed-sdk) full gates passed, archives rechecked, branch and local pair ready.** Paid-vote client adoption and tests pending; `1253c93d` still uses `eb9f626`. No public tuple yet.
+
 **10:32 CST · [local SDK correction](2026-12-13-pre-genesis-engineering.md#credit-check-on-the-packed-sdk)** refuses all eight contradictory cases; full gates in progress. No approved pack change or site. The separate place-selection check remains necessary.
 
 **10:11 CST · [paid voting HOLD on SDK `eb9f626`](2026-12-13-pre-genesis-engineering.md#one-revision-two-ballots).** Inconsistent test RPC credit changed the ballot ID and planned calldata without changing the file. No reported public failure. Require a checked SDK and client re-rehearsal before enabling paid submissions. Continue local UI testing.
