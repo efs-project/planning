@@ -74,7 +74,8 @@
 - [x] [Wide Lens experiment](2026-12-13-pre-genesis-engineering.md#what-breaks-first-in-a-busy-folder): distinguish a stalled page from an advancing page with zero visible rows; size the next-row reserve for many authors and verify the result through the actual SDK. SDK `d80aca9` packaging rehearsal, not yet the client. [Results](2026-12-13-pre-genesis-engineering.md#packed-wide-lens).
 - [x] Local SDK: create or move into shared paths, restore, upload and edit; check split saves and competing changes. Mocked external transport is not a live upload.
 - [x] Local SDK: positive tags and comments by ID and by path; negative statements do not publish new discovery marks.
-- [ ] Explicit unmark cleanup: reproduce and stop stale Unpin after a second device saves to the same place. A release by B must leave A's data and route intact. Don't infer emptiness from partial reads or run an automatic cleanup cascade from old counts.
+- [x] [Explicit Unpin](2026-12-13-pre-genesis-engineering.md#matched-preview--two-packages-not-yet-a-site): SDK `eb9f626` rejected the old empty count after another device saved, without sending. Fresh review kept the data visible. A releasing A's mark did not remove B's contribution. No automatic cleanup cascade.
+- [x] Hand off paired preview packages and retry the two-author library, wide reads, offline correction, interrupted publication and guest's vote/comment against them. **Not** a client release.
 - [ ] Re-vendor with exact artifacts after the [input and word folding checks](2026-12-12-deployment-inputs.md#next-input-after-the-demo-one-update-with-the-name-rules); rerun the guest walk on old and new files before a client release. Don't infer prior owned directories became shared paths.
 
 ### 4. Before the first upgrade · contracts lead + independent SDK reader

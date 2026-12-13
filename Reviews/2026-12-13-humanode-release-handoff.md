@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**Dec 13 · new integration input, no approved public tuple.** [Contracts `7ac9150` and SDK `eb9f626`](2026-12-13-pre-genesis-engineering.md#matched-preview--two-packages-not-yet-a-site) passed local checks. [Exact packages](2026-12-12-pm-to-codex-work-handoff.md#landings). The checked box below records an **earlier** site. Client adoption, guard and reprice, actual site tests and network gates remain open.
+
 **Pre-genesis hold · Dec 13, following James's clarification.** No real deployment or data yet. Previous inputs and amounts below are the comparison baseline, **not an instruction to fund or send**. [Cross-team brief](2026-12-12-pm-to-codex-work-handoff.md#landings). Reopen the release selection after checking identity, permanent Type declarations, graph discovery and replay, SDK name and save compatibility, and the five known kernel findings. Repeat the rehearsal for any changed inputs. Claude retains client; Codex owns the other two streams and integration evidence.
 
 - [x] **Local integration · Codex:** exact publisher and web build, resume either side of broadcast, guest reads, vote and third-party comment, offline extraction. See [results](#local-rehearsal).
@@ -16,6 +18,8 @@
 - [ ] **Public link · James + Devnet:** record CID, check retrieval and rollback, get the go-ahead for the subname. Publish the exact tested scope. Add actual receipts and dates here, never keys, unsigned plans, private journals or simulation addresses.
 
 ## What to build from
+
+> **Historical only, through the end of this document.** Do not execute the steps below on the new build. The old hashes, gas reference, site checker, amounts and deployment instructions do not identify or authorize the matched preview. Replace them only after selecting the three revisions, checking new deployment inputs and repeating the exact static build, bake and guest walkthrough. No local fixture is a public deployment.
 
 | Input | Decision and checks |
 |---|---|
