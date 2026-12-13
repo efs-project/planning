@@ -54,6 +54,8 @@
 
 ### 2. Before contributions · operator + independent reviewer
 
+- [x] Rehearse the **new** release with a native-root walk, two authored names in conflict, the same file at two paths, outsider tag and comment, correction and release. Stop the node and independently check every visited name, both cuts and all direct signatures. [Recovery and negative controls](2026-12-13-pre-genesis-engineering.md#what-a-reader-can-recover-after-the-node-stops). Separate from finalized capture on a deployed ledger.
+
 **Files** (local evidence, not shipped): `../../shots/testnet5-dec12.X68Sz6Mm/recovery/{README.md,snapshot.mjs,inspect.mjs,extract.mjs,signed-calls.mjs}` and `../../shots/iteration-20261213.q6nSILcd/README.md`. **Interface:** authenticated deployment + finalized block → state snapshot and separate receipt coverage. [What the scanner cannot restore](2026-12-12-testnet5-rehearsal-and-recovery.md#plan-for-a-deployment-people-actually-use).
 
 - [x] Preserve a local rehearsal with a visitor outside both curators. In the latter evidence folder's `run-9bd7my`, `node offline.mjs` checked all 31 direct calls, visitor text and signer, both revisions, 21 name-to-byte comparisons. Uses the pinned local dependencies. No source node, no vote restoration.
@@ -72,7 +74,7 @@
 - [ ] [Wide Lens experiment](2026-12-13-pre-genesis-engineering.md#what-breaks-first-in-a-busy-folder): distinguish a stalled page from an advancing page with zero visible rows; size the next-row reserve for many authors and verify the result through the actual SDK.
 - [x] Local SDK: create or move into shared paths, restore, upload and edit; check split saves and competing changes. Mocked external transport is not a live upload.
 - [x] Local SDK: positive tags and comments by ID and by path; negative statements do not publish new discovery marks.
-- [ ] Explicit unmark cleanup; an old child mark alone must never justify erasing someone else's entry.
+- [ ] Explicit unmark cleanup: reproduce and stop stale Unpin after a second device saves to the same place. A release by B must leave A's data and route intact. Don't infer emptiness from partial reads or run an automatic cleanup cascade from old counts.
 - [ ] Re-vendor with exact artifacts after the [input and word folding checks](2026-12-12-deployment-inputs.md#next-input-after-the-demo-one-update-with-the-name-rules); rerun the guest walk on old and new files before a client release. Don't infer prior owned directories became shared paths.
 
 ### 4. Before the first upgrade · contracts lead + independent SDK reader
