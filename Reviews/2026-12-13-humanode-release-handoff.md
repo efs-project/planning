@@ -6,6 +6,8 @@
 
 ## Release board — update this, don't start another checklist
 
+**13:23 CST · [Operator review complete](2026-12-13-pre-genesis-engineering.md#release-bytes-follow-the-changed-code)** at local contracts `7eeadf7` on top of the two recovery fixes. Only tools, tests and docs differ from `7ac9150`; all 204 SDK inputs checked. This does not turn the experimental index into a release. No upgrade, repin or reset for the client.
+
 **13:19 CST · Client main `0c653555` landed with `eb9f626`.** Confirmed archive hashes. [SDK `76fe4cd`](2026-12-13-pre-genesis-engineering.md#one-count-reader-one-timeline) fixes the lag and publisher cases and passes full gates, not yet in that client. **Paid voting still off for a public build:** require [receipt identity](2026-12-13-pre-genesis-engineering.md#a-receipt-must-identify-this-attempt), the client selection and pending-attempt guards and a matched browser run. The owner test client is not a public release.
 
 **12:54 CST · Keep paid voting off.** An isolated [two-chain run](2026-12-13-pre-genesis-engineering.md#a-vote-remembered-on-one-chain-forgotten-on-the-other) got a stale zero and a second plan for an already-counted choice when a counter endpoint fell one block behind. No duplicate sent. `729af50` passed the full publisher checks but reproduces this different problem, as does `17942f0`. No upgrade to the ledger needed.
