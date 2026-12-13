@@ -260,3 +260,31 @@ At 30M, two publications of 35 then 29 first tags each fit alone. Together the e
 - Local Prague regression failed on the old 64 → 32 retry. New 37+27 and 22+42 cases completed, restarted without sending, and never raised the 9.5M test limit. A 64-fact publication could not fit alone; both 64 and 65 budgets refused, unchanged incumbent and frontier. An explicitly too-small operator budget still refused with the named E_BUILD(6) error.
 - On Shanghai all ten tag/negative cases passed with the final change. Interposing another builder or a contradictory evidence response left the fallback unsent. Losing the response **after** the first smaller step was mined stopped with NODE_UNREACHABLE, one broadcast of that step and no activation. This is not an exactly-once guarantee across restarts. A concurrent builder can still move progress after the recheck; a walk is a budget, not a lock.
 - Independent source review, full local tools 297 passed / 2 skipped, Solidity CI profile 1,762 passed / 2 skipped, install, checks, format, sizes and 99 release documents verified. Local `shots/core-cut-1213.IiDCzlxA/`: `walk-final.txt`, `walk-gates-RVCqec`, `confirmed-pairs-VPFYFQ`, `walk-race-pjdKmU`. For the two Shanghai scripts use the reviewed tool on the parent checkout; they assert the base revision and were run before commit.
+
+### Rebuilding only some lists
+
+08:52 CST · Comparison on local Shanghai and Prague. The experiment above can preserve existing stores too. That doesn't make the larger code the right default. With **only the bitmap fresh**, the old posting lists already contain the expensive ancestry work. The new frame still costs gas. **Keep the existing preview**; before adopting a replacement, measure skipping the extra work when carrying postings.
+
+Same history in each pair: one author's tags at depth 55, first seven in one publication, then removal, release, reassertion and fresh activity. Switch after 140 admissions; compare again at 153. Required **all four** store combinations per target, not just successful runs. Every sampled result agreed: nine posting lists (subject, global and author at four ancestor depths), positions, live bits and publication counts. A rerun sent nothing. The original also succeeds at this size. This is a different test from the seven failing examples above.
+
+| Fresh stores | Build steps only, Δ gas Shanghai / Prague | Whole upgrade including deployment and activation, Δ gas Shanghai / Prague |
+|---|---:|---:|
+| Both | −482,382 / −504,861 | −340,149 / −361,617 |
+| Posting | −478,939 / −501,418 | −336,718 / −358,162 |
+| Bitmap | +112,073 / +89,594 | +254,282 / +232,862 |
+| Neither | 0 / 0 | +141,748 / +142,793 |
+
+Trial minus original, sum of transaction receipts, not a single transaction, public fee quote or a change to ordinary user charges. After the switch the next seven-tag save used **905–941 additional gas total** vs its matched control. The much larger first-write cost after a switch also occurs on the original. Compiled runtime 19,457 / 19,425 B leaves 203 / 235 B under this project's budget. Forge creation and runtime bytes matched the independent compiler output for both. Seven selected build, hook, replay and mark suites: 45 passed per target. These don't qualify a custom hook, cover every family and author, reprice every plan or establish a deployable release.
+
+Local evidence under `shots/core-cut-1213.IiDCzlxA/`: `carry-evidence.txt`, `carry-compare.mjs`, `carry{,-control}.mjs`, `compile-both.mjs`. The comparison checks eight path pairs, receipt sums, paired writes and source/bytecode equality. Isolated artifacts only; no change to protocol inputs, release or client pins.
+
+## Same words, different ballot
+
+08:56 CST · Disposable Shanghai, paired SDK pack `eb9f626`, byte-identical `7ac9150` deployment inputs and local TEST gate and counter from the SDK. No live identity, wallet, browser or payment. [Pending client adoption](2026-12-12-pm-to-codex-work-handoff.md#landings).
+
+1. A supplied the two choice revisions and `/efs/votes/view.poll.json`. Lens B then A. With only A present, select A. Before permission the plan refused. Snapshot this isolated test chain, allow visitor, plan a vote, revert **only the fixture** to that snapshot and mine past the old height. The same gate code now returned NOT_ELIGIBLE, planning refused without asking the wallet, and simulating the old calldata returned the counter's NotEligible error. This exercises changing eligibility across reads without modifying the pinned gate or pretending it supports revocation.
+2. Allow visitor again and review A. B then published **identical poll bytes** at that name. B became the selected author. The subject digest still matched. Reopening A by exact file still succeeded and the SDK still correctly offered a vote for **A**. The ballot IDs differed. A place-vote review must reselect at that place, under the actual Lens and inheritance rule. On changed selection or uncertainty stop before the prompt. Never switch the payment to B automatically.
+3. Negative control: deliberately send the old plan to the local counter. Abort in the first `onSubmitted` callback. Exactly one hash, one send and SUBMITTED. An independent SDK instance and the receipt confirmed **A 1, B 0**. Then retract and A returned to zero. The public counter decides a named ballot, not whether the file still controls a place. No preflight eliminates the race after a wallet opens. Show separately what was counted and which choice the place displays.
+4. A's first file and B's first file each planned automatic marks at both `/efs/` and `/efs/votes/`; A's later writes did not. The paths were already registered when B published. The review needs the writer's planned effects, not just whether this is a new path.
+
+Local evidence: `shots/core-cut-1213.IiDCzlxA/gate-switch.mjs`, `gate-switch-1tr9ME/{run.txt,selection.json}`. Browser refusal, cross-tab locking and reload recovery remain client tests. The synthetic gate is not proof about a real Biomapper generation.
