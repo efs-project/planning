@@ -335,3 +335,22 @@ Local evidence: `shots/core-cut-1213.IiDCzlxA/gate-switch.mjs`, `gate-switch-1tr
 Against a hypothetical 200,000 test units, the padded subtotal leaves **35,084** before other activities. No transfer out of an upgrade controller is assumed or required in this model. The alternative **with** samples is 187,545 padded, not additive. Neither estimate includes transfers, smoke or separate test-poll deployments, audience balances, retries, or **any** 5234 cost. Unspent margin is not burn. Reprice all on the actual release, actors, fee and endpoints; a small audience could consume that headroom. No one has authorized moving funds here.
 
 Evidence: local `shots/core-cut-1213.IiDCzlxA/fees-compared.mjs`, checking all 29 measured publisher sends against the recovery journal (`adoption-AVGeBEMM/run-BeXopM/`, simulated count contracts), and the independent deployment checks in `pin-root-only-KrVHBU` and `pin-matrix-FWS1Bo`. SHA `cb9211f5` has no diff from `2f36e9c9` in tools/seed, vendor or the pnpm lock. Exact counts matter: the inherited library price alone omits the 2,936,699 gas poll file. At this fee the publishers' observed gas-limit minima were 45,016.07 and 18,867.16, both below the padded figures.
+
+## When asking for one row is not one unit of work
+
+**10:03 CST · the cold contract reader.** An app reading an exact file is viable in these cases. Asking the browser question “what is the first file I can see?” from a contract can be much harder. This is **not** a paid cost on an ordinary browser `eth_call`, but a small RPC cap can still stop it.
+
+Two authors contribute to a folder. The first masks 32 different names; the last has a file at each and an unmasked 32-byte setting at the end. All intermediate authors are silent. A separate consumer requests one visible entry, then reads that last name directly. Compare a different folder state where 64 old placements were simply released. All values are cold call-frame gas on synthetic Shanghai, release code matching `7ac9150`; all setups separate from the measured read.
+
+| Authors | First visible row after 32 masks | Read last setting by name | Last author says yes to tag (separate control) |
+|---:|---:|---:|---:|
+| 2 | 2,780,584 | 255,491 | — |
+| 8 | 4,832,327 | 371,480 | 216,834 |
+| 32 | 13,320,359 | 841,023 | 573,207 |
+| 64 | **25,337,009** | **1,481,030** | 1,066,069 |
+
+At width 64, 64 releases with one remaining file cost **2,527,069** to list, versus 2,515,498 with no releases. A mask leaves the other author's file live: the reader still has to inspect it. This is the expensive distinction. The current [Solidity helper](https://github.com/efs-project/contracts-v2/blob/7ac91508b112055c81417c68a7d5ee5a0bd73a4c/src/lib/EfsRead.sol#L377) passes zero reserve. Even `page(1)` failed at a 15M subcall ceiling on both Shanghai and Prague for 64 authors. This does not mean the folder is empty or the data is lost.
+
+**Control:** same chain, fixed state, same fields and filters, native `listDirectory` with a 2M reserve and checked continuations returned the exact file in **two** calls capped at 15M each or **seven** at 6M. The first page at 15M returned zero rows but advanced 50 of 65 positions. Every page was vouched, none stalled. Prague also took 2 and 7. The SQL-like “limit 1” is an output limit, not a work budget. For on-chain gates use exact positions and small explicit authority lists. For browseable data expose a caller-budgeted continuation helper, surface zero progress and stale cursors, and avoid promising a whole walk in one transaction. No index rewrite or user reset required for this fix. Do not turn the measured reserve into a universal bound.
+
+Reproduce in local `shots/core-cut-1213.IiDCzlxA/cold-sReByS`, copied consumer fixtures plus `test/consumer/ColdFileConsumer.t.sol`. `FOUNDRY_PROFILE=shanghai forge test --offline --match-contract '^ColdFileConsumer$' --match-test 'test_cold_' -vv` and repeat with `default`; four passes each. See `shanghai-results.txt`, `prague-results.txt`. No edits to the release checkout.
