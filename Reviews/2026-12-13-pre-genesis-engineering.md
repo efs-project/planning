@@ -397,3 +397,21 @@ Checks: original matrix repeated on the final build, including explicit slash, c
 ## Withdrawing a publication does not rewrite the byline
 
 On `eb9f626` with honest replies, A publishes, B reuses, C republishes. A, B and C successively withdraw. The occurrences fall 3 → 2 → 1 → 0, while the unchanged binding still names the file and the first publication is still A. Verified cold and warm opens, history, versions and a 65-position batch repeating that revision (`credit-life-rZa7Yi/answers.json`). This is a required positive control for the first-publisher fix, not a reason to keep choosing a withdrawn publication in every app.
+
+## Credit check on the packed SDK
+
+**Local candidate `17942f0`, same contracts `7ac9150`.** This is a reader correction, not a new ledger, ballot format or authority. The SDK checks the first admission against a second, bounded record-header read, then checks the PUBLISH, its exact leaf within the publication, principal derivation for supported proofs and the reverse lookup by publisher + nonce. It retries a contradictory endpoint. It doesn't cache an ordinal with verified bytes or require the optional by-record index. Two reads of one endpoint can disagree; agreement does **not** prove canonical history.
+
+| One local chain; same first publisher A | Paired preview `eb9f626` | Packed correction |
+|---|---|---|
+| Poll opens normally | 22 logical calls / 10 HTTP | 25 / 11, identical ballot and proposed transaction data |
+| Eight separate contradictions | Five different planned calls, three bad replies still accepted | All eight UNKNOWN, no vote planned |
+| First publisher through withdrawals (3 → 0 live) | A | A, even with optional index not advertised |
+| Ordinary cold / warm opens; history / versions (logical calls) | 14 / 9; 7 / 18 | 17 / 12; 10 / 21 |
+| 65 repeated revision IDs (not 65 distinct files) | 204 logical calls | 273; all 65 credited to A |
+
+Reproduce with `shots/core-cut-1213.IiDCzlxA/` against unpacked local archives: `credit-ballot.mjs` strict → `credit-ballot-ZEIqpu/results.json`, `credit.mjs` → `credit-JsK6OH/answers.json`, `credit-life.mjs` → `credit-life-nXyzMr/answers.json`, `credit-bare.mjs` → `credit-bare-eo4ZuQ/answers.json`. No vote sent. All 204 locked contract inputs verified against the contracts commit. Keep all 34 generated SDK fixtures together: mixing a deployment from this run with the earlier journal broke five tests. Single-run examples passed the SDK check.
+
+**Client gate stays separate.** In the paired rehearsal checkout at `b4d00bd5`, `poll.ts` reopens the file, not the place. An honest higher-priority author can take over the same name with identical bytes, leaving the old poll perfectly readable. Test that swap through Governance with zero wallet sends, persist the hash for this attempt as soon as submitted, and recheck reload/recovery with a different stored claim. Re-record the client RPC transcripts with the actual selected package. Do not infer that the client is safe to bake from a green SDK run.
+
+10:32 CST: task and branch reviews clear on this local cut. Focused 36 passed; SDK check 6,936 passed, 74 skipped. Full gates running; **not a vendor instruction**. The recorded integration control is under the original preview until the client owner confirms adoption.
