@@ -81,6 +81,8 @@
 - [x] [Explicit Unpin](2026-12-13-pre-genesis-engineering.md#matched-preview--two-packages-not-yet-a-site): SDK `eb9f626` rejected the old empty count after another device saved, without sending. Fresh review kept the data visible. A releasing A's mark did not remove B's contribution. No automatic cleanup cascade.
 - [x] Hand off paired preview packages and retry the two-author library, wide reads, offline correction, interrupted publication and guest's vote/comment against them. **Not** a client release.
 - [x] Confirm pending client `2f36e9c9` carries both exact paired archives and their lock integrities. Not yet an integrated main or the shared-root switch.
+- [x] [Reproduce Everyone collision](2026-12-13-pre-genesis-engineering.md#listed-place-versus-everyone) on paired SDK with nested child, mask, pin, comment and direct-entry controls.
+- [ ] Repair ambiguous `openPlaceLink` on an isolated SDK branch. Check the selected parent→place mark and immediate listed rows before Everyone, respecting masks and bounded continuations. Verify the original matrix plus an incomplete read. Do not change the paired vendor during client rehearsal.
 - [ ] Re-vendor with exact artifacts after the [input and word folding checks](2026-12-12-deployment-inputs.md#next-input-after-the-demo-one-update-with-the-name-rules); rerun the guest walk on old and new files before a client release. Don't infer prior owned directories became shared paths.
 
 ### 4. Before the first upgrade · contracts lead + independent SDK reader
