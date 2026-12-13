@@ -1,0 +1,88 @@
+# EFS v2 · keep what people made — Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Each new release should improve the experience of a person who already published something. Start the next rehearsal with yesterday's data.
+
+**Architecture:** Keep the same ledger, identities and evidence by default. Rebuild optional views and indexes from retained facts; add new meanings beside old ones. Treat a new ledger as a separate destination, never a transparent reset.
+
+**Tech Stack:** Shanghai contracts `8d759d1`, client `3fbcab47` with SDK `24b1c72`, Node 24.21.0 and pnpm 12.6.0 for that client; compare SDK `6dbbeab` separately. Foundry, the repos' current test runners and isolated Anvil.
+
+**Spec:** [[../Designs/efsv2/efs-foundations|Foundations]] · [[../Glossary|words]] · [[../Designs/efsv2/owner-rulings|owner rulings]] · [[2026-12-08-data-model-check-codex-reply#Foundation checks before any lasting deployment|six foundation checks]]. **Review proposal, not a ruling.** [One Tuesday release board](2026-12-13-humanode-release-handoff.md). Update that for actual deployment evidence, this page for cross-release progress.
+
+## Global Constraints
+
+- **Preview ≠ first lasting deployment ≠ freeze.** No release or spend authorized here. Use the exact approved tuple, never a rolling main. Claude owns client edits; Codex owns SDK, contracts and integration. One writer per change, independent reader of the result.
+- A Topic is shared. Files are a native guarantee; marked navigation is authored. Views select data and presentation, never grant authority. A Lens isn't privacy. Unknown, partial or conflicting reads must stay visible.
+- Keep the static, IPFS-hostable client usable without our services. Operators may keep independent archives; they cannot sign as users. No bulk replay of user content, current choices or votes. No real wallets in tests.
+
+## Review Focus
+
+1. Different ballot, unavailable tally → never borrow the previous winner or offer its transaction.
+2. Wallet dialog open but no hash yet → refresh/new tab must not silently authorize a second paid attempt.
+3. Unlisted author, corrected file, missing count chain → preserve signed evidence and both revisions; don't invent a tally.
+4. New nested save under a hidden ancestor → respect that author's hide; the direct file survives.
+5. Someone writes during an upgrade → either safe refusal or an identified revision containing their write, never a guessed retry.
+
+---
+
+## The state of the project · Dec 13
+
+| Foundation | Earned on this cut | Do not claim yet |
+|---|---|---|
+| Data | Checked records, author evidence for the tested direct calls, byte recovery and immutable versions. | Restoring strangers' authority, portable posting keys, interchangeable Type revisions or private delivery. |
+| Graph | Independent statements, known relations, Lens-specific reads, additive child marks. | Discovery of unfamiliar relationship kinds. A list of known tags is not “everything connected to this item”. |
+| Native Files | Same file at two names, distinct file and revision, direct path even without marks. | Every save stays reachable from root, all v1 semantics, or all promised operations are affordable to another contract. |
+| Apps | A real client read the visitor's comment and applied the chosen theme from a separate simulated chain. | Paid voting is safe after interruption; verified real humans; public capacity or continuity across an operator reset. |
+
+**Cheap to change first:** presentation, batching reads against one block, independently deployable readers. **Measure next:** additive facts, guaranteed enumeration, index replay and costs. **Do not silently change:** who can sign, what an existing ID means, words, validator interpretation, storage, old evidence or whose setting applies. New code can improve a reader. It cannot recover a fact nobody kept.
+
+### 1. Before inviting public writes · Claude client lead; Codex SDK review
+
+**Files** (client-v2): `apps/web/src/apps/files/{poll.ts,poll-model.ts,poll-model.test.ts,editor.ts,folder-save.ts}`, `apps/web/src/ui/messages/en.json`, `tests/e2e/{humanode-panes,edit,folder-writes}.spec.ts`. **Interface:** unchanged SDK `planVote` / `sendVote`. Keep willingness to send separate from rendering a stale value.
+
+- [ ] **Prove the failure.** In `poll-model.test.ts` use won A → shown B with UNKNOWN counts. At the pin a direct `nextOutcome` probe returned `kept: true` with A's question. [The caller](https://github.com/efs-project/client-v2/blob/3fbcab472190716d88f2c5a88e0a032cc9134756/apps/web/src/apps/files/poll.ts#L631-L649) clears the action, not the old outcome. Add the same poll ID on a different count chain and failed return refresh. Assert `expect(next.kept).toBe(false)` on replacement and zero wallet sends while stale. Same-ballot stale display may remain labeled. This is a model reproduction + code review, not an observed misdirected payment.
+- [ ] **Guard selection and payment.** Before deriving the next outcome, discard incompatible prior ballot state; recheck current file/revision, ballot, chain, current count availability and account before review and again before handing off to the wallet. Show “Refresh to vote” on stale or unknown. Preserve explicit zero ≠ unavailable. Cover plain polls too.
+- [ ] **Demonstrate the reload gap.** In the existing browser test hold the wallet request before it returns a hash, then reload, reconnect and open a second tab. Assert `expect(walletRequests).toHaveLength(1)` after another click; also test lost reply, rejection and a legitimate later change. The current tab's in-memory vote lock isn't the SDK save journal. Reading latest choice or pending nonce alone misses this window.
+- [ ] **Choose the smallest safe Tuesday route.** If no approved durable lock, disable public paid submission in the shared build; retain viewing and use a separately rehearsed operator demonstration. For general availability design an origin-local, cross-tab claim **before** prompting keyed by count network, counter, poll and voter. Retain unresolved status/hash until reconciled or deliberate recovery. No silent retry, no “your vote landed” from a matching tally alone. Coordinate storage policy first; cannot cover other origins/devices.
+- [ ] **Match the comment warning** on create, edit, upload and replace: “Your file and address will be public. Others can keep copies after removal or a testnet reset. Keep your own copy.” Put it before the wallet. Adapt for remote storage and separate upload fees; don't promise private deletion.
+- [ ] Run `pnpm exec vitest run apps/web/src/apps/files/poll-model.test.ts` and the affected local browser specs on isolated fixtures. Require no stale selection or duplicate prompt, warning before signature, and a later vote change still works on the enabled route. If voting is disabled, test that path instead: no wallet action even via a deep link. Commit via the client lead's normal gates and return the SHA. Re-bake and verify the served guest against the unchanged library before switching sites.
+
+### 2. Before contributions · operator + independent reviewer
+
+**Files** (local evidence, not shipped): `../../shots/testnet5-dec12.X68Sz6Mm/recovery/{README.md,snapshot.mjs,inspect.mjs,extract.mjs,signed-calls.mjs}` and `../../shots/iteration-20261213.q6nSILcd/README.md`. **Interface:** authenticated deployment + finalized block → state snapshot and separate receipt coverage. [What the scanner cannot restore](2026-12-12-testnet5-rehearsal-and-recovery.md#plan-for-a-deployment-people-actually-use).
+
+- [x] Preserve a local rehearsal with a visitor outside both curators. In the latter evidence folder's `run-9bd7my`, `node offline.mjs` checked all 31 direct calls, visitor text and signer, both revisions, 21 name-to-byte comparisons. Uses the pinned local dependencies. No source node, no vote restoration.
+- [ ] Before public use, assign a capture operator, two independent stores and a working old reader. Retain the verified manifest, build/config, Type and rule bytes, originals and receipt evidence. Take the documented keyless `--receipts` capture against finalized state, **not** the simulator flag. Open a second copy offline; compare the known non-curator comment, its source publication, a previous revision and all counters. Separately record count chain, poll ID, gate, implementation, generation, block/hash, tally and vote receipts where available. Never use Files coverage for 5234.
+- [ ] Repeat after the rehearsal, event and each release; record through-block and gaps. While accepting work, arrange and verify ongoing captures per the recovery plan. No backup service is running from this note. If a capture hits its row/size cap or a provider withholds history, report the last good cutoff, keep the source reachable and pause any replacement. Record the tested evidence in the release board; keep bodies and operator files out of Git.
+
+### 3. First post-demo feature · SDK lead → client lead
+
+**Files** under `sdk-v2/packages/sdk/`: `src/tags/marks.ts`, `src/files/entries.ts` and `test/integration/{marks,link-entries,subfolders}.test.ts`. Then `client-v2/tests/e2e/folder-is-path.spec.ts` on the folder branch. **Interface:** use the existing reviewed sequence from `planCreateFile` and `planLinkEntries`, share the automatic ancestor logic with `planNewFolder` internally. Keep low-level unlisted placement possible. Do not turn a save into an explicit pin.
+
+- [x] Independent probe: `24b1c72` and local build of `6dbbeab` on Shanghai 31337 (fixture supplied hardfork and 30M planning cap in memory, **not** a fee rehearsal). `planNewFolder` root + child → visible to A and B+A, not C. Unmarking the empty child kept the pinned parent. A new file and hardlink in two other nested paths resolved directly to the same file but wrote **zero** marks. Automatic empty ancestor remained (`cascade: "not run"`). [Separate additive fix for already-published content](2026-12-13-humanode-release-handoff.md#local-rehearsal) was exercised on simulated 14853.
+- [ ] Write the failing case: A saves `/efs/notes/first.txt`, links it into `/ethereum/notes/`. Compare direct entry with a root → child walk for A, B+A and C. Require `[true,true,false]` visibility, same subject both paths, no duplicate automatic marks or change to prior explicit hide. Test path depths that require multiple parts, a concurrent hide and another author. Do not extend the check to an owned directory by guessing its parent.
+- [ ] In the high-level save path merge missing automatic marks with placements when they fit, cost and show them before signing. If split, show partial progress and repair without duplicating the file; recheck the author's own revision, never another Lens's absence. Separately cover move, restore, upload and tag, then explicit unmark cleanup; an old child mark alone must never justify erasing someone else's entry.
+- [ ] Run from `packages/sdk`: `pnpm exec vitest run --project integration test/integration/marks.test.ts test/integration/link-entries.test.ts test/integration/subfolders.test.ts` against local fixtures. Record visible paths, changed actions, wallet requests and gas vs the same unchanged-depth save. Commit passing SDK slice independently. Re-vendor with exact artifacts after the [input and word folding checks](2026-12-12-deployment-inputs.md#next-input-after-the-demo-one-update-with-the-name-rules); rerun the guest walk on old and new files before a client release. Don't infer prior owned directories became shared paths.
+
+### 4. Before the first upgrade · contracts lead + independent SDK reader
+
+**Files** (contracts-v2): `tools/test/upgrade-rehearsal.test.mjs`, `tools/test/efs-upgrade.test.mjs`, `tools/efs-upgrade.mjs`, `test/upgrade/PopulatedUpgrade.t.sol` and `test/index/BuildWalk.t.sol`. **Interface:** use existing controller, pinned executable set, source counters, deployment output and SDK reader. No network enablement.
+
+- [x] At `8d759d1`, 136/136 focused tests across nine suites, Shanghai. Reproduce with `FOUNDRY_PROFILE=shanghai forge test --offline --match-contract '^(PopulatedUpgradeTest|ActivationTest|BuildWalkTest|MarkLawsFromHistoryTest|RealmControllerTest|FreezeTest|TransitionTest|ReplayTest|TypeRegistryTest)$'`. Includes populated row checks and interrupted index work. [Existing cross-release test](https://github.com/efs-project/contracts-v2/blob/8d759d1726284ede4f363c7f2ded4ea3a9708f38/tools/test/upgrade-rehearsal.test.mjs) goes **to** this build on local Prague; it is not a test **from** Tuesday to its successor on Shanghai.
+- [ ] Fork the **fixture**, not the public chain: start from the Tuesday release on local Shanghai. Keep two disagreeing authors, a visitor outside the Lens, a contract-origin contribution, custom Type, corrected file, mask, released head, withdrawal without release, a real child mark, tag and old links. Snapshot. Change the implementation through the controller. Compare raw rows and user-visible old/new readers at their own pinned blocks. Then save an edit and refuse a stale **bound** plan. Unbound native calls are a distinct case; do not promise universal refusal.
+- [ ] Force a concurrent write both before activation and during read-back. [The tool](https://github.com/efs-project/contracts-v2/blob/8d759d1726284ede4f363c7f2ded4ea3a9708f38/tools/efs-upgrade.mjs#L715-L814) separates catch-up from activation and expects unchanged counters. An activation can succeed before verification fails. Test `assert.equal(activationSends, 1)` on recovery from that case; identify actual revision/code first, preserve the extra publication and recover the manifest without sending again. Refuse wrong code, layout or unexplained deltas. If refused before activation, verify old service before attempting bounded catch-up.
+- [ ] Run `node --test tools/test/efs-upgrade.test.mjs tools/test/upgrade-rehearsal.test.mjs` with the required local builds. Commit rehearsal and smallest tool fix separately. Require two independent read-backs, no orphaned writes, an old reader or explicit compatibility route and a tested next-revision repair. **Keep NETWORK_HOLD.** Today the post-hold list is Sepolia only. No switch to 14853 by flag. Failed transaction rollback ≠ reverting a successful release; freeze ends upgrades, not writes.
+
+## What still has to earn permanence
+
+The existing [[2026-12-08-data-model-check-codex-reply#Foundation checks before any lasting deployment|six checks]] stay open until demonstrated end to end. Give the next person the smallest independent counterexample, not a fresh design survey.
+
+| Owner | Test before locking a choice |
+|---|---|
+| Identity + SDK (1–2) | Same person, separate posting and voting keys. Wrong scope refused; rotate, revoke; earlier post still verifies on chain B with copier distinct and no replayed control. Today's [copy test](2026-12-12-testnet5-rehearsal-and-recovery.md) makes Bob a new publisher. |
+| Contracts + SDK (3–4, 6) | Find exact and compatible/incompatible Note versions; nine actual links and repeated links. Compare identical signed declarations **and records** on both targets. At the pin, the two `deploy/*/plan.json` files match on all 13 signatures, descriptors, rule hashes and Type IDs. `remote.txt` has different web3 locators and therefore different external/head IDs: compare identical inputs. Not a live registration replay. |
+| Graph + contracts (5 and discovery) | Creator adds an index to old data; partial until covered, no surprise publisher costs. Separately [compare the three designs and B+](2026-12-13-relationship-discovery.md#decision-experiment) for an unfamiliar app arriving later. Can the **heaviest already valid** publication be replayed? If not, make replay resumable before promising a backfill. |
+| Contract consumer | [Native Files plus properties](2026-12-10-onchain-matrix-codex-review.md): contract A writes at a name, B resolves and reads under explicit authority. Measure cold cost, last-author hit, missing bytes, partial page, mask and churn. Require no browser or indexer. |
+
+**Operating rule for every change:** one writer records the old example, expected difference, release pins, user-visible prompt/gas/RPC delta and recovery path. Another reader tries it with yesterday's data and one missing dependency. Update the example and glossary only when meaning changes. If incompatible, keep the old reader and source, provide a parallel route and a per-publication reconciliation including late arrivals. Escalate any changed identity, new mandatory cost, lost access or uncovered history to James before proceeding. The [owner walkthrough](../Designs/efsv2/owner-rulings.md#nothing-freezes-before-james-has-walked-through-how-v2-works-inside-2026-12-10-night) is still required. No reset or permanent decision follows from a successful demo.

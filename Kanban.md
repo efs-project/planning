@@ -49,6 +49,9 @@ kanban-plugin: board
 
 ## In Flight
 
+- [ ] **EFS v2 · keep the first users' work** — [[Reviews/2026-12-13-humanode-release-handoff|Tuesday release board]] · [[Reviews/2026-12-13-efs-iteration-plan|change it without starting over]]. Integration evidence only; the six lasting checks below stay separate. #repo/planning #topic/efsv2
+  — @v2-pm (harness codex, session tuesday-iteration-20261213), main, claimed 2026-12-13, expires 2026-12-16; local preview exercised. Next: client safeguards, verified public inputs and operator archive before opening writes.
+
 - [ ] **v2 foundation checks before any lasting deployment** (@pm) — six small end-to-end examples that must pass first: (1) a post signed by a posting key is copied to a second chain and reads as the original author's; (2) one identity with two scoped keys survives rotation and revocation; (3) a compatible and an incompatible revision of one Type are found together and by exact id; (4) one Type, one id on every build target; (5) a Type's creator adds an index that backfills; (6) a record holds more than 8 references. Source: [[Reviews/2026-12-08-data-model-check]] and [[Reviews/2026-12-08-data-model-check-codex-reply]]; James's words in [[Designs/efsv2/owner-rulings]] (2026-12-08). #kind/design #repo/planning #repo/contracts #repo/sdk #topic/efsv2
   — @pm (harness claude-code), started 2026-12-08; status: check 4 is with the contracts dev for the build-targets release now in progress; the two design notes ([[Designs/efsv2/posting-keys-and-copied-authorship]], checks 1 and 2; [[Designs/efsv2/type-versions-and-families]], checks 3, 5 and 6) have had one Codex review and are revised ([[Reviews/2026-12-08-foundation-notes-codex-review]], 24 dispositions); next: James's choices at the end of each note, then sizing by the contracts dev after the Dec 15 release, in the order of the notes' "most expensive to change later" lists.
 

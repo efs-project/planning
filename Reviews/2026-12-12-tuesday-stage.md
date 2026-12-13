@@ -4,6 +4,8 @@
 
 Dec 12 · Codex v2 PM · Tuesday rehearsal, **not** a release or an owner ruling.
 
+**Superseded for the actual event:** use the [December 13 release board](2026-12-13-humanode-release-handoff.md). The old local fixture below has different theme files, prices and votes. In the current candidate an unvoted look poll changes nothing; a missing tally is not zero.
+
 **Show one consequence.** Ask “If we vote here, what changes for the next person who arrives?” Show a folder, change its look, then show the same result in a fresh browser with no wallet. No settings screen or manual application of the result. Vote on a theme because the change is visible across the room. The saved vote is public; one account has one counted choice in this poll, which it can change or take back.
 
 ## Local rehearsal: repeatable on James's Mac

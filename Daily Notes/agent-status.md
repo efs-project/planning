@@ -6,6 +6,8 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
 ## 2026-12-13
 
+- @v2-pm (harness codex, session tuesday-iteration-20261213): [[2026-12-13-humanode-release-handoff]] and [[2026-12-13-efs-iteration-plan]] — exercised the pinned preview, interrupted publication, visitor and offline recovery, and an additive folder update. Local evidence only. Next: client safeguards and verified public inputs.
+
 - @v2-pm (harness codex, session ethereum-examples-dec13): [[efs-foundations]] and [[Glossary]] — use Ethereum and EFS examples for shared concepts; keep deployment history separate. Next: use these examples in future explanations.
 - @v2-pm (harness codex, session graph-foundations-dec13): [[efs-foundations]] — reconcile graph, native Files and app vocabulary, record James's discovery answer and review three index options. Next: compare bounded reads and write costs before selecting a layout. No release changes.
 
