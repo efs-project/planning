@@ -482,7 +482,7 @@ Local controls: `shots/core-cut-1213.IiDCzlxA/{credit-text.mjs,credit-text-Foonk
 
 ### Review correction · 12:15 CST
 
-SDK `729af50` on the local text branch passed independent scoped re-review. The writer reproduced seven regressions first; 61 focused unit and 34 integration checks passed after correction. The earlier full run was for `1b2e236`, **not** for this fix. The new complete run is in progress.
+SDK `729af50` on the local text branch passed independent scoped re-review. The writer reproduced seven regressions first; 61 focused unit and 34 integration checks passed after correction. The earlier full run was for `1b2e236`, **not** for this fix. The full run on `729af5035475858745dd11c7a3ca82b752be1788` finished 12:25 CST, status 0, clean checkout. 6,948 passing / 74 skipped; 15 Solidity; 8 fixture; SDK integration 1,315 passing, 3 skipped, one expected failure (`lookupEntry`/`resolvePath` row Type id). Rechecked the packed SDK hash `75944d8ca53ea446ea7bf66dfc14ba7d779ac5a9530901548dac452b836ddb12` and unchanged fixture. Local review branch only, not client adoption.
 
 I unpacked the corrected SDK and fixture, checked the source files, all 204 contract inputs against `7ac9150`, and exercised those packages on disposable local chains:
 
@@ -490,3 +490,13 @@ I unpacked the corrected SDK and fixture, checked the source files, all 204 cont
 - The guarded reader stopped on headers 1 and 3 respectively when the endpoint refused there. Previously both got to 9. With fallback it discarded the first refusal and independently read all 9 on the alternate. The honest historical file credit stayed A across every withdrawal, including when no occurrences remained. This says nothing about current endorsement or topic visibility.
 
 Local evidence in `shots/core-cut-1213.IiDCzlxA/`: `pack-VTgoql`, `credit-text-dpokW7`, `publisher-bounds-oZKCfT`, `credit-ballot-8PRLx7`, `ballot-width-JhycZq`, `guard-cut-aD8Qpn` → `guard-cut-0TDXXM`, `credit-life-UOJWkX`, `text-gates-VX6t30`. No client repin. In client `c05883f1`, the SDK and payment flow are unchanged from `8072e223`.
+
+## A vote remembered on one chain, forgotten on the other
+
+**Hold the paid path.** Replayed with a library on local chain 31337 (block 83) and a separate local TEST counter on chain 14853. A vote was mined at count block 2; an honest second plan returned `UNCHANGED`. Then the same reader saw the real previous head and the estimate at that head. On both `17942f0` and `729af50` the SDK returned a *current* tally of 0 and `PLANNED` for that same vote at block 1. Even a fresh reader explicitly given block 2 and its hash via `atLeast` accepted 1 without trying its good fallback. One actual test vote in total per run. **No second send**, no browser involved, no evidence of duplicate counting. The problem is a stale read and an unnecessary paid attempt that might revert.
+
+The file lookup and poll agreed. `integrations/biomapper/count.ts:162` supplied an external reader’s latest block without enforcing its own read floor. Checking the estimate against that same stale block did not protect the caller. Same-chain EFS pinning uses a different path. The names, graph, counters, data and contract release need no change for this.
+
+Keep the two clocks separate. On `openPoll`, the caller's `atLeast` concerns the file. A reader for a different count chain needs **its own** last seen height. For a new count-side plan or tally, the caller’s explicit minimum belongs to the count chain. A historical tally at an exact old basis remains valid as history. If the chain reorganized, reconcile before spending; if its node is behind, try another and then report unknown, not zero. A successful receipt is distinct from a fresh tally; keep the client’s attempt and receipt floor.
+
+Reproducer: `shots/core-cut-1213.IiDCzlxA/count-floor.mjs`. Real historical block and estimate via a local fetch shim, not a claim about a live endpoint. `count-floor-boJAzK/facts.json` (paired `17942f0`) and `count-floor-96zNTw/facts.json` (`729af50`) failed the expected refusal. The same-height wrong-hash probe also lacked the reorg marker. The first harness attempt stopped before the probe because receipt arrival was asynchronous; bounded receipt waiting fixed the harness.
