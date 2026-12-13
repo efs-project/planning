@@ -585,3 +585,27 @@ The [two-chain control](#a-receipt-must-identify-this-attempt) now correctly ret
 Both independent reviews passed; 86 focused unit and 46 Anvil tests. Packed controls: 26 synthetic receipt cases, including mixed-case hex, wrong sender/destination/transaction and malformed receipt fields, plus shared-name takeover, changed choice, lost eligibility, changed fees, count reorg and abort after the early callback. The same published entry declaration files and package dependencies; TypeScript 7.0.2 accepted the actual two consumer projects from client `0c653555` in an isolated export. The SDK **does** add optional block-hash fields to result types. The actual client still needs the [gate check](#eligible-is-not-the-same-as-a-known-gate).
 
 Local: `shots/core-cut-1213.IiDCzlxA/` → `pack-0PwdPs`, `receipt-guard-zfSFrC`, `receipt-loop-chgOjd`, `review-boundary-Na62iH`, `type-receipt.mjs` → `consume-0n0UmU`. Full `pnpm gates` exit **0** at 13:37 CST on this clean SHA (`vote-receipt-gates-t6VSUj`): 6,985 unit passed, 74 skipped; 15 Solidity and 8 fixture passed; 1,318 SDK integration passed, 1 expected failure, 3 skipped; `smoke-foundry` passed. The generated SDK and fixture match the archived SHA-256s in `sdk-f226277.j1Lvd5`. Rechecked 204 contract inputs against operator branch `7eeadf7`. These are SDK checks; no claim of a matched client build or paid authorization.
+
+## One named ballot at a time
+
+**13:49 CST · before a paid vote on a setting.** Two entirely honest reads can let the vote through when the named setting never selected that ballot during the check. On a shared path with B ahead of A, the person reviewed A’s File F, revision R, at `wiki.poll.json`. We then checked every block of the preflight:
+
+| File-chain block | What that name actually selected | What a split reader kept |
+|---:|---|---|
+| 84 | A’s F, now R2 | Same name, entry author and File F |
+| 85 | B’s replacement G | — |
+| 86 | Still B’s G; A put R back on F | Exact F looks just like the review again |
+
+In a scratch source export of client `766c77c9` with SDK `f226277`, the actual `placeStillSelects` said **same** and `mayStillVote` said **send** on those two halves. A second name lookup at 86 correctly said **changed**. Eligibility was known and the count chain did not change. Zero votes requested or sent. This exercises those two functions, not browser events. This is distinct from the inevitable possibility that someone changes a setting *after* a coherent read.
+
+**For the client owner:** retain the successful lookup’s **file-chain** basis and compare chain, height and hash to `openPoll().basis` before a place-based send. On mismatch, retry just the reads once or return to review; no claim, wallet request or retry of a transaction. Keep the wider place Lens, narrow ballot Lens and separate count basis. Never compare the file height to the counter height; `atLeast` alone does not pin either. Exact ballot links that don't claim to decide a place need no extra place lookup. No change to today's SDK exports is needed for this check.
+
+Local negative control: `shots/core-cut-1213.IiDCzlxA/place-turn-3xya6N/facts.json` (intentional failing final assertion). The independent [one-snapshot control](#before-spending-on-a-poll-in-a-shared-place) already refused a mismatch.
+
+## When a gallery never existed
+
+**13:46–13:49 CST · a real counterexample to [the same-snapshot rule](../Designs/efsv2/efs-foundations.md).** On packed SDK `f226277`, B tagged Y then X at `/efs/gallery/`; A hid Y. A reader prioritizing A then B received X on page one (84). A then hid X (85) and took back the denial of Y (86). The second page gave Y and said **COMPLETE**. The real lists were X, nothing, Y. Nobody could have seen both at once. Ending this Lens with Everyone correctly stayed at 84. No hash lies, log index, synthetic RPC answers or faulty contract required.
+
+There is a second route. Publishing a SAME connection just after the reader obtained its block made a merged query include the new topic's File at the **older** block, with or without Everyone. A fresh read had the two rows; the earlier one should still have one. The options carrying the verified pin were copied, losing the private association. A per-page contract result, a valid cursor and deduplication are not a cross-page snapshot. Work is isolated from the package already in client integration: carry the first block through these SDK walks and the merge's *inner* reads; if unavailable, restart visibly. No storage change or data wipe indicated.
+
+Negative controls on the packed SDK: `tag-turn-Rp6F9V` and `join-turn-qJXkLQ` under `shots/core-cut-1213.IiDCzlxA/`. These are SDK findings, not evidence of either sequence in the demo site.
