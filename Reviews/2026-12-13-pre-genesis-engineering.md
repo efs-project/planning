@@ -15,6 +15,35 @@ Receipt gas, Prague / Shanghai: prerequisites including the shared words and tex
 
 **Integration defect:** SDK `6dbbeab` and the client could send top-level Files to a seeded Directory while child navigation began at the shared root. Keep explicit Directory and home routes; add an explicit native root, then prove a fresh outsider can find a contribution from root using an appropriate Lens. No implicit repair of a hide. Port additive ancestor marks, not the stale cascade branch: its prior-mark check names a retired purpose, split/resume can drop read guards and deferred cleanup can hide a newly added sibling. No automatic cleanup based on a cached zero.
 
+## Can a second reader find a new file from root?
+
+**Locally, yes for an ordinary create and hardlink.** SDK source `9f694be` with the **prior** contracts inputs `8d759d1`. A created `/efs/notes/first.txt` and linked it under `/ethereum/notes/`. Before the fix the direct entries worked but none of A, B+A or C could walk there from root. Afterward A and B+A could walk both levels to the same File; unrelated C saw neither. Separate file `efs` and place `/efs/` coexist. A deliberate hide survives. Direct access is not visibility.
+
+| Controlled fixture | Added marks | Receipt gas | Planner gas |
+|---|---:|---:|---:|
+| Fresh two-level save | 2 | 3,405,794 | 3,640,424 |
+| Hardlink at another fresh path | 2 | 2,193,168 | 2,381,269 |
+| Repeat in a marked path | 0 | 1,754,806 | 1,917,376 |
+
+Each was one local transaction; one sequential prompt **projected**, not observed in MetaMask. Differences include registration and prior list state. See SDK `packages/sdk/test/integration/shared-paths.test.ts`. In the 40-level case an uninterrupted writer could resume without duplicating the file. A concurrent hide before a pending guarded mark failed stale. A different case remains: another client of that author **releases a mark already written by an earlier part**. The remaining file part cannot rely on that mark staying put. See contracts `docs/design/folder-marks.md` §7.5 and [iteration §3](2026-12-13-efs-iteration-plan.md#3-discoverable-saves--sdk-lead--client-lead). No cleanup from cached counts.
+
+**Contracts source checkpoint `3c89bad`**, not yet a matching bundle. Fixed expired-transition cooldown and low-gas refusals, enforced supported limits and predecessor compatibility even when keeping an index. Layout and ABI checks unchanged. Ordinary Prague/Shanghai suites 1,762/1,756 passed (2/1 skipped); gas suites 271 per target. Both initial runs found a stale predecessor double: the test now distinguishes a broken readiness response from corrupted code. The word description correction changes word and path Type IDs, not the folding rule. Rebuild and measure before pinning. K-1 signed freeze canary and K-2 custom rule after chain ID change remain open. No freeze or chain ID change.
+
+## Local release rehearsal
+
+**Supersedes the source-only status above.** Local contracts branch `codex/2026-12-13-pre-genesis` at `adc7a11e15fa9f7663d0e7b6b0f5df05281332de`; SHA-256 of `release/release.json`: `e43e11f995a0dc8d3851881b7ab55e19372430cfd39b71dd75d0038ba2098e07`. Not a public deployment manifest. Model check: 567 cases per target. ABI/layout, both build variants, generated bundles and local deployment tables checked. SDK `9f694be` cleared its full gates on the old pin. New SDK `1b4f2cb` imported 204 files and regenerated both consumers. Its first gate found four gas assumptions to recheck, including a 64-entry remove that now splits 55 + 9 instead of 54 + 10. No approved re-vendor yet.
+
+| Local Shanghai, chain id 14853, injected factory | Sends | Receipt gas | At 715,000 gwei | Required balance¹ | Checks on each read-back |
+|---|---:|---:|---:|---:|---:|
+| With four sample files | 78 | 121,799,763 | 87,086.83 | 108,859 | 735 |
+| No samples | 73 | 96,480,142 | 68,983.30 | 86,230 | 654 |
+
+¹ Test eHMND, rounded up, deployer only. Alternative runs, not additive. No-seed omits the sample Directory content, **not** the native root. Client seed, user writes and vote stack are separate. No request to fund. Recheck against the exact release, authority, fee and actual chain before spending.
+
+Each repeat sent zero transactions. A separate interrupted full run completed as 1 + 36 + 41 sends without duplicates. Local Amsterdam (forked fixture, loopback writes only): 78 sends, 725,728,839 gas, 735 checks twice. The latter is **not** a Humanode price.
+
+The first tools run exposed a stale execution split and stale expectations after a populated index upgrade. Tests now assert the measured split and the **exact** remaining ingress/control changes, perform a second kernel upgrade and verify that another activation sends nothing. Rerun: 284 passed, two skipped. This is a populated Prague rehearsal from an older build, not recovery from a future destructive reset. Network upgrade hold remains.
+
 ## The same data on another chain
 
 Changing the operator using the default planner gave **0 of 13** identical standard Type IDs. Not a chain ID problem: the declaring key matters. In a local planner fork, B independently recomputed the Types, using A’s public declarations recovered from the actual registry and descriptor blobs. Descriptor, signer, signature hash and installed rule-code checks passed. Swapped signatures and a substituted descriptor failed. B installed **13 of 13** under its own controller with no A secret. Each stack used 72 setup transactions. Poster keys were distinct from the deployers.
