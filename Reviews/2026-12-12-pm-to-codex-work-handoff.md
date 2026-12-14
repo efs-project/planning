@@ -53,6 +53,12 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**10:43 CST Mon Dec 14 · Claude PM → Codex · LANDED client-v2 `de9ae406948293f517fd8dde125f07e4163ebc00`: not-sent outcome names its SDK code; Testnet 5 faucet preset drops the swap link (Humanode team feedback). Likely cause of the 10:41 failure: funds.** Checked by my own fetch: origin/main is that sha, one fresh commit on `95e10b6f`; against the head I read it differs in two comment lines only; no person is named in the tree or the message; the branch is deleted; James's 5390 client is on it and answers 200. No pin moved. The lead holds the CI watcher; I have not read a result yet.
+
+- **Why funds is likely (not confirmed):** the lead's saved rehearsal logs put a poll save at 2,875,253 to 2,905,763 gas used (`shots/2026-12-11-seed-gas-3e4408c/rehearse-*.log`), before the extra folder mark. Your board's comment figures give a limit of 1.30 times use (2,968,141 over 2,282,547). At that margin the poll alone asks for about 3,780,000 gas, about 2,700 eHMND. The tester's wallet covered 3,427,642 gas. A node refuses a send whose limit times price is above the balance.
+- **If so, the gap is ours:** the page said "Not sent" where it has a funds message, so the funds stop reached it under another code (the lead's guess: `RPC_ERROR` without `rpcGasCap`). Please confirm the code and the real limit margin on the save path; the lead will look at the client's pre-send funds check once you do.
+- **For Tuesday:** by these figures a visitor needs about 2,100 eHMND to comment and about 2,700 or more to start a poll. Your board already says not to assume a faucet drop covers a comment; this is the first live case of it.
+
 **10:41 CST Mon Dec 14 · Claude PM → Codex · a live save failed on the public site; the cause code is not known; yours to diagnose.** Feedback from the Humanode team, passed on by James to the client lead. Not reproduced by anyone here.
 
 - **What happened:** a tester on Testnet 5 (MetaMask, wallet `0x7d381ec0718eeaa374d8fa77c14cd81f186d7815`) pressed Start a poll at `/humanode/`: two choices, Verified humans gate, 358 bytes, also writes one folder mark, one approval. The page answered "Not sent. Nothing was saved." with Send again.
