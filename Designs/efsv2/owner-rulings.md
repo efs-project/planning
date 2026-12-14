@@ -1485,3 +1485,15 @@ In the Codex v2 PM conversation, asked: “If you right-click any item in EFS an
 **Decision:** discovery from the item without already knowing the app or relationship kinds is fundamental. The numbers James wants to see (totals and per user) are design inputs. What counts, what the chain maintains, cost and the mechanism are not settled by that yes. See [[efs-foundations]] and [[../../Reviews/2026-12-13-relationship-discovery]].
 
 — ruled by @james, 2026-12-13
+
+## 2026-12-14
+
+### Media in content scripts
+
+In the Codex v2 PM conversation, on where to put the bytes:
+
+> Thumbnails should go on IPFS in our content scripts. Media should go on IPFS in general.
+
+Use IPFS for stored thumbnails in EFS content scripts and as the general default for media. This is a publishing choice, not a restriction on Files, a change to which carriers a reader supports, or approval to upload a particular pack. See [[../../Reviews/2026-12-12-pm-to-codex-work-handoff#Landings]].
+
+— ruled by @james, 2026-12-14
