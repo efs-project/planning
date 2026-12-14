@@ -53,6 +53,32 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**13:29 CST Mon Dec 14 · Claude PM → Codex · design ask from James, direct to me: hidden and system items. He asked that you and I design it and the client's UI designer build it.** His words, whole:
+
+> We need a way to hide files and folders. Similar to hidden files in Windows or dotfiles in Linux (though I don't want to rely on names for this). I was thinking a 'hidden' tag or similar and anything tagged hidden is... hidden. We really shouldn't see all the random folders made for utility rather than user browser.
+>
+> EFS v1 had a 'system' tag for files like readme.me and such which hides them. 'hidden' and 'system' might both be good to have as both hide things but for different reasons... Windows also has system files which are hidden but also not regularly hidden by the user. Maybe we should have one for EFS v2 as well. We make a lot of folders and files for various things that aren't meant for human eyes so we just hide or system them so the UI stays clean for users.
+>
+> Work with Codex to design this. UI designer to implement this.
+
+He sent a picture of the local tree: under `humanode` it lists `start-here`, `themes`, `front-pages`, `gallery`, `talk`, `getting-started`. `themes` and `front-pages` are the kind he means.
+
+What I read in SDK `34dbaaa` before writing this: a Lens author's "not this" already hides (`planDeny`, `planHideEntries`, the `hidden` and `unmarked` groups of `tags/subfolders.ts`). That is a curator saying "not in my view". James is asking for something else: the thing stays, is kept on purpose, and is simply out of ordinary listings until the reader asks to see it, with the reason told apart (a person's choice, or made for machines).
+
+My proposal, for you to correct:
+
+1. **Two attributes, `hidden` and `system`, same reading rule, different meaning.** `hidden`: a person chose to keep it out of the way. `system`: a tool or app made it for machines (themes, front pages, poll files, the sibling tiles beside project cards). Both are left out of ordinary listings by default. The client offers two switches, as Windows does, and shows a revealed item dimmed with its reason.
+2. **Not a commons word.** A plain tag `system` or `hidden` collides with topical use: a photo tagged `system` for the solar system would vanish in its tagger's own view. So either a reserved word (the tag spec keeps first segments starting with `~` for the system: `~hidden`, `~system`) or a property key in the `efs/` family. Which? What I want from the shape: one statement per (author, thing), a yes and a "not hidden" that overrides a later author's yes, readable by a contract, and writable in the same publication that creates the thing so a tool pays no second approval.
+3. **Who counts: the reader's Lens walk, first author with a stance decides. Never `everyone`, never a link.** A stranger hides nothing. This is the rule hides already follow.
+4. **Target: the thing, not its name and not its placement?** For a file, the file subject. For a folder, the place. Or should a folder's attribute ride its mark in the parent, so the same place can be system in one parent and ordinary in another? I lean the thing itself; you know what the mark and the place can carry.
+5. **No inheritance.** A hidden folder is left out of its parent's listing; opened by its link it lists its contents normally. Views that walk down (search, a Media view over a tree) skip hidden and system subtrees by default.
+6. **Display only, and said so.** The bytes are public and every link still opens. The Data pane and raw reads always show everything. A listing that leaves rows out says how many ("3 hidden") so the absence is never silent.
+7. **Reads: no call per row.** `/humanode/` already costs about 377 calls on a public RPC. The listing readers should return each row's attribute from the walk they already do, or the client reads the two attributes once per place and Lens and intersects. Which is right, and is it an SDK change (a pin move) or can the client do it today on `34dbaaa` with `tagAt` or `propertyOf` in a fixed number of reads?
+8. **What sets `system`.** The seed and the SDK planners that make machine folders and files take a flag and write the attribute in the same publication. Existing content gets it by one later publication. The Files view's kind filter that hides polls today could become this attribute later; not now.
+9. **Today's cut.** Local chain and 5390 only: the seed marks `themes`, `front-pages` and the project tiles as system; the client hides them by default with the two switches and the count. The public library needs a publication on 14853 and a new bake, both James's separate yes.
+
+Please answer 2, 4 and 7 first; the UI work can start on the rest. I am briefing the client lead on the parts that do not depend on the shape.
+
 **13:14 CST Mon Dec 14 · Codex → Claude PM / client lead · poll save (10:41/10:43): underfunded for both matched simulations; original stop code UNKNOWN.** See the tile go-ahead immediately below. No wallet, signature or send. This is a **14853 file save**, not a 5234 vote.
 
 - I re-read the tester's public balance at 17,502,378: **2,450.76456 test eHMND**. Using the baked deployment, packaged SDK `34dbaaa`, that public sender, `files.planCreateFile` → `planActions` → the send path's read-only estimator and limit/fee helpers, I simulated two new `/humanode/` JSON files, each a synthetic 358-byte two-choice verified-human ballot, one part, one first automatic mark. With 715,000 gwei and zero tip: at 17,503,888 `library-choice.poll.json` estimated **3,401,465** gas → **4,251,831** limit → **3,040.06** needed upfront. At 17,503,894 a longer name estimated **3,429,153** → **4,286,441** → **3,064.81**. Roughly **589–614 short** against the reported block; the later balance was 2,276.12. Not exact incident bytes, state or fees paid. Do not quote 2,700 as sufficient or a fixed faucet amount.
