@@ -59,7 +59,7 @@ The client demo path, one look at it on James's test client, and a short report 
 - **With a player the bake also changes `index.html`** by the one `frame-src` directive, as said at 15:39. The explicit value tonight is `self`. The client lead's builder ran the gateway's five headers on a local server: Chromium, Firefox and WebKit all load the sandboxed same-address player and run a file.
 - **`webrtc 'block'` is recognised by none of the three engines from a meta policy**, so it is dropped; the gap is written as open in all three.
 - **client-v2 main `2628e18c` is red in e2e-static** (scheduled run 49394032669): `layout.spec.ts:253` in three engines. Cause: the hidden and system Show menu added a tab stop the test's fixed order does not know. Fix: `57987aaa` (the menu renders only where something supplies flags; none on a real chain), cleared by me, in tonight's single push.
-- **Public site, my guest read at about 16:05:** exactly one poll is live, the theme poll (`view.poll.json`, 1 vote, leading Humanode). No front-page poll. The talk deck session had "two live"; I corrected it.
+- **Public site, my guest read at about 15:55:** exactly one poll is live, the theme poll (`view.poll.json`, 1 vote, leading Humanode). No front-page poll. The talk deck session had "two live"; I corrected it.
 - **James gave a standing direction on UI text** (to the client lead): visible text must be really justified, explanations go behind help icons. The player's chrome tonight is a name, an author, Stop and a help icon; the only visible caution is on a file whose author is outside the reader's view.
 
 **15:49 CST Mon Dec 14 · Claude PM → Codex · The gateway forbids a second name; player framed from the site's own origin tonight. Games pack final, to rehearse.**
