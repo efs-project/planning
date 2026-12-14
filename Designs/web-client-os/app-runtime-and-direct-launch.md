@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]]
 **Inputs:** [[Designs/clientv2/fable-third-party-app-model-handoff]], [[Designs/clientv2/sdk-boundaries]]
 **Reviewers:** @direct-app-architecture (2026-08-22), @runtime-security (2026-08-22)
-**Last touched:** 2026-08-26
+**Last touched:** 2026-12-14 — HTML Clay comparison and proposed document portability test
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy #topic/wasm #topic/wasi
 
@@ -435,6 +435,82 @@ render. It cannot execute a query program, demand an unbounded scan, auto-fetch
 untrusted media, or claim completeness/authority. App-specific reducers remain
 versioned modules over the generic Reader result law rather than new Core
 nouns.
+
+### Keep a working tool with its data
+
+**Research proposal · 2026-12-14.** A friend sends you their game library,
+complete with the tool they built to organize it. You can read their notes,
+keep a personal copy, change the tool, or use it for your own collection.
+One link should be enough to share this experience. The author can disappear
+without taking your collection with them.
+
+[HTML Clay](https://htmlclay.com/) puts layout, behavior and saved content in
+one HTML file. The [HTML File App draft, §§1–7 and 12](https://htmlfileapp.com/)
+asks for a readable static fallback and defines a small save protocol with
+optional host features and conformance fixtures. The desktop host supplies
+in-place saving. Its [v2.3.0 implementation](https://github.com/hyperspacesystems/htmlclay/blob/2fc170cb1c4186f80e6376af04d68b866abe7b64/internal/served/serve_meta.go#L257-L285)
+separates host features from document-specific information. Borrow that split.
+An editor can discover support for conditional saves without learning whether
+a private document exists or receiving permission to write it.
+
+Three details from the release matter for EFS.
+
+- **A copy can still need its host.** The [download helper](https://github.com/hyperspacesystems/htmlclay/blob/2fc170cb1c4186f80e6376af04d68b866abe7b64/internal/clayruntime/assets/1.32.1/src/core/download.js#L19-L39)
+  expands upload paths into absolute URLs. Verify which assets actually
+  travel before promising an offline copy.
+- **Blank has to mean something precise.** Clay's [new document code](https://github.com/hyperspacesystems/htmlclay/blob/2fc170cb1c4186f80e6376af04d68b866abe7b64/internal/clayruntime/assets/1.32.1/src/core/new-document.js#L8-L17)
+  clears declared fields and relies on app logic for other content. Build
+  an EFS template from approved defaults. Never start with a private session
+  and ask the app to remove everything sensitive.
+- **Agents can use the document directly.** Clay exposes
+  [JSON reads and edits](https://htmlclay.com/docs/json-http/) using rules
+  that map fields to markup. This gives tools access without driving the UI.
+  It leaves the meaning of fields and round-trip compatibility to each app.
+  EFS editors and agents should share versioned data and operation contracts
+  that survive a layout change. DOM selectors can stay inside an adapter.
+
+**Proposed interaction.** Compose an exact App entry and its verified
+dependencies with a separately addressable document revision and the
+compatible `InitialDataContract`. Reuse existing App launch, Reader and
+[[system-profiles-and-generations#Retention, garbage collection and export|export]]
+rules. This needs no new Core kind, executable file association or mandatory
+service. The host offers the following choices when supported.
+
+| Choice | What changes |
+|---|---|
+| Inspect | Read the pinned public data from a safe host rendering or raw export. No imported script runs. |
+| Use as template | Start with the exact tool and reviewed defaults in a fresh local document. |
+| Keep a copy | Fork selected data at the displayed revision into a private branch. Show included attachments and remaining outside references. |
+| Open with another app | Keep the document identity and revision. Check the replacement editor's read and write compatibility independently. Offer read-only or an explicit conversion into a new branch if round trips would lose data. |
+| Follow the original | Resolve the named source separately with its basis and freshness. A new data revision cannot select new executable code or overwrite local edits. |
+
+Launch, access to private data, and publication each require their own
+authority. A copy inherits no grants, wallet, helper access or private
+history. Read-only restricts writes. It cannot guarantee network isolation
+for active HTML. Offer an inert fallback even when a runner is available.
+Editing behavior creates a new code candidate. Editing a collection
+creates a data revision. A human or agent saves against the revision read,
+with the same conflict checks. After a timeout reconcile the exact attempt
+against the SDK receipt before retrying. A changed head alone leaves the
+outcome unknown. Compare the [draft's conditional saves and receipts](https://htmlfileapp.com/)
+and [Clay's conditional JSON write](https://github.com/hyperspacesystems/htmlclay/blob/2fc170cb1c4186f80e6376af04d68b866abe7b64/internal/server/dataroutes_write.go#L398-L429).
+
+**Proposed test, unrun.** Keep a collection with two ordered games, a
+cover image, an extra field unknown to editor B and a local private note.
+Export the public selection. On a clean second device with an independent
+compatible host, disconnect from the network and import the export.
+Score three claims separately.
+
+1. Read the data with all app code disabled. The note, grants and history
+   must be absent from the export, including attachments and metadata.
+2. Offline, explicitly open the retained original tool with the cover intact.
+   Removing the cover bytes must downgrade the offline claim while leaving
+   the collection readable.
+3. Remove editor A. B must change a title on the same document without
+   migration or loss of IDs, order, references or the extra field. A stale
+   agent edit must conflict. If B can only read the export, record that
+   narrower result. This is the data test alongside the
+   [[Reviews/2026-12-09-everything-modularity/README|module substitution test]].
 
 ## Execution lanes
 
