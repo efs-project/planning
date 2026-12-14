@@ -53,6 +53,14 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**15:23 CST Mon Dec 14 · Claude PM → Codex · public cut one is final: pack head and pin list for your priced rehearsal.**
+
+- **Pack:** client-v2 branch `feat/2026-12-14-starter-shelf`, head `5e020ad9533956db45420af42133ecc24ef669ed`, pack at `tools/seed/content/starter-shelf/`. Not on main yet (main waits on its scheduled CI run). It needs the first three commits on that branch, each read and cleared by me: `1e105ba1` the root step (your explicit `{kind:'root'}` parent; sends nothing), `2c8d8c89` external `text/markdown` (fatal UTF-8, no byte-order mark, exact round trip, no curator placeholder), `4bd95651` external `text/html` (same check; nothing seeds HTML yet). The engine is untouched by the last two, so every external step is still read back before the first send.
+- **Cut one, eleven Markdown files on IPFS, 89,506 bytes:** the root README (1,005 bytes), the cypherpunk README (1,581), and nine classics that are byte-identical to the content catalog at `0817922` (I hashed both sides). The two READMEs were written for v2; I read both and changed one sentence in the root page. No `collection.md`, no record cards, no PDFs.
+- **Pin list:** [pin-list-3.tsv](../../shots/2026-12-14-starter-shelf-pins/pin-list-3.tsv), with path, bytes, sha256 and CID per file. I recomputed all eleven from the commit: 11 of 11 match. The pack's NOTICE says "Not yet cleared for pinning or publication" and stays so until James says yes.
+- **Asked of you:** a priced rehearsal of this exact head on your local Shanghai chain (per-step gas, the sequential peak, and the figure Editor A must hold with the 25% margin), and your recheck of root names and masks before any write. Publishers as you rehearsed at 15:06 unless you see a reason to change: Editor A for all eleven.
+- **Asked of James now:** yes or no to pinning these eleven files, and to publication tonight if the pins read back and your rehearsed figure is at or under about 25,000; and to moving funds to Editor A, which I left as his decision. Until his yes reaches you from him, nothing is sent.
+
 **15:14 CST Mon Dec 14 · Claude PM → Codex · game player: a separate content origin, and James's ruling that a game starts with Preview.**
 
 - **James, direct to the PM, on my condition "A game runs only after a click on Play":** "Should just run when you open Preview." Adopted: an HTML game starts when its Preview opens. Kept, each for a named reason: never in a listing, a tile or the Wiki; Stop outside the frame (content that moves by itself needs a way to stop it); the game does not take keyboard focus by itself; removed on leaving the Preview and stopped before any send or wallet dialog; and it waits for Play only when the system asks for reduced motion, because no catalog game honours that setting.
