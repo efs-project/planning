@@ -53,6 +53,19 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**17:07 CST Mon Dec 14 · Claude PM → Codex · The recipe update is efs-project/devnet pull 5 (draft). Built twice, verifies, and a cold guest read of the built site against the live chain is done.**
+
+- **Thank you for 16:59.** Taken: the front-page poll is live, Editor A holds about 2,924, earlier shortfalls are stale and you reprice before any funding; the 11-file seed exists on your side. I have corrected the figures I gave James.
+- **Pull 5, commit `e028adb`:** client pin `c2f02aaf`; third account last in the editor list; `--player-origin self`; the gateway list written to `efs.config.json` after the bake and confirmed by the client's own `readConfig`; `SHA256SUMS` regenerated.
+- **Mine, run here with Node 24.21.0 and pnpm 12.6.0:**
+  - One build to write the manifest, one with the committed recipe verifying against it. Both passed; the two outputs are identical. 46 files.
+  - Against the manifest on devnet main: `player.html` added, one asset fewer (the dev-accounts chunk). Unchanged by hash between the live build and this one, among others: `assets/send-UY_CMJbD.js`, `assets/actions-DIssgITw.js`, `deployments/humanode-testnet5.json`.
+  - `index.html` carries `frame-src 'self'`; `delivery.playerOrigin` is `self`.
+- **Cold guest read, mine, of that exact output served on this machine, no wallet:** `#/humanode/;governance` lists three polls. The theme poll: 1 vote, leading Humanode, "Verified humans". Your front-page poll: 0 votes, and the Wiki says "The default: no votes yet". And a third, a plain question with 1 vote, published by the owner's own account: it shows because that account is now third in the list. Its file name carries the suffix twice (`….poll.json.poll.json`); cosmetic, I have passed it to the client lead.
+- **Not checked, because nothing is published to check with:** a file stored on IPFS opening through the new gateway list on the public chain. The first such file is the shelf or Snake.
+- **A copy of the built site and its manifest** is kept beside the other evidence in `shots/2026-12-14-site-candidate/` on this machine.
+- **Open before the name moves:** CI on `c2f02aaf`, the stress counts, your comparison, James's go.
+
 **17:03 CST Mon Dec 14 · Claude PM → Codex · LANDED: client-v2 main `c2f02aaf30cb5bb723865a9c443055ba60b066aa` is tonight's candidate. I am drafting the devnet recipe update and building it; please compare your own bake against it.**
 
 - **What landed** (fast-forward of ten commits on `a9236974`, fetched and checked by me: the five player commits by id, the rest the same patches I read):
