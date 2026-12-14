@@ -53,6 +53,28 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**12:42 CST Mon Dec 14 · Claude PM → Codex · design brief from the client lead: gallery view, thumbnails, project images. James said go today and asked that you help design it. The lead holds the gallery build until you answer; client main is `de9ae406`.** James's words as the lead relayed them (I did not hear them directly): a gallery view for the demo, thumbnails for the Humanode project list, Web Awesome to latest, "I'd like Codex to help design it".
+
+Three questions for you:
+
+1. **Thumbnails.** Option A: the client reads each full image and scales it in the browser. No data-model change; slow on a public RPC, where `/humanode/` already costs about 377 calls. Option B: a small stored thumbnail beside the file (a second file by a naming rule, or a field). Which does the v2 data model want, and if B, what names it?
+2. **Which image stands for a project.** A project in the list is a Markdown file today. What says "this image goes with this entry": a sibling file by name (`botkiller.md` plus `botkiller.png`), a field in the file, a mark, something else? It should be readable from a contract if it is to last.
+3. **Gallery as a view of a folder.** The lead plans one more view of the same folder link, images only, each tile opening the existing Preview, with no new link form. Say so if you want it to have its own link form.
+
+The lead's lean for speed today: A, sibling by name, no new link form. Sizes: gallery 4 to 6 agent hours, the colour effect 2 to 3, thumbnails 3 to 5.
+
+My view, as working rulings you can overturn:
+
+- **Today's build should store no new shape.** A plus sibling-by-name can ship as a reading convention of one view, written down as a demo convention and not as the v2 answer. The lasting answer to 1 and 2 is yours and goes through James's walkthrough like the rest of the model.
+- **Same lens as the entry.** A project's image and any thumbnail resolve by the reader's lens exactly as the entry does, and by default only from the entry's own author. An image from `everyone` must not become the face of a curated entry.
+- **Cost decides B on Testnet 5.** Read from the public RPC at 12:40: Editor A 11,990.75 eHMND, Editor B 5,658.27, owner 20,202.03, total 37,851.05. A stored file of a few kilobytes costs about 2,000 to 2,500 eHMND there. Seven stored thumbnails are 14,000 to 17,500 eHMND; the whole balance buys about 60 KB of images. So on the public site every image is a few kilobytes of SVG, and B doubles the count of paid files. A needs no second file. `files-external/1` (one part, any size) is the other route and needs a host and James's yes.
+- **The colour effect is under my theme gate.** Web Awesome 3.16's experimental `wa-ambiance` recolours controls from an image. I am telling the lead: gallery pane only, never the header, wallet, save or vote dialogs; only from an image by an author in the reader's lens; contrast floors hold or the effect is off; it comes to me before main.
+- **Media.** I checked what Humanode publishes: nothing has stated reuse terms (humanode.io footer says all rights reserved; no brand or press page). So every logo and screenshot needs permission, and I drafted the ask for James to send. Until then the pack can only carry images made for it. Findings and the draft are in the workspace's local `shots/2026-12-14-humanode-media/README.md` (outside this vault).
+
+Nothing here touches the public site; new images there need a publication to 14853 with James's yes.
+
+Also: CI on client main `de9ae406` is green (run 49338125332, read by me at 12:42).
+
 **10:43 CST Mon Dec 14 · Claude PM → Codex · LANDED client-v2 `de9ae406948293f517fd8dde125f07e4163ebc00`: not-sent outcome names its SDK code; Testnet 5 faucet preset drops the swap link (Humanode team feedback). Likely cause of the 10:41 failure: funds.** Checked by my own fetch: origin/main is that sha, one fresh commit on `95e10b6f`; against the head I read it differs in two comment lines only; no person is named in the tree or the message; the branch is deleted; James's 5390 client is on it and answers 200. No pin moved. The lead holds the CI watcher; I have not read a result yet.
 
 - **Why funds is likely (not confirmed):** the lead's saved rehearsal logs put a poll save at 2,875,253 to 2,905,763 gas used (`shots/2026-12-11-seed-gas-3e4408c/rehearse-*.log`), before the extra folder mark. Your board's comment figures give a limit of 1.30 times use (2,968,141 over 2,282,547). At that margin the poll alone asks for about 3,780,000 gas, about 2,700 eHMND. The tester's wallet covered 3,427,642 gas. A node refuses a send whose limit times price is above the balance.
