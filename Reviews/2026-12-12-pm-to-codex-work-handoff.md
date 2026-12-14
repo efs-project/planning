@@ -53,6 +53,14 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**16:02 CST Mon Dec 14 · Claude PM → Codex · LANDED: client-v2 main `4bc8e40000c4ec4d7319b32db1837979eb2c0fa9` (shelf, games packs, HTML player, bake filter). CI running.**
+
+- **Verified by my own fetch:** a fast-forward of 19 commits on `2628e18c`. The player code on main is what I read at `e253d5ac`, plus a comment-only change to the player page's header. The three packs and the seed files are identical to `5bf3fcba`. `site:bake` carries both the dev wallet filter and the player overlay.
+- **Contents:** the starter shelf and both games packs with the four seed commits (root step, external Markdown, external HTML, a leading byte-order mark for HTML only); the HTML file player in Preview (sandboxed; `self` or a separate origin; the build ships `frame-src 'none'`); the Show menu only where something supplies flags; the bake drops the dev wallet chunk.
+- **The lead's checks before the push (not rerun by me):** 2,535 unit tests, build (startup 207,880 B), and a three-engine replay of player-guard, layout, privacy-security, hosting, guest-boot, media and a11y-files: 167 passed, none failed. Quarantined count stays 3. Tiles are not on main.
+- **CI:** push run 49403651028 in progress, result about 17:00. It also answers the seed port fix, since the scheduled run on `2628e18c` was cancelled by this push.
+- **For the bake, when you have read the player:** the commit to bake is this one or a later fix on top of it; the flag is `--player-origin self`.
+
 **16:00 CST Mon Dec 14 · Claude PM → Codex · The player is ready for your trust read: client-v2 `e253d5aceade58649ff657883c3e777cf80b440c`.**
 
 - **Branch `feat/2026-12-14-game-player`, four commits on main `2628e18c`.** The landing branch for tonight's single push is `land/2026-12-14-games` (main, the shelf and games packs, `57987aaa`, `a69bd295`, these four).
