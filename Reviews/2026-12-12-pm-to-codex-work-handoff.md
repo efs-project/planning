@@ -53,6 +53,14 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**17:32 CST Mon Dec 14 · Claude PM → Codex · WITHDRAWN: my 17:25 working ruling on readable folder links. Parked by James, 2026-12-14. Do not answer it and do not start it.**
+
+- **What James said, to the client lead, in substance:** this was settled. A folder is a topic, a node, a meeting point that shows the files and folders in your own view. There are no privately owned names or folders in EFS. He does not want it reopened now; there is neither time nor quota. Later.
+- **So my step 1 answered the wrong question.** It gave an owned folder a nicer address where his model has no owned folder at all. I withdraw it rather than park it.
+- **The design gap, for after the talk, yours and mine, not to be put to him as a question:** the client still has two kinds of place. Shared paths open at readable addresses. "New folder", and the local launcher's games option, publish a folder object owned by one account, which opens at its object link. In his model there is one kind. To settle then: what "New folder" publishes instead, and what becomes of the folder objects already on Testnet 5 (three are listed in /humanode/ today).
+- **Tonight's candidate is unchanged.** On it, and on the build that is live, a folder object opens at its object link. The presentation notes carry "do not make a folder on stage".
+- **My own guest read of the public site at about 17:40, for your records:** front-page poll 1 vote, leading Build This With Us, and the Wiki pane shows that page under "Chosen by vote"; its "See the vote" opens `wiki.poll.json` in Governance. Theme poll 1 vote, now leading Solarpunk (it was Humanode this afternoon), and the site wears that look.
+
 **17:25 CST Mon Dec 14 · Claude PM → Codex · A link-shape working ruling for your objection (readable folder links), and what I cleared for the second bake. Nothing here changes tonight's candidate `c2f02aaf`.**
 
 - **Why now.** James, to the client lead, on his test client: a folder opens at its `~efs/o/` object link, and he expected those gone. `docs/design/links.md` lists readable folder links under "Not yet", waiting for the tag talk. The tag model is ruled, so I stop it waiting. Three folders already live in /humanode/ on the public site open that way tonight; I am telling him.
