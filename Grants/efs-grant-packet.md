@@ -92,6 +92,9 @@ Frame EFS as Ethereum-native public infrastructure:
 
 Ask Office Hours for routing and fit before submitting to a Wishlist/RFP.
 
+For a neutral-funding argument, use the [[research-log#2026-12-14 - Ethereum Kernel and neutral funding|Ethereum Kernel tests]].
+Explain what others would lose and why a commercial provider would leave that gap.
+
 ### Filecoin Foundation
 
 Frame EFS as complementary to IPFS/Filecoin:

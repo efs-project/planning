@@ -4,6 +4,10 @@ Active agents append once per work-session. One line per active card. Newest at 
 
 Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
+## 2026-12-14
+
+- @grants (harness codex, session ef-kernel-dec14): Recorded EF's Ethereum Kernel funding tests in [[Grants/research-log]] for future pitches. Next: revisit project criteria when published. No proposal status change.
+
 ## 2026-12-13
 
 - @v2-pm (harness codex, session tuesday-iteration-20261213): [[2026-12-13-humanode-release-handoff]] and [[2026-12-13-efs-iteration-plan]] — exercised the pinned preview, interrupted publication, visitor and offline recovery, and an additive folder update. Local evidence only. Next: client safeguards and verified public inputs.

@@ -15,6 +15,28 @@ Rows touched:
 Next check:
 ```
 
+## 2026-12-14 - Ethereum Kernel and neutral funding
+
+EF Funding Coordination's [Introducing the Ethereum Kernel](https://blog.ethereum.org/2026/12/09/introducing-kernel)
+(Dec 9) maps functions that need neutral support. It is not a grant call.
+EF is still developing criteria for individual projects and plans its first
+review of the map in Q2 2027.
+
+For a future pitch, test the proposed function against two separate questions:
+
+1. **Criticality:** If this work stopped, which part of Ethereum's liveness,
+   correctness or access without gatekeepers would eventually be at risk?
+2. **Neutral funding:** Who would otherwise pay to maintain it, and would
+   that leave a gap or give one provider control over the work?
+
+The closest EFS question is **trustless access**. If a dominant indexer
+disappears, can a second client read the relevant Ethereum records and
+independently check which files a curator included in a collection?
+Distinguish verifying the onchain references from retrieving the files.
+Even a successful recovery would show portability, not that Ethereum depends
+on EFS. Look for independent users, the gap in existing tools and the cost
+of maintaining the shared checks before making a case for neutral funding.
+
 ## 2026-11-24 - Individual grants, Ethereum buyers and paid alternatives
 
 [[funding-scan-2026-11-24]] records the six-lane search across Ethereum, fellowships, storage, competitions, revenue and Chicago institutions. The November 26 Ought deadline has no official hour. Mozilla's LOI and separate personal stipend are confirmed. EF's three published grant routes have no active items; WEBCAT is a useful funded comparison. Giveth project 14994 exists but is presently ineligible. Filecoin Foundation now points to ProPGF's named RFPs, and Sia reopened for retroactive and operating awards. Updated the existing tables; discovery did not change any submission or award status.
