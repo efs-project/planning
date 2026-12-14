@@ -6,7 +6,7 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
 ## 2026-12-14
 
-- @v2-pm (harness codex, session mainnet-preflight-1214): [[2026-12-13-humanode-release-handoff]] — verified James's finalized 5234 deployments, published the last poll on 14853 and checked a fresh guest and vote estimates. Next: voluntary live vote and fresh-browser confirmation; site still on hold.
+- @v2-pm (harness codex, session mainnet-preflight-1214): [[2026-12-13-humanode-release-handoff]] — verified 5234 deployments, completed 14853 seed, verified live vote and change and a fresh guest applying the winning theme. Candidate ZIP checked; site not published.
 
 - @grants (harness codex, session ef-kernel-dec14): Recorded EF's Ethereum Kernel funding tests in [[Grants/research-log]] for future pitches. Next: revisit project criteria when published. No proposal status change.
 

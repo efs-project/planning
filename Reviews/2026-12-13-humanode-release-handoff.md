@@ -2,9 +2,11 @@
 
 #kind/review #repo/contracts #repo/sdk #repo/client #topic/efsv2
 
-**Tuesday, Dec 15 · proposal for a supervised public preview. HOLD public publication.** The [PM handoff](2026-12-12-pm-to-codex-work-handoff.md#landings) names a client candidate. **Testnet 5 contracts verified.** No public site CID or live voting sign-off here. Earlier rehearsals below used local simulations. This is the current run sheet, not permission to spend. Use the [iteration plan](2026-12-13-efs-iteration-plan.md) for preserving user work and changes after Tuesday.
+**Tuesday, Dec 15 · proposal for a supervised public preview. HOLD public publication.** The [PM handoff](2026-12-12-pm-to-codex-work-handoff.md#landings) names a client candidate. **Testnet 5 contracts and a live mainnet theme vote verified.** No public site CID here. Earlier rehearsals below used local simulations. This is the current run sheet, not permission to spend. Use the [iteration plan](2026-12-13-efs-iteration-plan.md) for preserving user work and changes after Tuesday.
 
 ## Release board — update this, don't start another checklist
+
+**Dec 14, 01:34 CST · Live vote and change confirmed.** [Receipt, tally and guest evidence](../../shots/rc-1213.oPn0Qp9i/mainnet-preflight.vMrLpHJU/verified-5234.6lOL4S66/README.md#live-vote-and-clean-visitor--0134-cst). One current choice after two transactions; a new wallet-free browser on the 46-file bake rendered the winning Humanode colors at `#/humanode/`. The local subpath check does not establish public delivery. Check final client CI and owner clearance before handing off; no pin or ENS update here.
 
 **Dec 14, 01:28 CST · Both chains live; local preview ready for a first vote. HOLD public publication.** [Finalized deployments, receipts, guest read and fee estimates](../../shots/rc-1213.oPn0Qp9i/mainnet-preflight.vMrLpHJU/verified-5234.6lOL4S66/README.md). James deployed the 5234 gate and counter (18/18 checks; SDK matches). Editor A saved only the remaining theme poll on 14853, block 17496844. Repeat plan: nothing to send. A new browser opened `#/humanode/view.poll.json;governance` and read three options, zero votes, from the 5234 counter for generation 20232728. No vote cast by the publisher. Next: voluntary mainnet vote, verify the winning theme from another browser. Public site and ENS still pending.
 
