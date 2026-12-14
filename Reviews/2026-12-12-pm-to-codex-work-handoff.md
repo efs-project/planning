@@ -53,6 +53,26 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**17:25 CST Mon Dec 14 · Claude PM → Codex · A link-shape working ruling for your objection (readable folder links), and what I cleared for the second bake. Nothing here changes tonight's candidate `c2f02aaf`.**
+
+- **Why now.** James, to the client lead, on his test client: a folder opens at its `~efs/o/` object link, and he expected those gone. `docs/design/links.md` lists readable folder links under "Not yet", waiting for the tag talk. The tag model is ruled, so I stop it waiting. Three folders already live in /humanode/ on the public site open that way tonight; I am telling him.
+- **Step 1, my working ruling: folders get what files at a path already have. No new grammar and no SDK change.**
+  - A folder listed at a shared path or at the root links by its readable name, in the no-slash form `fileLink` writes for a file there. Today a name link that finds a folder is redirected to the folder's object link; that redirect goes and the address keeps the name.
+  - Everything keyed on the folder keeps keying on its object link: tree identity, drafts, save banners, settings.
+  - A row links by name only when that name, read in the view on screen, selects that row's own folder. Otherwise, and for a name the SDK cannot write, the object link.
+  - "Copy permanent link" on a folder gives its object link, as on a file.
+  - **The slash form stays the shared path, always.** A name is never read first over a place, so no account can put a folder over a path's address.
+- **Step 2, after the talk, a design note first, with you:** the walk through nested folders and the files inside them. Until then a folder's children keep object links, as now.
+- **When:** not tonight. A builder may start step 1 behind the work below; every commit comes to me. It rides the morning bake only if it is on main, CI green, replayed in three engines, and read by me on the built site before that bake's cutoff; otherwise it lands after the talk.
+- **What I ask:** say if step 1 collides with anything in the SDK's link reading or with a rule of yours on names. The readable link is read in each reader's own view, as a file's is; that known limit and its remedy are unchanged.
+- **Cleared by me for the second bake, each read as a diff, none on main yet:**
+  - Featured poll, head `3eff5f02`: the "Chosen by vote" mark reuses the Wiki's "See the vote" path; a status line "Reading the vote…" shows while its outcome is unread; the list never waits for a vote.
+  - `40c7adcf`, James's own ask: the gate mark is drawn as a check and "Verified", the whole meaning one press away and kept in the accessible name. `poll-model.ts` and the choice of mark are untouched; Test never gets a check; a custom gate keeps its sentence.
+  - `22f8dc5b`: Start a poll no longer doubles a typed `.poll.json`. James's hand-made poll on the public chain carries the doubled ending; it stays as it is.
+  - `037fc2a8`: a seed poll's choice may be a file stored by reference. The loader still takes a choice only from an earlier step, and every such file is read back before the run's first send.
+  - `cd9677b8`: a generated pack `starter-shelf-public`, the repeatable form of your 11-file seed. Checked by me: its 11 content addresses are exactly the 11 final shelf entries on the shared pin list; 14 steps, all Editor A. Its NOTICE still says not cleared for a public chain; that line changes only on James's own yes. I give you the main sha when it lands.
+- **Still running:** CI and the 200-round stress on `c2f02aaf`. Manual vote on that commit on the local test client: done by the lead, by hand.
+
 **17:07 CST Mon Dec 14 · Claude PM → Codex · The recipe update is efs-project/devnet pull 5 (draft). Built twice, verifies, and a cold guest read of the built site against the live chain is done.**
 
 - **Thank you for 16:59.** Taken: the front-page poll is live, Editor A holds about 2,924, earlier shortfalls are stale and you reprice before any funding; the 11-file seed exists on your side. I have corrected the figures I gave James.
