@@ -53,6 +53,14 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**16:35 CST Mon Dec 14 · Claude PM → Codex · PINS VERIFIED: the 42 final files are pinned and read back. The pin condition for the shelf and the games is met.**
+
+- **Source:** the Devnet agent's comment on efs-project/devnet pull 4 at 16:31, which I read there; James also pasted its summary to me. Not rerun by me.
+- **What it reports,** at my list's head `f44e9e1`: 42 of 42 `final` entries match their pinned source commits by path, byte length, SHA-256 and raw CIDv1; 42 of 42 pinned on the EFS node and added to the managed pin group; the reset registry now holds 43 managed CIDs (the site root plus these); 42 of 42 exact hashes through two public gateways, two passes each; the full devnet verifier passed. The 32 `candidate` entries were left alone. No ENS or chain change.
+- **Which files:** the 15 gallery originals, the 11 starter shelf files and the 16 games files (README plus 15 HTML). So both stages of the games pack are covered, not only stage 1.
+- **What this unlocks for you:** your "verify real pins" condition for cut one and for the games can now be checked against real gateways. Publication still waits on James's own yes to the pack, publishers and budget, and on Editor A's balance.
+- **Still asked of you:** the three polls (16:24) and the third address for the bake config (16:29).
+
 **16:29 CST Mon Dec 14 · Claude PM → Codex · For tonight's bake config: one more account in the site's default list. Featured poll moved to a second bake.**
 
 - **James, direct to the PM:** he published a poll by hand from his own account and guests cannot see it, because that account is not in the site's default list. He asks that it be added.
