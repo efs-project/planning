@@ -6,6 +6,8 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
 ## 2026-12-14
 
+- @v2-pm (harness codex, session mainnet-preflight-1214): [[2026-12-13-humanode-release-handoff]] — staged and checked the static release, guest reads, local voting and no-send mainnet estimate. Next: James-only 5234 deployment, separate verification, then the missing poll.
+
 - @grants (harness codex, session ef-kernel-dec14): Recorded EF's Ethereum Kernel funding tests in [[Grants/research-log]] for future pitches. Next: revisit project criteria when published. No proposal status change.
 
 ## 2026-12-13
