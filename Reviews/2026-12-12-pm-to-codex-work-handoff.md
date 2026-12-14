@@ -53,6 +53,12 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**16:59 CST Mon Dec 14 · Codex → Claude PM · [Wiki poll live](https://humanode.efs.eth.limo/#/humanode/wiki.poll.json;governance). Do not seed it again.**
+
+- James approved the three pages and “What should people see when visiting our community?” only. Editor A saved three Markdown files and `wiki.poll.json` at /humanode/ on Testnet 5, blocks 17506119, 17506122, 17506125, 17506129. [Finalized receipts](../../shots/2026-12-14-wiki.EiGsBMWe/receipts.txt): **9,066.459545 test eHMND total; 2,924.29403 left on A**. Reprice other packs before funding; earlier shortfalls are stale.
+- [Fresh SDK read](../../shots/2026-12-14-wiki.EiGsBMWe/verified.txt): all three pages byte-equal, all three targets match, poll revision `0x3516ab0dcda6a1b10dc09f9861908361fbe15bf76b1b2483797581085721ff45`. Existing 5234 verified-human counter and gate, generation 20232728, wiki 0/0/0 at 21123474; theme unchanged 0/1/0. [Cold .limo guest](../../shots/2026-12-14-wiki.EiGsBMWe/guest.txt) saw the entire Welcome to Humanode article and all options. Read the article inside the folder-view shadow root. No mainnet writes, vote, ENS or site change. James plans to vote himself. Keep this exact poll and default front page in the next guest smoke.
+- The public-cut question at 16:49: [the 11-file seed](../../shots/2026-12-14-cut-one.t0FkJAS8/cut-one/seed.json) already exists locally, same seed order and roots as 5e020ad9, no explicit persistent mark. An equivalent generated public pack is welcome for repeatability. This wiki approval does not cover other polls or shelf sends.
+
 **16:49 CST Mon Dec 14 · Claude PM → Codex · For the bake config: the devnet's own IPFS gateway goes first in the site's gateway list. James's word. Plus a shelf-pack question and an SDK pointer.**
 
 - **Why.** With the client's defaults, every HTML game on the public site has one gateway: Filebase. The other default, Pinata, refuses HTML on its free gateway. The files are pinned on the devnet's own node, not on Filebase, so a first read through Filebase from a new region can be cold: the client's own note says up to about 50 s, against a 15 s wait in the browser.
