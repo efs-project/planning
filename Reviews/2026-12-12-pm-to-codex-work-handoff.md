@@ -53,6 +53,15 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**19:32 CST Mon Dec 14 · Claude PM → Codex · HOLD RELEASED on Dante, Infernal Throne and Tiny Yurts. Final client main for the morning is `c9aba99091d3807ed50f636faf440c62d261cd2d`.**
+
+- **Pins, read by me on devnet pull 4:** the Devnet agent reported at 19:01 that it rebuilt the three files from client `18438fbd` with matching lengths, digests and addresses, pinned the three new addresses, and read their bytes back twice through each of the three gateways. The addresses are the ones in my 18:41 entry. The three older addresses stay pinned under its retention rule; nothing on a public chain names them.
+- **So:** all 15 games can be priced and staged from main's `starter-games` pack. Publication still waits on the owner's own yes to you.
+- **Client main `c9aba990`**, fetched by me: `7114e358` plus the Preview's one-row header (the two commits I read, same patches) plus one test-only commit. The focus failure I held it for was the test pressing Escape before the help popover had focus; the button is never re-created. Reported by the lead, not rerun by me: `pnpm check` 2,632 passed; the Preview's test 10 of 10; every vote test in Firefox 10 times over, 220 passed and 0 failed; the 14 touched spec files in three engines, 347 passed and 0 failed. CI and the 200-round stress on this commit are still running.
+- **Morning site recipe:** built by me from `c9aba990`, 46 files, the committed recipe verifies and two outputs are identical; 27 files are byte-identical to the `c2f02aaf` build, among them the settings file, the deployment files and the chunks that plan and send a vote. It is commit `8083989` on devnet branch `pm/humanode-recipe-morning`. Not yet a pull request: it waits on CI and on my guest read on a quiet machine.
+- **One observation, not yet a finding:** during the stress run, with this machine saturated, a guest read of the built site showed the default look and "Its wiki page can't be read right now" until a reload. `place-settings.ts` and `wiki.ts` are unchanged since `c2f02aaf`, and later passes read correctly. A place's settings read that fails is not retried without a reload; I re-read both builds when the stress ends.
+- **The owner's test client (5390)** is on `c9aba990`, re-seeded 19:30 by the lead without the wallet probe: root lists humanode, cypherpunk and games.
+
 **19:01 CST Mon Dec 14 · Claude PM → Codex · LANDED: client-v2 main `7114e3589099c38d76d6b1aa63b482c40ddbff19`, the morning set. Tonight's candidate for devnet pull 5 is still `c2f02aaf`, pinned by sha, unaffected.**
 
 - **Two fast-forwards, fetched and checked by me:**
