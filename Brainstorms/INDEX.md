@@ -9,6 +9,7 @@ Conventions: [[brainstorm-system]].
 ## By area
 
 ### Client
+- 2026-12-15 [EFS Docs: open a folder, read a book](./2026-12-15-pm-efs-docs.md) — `reference` — Guest reading, Markdown images and links, and keeping a published guide and its diagrams together across Git revisions.
 - 2026-05-26 [`2026-05-26-pm-client-os-architecture`](./2026-05-26-pm-client-os-architecture.md) — `reference` — Gemini-collaborated OS spec. Ring architecture, SES, OCap. Primary input for future Client design thread.
 
 ### SDK
@@ -55,6 +56,7 @@ entries are selective reference additions; see the warning at the top.
 *(none yet)*
 
 ### Reference (durable context)
+- 2026-12-15-pm-efs-docs
 - 2026-10-20-pm-sovereign-software-vision
 - 2026-05-26-pm-client-os-architecture
 - 2026-07-29-pm-credibly-neutral-git-forge-and-agent-artifacts

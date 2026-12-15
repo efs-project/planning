@@ -8,6 +8,10 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ## Open
 
+### EFS Docs: open a folder, read a book
+
+James, 2026-12-15 → [Use EFS, SDK and Views documentation as our first reader test](Brainstorms/2026-12-15-pm-efs-docs.md). One folder can be a book for a newcomer and ordinary Markdown files for a contributor. Keep Git publishing useful without making a full forge a prerequisite.
+
 ### Folder stylesheets: the business directory
 
 James, 2026-12-07 — A folder should be able to specify a CSS file so the same EFS link can open as a useful application, not just a list of files. Picture a breadcrumb such as **Businesses → US → Texas → Dallas → Petroleum**: open a business and see a printable profile with its name, registration, address and published company contacts. The breadcrumb identifies what you are browsing; it doesn't identify who vouches for a fact. This is an illustrative path, not a URL or schema decision.
