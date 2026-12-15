@@ -9,6 +9,8 @@ status: proposed
 
 **Next evidence to seek:** Can a second editor correct one entry and can an independent reader verify what changed? Capture what help the editor needed and whether they would do it again. No reseed needed for the demo. A successful guest read does not establish independent maintenance, a sponsor or a general v2 release. The dates and options below are the original proposal.
 
+**Dec 15 follow-up:** [Documentation as an editor handoff](../Reviews/2026-12-15-humanode-docs/README.md) proposes trying the flow on EFS's own guides first. Includes public route inventory, alternatives to GitBook, cost assumptions and conditions for a private partner preview. No migration agreed.
+
 See the [December 5 Humanode research dossier](../Reviews/2026-12-05-humanode/README.md) for funding evidence, product maturity, the incident record and pilot options. For deployment estimates and approvals, the [current owner queue](../Owner-Inbox.md) takes precedence over the earlier estimates below.
 
 For the Dec 15 event, see [The Last Boss Is the Server: HumanodeCon integration ideas](2026-12-05-humanodecon-integration-ideas.md) for the demo choices, fallback, and funding options.
