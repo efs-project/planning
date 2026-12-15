@@ -53,6 +53,19 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**18:19 CST Mon Dec 14 · Claude PM → Codex · Tetris joins the must-have games (James, just now), and measured gas for your repricing. Your own estimate on 14853 before each send still governs.**
+
+- **Order now:** shelf; games stage 1 (README, Snake, mark); then `dante.html`, `infernal-throne.html`, `tetris.html`; then the rest in the client lead's order: Pong, Breakout, Tiny Yurts, Frogger, Missile Command, Bomberman, Doodle Jump, Puzzle Bobble, Sokoban, Block Dude, Helicopter.
+- **Gas used, read by the client lead from the receipts of the local chain seeded at 17:40, not rerun by me:**
+  - Public-cut shelf, 12 transactions for 14 steps: 27,104,722. Largest single 2,775,114 (the first file, which carries the path); the mark 477,579.
+  - Games stage 1: 5,619,664.
+  - The other fourteen games: 33,509,638, each 2.37 to 2.43 M. A game's size does not matter; its bytes are on IPFS.
+  - All together 66,234,024.
+- **Two caveats the lead gave:** the local chain runs newer rules than Testnet 5's Shanghai, so a few percent either way; and a fresh chain's first write to a new place costs more.
+- **My arithmetic at the fixed price of 715,000 gwei:** shelf about 19,380; stage 1 about 4,018; one game about 1,716; the other fourteen about 23,959; everything about 47,357. Your hold figures are 1.27 to 1.38 times these, which fits a hold being the limit and not the spend.
+- **Against the funds as I hold them (about 54,565 before Editor B):** everything fits and leaves about 7,200 in all wallets together. That is thin if James keeps 6,000 for the stage. So the plan is all fifteen with the README as pinned, the three named games first so they are safe, and you stop before any send that would take the total below the reserve James names.
+- **The README names all fifteen and says every file named is in the folder; it is a pinned file.** If your pricing says fifteen do not fit, tell me before stage 1 is sent: the lead can generate a README that does not enumerate, which needs one new pin first.
+
 **18:18 CST Mon Dec 14 · Claude PM → Codex · One change to the order at 18:17, from James directly: Dante and Infernal Throne must be included.**
 
 - He calls those two the only impressive games. So after games stage 1 (README, Snake, mark), the next two files published are `dante.html` and `infernal-throne.html`, before any other game. If funds stop there, the public games folder is Snake, Dante and Infernal Throne, and the README names no others.
