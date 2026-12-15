@@ -6,6 +6,8 @@
 
 **Start with our own docs.** Open an EFS docs folder straight into a reading view, not a file-manager preview. Use real EFS SDK and developer Views guides for the editor and reader trials. Separately, try publishing the same edition as a plain static site with a verifiable EFS release. Neither test depends on a partner saying yes. Show Humanode both, with their GitBook still untouched.
 
+See the [EFS Docs requirements audit](../2026-12-15-efs-docs/README.md) and [multilingual test cases](../2026-12-15-efs-docs/international.md) for what to try on our own material before any partner preview.
+
 ## The decision
 
 | Approach | What it buys | Cost or reason to stop |
