@@ -10,6 +10,8 @@ without passing the greenfield requirements and product traces.
 
 ## Read this on a phone
 
+**Voting · December 14:** [[living-elections|Living elections and liquid delegation]] — how to add candidates without moving votes, vote directly over a folder or global delegate, and choose an eligibility provider. [[../../Reviews/2026-12-14-living-elections|Counting model, research and engineering checks]]. Proposed app design, not functionality of the December fixed polls.
+
 **What actually works · December 13:** [[../../Reviews/2026-12-13-humanode-release-handoff|Tuesday's release board]] for the specific preview; [[../../Reviews/2026-12-13-efs-iteration-plan|keep what people made]] for testing changes against populated data. The September prototype queue below is historical, not the production repo checklist.
 
 **Start here · December 13:** [[efs-foundations|EFS foundations: one place, many ways to use it]] and the [[../../Glossary|glossary]]. Use this review draft for the common vocabulary across contracts, SDK and apps. For the unknown-app discovery requirement, read [[owner-rulings#Explore relationships|James's answer]] and [[../../Reviews/2026-12-13-relationship-discovery|the three index options]]. The dated entries below describe their own snapshots, not today's release.

@@ -6,6 +6,9 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] Draft: [[Designs/efsv2/living-elections|Living elections and liquid delegation]] — direct choice first; exact folder and global delegation; modular eligibility. [[Reviews/2026-12-14-living-elections|Research and counting checks]]. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
+  — @v2-pm (harness codex, session living-vote-1214), started 2026-12-14; review only. Next: compare incremental counts with a complete guest read. Separate from the December demo.
+
 - [ ] Draft: [[Designs/efsv2/efs-foundations|EFS foundations and relationship discovery]] — one vocabulary from shared places to apps; [[Reviews/2026-12-13-relationship-discovery|compare three index options]] before committing to a layout. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
   — @v2-pm (harness codex, session graph-foundations-dec13), started 2026-12-13; design review only, separate from Humanode release work
 

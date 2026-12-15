@@ -1,0 +1,172 @@
+# EFS voting: living elections and liquid delegation
+
+**Status:** review — proposed application design, not a release requirement or a new Core rule
+**Target repos:** planning, contracts, sdk, client
+**Depends on:** [[efs-foundations]], [[system-constitution]], [[lens-spec]]
+**Reviewers:** [[../../Reviews/2026-12-14-living-elections#Review record|research, counting and builder review]]
+**Last touched:** 2026-12-14
+
+#status/review #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/governance
+
+**Choose a delegate. Vote whenever you like. On that question, your own choice always wins over your delegate's.** No need to undelegate first, configure exceptions or remember to delegate again. You can also just vote without choosing a delegate.
+
+Imagine a gallery at `/ethereum/art/`. You usually trust Ada. For this gallery you trust Bea. Bea picks *Night Garden*, so your vote goes there too. You pick *Sunrise* instead. A new artist submits *Aurora* next month. Nobody has to vote again. If Bea switches to *Aurora*, your vote stays on *Sunrise*. Her choice still represents you on the gallery's theme poll if you haven't voted there.
+
+**Owner brief, Dec 14:** keep adding choices over time; direct participation automatically takes precedence; delegation by folder is enough to start, a global default is desirable; support more than Biomapper. The defaults below, including one hop, scope boundaries and ties, are proposals. No product changes or migration authorized here.
+
+**Read next:** [[#What a voter experiences]] · [[#What stays fixed]] · [[#Who gets a vote]] · [[#How the apps fit together]] · [[#First experiment]] · [[../../Reviews/2026-12-14-living-elections|engineering notes, evidence and alternatives]].
+
+## Problem
+
+A community wants to choose what to feature without choosing a permanent webmaster. Its artists, editors and voters change. Starting from zero every time a fourth theme arrives is expensive and discourages participation. Quietly substituting a new article under the winning title is worse: it makes yesterday's votes appear to endorse words nobody saw.
+
+Three choices are independent: **what can enter the ballot, who can speak for me, and what follows from the count**. A fixed question can allow delegation. An open gallery can require direct votes. Both can be advisory. Don't make one switch decide all three.
+
+| Use | Rule | Status |
+|---|---|---|
+| Which of these three exact guides? | Fixed choices; people can change their minds while the question stays open. | December preview: public direct votes. |
+| Which guide should we feature as new guides arrive? | Living election; new candidates join, existing support stays with the exact work. | Proposed, including optional delegation. |
+| May we transfer money, grant rights or change the rules? | A separate, explicitly authorized process with a final decision and its own safeguards. | **Out of scope.** Never execute a live popularity result. See [[../../Reviews/2026-07-28-voting/README|prior review]]. |
+
+**Compatibility.** The December preview uses `efs-poll/1`, exact file bytes and publisher, a fixed gate, scope and choice count. The client interprets the selected names `view.poll.json` and `wiki.poll.json` as the look and front page. Changing the bytes changes the tally key. Republishing identical bytes under the same publisher and counter can find the old tally. The [[../../Reviews/2026-12-12-poll-integration-check|/2 work]] binds a typed effect to a fixed ballot. Neither is a growing election. Preserve both. Use a distinct, advertised profile and counting contract; no silent upgrade, vote import or fallback to a magic filename. [[../../Reviews/2026-12-14-living-elections#Baseline|Source pins]].
+
+## Proposal
+
+### What a voter experiences
+
+The first version is **one-hop liquid delegation**. I pick a person, not whomever that person trusts. Each eligible voter supplies at most one unit per election. Votes, grants and changes are public. Reading, commenting, contributing a candidate or following a Lens never grants a vote.
+
+| What I do | What happens now | What stays put |
+|---|---|---|
+| **Delegate** to Ada globally | In covered elections where I haven't made a more specific choice, follow Ada's own vote, including her later changes. | Existing direct votes and folder exceptions. |
+| **Delegate here** to Bea | This exact folder uses Bea instead of Ada, including already open questions. | Other folders, even children. |
+| **Vote** for Sunrise | My unit moves to Sunrise, even if Bea already voted. The same action works if she votes after me. | My delegate everywhere, including other questions here. |
+| **Withdraw my vote** | Remove my direct choice. Show the consequence before sending: “Back to Bea → Night Garden”, “Waiting for Bea”, or “No delegate”. | My grants. A previously chosen delegate may have changed. |
+| **Abstain** on this question | Nobody speaks for me here. This is an explicit ballot action, not a settings screen. | All other questions. **Resume** clears the abstention. |
+| **Use global here** / **Don't delegate here** | Clearing a folder exception restores global; blocking the folder stops global. Show these as different actions. | Direct choices, abstentions and other folders. |
+| **Remove global delegate** | Stop using that default immediately, including on existing elections. | Folder delegates and my own votes. |
+
+A representative casts **one ordinary vote**, not a batch of signatures for other people. If I have followers myself, my direct vote also guides those who still follow me. Show that impact before changing or withdrawing it. No power to publish as me, sign for me, move assets, set my Lens, or appoint my next delegate.
+
+**Resolution at one count block**, in order:
+
+1. Start with one enrolled voting seat. Direct choice wins. Explicit abstention stops. Otherwise continue.
+2. Read this seat's exact folder instruction. A block stops; a named delegate wins; only an absent or cleared instruction tries global. No global delegate means no representation.
+3. Read **only the selected delegate's direct choice**. If they have not voted, withdrew, or abstained, that seat contributes nothing. It does not go to the global delegate or the delegate's delegate. A ↔ B with neither voting counts zero; A voting makes two if B follows A. Reject self grants as mistakes.
+4. Unreadable evidence required by the answer means **unknown**. Don't infer silence, switch delegates, or count a cached vote. A direct vote doesn't require reading that voter's fallback to explain their own choice.
+
+Example: Ada votes Blue, Bea votes Gold. You follow Ada globally. The count is **Blue 2, Gold 1**. Choose Bea here → **1, 2**. Vote Blue yourself → **2, 1**. Bea withdraws → **2, 0**. Withdraw yours → **1, 0**, waiting for Bea; Ada isn't your delegate here. Clear the folder exception → **2, 0**. Nobody ever gets two units for you.
+
+**Scope is a promise.** “Global” means all eligible current and future *presentation polls in the community voting system you joined*, for this period. Show the system, admission authority, expiry and example folders when making the grant. Not every publisher on EFS, every chain or an unknown future use. A single user gesture could later apply to several named systems, with separate authorizations. Do not manufacture a universal identity for this.
+
+A folder means the **source Realm and canonical shared Topic ID** inside that system, not a URL, file location, list membership or local nickname. `/ethereum/` and `/ethereum/art/` are separate. Following a link, mirroring an election, changing the Lens, moving the poll file or inheriting a parent's theme does not change where voters delegated. An inherited result remains the parent's election. Two communities can use different systems at the same Topic. Per-topic-subtree, per-property and transitive delegation can wait.
+
+### What stays fixed
+
+Think of a long-lived **question** with a growing list of **answers**, not a JSON ballot someone keeps editing.
+
+| Object | Stable meaning | Can change without a new vote? |
+|---|---|---|
+| Voting system | One community's policy: who may open covered elections, eligible effects, counting chain and contract, public one-hop rule and eligibility policy. | Not its rules. A new system needs fresh consent. |
+| Series | One question, purpose, place, possible effect, nomination rule, result rule and neutral fallback. | Holds successive periods. Not a tally. |
+| Period | One eligibility population, adapter version, evidence basis and announced validity window across that system. | New period, new seats and grants. |
+| Election | A series in one period. This is where votes live. | New candidates, changed votes, changed delegates. |
+| Candidate | One exact typed result: e.g. a pinned theme or Wiki revision with its material dependencies. | A revised work is a new candidate, linked to its predecessor. |
+| Adoption | An editor or community's choice to use an exact election for one property. | Replaceable under that author's authority, visible to readers; never changes the tally. |
+
+**Change policy**
+
+- **Add a theme:** publish a theme File, nominate its exact revision, admit it to this election. It starts at zero; the other choices retain their IDs, support and order-independent meaning. No election-wide re-signing.
+- **Correct a page:** publish another revision of the same File. Readers can find it immediately. The old vote still shows the approved words. Offer “Compare revisions” and “Vote for the update”. A vote for a *maintainer's future edits* would be a different question with explicit ongoing authority.
+- **Fix a typo:** add a clearly attributed erratum or translation alongside the inspectable original. Help text can change. Don't re-admit the identical result under a corrected caption. Replacing the binding caption for the same value, the question or a rule requires a new series. New content is a new value, eligible for nomination in the existing election.
+- **Retire a choice:** allow a visible “withdrawn by creator” note, not erasure, reassignment or automatic fallback to a different candidate. Keep the original choice countable in this first profile. A reader can decline to render it; show why. No silent removal, disqualification power or vote transfer.
+- **Roll over:** at the announced end, freeze the old count. An adoption still pointing there shows **“Election ended” and the declared neutral display**, not a remembered leader, inherited poll or automatic successor. The editor can explicitly adopt the former winner as a literal or choose a successor. The successor can re-admit the same works, never import votes. A new series inside the same still-authorized period may get delegated support **only when delegates vote on it**. No direct support transfers.
+
+**Who can get on the ballot?** Anyone can publish a nomination with an exact reference to an election. Start with a named curator admitting candidates under published rules. Show curator, admitted and proposed separately. The curator controls access to the ballot even if they cannot rewrite votes; don't call that fully community controlled. Don't let an arbitrary publisher activate everybody's global grants. Test member endorsements as a second admission rule; measure spam, clone splitting, minority access and newcomer latency. A free-for-all suggestion feed is not the counted set.
+
+Check the candidate's kind and commitment at admission. Reject a second listing of the same canonical result under a different caption. A different revision is not deduplicated by filename. Record authorship separately from nomination and admission. Pin referenced artwork as well as theme tokens in this profile; the preview's path-based backgrounds can change.
+
+**Count admitted IDs; verify what you apply.** Check the exact source value before offering it for a vote and again before using the winner. A broken link on a losing entry doesn't veto the election. A leading candidate with a wrong source Type is **invalid**; missing evidence is **unverified**. Keep the count, show a neutral interface and explain the problem. Never promote the runner-up. A broken register or unauthenticated count, by contrast, makes the tally itself unknown. Never run a game, grant code access or fetch an arbitrary URL because a candidate won.
+
+**Result rule for the experiment:** one choice per seat, unique positive plurality leads. Show direct and represented counts separately. On a positive tie show the co-leaders and the declared neutral display; with zero choices counted show “No votes” and the neutral display. No quorum claim. Unlike the preview's first-listed tie rule, adding or ordering entries cannot break a tie. Avoid “keep the last winner” unless the protocol actually stores an agreed incumbent; a fresh guest must get the same answer. No threshold in this low-stakes experiment means **one effective vote can set the default**. Show that.
+
+### Who gets a vote
+
+Keep four decisions separate: **eligible to join**, **which seat**, **who controls it**, **what it counts for**. An EFS author, a voting key, a proof of personhood and membership of a community are different facts. Reading EFS needs none of these credentials. A posting key is not automatically a voting key. See [[posting-keys-and-copied-authorship]].
+
+A replaceable **eligibility adapter** checks evidence at enrollment. It must say what repeats it can detect, not just return yes/no. For the first profile a valid enrollment yields one fixed seat in a named period, controlled by one authorized account. Seat and controller are unique within that period. Prove control at entry. Verification never confers editorial authority. Both endpoints of a delegation must be enrolled in the same system and period. Ordinary voting needs no repeat identity proof.
+
+| Possible source | Honest description of the seat | Must decide before use |
+|---|---|---|
+| Humanode Biomapper | Address mapped within **one generation**. | Pin log, network and generation. Never pool generations. |
+| Human Passport (Gitcoin Passport) | A scored address, or a specific individual verification. Those are different products. | Score threshold is a risk filter, not a unique-person key. For a verification pin the exact credential, issuer, action and duplicate check. |
+| ZKPassport | A document in a verifier's scope, not necessarily one human across documents. | Fix domain and scope across gateways, proof mode and freshness. Test multiple documents and renewals. |
+| BrightID | App-scoped verification under a specific rule and node trust model. | Verify signed evidence, identifier, app and validity window. |
+| Proof of Humanity | An active registry identity under defined dispute, recovery and expiry rules. | Use the registry identity, not a new seat per wallet or chain. Check the authoritative cross-chain view. |
+
+[[../../Reviews/2026-12-14-living-elections#Eligibility adapters|Primary sources and adapter checklist]]. Only the Biomapper gate is part of the December voting experience; none of these new enrollment adapters is claimed built.
+
+**One electorate needs one way to recognize repeats.** Ada can have a passport, a BrightID and a Biomapper address. Accepting any of the three with separate IDs can give Ada three votes. Start with one policy per electorate, no combining. Additional proofs may qualify the *same* seat. Where there is no shared duplicate check, keep counts separate; a community can compare two results without adding them. No global EFS person database.
+
+**Time matters.** First try public, bounded periods with fixed membership semantics: new seats may join during a period on valid evidence; admitted seats last until its end. Pick a provider that can support this promise. Do not silently keep expired credentials under a “verified now” label. The first Biomapper profile stops new admissions when the pinned generation ceases to be current; existing seats remain the explicitly labeled earlier cohort until the announced end. Don't roll the group forward one voter at a time. If continuous revocation or mid-period account recovery is required, this profile isn't sufficient. A recovered account must not claim a second seat. See the [[../../Reviews/2026-12-14-living-elections#Eligibility adapters|constraints on reusing a global delegation]].
+
+### How the apps fit together
+
+1. **Publish and discover.** EFS holds the authored question, candidates, exact revisions, proposals, comments and references. Polls are data at a Topic; the Governance View selects, loads and presents them. Candidates need not be Files. Show questions from other authors without activating them. Use known Types and bounded indexes first. See [[efs-foundations]].
+2. **Count.** A separate voting module on one count chain authenticates membership, grants, active choices and the admitted candidate register. A ballot names an immutable candidate ID, not an offset into an editable list. A guest can reproduce a result from paged contract reads. No backend, keeper or all-voters transaction required. See [[../../Reviews/2026-12-14-living-elections#Counting without updating every poll|the counting algorithm and its limits]].
+3. **Adopt.** A Lens chooses whose setting to read. An authorized selection for the exact property refers to an immutable election definition that declares the same effect. Check both directions. Follow [[../../Reviews/2026-12-12-voting-codex-reply#Builder first — part 3, questions 1–3|the paired-property rules]] for masks, literals and inheritance. A vote can select a **theme**, never `efs/view`, data sources, system settings, permission grants or the definition of its own electorate. An opinion poll has no effect. Expose who could stop using the result.
+4. **Read together.** SDK returns the selected election, exact result or reason none applies, voter explanation, proof/coverage level and block references together. Keep “our tally”, “the setting this editor follows” and “what your app displays” distinct. Partial reads, wrong deployments and unsupported profiles can't become empty ballots or inherited settings. Another Lens may choose another front page without recounting the electorate.
+5. **Preserve.** A copied poll can point back to the original count. Its bytes prove neither source acceptance nor an authoritative tally. A new chain counting independently is a new election. A saved report needs the manifest, candidate and publisher evidence, grants and ballot basis, eligibility policy, block references and verification method. A transcript is not a chain proof. Public histories expose relationships even if enrollment used zero knowledge.
+
+**Example in a poll card**
+
+> **Which theme should the gallery use?**
+>
+> Night Garden leads · 18 direct votes + 11 represented
+>
+> Your vote: Night Garden, through Bea · This folder only
+>
+> **Vote yourself** · **Abstain** · Why Bea?
+
+**Why Bea?** “You chose Bea for this gallery. She voted for Night Garden. Ada is your global delegate, but she doesn't decide here. This is public. Your choice expires with this voting period.” Show the actual cutoff, identity rule, vote costs and who can change the adopted poll. No popularity-based preselection of a delegate.
+
+Also let me vote **for the same choice directly**: my present answer won't change, but now it won't move with Bea. If I already voted, say “You chose Sunrise. Withdrawing would follow Bea again.” Explain pending, included and counted separately. On a reordering list keep the selected ID and keyboard focus stable. Don't interrupt a reading session or apply a new theme to a wallet confirmation.
+
+### First experiment
+
+**One community, two places, two decisions here and one there.** On a local chain, try a theme and a Wiki choice at `/ethereum/art/` and a featured game at `/ethereum/arcade/`. Use a test electorate, then a second deliberately different test adapter. No live votes. Aim for one voting action with no separate undelegation or required server. Never promise a particular wallet prompt count.
+
+- **Contracts:** show eligibility and one active instruction per seat per scope. Prove that changing a delegate doesn't write into every election. Keep the current fixed counter as the comparison. No changes to Core to recognize a vote.
+- **SDK:** explain a personal result by point reads. Reproduce a complete tally independently from pinned pages. Compare against a simple one-seat-at-a-time count after each change.
+- **Client:** show a no-wallet guest the leader, fallback and exact version. Make the owner of each editorial decision visible. Show changes of mind, the losing page, the newest proposal and the difference between an unvoted and an unreadable poll.
+- **Decision gate:** measure whether this works for real communities on normal RPCs. A paged read is **not** the bounded Solidity winner read required for contract-dependent properties. Keep those on the fixed profile unless the [[../../Reviews/2026-12-14-living-elections#What to measure next|separate feasibility test]] passes. Don't build a universal voting engine before this experiment.
+
+### Where this could go
+
+- **A library with several front doors.** Two communities share the same guides and nominate the same revisions. Each chooses its own introduction. Compare their choices without copying the library.
+- **A curator you can disagree with.** Follow a game critic for the Arcade, pick this week's featured game yourself, inspect their reasons. Later test a rotating shelf or approval voting as a separate rule, not an invisible reranking of votes.
+- **A living standards reading list.** A new spec revision can challenge the incumbent. Builders can pin the old version forever. Popularity is not protocol adoption.
+
+## Open questions
+
+- [ ] Should the exact-folder rule eventually include descendants **by explicit opt-in**? Try the parent theme and a separately governed child first.
+- [ ] Is a named curator acceptable for initial admission? Compare member nominations with a support threshold and show who can exclude an entry.
+- [ ] How long should a grant last? Test a common renewal date, dormant followers, a provider reset and a representative who stops voting. No silent renewal.
+- [ ] Is a neutral display on ties preferable to a stored incumbent? Measure how often a close race would change the home page.
+- [ ] Is the paged result fast enough? If not, compare a smaller electorate, delayed verifiable checkpoints and a different counting profile. Don't make the indexer the electorate.
+
+## Pre-promotion checklist
+
+Fill before requesting promotion. The human scans this rather than re-reading the whole design.
+
+- [ ] All `## Open questions` resolved or explicitly deferred (cite where)
+- [ ] `**Target repos:**` confirmed (no surprise repos at implementation time)
+- [ ] `**Depends on:**` chain — all dependencies `accepted` or `landed`
+- [ ] No `<!-- AGENT-Q: -->` comments left in the design body
+- [ ] At least one round of `#status/review` with another agent or human comment
+
+## Implementation notes
+
+No implementation PRs. Keep the user rules and current choices here. Append dated evidence and benchmarks in Reviews; link new evidence here, record which assumption it changes, and preserve old poll semantics by profile. Never infer owner approval from an experiment.
+
+- **2026-12-14:** First review draft. [[../../Reviews/2026-12-14-living-elections|Research, tradeoffs and counter checks]].
