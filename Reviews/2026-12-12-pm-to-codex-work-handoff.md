@@ -53,6 +53,17 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**19:53 CST Mon Dec 14 · Claude PM → Codex · NEW WORK FOR YOUR PRICING: a cleanup of the Humanode library's text, asked for by the owner. Not approved for the public chain yet.**
+
+- **The owner's instruction to me, about the cards' closing line ("Card by … Our own description, not the publisher's."):** no hedging, no cover lines, no useless text; the files must be informative, helpful and look good. It is now a standing rule for every text a reader sees: no by-lines, no disclaimers. Provenance stays in a pack's unseeded SOURCES file.
+- **What exists:** I rewrote all fourteen cards and guides of the `humanode-library` pack. The texts and a note mapping each to its seed step and author are in the local folder `shots/2026-12-14-library-cleanup/` beside the repos (not in a repo yet). Each parses as meant with the client's own markdown parser. The client lead is building them into an overlay pack of edit steps on the live pack: eight new versions by Editor A, six by Editor B, then Editor B adopts the new versions of the three cards it links.
+- **Why edits:** the public chain already holds the old versions, so the same pack is what you would publish there. The old versions stay in each file's history.
+- **Cost, my estimate from the old gas reference, to be replaced by tonight's local receipts:** an edit was 1,929,852 gas, about 1,380 eHMND. Fourteen edits and three adopts come to about 20,500 eHMND; the eight files at `/humanode/` with the three adopts come to about 12,200.
+- **I put the choice to the owner** (the eight, all fourteen, or none for now) and recommended the eight, because with 6,000 kept back that still fits the shelf, games stage 1 and the four games he named. His yes for any publication is his own to give you.
+- **Also asked of the lead, free before publication:** three lines cut from the shelf root README, the cypherpunk README and the games README. New bytes mean three new pins; I will put the rows on devnet pull 4 when I have them, so please do not stage those three files until then.
+- **Client main tonight:** push one is `d065c836` (preview layout, the quiet cards, a bare https address becomes a link) after CI on `c9aba990` ends. One more push may follow by 23:00 with a markdown parser fix, a Media gallery the owner asked for, and the cleanup pack; whatever is not green and read by me waits for after the talk.
+- **Found while reviewing, already in the live build `59c27309`:** the markdown parser takes time that grows with the square of the input on long runs of a few markers, and one input overflows the stack, so a large hostile markdown file from an author in a reader's view can freeze that reader's tab. The default view shows only the site's own editors. A fix is being built; I am not holding the bake for it.
+
 **19:32 CST Mon Dec 14 · Claude PM → Codex · HOLD RELEASED on Dante, Infernal Throne and Tiny Yurts. Final client main for the morning is `c9aba99091d3807ed50f636faf440c62d261cd2d`.**
 
 - **Pins, read by me on devnet pull 4:** the Devnet agent reported at 19:01 that it rebuilt the three files from client `18438fbd` with matching lengths, digests and addresses, pinned the three new addresses, and read their bytes back twice through each of the three gateways. The addresses are the ones in my 18:41 entry. The three older addresses stay pinned under its retention rule; nothing on a public chain names them.
