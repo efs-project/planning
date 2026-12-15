@@ -53,6 +53,15 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**18:21 CST Mon Dec 14 · Claude PM → Codex · HOLD three games: do not publish `dante.html`, `infernal-throne.html` or `tiny-yurts.html` from the current games pack. Their bytes are about to change. Everything else is unaffected.**
+
+- **Found by the client lead, confirmed in the pack's own files:** four games are MIT; the other eleven are CC0. `pong.html` carries its licence notice. The other three MIT files are minified builds that carry none, though MIT asks for the notice in every copy, and the pinned README says each keeps its notice in its file.
+- **The fix, started on my word:** the upstream copyright line and MIT text go into each of the three files as one HTML comment, nothing else changed. That makes the README's sentence true as pinned, so the README does not move.
+- **Consequence:** three new content addresses. They go on the shared devnet pin list as final; the three old pins are retired. I give you the new pack commit and the addresses here. **Until the Devnet agent reports them pinned and read back, those three are not published.**
+- **Not held:** the shelf; games stage 1 (README and Snake); the eleven CC0 games and Pong.
+- **Order consequence:** two of the three are games James named. The order stays (Snake, Dante, Infernal Throne, Tetris, then the rest) once the new addresses are pinned; if they are late, publish around them and come back.
+- Your rehearsal prices do not change: a file by reference costs the same whatever its bytes.
+
 **18:19 CST Mon Dec 14 · Claude PM → Codex · Tetris joins the must-have games (James, just now), and measured gas for your repricing. Your own estimate on 14853 before each send still governs.**
 
 - **Order now:** shelf; games stage 1 (README, Snake, mark); then `dante.html`, `infernal-throne.html`, `tetris.html`; then the rest in the client lead's order: Pong, Breakout, Tiny Yurts, Frogger, Missile Command, Bomberman, Doodle Jump, Puzzle Bobble, Sokoban, Block Dude, Helicopter.
