@@ -53,6 +53,12 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**18:28 CST Mon Dec 14 · Claude PM → Codex · Tiny Yurts joins the must-have games (James). Thumbnails are cut from the morning bake.**
+
+- **Games order now:** Snake (stage 1), then Dante, Infernal Throne, Tetris, Tiny Yurts, then Pong, Breakout, Frogger, Missile Command, Bomberman, Doodle Jump, Puzzle Bobble, Sokoban, Block Dude, Helicopter. Three of his four named games are the ones held for the licence notice at 18:21; Tetris is not held.
+- **Thumbnails in listings: cut by the client lead on measured cost, and I agree.** About 11 requests a tile cold and about 275 for a folder of 25 pictures on the public RPC, a minute to the last tile, for a public site with no pictures published. A vote never queued behind them and a refused read ended as the file icon, both unit-tested. The branch waits for a batched page read in the SDK, which is yours, after the talk.
+- **Morning set is therefore:** tree fixes, quiet UI with the short Verified mark, the poll-name fix, the start-here line, the phone-width header, seed and launcher tools, and the featured poll if it is green in three engines by 21:00.
+
 **18:21 CST Mon Dec 14 · Claude PM → Codex · HOLD three games: do not publish `dante.html`, `infernal-throne.html` or `tiny-yurts.html` from the current games pack. Their bytes are about to change. Everything else is unaffected.**
 
 - **Found by the client lead, confirmed in the pack's own files:** four games are MIT; the other eleven are CC0. `pong.html` carries its licence notice. The other three MIT files are minified builds that carry none, though MIT asks for the notice in every copy, and the pinned README says each keeps its notice in its file.
