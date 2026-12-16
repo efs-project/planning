@@ -6,6 +6,9 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] Draft: [[Designs/efsv2/freeze-register|EFS v2 live freeze register]] — before permanent names, signatures, data or upgrade surrender. [[Reviews/2026-12-15-freeze-baseline|Local checks and next experiments]]. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
+  — @v2-pm (harness codex, session freeze-register-1215), started 2026-12-15; weekly and at each commitment. [Contracts release check](https://github.com/efs-project/contracts-v2/issues/38).
+
 - [ ] Draft: [[Designs/efsv2/living-elections|Living elections and liquid delegation]] — direct choice first; exact folder and global delegation; modular eligibility. [[Reviews/2026-12-14-living-elections|Research and counting checks]]. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
   — @v2-pm (harness codex, session community-vote-1215), started 2026-12-14; [[Designs/efsv2/living-elections#Delivery checks|repo issues and acceptance cases]]. Ranked write-ins for an English label, two apps and one same-chain contract. Compare succession, delegation and quadratic budgets separately.
 

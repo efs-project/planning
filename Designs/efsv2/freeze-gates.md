@@ -7,6 +7,8 @@
 
 #status/draft #kind/design #repo/planning
 
+> **Current work:** use [[freeze-register|the live freeze register]]. The text below is the July record.
+
 > **2026-07-12 reconciliation block.** This checklist predates the joined KEL, privacy, typed-lens, full-width-principal, and cross-chain review. It is not the current protocol authority and no item below permits a freeze. Validate [[assumptions-and-requirements]], adopt a short system constitution, re-cut the joined specifications, and then replace or regenerate this gate list against the actual final bytes.
 
 ## What this document was

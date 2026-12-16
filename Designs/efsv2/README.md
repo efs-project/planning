@@ -10,6 +10,8 @@ without passing the greenfield requirements and product traces.
 
 ## Read this on a phone
 
+**Before anything becomes permanent:** [[freeze-register|Live freeze register]] — what needs proof before keeping data, fixing protocol bytes or giving up upgrades. Add new one-way decisions here; the July checklist is historical.
+
 **Contracts · December 15:** [[../../Reviews/2026-12-15-contracts-reconciliation|What is built, what standard deployments enable, and what still needs proof]]. Start there for the contracts issues and the [[../../Reviews/2026-12-15-web-client-reconciliation|Web Client comparison]]. A dated implementation check is not a change to the protocol.
 
 **Collective authorship · December 15:** [[community-publishers|Who can speak for a group?]] · [[living-elections|Voting and liquid delegation]]. Start with [[living-elections#Let the community name a place|a community-elected name]], then [[community-publishers#Vote on a relationship|a featured release]]. [[living-elections#Delivery checks|Delivery checks]] · [[../../Reviews/2026-12-15-community-decisions|Ranking, delays, generation changes and quadratic voting]]. The December fixed polls don't implement living elections.
