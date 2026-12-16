@@ -10,7 +10,7 @@ without passing the greenfield requirements and product traces.
 
 ## Read this on a phone
 
-**Voting · December 15:** [[living-elections|Living elections and liquid delegation]] — direct votes over folder or global delegates, new choices and modular eligibility. Start with [[living-elections#Let the community name a place|one community-elected property]] and [[living-elections#Delivery checks|what still needs proving]]. [[../../Reviews/2026-12-14-living-elections|Research and engineering checks]]. The December fixed polls don't implement living elections.
+**Collective authorship · December 15:** [[community-publishers|Who can speak for a group?]] · [[living-elections|Voting and liquid delegation]]. Start with [[living-elections#Let the community name a place|a community-elected name]], then [[community-publishers#Vote on a relationship|a featured release]]. [[living-elections#Delivery checks|Delivery checks]] · [[../../Reviews/2026-12-15-community-decisions|Ranking, delays, generation changes and quadratic voting]]. The December fixed polls don't implement living elections.
 
 **What actually works · December 13:** [[../../Reviews/2026-12-13-humanode-release-handoff|Tuesday's release board]] for the specific preview; [[../../Reviews/2026-12-13-efs-iteration-plan|keep what people made]] for testing changes against populated data. The September prototype queue below is historical, not the production repo checklist.
 

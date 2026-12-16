@@ -3,7 +3,7 @@
 **Status:** review — proposed application design, not a release requirement or a new Core rule
 **Target repos:** planning, contracts, sdk, client
 **Depends on:** [[efs-foundations]], [[system-constitution]], [[lens-spec]]
-**Reviewers:** [[../../Reviews/2026-12-14-living-elections#Review record|research, counting and builder review]]
+**Reviewers:** [[../../Reviews/2026-12-14-living-elections#Review record|original review]] · [[../../Reviews/2026-12-15-community-decisions#Design review|PMs, specialists and builder review]]
 **Last touched:** 2026-12-15
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/governance
@@ -14,7 +14,9 @@ Imagine a gallery at `/ethereum/art/`. You usually trust Ada. For this gallery y
 
 **Owner brief, Dec 14:** keep adding choices over time; direct participation automatically takes precedence; delegation by folder is enough to start, a global default is desirable; support more than Biomapper. The defaults below, including one hop, scope boundaries and ties, are proposals. No product changes or migration authorized here.
 
-**Owner brief, Dec 15:** let a community vote on a property of a shared place on any EFS chain, including a name suggested by a participant. Start with [[#Let the community name a place]]. The mechanism and rollout below are proposals.
+**Owner brief, Dec 15, updated after the demo:** first version should support **open write-ins**, top five plus all choices in vote order, and setting a property. Make early handoff possible **only with participation and time protections**. Design for governed tags, optional delays, contracts branching on results, reusable communities, different eligibility rules and quadratic voting for token/NFT holders. No thresholds or implementation approved.
+
+**New recommendation:** prove direct write-ins first. The fixed ballot is a control, not the first release. Curator admission is optional, not the default. Distinguish [[#When a decision takes effect|protected succession]] from the single-round experiment. Keep the [[#What a voter experiences|one-hop liquid design]] as a separate counting mode until its costs are known. See [[community-publishers|community templates and tag decisions]] and [[../../Reviews/2026-12-15-community-decisions|research, checks and options]].
 
 **Read next:** [[#What a voter experiences]] · [[#What stays fixed]] · [[#Who gets a vote]] · [[#How the apps fit together]] · [[#First experiment]] · [[#Delivery checks]] · [[../../Reviews/2026-12-14-living-elections|engineering notes, evidence and alternatives]].
 
@@ -36,7 +38,7 @@ Three choices are independent: **what can enter the ballot, who can speak for me
 
 ### What a voter experiences
 
-The first version is **one-hop liquid delegation**. I pick a person, not whomever that person trusts. Each eligible voter supplies at most one unit per election. Votes, grants and changes are public. Reading, commenting, contributing a candidate or following a Lens never grants a vote.
+The **direct** version counts each eligible voter once. In the proposed **one-hop liquid** version I can also pick a person, not whomever that person trusts. Each eligible voter supplies at most one unit per election here. Votes, grants and changes are public. Reading, commenting, contributing a candidate or following a Lens never grants a vote.
 
 | What I do | What happens now | What stays put |
 |---|---|---|
@@ -74,7 +76,7 @@ Think of a long-lived **question** with a growing list of **answers**, not a JSO
 | Period | One eligibility population, adapter version, evidence basis and announced validity window across that system. | New period, new seats and grants. |
 | Election | A series in one period. This is where votes live. | New candidates, changed votes, changed delegates. |
 | Candidate | One exact typed result: e.g. a pinned theme or Wiki revision with its material dependencies. | A revised work is a new candidate, linked to its predecessor. |
-| Adoption | An editor or community's choice to use an exact election for one property. | Replaceable under that author's authority, visible to readers; never changes the tally. |
+| Adoption | A publisher follows an exact election or explicitly opts into a rule-bound series for one target. | Replacement authority is visible. Changing adoption never moves votes. Only series adoption allows a preauthorized handoff. |
 
 **Change policy**
 
@@ -82,15 +84,15 @@ Think of a long-lived **question** with a growing list of **answers**, not a JSO
 - **Correct a page:** publish another revision of the same File. Readers can find it immediately. The old vote still shows the approved words. Offer “Compare revisions” and “Vote for the update”. A vote for a *maintainer's future edits* would be a different question with explicit ongoing authority.
 - **Fix a typo:** add a clearly attributed erratum or translation alongside the inspectable original. Help text can change. Don't re-admit the identical result under a corrected caption. Replacing the binding caption for the same value, the question or a rule requires a new series. New content is a new value, eligible for nomination in the existing election.
 - **Retire a choice:** allow a visible “withdrawn by creator” note, not erasure, reassignment or automatic fallback to a different candidate. Keep the original choice countable in this first profile. A reader can decline to render it; show why. No silent removal, disqualification power or vote transfer.
-- **Roll over:** at the announced end, freeze the old count. An adoption still pointing there shows **“Election ended” and the declared neutral display**, not a remembered leader, inherited poll or automatic successor. The editor can explicitly adopt the former winner as a literal or choose a successor. The successor can re-admit the same works, never import votes. A new series inside the same still-authorized period may get delegated support **only when delegates vote on it**. No direct support transfers.
+- **Single round:** at the announced end freeze the count. When the adoption expires, show **“Election ended” and the declared neutral display**. No automatic successor. A new series inside the same still-authorized period may get delegated support **only when delegates vote on it**. No direct support transfers. For continuity, opt into the separate series rules below.
 
-**Who can get on the ballot?** Anyone can publish a nomination with an exact reference to an election. Start with a named curator admitting candidates under published rules. Show curator, admitted and proposed separately. The curator controls access to the ballot even if they cannot rewrite votes; don't call that fully community controlled. Don't let an arbitrary publisher activate everybody's global grants. Test member endorsements as a second admission rule; measure spam, clone splitting, minority access and newcomer latency. A free-for-all suggestion feed is not the counted set.
+**Who can get on the ballot?** Anyone can propose. For open labels, an eligible voter can add any valid bounded value without an editor. **Suggest** adds no support. **Vote for this new value** admits and casts in one action; voting again for an existing spelling uses its ID. A separately published suggestion need not be in the counted register yet. Offer a curated alternative for more complex works: name the curator and show proposed vs admitted separately. Don't let an arbitrary publisher activate global grants. Measure spam, clone splitting, minority access and newcomer latency.
 
 Check the candidate's kind and commitment at admission. Reject a second listing of the same canonical result under a different caption. A different revision is not deduplicated by filename. Record authorship separately from nomination and admission. Pin referenced artwork as well as theme tokens in this profile; the preview's path-based backgrounds can change.
 
 **Count admitted IDs; verify what you apply.** Check the exact source value before offering it for a vote and again before using the winner. A broken link on a losing entry doesn't veto the election. A leading candidate with a wrong source Type is **invalid**; missing evidence is **unverified**. Keep the count, show a neutral interface and explain the problem. Never promote the runner-up. A broken register or unauthenticated count, by contrast, makes the tally itself unknown. Never run a game, grant code access or fetch an arbitrary URL because a candidate won.
 
-**Result rule for the experiment:** one choice per seat, unique positive plurality leads. Show direct and represented counts separately. On a positive tie show the co-leaders and the declared neutral display; with zero choices counted show “No votes” and the neutral display. No quorum claim. Unlike the preview's first-listed tie rule, adding or ordering entries cannot break a tie. Avoid “keep the last winner” unless the protocol actually stores an agreed incumbent; a fresh guest must get the same answer. No threshold in this low-stakes experiment means **one effective vote can set the default**. Show that.
+**Immediate plurality control, not the protected default:** one choice per seat, unique positive plurality leads. Show direct and represented counts separately. On a positive tie show the co-leaders and the declared neutral display; with zero choices counted show “No votes” and the neutral display. Unlike the preview's first-listed tie rule, list order cannot break a tie. Without a threshold **one vote could set the default**. Don't offer this as early succession. No cached last winner as authority.
 
 ### Who gets a vote
 
@@ -110,11 +112,11 @@ A replaceable **eligibility adapter** checks evidence at enrollment. It must say
 
 **One electorate needs one way to recognize repeats.** Ada can have a passport, a BrightID and a Biomapper address. Accepting any of the three with separate IDs can give Ada three votes. Start with one policy per electorate, no combining. Additional proofs may qualify the *same* seat. Where there is no shared duplicate check, keep counts separate; a community can compare two results without adding them. No global EFS person database.
 
-**Time matters.** First try public, bounded periods with fixed membership semantics: new seats may join during a period on valid evidence; admitted seats last until its end. Pick a provider that can support this promise. Do not silently keep expired credentials under a “verified now” label. The first Biomapper profile stops new admissions when the pinned generation ceases to be current; existing seats remain the explicitly labeled earlier cohort until the announced end. Don't roll the group forward one voter at a time. If continuous revocation or mid-period account recovery is required, this profile isn't sufficient. A recovered account must not claim a second seat. See the [[../../Reviews/2026-12-14-living-elections#Eligibility adapters|constraints on reusing a global delegation]].
+**Time matters.** First try public, bounded periods with fixed membership semantics: new seats may join during a period on valid evidence; admitted seats last until its end. Pick a provider that can support this promise. Do not silently keep expired credentials under a “verified now” label. In the fixed-period Biomapper comparison, stop new admissions when the pinned generation ceases to be current; existing seats remain the explicitly labeled earlier cohort until the announced end. In the protected generation series below, rotation itself ends voting; only an effective answer can carry over. Don't roll the group forward one voter at a time. If continuous revocation or mid-period account recovery is required, this profile isn't sufficient. A recovered account must not claim a second seat. See the [[../../Reviews/2026-12-14-living-elections#Eligibility adapters|constraints on reusing a global delegation]].
 
 ### How the apps fit together
 
-1. **Publish and discover.** EFS holds the authored question, candidates, exact revisions, proposals, comments and references. Polls are data at a Topic; the Governance View selects, loads and presents them. Candidates need not be Files. Show questions from other authors without activating them. Use known Types and bounded indexes first. See [[efs-foundations]].
+1. **Publish and discover.** EFS holds the authored question, exact revisions, proposals, comments and references. A candidate can also be a small typed value retained directly by the voting contract. Polls are data at a Topic; the Governance View selects, loads and presents them. Candidates need not be Files. Show questions from other authors without activating them. Use known Types and bounded indexes first. See [[efs-foundations]].
 2. **Count.** A separate voting module on one count chain authenticates membership, grants, active choices and the admitted candidate register. A ballot names an immutable candidate ID, not an offset into an editable list. A guest can reproduce a result from paged contract reads. No backend, keeper or all-voters transaction required. See [[../../Reviews/2026-12-14-living-elections#Counting without updating every poll|the counting algorithm and its limits]].
 3. **Adopt.** A Lens chooses whose setting to read. An authorized selection for the exact property refers to an immutable election definition that declares the same effect. Check both directions. Follow [[../../Reviews/2026-12-12-voting-codex-reply#Builder first — part 3, questions 1–3|the paired-property rules]] for masks, literals and inheritance. A vote can select a **theme**, never `efs/view`, data sources, system settings, permission grants or the definition of its own electorate. An opinion poll has no effect. Expose who could stop using the result.
 4. **Read together.** SDK returns the selected election, exact result or reason none applies, voter explanation, proof/coverage level and block references together. Keep “our tally”, “the setting this editor follows” and “what your app displays” distinct. Partial reads, wrong deployments and unsupported profiles can't become empty ballots or inherited settings. Another Lens may choose another front page without recounting the electorate.
@@ -148,11 +150,13 @@ If **HumaNode** leads, the folder heading and a community directory in another a
 
 **Two honest descriptions for apps.** “Our editor follows the vote” is the first demonstration. “The community controls this name” needs more: no unilateral editor override, a published route for admitting choices and replacing an expired election, and a reader that enforces those promises. Test it by asking whether a founder who loses can quietly put their own name back. Readers always retain the right to leave or choose another Lens.
 
-**What happens to a suggestion?** The first fixed form lets the creator type individual names before publishing. The public **Suggest a name** action above comes with the living ballot. A visitor submits “Humanode Commons”. Show the exact proposed text as plain text, with attribution. No vote for an “Other” bucket whose meaning someone can fill in later. Distinguish capitalization, flag look-alikes and show the actual value next to any different campaign caption.
+**What happens to a suggestion?** A visitor submits “Humanode Commons”. Show the exact proposed text as plain text, with attribution. Offer an eligible visitor **Vote for “Humanode Commons”** without a separate registration. No “Other” bucket or subsequent editor substitution. Distinguish capitalization, flag look-alikes and keep the exact words visible. A label uses the deployment's typed text identity, not a hash of its campaign caption. The short text itself must be readable; a hash alone can't draw a name.
+
+Show **top five**, **all values** in descending score, **recent**, **yours** and exact search. Include zeroes after active scores, and keep nominations not yet admitted distinct. Name ties even across a page boundary. Never move the selection on reordering. Bind every page to the same tally snapshot. Count changes move scores, not candidate IDs. See [[../../Reviews/2026-12-15-community-decisions#Two linked lists|how to rank without a full sort]].
 
 | | Fixed ballot today (`efs-poll/2` in the SDK) | Proposed living election |
 |---|---|---|
-| Add a fourth option | Include it before publishing, or adopt a fresh edition and round. Start a new tally. | Once admitted under the published rule, it gets its own ID at zero. Existing votes stay put. Suggesting isn't voting. |
+| Add a fourth option | Include it before publishing, or adopt a fresh edition and round. Start a new tally. | A new ID starts at zero. An explicit combined vote credits it in the same operation. Other votes stay put. |
 | No votes / tied lead | First option by default / earliest tied option. Label the reason. | Show the canonical path with “No votes” / “Tie”. No winner. |
 | Can't verify the result | Show the path and “Name unavailable”. | Same. Never switch to another editor or the runner-up. |
 
@@ -160,14 +164,56 @@ If **HumaNode** leads, the folder heading and a community directory in another a
 
 **What does “any chain” mean?** Start with independent local elections on any compatible deployment. Then allow a reader to check a separate counting chain. Sharing one result across many Realms is a third feature: each destination must explicitly accept that source and map it to one local property. The existing fixed ballot names **one** Realm; copying it doesn't retarget it. See [[../../Reviews/2026-12-14-living-elections#Elected property checks|evidence and limits]].
 
+### What can be voted on
+
+**Reference widely; apply narrowly.** Pick an immutable value of an allowed Type, including an exact revision of a File, image, guide, theme or game map. A moving File ID means “follow later edits” and must be a different explicit question. A game may pin the effective map when the match opens. A tag decision is a separate relationship, not a value hidden inside the object. See [[community-publishers#Vote on a relationship|Yes, No and withdrawing a group endorsement]].
+
+Pin an election's community, immutable policy, target Realm, subject kind and ID, property key or tag edge, allowed Type IDs and validation, count deployment, electorate, round and effect. Derive a candidate from that election and the exact typed result. Same bytes under different Types need not mean the same thing. Resolve an exact Type, not whatever a family accepts tomorrow. Keep nomination credit independent of authorship. For text, verify and retain bounded canonical bytes and their record ID. For a larger work, verify the exact reference and required dependencies; don't upload the image to the counter. A valid vote cannot make unavailable bytes available, grant code execution or prove the work safe.
+
+### When a decision takes effect
+
+**Separate three things:** the current leader, which result has qualified, and what applies now. Announce the clock, opening, close or standing mode, participation floor, any winner-support requirement, hold, successor policy and hard end before voting. Use count-chain blocks or chain timestamp seconds, never device time. Ten blocks isn't a promise of ten minutes.
+
+- **Standing:** each completed ballot change recomputes the unique qualified leader, including quorum. Time the leader, not each vote. Moving a vote between losers doesn't restart the clock. Tie, loss of quorum or a different leader cancels the pending interval. A → B → A starts a fresh A interval. Compute after the entire vote move, not between the debit and credit. With no hold, ordinary live changes can be immediate.
+- **Scheduled:** voting and retractions close at the declared boundary. Freeze the final tally; a winning result meeting all conditions becomes usable after the stated post-close delay. No earlier handoff unless separately specified. A delay after close allows inspection, not further votes.
+- **Series with protected handoff:** adopt exact rules and a unique successor path in advance. An eligible successor has its own independently verified voters, votes and grants. Preserve the question and allowed values, not anyone's support. Require a nonzero minimum voting window from actual opening plus a participation floor. After both pass, require any hold on the same qualified result. The first version counts distinct active direct seats, not registrations or abstentions. Use an absolute floor unless the eligible denominator was fixed and verifiable. A higher minimum winner support or margin can be required for contested questions.
+
+**Example, not defaults.** Round A governs. At the start of generation B, A stops accepting changes under the new policy; its last effective answer is retained as a dated incumbent. B opens for newly verified voters. Even if 20 people vote immediately, a seven-day minimum and one-day hold block takeover until at least day eight. If the lead first qualifies on day ten, earliest takeover is day eleven. In the proposed handoff, anyone can submit the activation once ready. Recheck the conditions then. Once B takes over, A never comes back. If B never activates before generation C, A expires anyway. Show the neutral path or “No current decision”, not an unelected replacement. C must qualify independently. No one in A and B contributes twice to the same count.
+
+For this first protected profile, while a successor is pending the explicitly retained A result may apply until its hard end. **After** B takes over, a tie, loss of qualification or another change awaiting its hold means no effective value until a leader qualifies again. Do not silently keep an incumbent forever. Show unknown, not neutral, when required evidence is missing. A frequently tied community should consider scheduled elections. [[../../Reviews/2026-12-15-community-decisions#Clocks and turnover|Boundary rules and liveness tests]].
+
+### What creators and consumers need
+
+**Set a value · Let the community decide · Follow an existing decision.** Before publishing, preview who can propose, vote, replace the policy and publish results; exact target, language or release; dates, generation and fallback; count and effect chains; payer and any extra transaction. For an existing vote verify that its target and rules match. A visitor opens **Why this answer?** to see the source, current and next rounds, participation, pending delay, personal vote or delegation and what a change would do.
+
+| Show the creator | What the label promises |
+|---|---|
+| Advisory | No adopted effect. |
+| App-readable | An app can check one or two chains. Doesn't give a contract on another chain an answer. |
+| Contract-readable on X | A supported, bounded same-chain resolver verifies the adoption and returns a typed result under an explicit policy. Test with an independent Solidity caller. |
+| Verified remote result on X | Only where a named verifier enforces complete-result evidence, finality, ordering and freshness on X. Not supplied by two RPC calls. |
+| Published snapshot | A named writer's dated statement. Show who can refresh it, cost and lag. |
+
+**Same-chain first for contract use.** If there's no proven way to consume the requested effect, explain that before creation; never silently downgrade. A contract can branch on **effective Yes** only after checking the exact target and expected community rules, not the first row or client-supplied winner. See [[../../Reviews/2026-12-15-community-decisions#A contract asking a question|contract acceptance example]].
+
 ### First experiment
+
+**First usable version:** one local community, open English label with ranked write-ins, direct votes, and a yes/no featured-release tag. Try a fixed member list, then a generation gate. Verify two apps and one contract. Test early handoff and timing in a separate controlled round. Existing fixed ballots provide comparison data only.
+
+**Proposed fixture boundaries, not permanent policy:**
+
+- An unsigned draft stays local. Anyone can separately publish a suggestion in a discussion. A nonvoter cannot grow the counted register. An eligible seat can admit a valid value at zero or admit and vote together, paying for that action. “All values” means all admitted choices, including zeroes. Keep community suggestions outside that count.
+- Retain the bounded label bytes and recomputed typed record ID at the counter. Credit the submitting voter as nominator. No requirement for a second personal ledger publication. A computed ID is not proof of admission. If a stored EFS record is required for a snapshot, identify the actual publisher; never report the voter as the author of a record the counter published.
+- Test both kinds of authority: the name editor can replace their adoption, disclosed to readers. For the release endorsement the two editors can adopt together **once**. Neither alone nor both together can cancel, retarget, mask, replace or upgrade around it during the fixed term. After expiry they can adopt a fresh round, with no carryover. A reader can always unfollow either publisher.
+
+### Delegation experiment
 
 **One community, two places, two decisions here and one there.** On a local chain, try a theme and a Wiki choice at `/ethereum/art/` and a featured game at `/ethereum/arcade/`. Use a test electorate, then a second deliberately different test adapter. No live votes. Aim for one voting action with no separate undelegation or required server. Never promise a particular wallet prompt count.
 
 - **Contracts:** show eligibility and one active instruction per seat per scope. Prove that changing a delegate doesn't write into every election. Keep the current fixed counter as the comparison. No changes to Core to recognize a vote.
 - **SDK:** explain a personal result by point reads. Reproduce a complete tally independently from pinned pages. Compare against a simple one-seat-at-a-time count after each change.
 - **Client:** show a no-wallet guest the leader, fallback and exact version. Make the owner of each editorial decision visible. Show changes of mind, the losing page, the newest proposal and the difference between an unvoted and an unreadable poll.
-- **Decision gate:** measure whether this works for real communities on normal RPCs. A paged read is **not** the bounded Solidity winner read required for contract-dependent properties. Keep those on the fixed profile unless the [[../../Reviews/2026-12-14-living-elections#What to measure next|separate feasibility test]] passes. Don't build a universal voting engine before this experiment.
+- **Decision gate:** measure whether this works for real communities on normal RPCs. A paged read is **not** the bounded Solidity winner read required for contract-dependent properties. Keep delegated decisions app-only unless the [[../../Reviews/2026-12-14-living-elections#What to measure next|separate feasibility test]] passes. Don't build a universal voting engine before this experiment.
 
 ### Where this could go
 
@@ -178,7 +224,7 @@ If **HumaNode** leads, the folder heading and a community directory in another a
 ## Open questions
 
 - [ ] Should the exact-folder rule eventually include descendants **by explicit opt-in**? Try the parent theme and a separately governed child first.
-- [ ] Is a named curator acceptable for initial admission? Compare member nominations with a support threshold and show who can exclude an entry.
+- [ ] Which open-admission limits preserve discovery without letting churn dominate storage? Compare short labels and moderated complex revisions.
 - [ ] How long should a grant last? Test a common renewal date, dormant followers, a provider reset and a representative who stops voting. No silent renewal.
 - [ ] Is a neutral display on ties preferable to a stored incumbent? Measure how often a close race would change the home page.
 - [ ] Is the paged result fast enough? If not, compare a smaller electorate, delayed verifiable checkpoints and a different counting profile. Don't make the indexer the electorate.
@@ -202,12 +248,15 @@ No implementation PRs. Keep the user rules and current choices here. Append date
 Tracked by @v2-pm on [[../../Kanban|the planning board]]. Keep each result tied to its builds and evidence. Prove two apps can share an elected property first; don't make a name wait for delegation or cross-chain settlement.
 
 - [x] **SDK format:** round-trip the three spellings and a fourth suggestion; check exact targets. [[../../Reviews/2026-12-14-living-elections#Elected property checks|Offline only, Dec 15]].
-- [ ] **First usable slice:** publish and adopt a fixed label locally. Change the lead. A fresh guest and a second app using the same Lens and block agree, with no admin write. Verify a higher-priority literal, a mask, a different language, editor withdrawal and a failed count. Path and Topic ID never change.
+- [ ] **First usable slice:** vote for a fourth spelling in one action, see all choices ranked and change the lead. A fresh guest and a second app using the same Lens and block agree, with no admin write. Verify a higher-priority literal, a mask, a different language, editor withdrawal and a failed count. Path and Topic ID never change.
 - [ ] **Contracts:** independently reproduce the same authorized label in a bounded same-chain read. Reject wrong targets and a ballot whose text contradicts its commitment. Measure cost. Repeat in a second Realm; neither installation governs the other. See the [[../../Reviews/2026-12-14-living-elections#Offline result|parity rule]].
-- [ ] **Living ballot:** admit a fourth spelling mid-election, preserve support, then show direct override and return to delegation. Compare incremental results against a complete guest count using the [[#First experiment|two-folder experiment]] and a second eligibility adapter.
+- [ ] **Tags and timing:** test a real candidate release, a different revision, tie, hold, expiry, too-early takeover and a skipped generation. See [[community-publishers#Implementation notes|shared template checks]].
+- [ ] **Delegation:** show direct override and return to delegation. Compare incremental results against a complete guest count using the [[#Delegation experiment|two-folder experiment]] and a second eligibility adapter.
+- [ ] **Token/NFT experiment:** compare linear weight, equal voter credits and quadratic allocation under splits, transfers and direct overrides. [[../../Reviews/2026-12-15-community-decisions#Voting modules|Research only]].
 - [ ] **Separate counting chain:** test independent snapshots, missing evidence and replaced adoption. Track remote contract verification and published snapshots separately, only if a consumer needs them.
 
 ### Evidence
 
 - **2026-12-14:** First review draft. [[../../Reviews/2026-12-14-living-elections|Research, tradeoffs and counter checks]].
 - **2026-12-15:** Added the elected Topic label and [[../../Reviews/2026-12-14-living-elections#Elected property checks|SDK check]]. No change to existing votes.
+- **2026-12-15, follow-up:** [[../../Reviews/2026-12-15-community-decisions|Open choices, tag decisions, group authority, quorum and timing]] supersede the fixed-first delivery order, not the original test results.
