@@ -28,4 +28,6 @@ A fourth possibility the PM suggested: months later, a stranger sends a link to 
 
 ## Where to resume
 
+**A bridge from HumanodeCon V (Dec 15).** [“A community should be able to change its mind without losing its memory.”](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=722s) The [front-page vote](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=388s) shows a changing default. For Denver, try going one step further: open the page that lost and show another community using it as its own starting point. That second use is a proposed demonstration, not a result of the recorded vote.
+
 Try a founder story with a technical demonstration before choosing between a keynote and a developer tutorial. Pick the one moment the audience should be able to reproduce. Don’t lock timing until the format is known. A companion essay or X thread could follow the same public story, one thought at a time. Candidate line to try, not a founder quotation: “I thought I wanted to build software. It turns out I want to build civilization.”

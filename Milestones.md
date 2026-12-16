@@ -19,6 +19,14 @@ in [[Devcon/ethdenver-2027-watch]]; its event dates are not an EFS delivery date
 
 ## History
 
+### HumanodeCon V presentation (December 15, 2026)
+
+**Published on the Ethereum File System channel.** James Carnley’s
+[One Person, One Vote: A Democratic Library on Humanode and EFS](https://www.youtube.com/watch?v=CWbOD9pfNOg)
+(12:54) shows a community choosing a library theme and front page. See the
+[pilot record](./Brainstorms/2026-12-05-humanode-two-week-pilot.md) for demo chapters,
+the split between Testnet 5 content and mainnet voting, and the next editor test.
+
 ### Devcon presentation (November 5, 2026)
 
 **Delivered; organizer recording verified November 10.** James presented

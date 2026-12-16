@@ -5,6 +5,14 @@ status: proposed
 
 # Humanode pilot: one verified record, then one real handoff
 
+**Dec 15 recording.** [One Person, One Vote: A Democratic Library on Humanode and EFS](https://www.youtube.com/watch?v=CWbOD9pfNOg) · James Carnley, HumanodeCon V · 12:54. Jump to the [library demo](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=247s), [theme vote](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=314s), [front-page vote](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=388s) or [what happens to the losing page](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=476s). The vote changes what visitors see first without deleting the alternatives.
+
+**Dec 15 checkpoint.** The [public demo](https://humanode.efs.eth.limo/) is past the rehearsal described below. The [publication and guest checks](../Reviews/2026-12-12-pm-to-codex-work-handoff.md#landings) record 38 successful Testnet 5 content writes. A visitor without a wallet could see three polls and four games, and Tiny Yurts reached its start screen. The [vote counter and Biomapper gate](../Reviews/2026-12-14-evening-budget.md#ballots-and-the-count-sdk) are on Humanode mainnet. Reading results does not require casting a paid vote.
+
+**Next evidence to seek:** Can a second editor correct one entry and can an independent reader verify what changed? Capture what help the editor needed and whether they would do it again. No reseed needed for the demo. A successful guest read does not establish independent maintenance, a sponsor or a general v2 release. The dates and options below are the original proposal.
+
+**Dec 15 follow-up:** [Documentation as an editor handoff](../Reviews/2026-12-15-humanode-docs/README.md) proposes trying the flow on EFS's own guides first. Includes public route inventory, alternatives to GitBook, cost assumptions and conditions for a private partner preview. No migration agreed.
+
 See the [December 5 Humanode research dossier](../Reviews/2026-12-05-humanode/README.md) for funding evidence, product maturity, the incident record and pilot options. For deployment estimates and approvals, the [current owner queue](../Owner-Inbox.md) takes precedence over the earlier estimates below.
 
 For the Dec 15 event, see [The Last Boss Is the Server: HumanodeCon integration ideas](2026-12-05-humanodecon-integration-ideas.md) for the demo choices, fallback, and funding options.
