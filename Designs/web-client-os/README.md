@@ -17,6 +17,19 @@ Read [[Reviews/2026-12-15-web-client-reconciliation|Humanode evidence, design di
 - Keep file publication and voting separate. The preview reads Files on Testnet 5 and counts on Humanode mainnet. [[Designs/efsv2/living-elections|Ranked write-ins]] and [[Designs/efsv2/community-publishers|publisher authority]] are the next design work. A vote, placement or endorsement conveys no execution grant.
 - The Web Client / OS PM owns the cold and warm guest baseline, a second independent reader using [[Reviews/2026-12-15-efs-docs/README|EFS Docs]] as the proposed case, and playback scope with the v2 PM. Keep the current in-process host private while testing those boundaries.
 
+### What to check as the client evolves
+
+Review changes at the point where another app, host or user would have to live with them. Use the [Dec 15 comparison](../../Reviews/2026-12-15-web-client-reconciliation.md) as the first baseline. Compare new client changes to the actual SDK pin and inspect other repos only where a user journey crosses that boundary.
+
+| When a change touches | Ask for one concrete demonstration |
+| --- | --- |
+| Startup, routing or a shared Shell control | An ordinary link works without unrelated apps. The Shell can show an author without a Files implementation import ([#124](https://github.com/efs-project/client-v2/issues/124)). |
+| Background reads, identity lookup, caches or new providers | Show which services learned of the visit and what the browser retained. A nested guide still opens with unused services offline ([#125](https://github.com/efs-project/client-v2/issues/125)). |
+| A second app, executable preview or agent action | Show the smallest data and actions needed, what requires user intent and what ends on exit. Keep the trusted Files host private. Verify the same document opens in another reader. |
+| Durable links, storage or upgrades | Open an old citation and retain unfinished work across the proposed change. Distinguish replaceable cache from drafts, pending submissions and grants. |
+
+Prefer a small regression test for a repeatable mistake. Keep undecided behavior here with its next real test. Track concrete fixes and closure evidence on the owning issue. Route cross-team design conflicts through the v2 PM per [[AGENTS#EFS v2 coordination|current responsibilities]]. Ordinary UI changes need no new approval step.
+
 ## Product direction
 
 Build a cypherpunk and CROPS Web Client that grows into a user-owned,

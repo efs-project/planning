@@ -86,6 +86,8 @@ Follow [living elections](../Designs/efsv2/living-elections.md) and [community p
 
 ### Cold guest baseline
 
+[Client #125](https://github.com/efs-project/client-v2/issues/125) tracks a deterministic guest test. Configure a second chain and an unused gateway, then open a nested inline document and its exact revision. Existing tests check bare boot and a direct object separately. Catch even attempted unrelated calls. This preserves the observed zero count requests without introducing a live timing threshold.
+
 Two fresh Chromium contexts per route on the public preview, desktop 1560 × 960, no wallet or local data, service workers blocked, read-only RPCs. Observed app marks from navigation start, visible guide text and requests through the sample. This tiny sample includes live network variability. Contexts can share network infrastructure. The verification mark is a useful milestone, distinct from the first legible paint.
 
 | Link to the Biomapper guide | Boot in ms | Verified preview in ms | Files RPC POSTs (methods) | Count RPCs |
@@ -99,6 +101,8 @@ The exact link did less RPC work in these samples. The times overlap. Keep [CPU-
 - Repeat on another static origin with a different default chain. A copied explicit link resolves the same identity and bytes or reports the missing deployment. No silent fallback to the host default. A failed count service may affect a poll and its look, never an unrelated document.
 
 ### Independent reader before a plug-in framework
+
+[Client #124](https://github.com/efs-project/client-v2/issues/124) tracks the first small correction. At `7b668b0b`, tracing static value imports after stripping TypeScript types found two modules under `apps/` reachable from boot. The registry is expected. The other path is `boot/main.ts → shell/define.ts → shell/lens-control.ts → apps/files/who.ts`. Share just the author presentation functions and check the dependency direction. The Files entry is still lazy. No measured performance regression is attributed to this helper.
 
 Use [EFS Docs](2026-12-15-efs-docs/README.md) as a proposed second built-in reader. Choose one real guide with an old citation. Add no protocol noun, second database or module loader to prove this.
 
