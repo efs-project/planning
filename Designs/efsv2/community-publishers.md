@@ -64,6 +64,8 @@ For an endorsement-only question, declare **Yes / withdraw endorsement** instead
 
 **Discovery is the hard part.** A live answer to “is Orbit featured?” does not insert an entry in a normal TAG listing. First offer a paged register of governed targets per group and Topic, including candidates without an effective Yes. Batch-check decisions at one basis, filter only with known coverage, and show partial results honestly. Read the same decision for a point lookup. If normal Graph consumers need the tag, let anyone request a checked publish under the group's own Principal. Re-read the current decision at application, compare expected head, stamp source and time, and track refresh or release. An expired result cannot erase a stored TAG by itself. Never present a stale list as the effective set. Measure both paths before requiring another index.
 
+**Keep placement and endorsement separate.** Today's `featured.poll.json` can move the current File to the top of a folder even after an edit. A TAG endorsing release R must never follow it to R+1. Neither grants execution rights. For a published TAG, test a Lens ordered [A, B] where A denies and B endorses: “Does my Lens endorse it?” is No; “Does anyone on my list endorse it?” is Yes. After A releases, both are Yes. Compare points and pages under the **same** question. [[../../Reviews/2026-12-15-community-decisions#Compatibility checks|Pinned behavior]].
+
 ### One substrate, different communities
 
 | Use | What the group can choose | What stays independent |

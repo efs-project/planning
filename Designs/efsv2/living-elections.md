@@ -186,6 +186,8 @@ For this first protected profile, while a successor is pending the explicitly re
 
 **Set a value · Let the community decide · Follow an existing decision.** Before publishing, preview who can propose, vote, replace the policy and publish results; exact target, language or release; dates, generation and fallback; count and effect chains; payer and any extra transaction. For an existing vote verify that its target and rules match. A visitor opens **Why this answer?** to see the source, current and next rounds, participation, pending delay, personal vote or delegation and what a change would do.
 
+**Before asking the wallet:** show what this ballot actually changes. “Community → Community” might mean “Guide revision 3 → Guide revision 7”. Distinguish the old and proposed choices in both the list and confirmation, with exact IDs inspectable. Identify the subject, key or relationship, value, poll publisher and whose adoption applies here. A vote changes support; it needn't change the winner, write a property or affect this reader at all. Say when a ballot is advisory or not adopted here. If the action or its claimed effect cannot be verified, keep that action inspect-only. Never guess from the caption or filename. [[../../Reviews/2026-12-15-community-decisions#Compatibility checks|Fixed-format evidence and examples]].
+
 | Show the creator | What the label promises |
 |---|---|
 | Advisory | No adopted effect. |
@@ -248,6 +250,7 @@ No implementation PRs. Keep the user rules and current choices here. Append date
 Tracked by @v2-pm on [[../../Kanban|the planning board]]. Keep each result tied to its builds and evidence. Prove two apps can share an elected property first; don't make a name wait for delegation or cross-chain settlement.
 
 - [x] **SDK format:** round-trip the three spellings and a fourth suggestion; check exact targets. [[../../Reviews/2026-12-14-living-elections#Elected property checks|Offline only, Dec 15]].
+- [ ] **Before generic paid voting:** change and retract a vote between identically captioned revisions. Verify distinct values on selection and confirmation, and disagreeing publisher/adopter, missing evidence and no-adoption cases. Preserve fixed /1 and /2 behavior; require an explicit SDK profile for new decision rules.
 - [ ] **First usable slice:** vote for a fourth spelling in one action, see all choices ranked and change the lead. A fresh guest and a second app using the same Lens and block agree, with no admin write. Verify a higher-priority literal, a mask, a different language, editor withdrawal and a failed count. Path and Topic ID never change.
 - [ ] **Contracts:** independently reproduce the same authorized label in a bounded same-chain read. Reject wrong targets and a ballot whose text contradicts its commitment. Measure cost. Repeat in a second Realm; neither installation governs the other. See the [[../../Reviews/2026-12-14-living-elections#Offline result|parity rule]].
 - [ ] **Tags and timing:** test a real candidate release, a different revision, tie, hold, expiry, too-early takeover and a skipped generation. See [[community-publishers#Implementation notes|shared template checks]].
