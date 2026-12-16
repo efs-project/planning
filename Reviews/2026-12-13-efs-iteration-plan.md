@@ -58,6 +58,15 @@
 - [x] **Review disclosures implemented.** Client `8072e223`: `public-line.ts`, `folder-save.ts:3273,3939` and `editor.ts:977` surface the file/address, copies and testnet reset before submission, distinguishing external storage. `tests/e2e/{edit,folder-writes}.spec.ts` contain checks. Confirm the actual configured network and upload fees in the integrated walk; no guarantee of deletion or persistence.
 - [ ] Run `pnpm exec vitest run apps/web/src/apps/files/poll-model.test.ts` and the affected local browser specs on isolated fixtures. Require no stale selection or duplicate prompt, warning before signature, and a later vote change still works on the enabled route. If voting is disabled, test that path instead: no wallet action even via a deep link. Commit via the client lead's normal gates and return the SHA. Re-bake and verify the served guest against the unchanged library before switching sites.
 
+#### Dec 15 · Client follow-up
+
+Web Client / OS PM reported the public reproduction and offline ballot fixture. V2 PM checked the paths in client `7b668b0b` and SDK `34dbaaa`. These are follow-ups, not a new run or release clearance.
+
+- [ ] **Client lead · next reader fix.** On [Games](https://humanode.efs.eth.limo/#14853/games/), Files → Kind → Folders correctly gives zero rows but incorrectly drops the Games Wiki. All restores it. Keep the voted page at `/humanode/` as the control. Resolve the page independently of the visible filter and loaded page, under the same folder, Lens, visibility rules and read basis. Preserve poll precedence, then exact/case-fallback `wiki.md`, then exact/case-fallback `README.md`. Try the Wiki on page two and an unresolved poll: incomplete evidence must not offer creation or evict a last-seen page as absent. Label stale content. No overwrite observed. See `listing.ts:811–824`, `wiki.ts:203–224,568–625`, `front-page.ts:130–138`.
+- [ ] **Client lead + SDK reviewer · before expanding paid votes.** Two distinct revisions captioned “Community” must be distinguishable in the tally and on both sides of confirmation. Show the effect, target, exact value or revision, and whether it has been adopted. If the effect cannot be established, don't prompt. [Voting's compatibility checks](2026-12-15-community-decisions.md#compatibility-checks) cover the /1 prior target, /2 typed value, ties and zero votes. Promoting a current File row is not endorsing an exact release.
+- [ ] **Web Client / OS PM + v2 PM · before broadening HTML playback.** Document when Preview may auto-start verified HTML, including direct links. Keep the demo scope; never infer permission to run arbitrary documents, shared profiles or apps from a content hash.
+- [ ] **Release operator · next publication.** Retain a separate manifest of the final baked files alongside the build manifest. The Web PM matched 46/46 public files against `SHA256SUMS-9d03f248`; this identifies that delivery only. Web PM owns guest-load measurements and the independent reader check.
+
 ### 2. Before contributions · operator + independent reviewer
 
 - [x] [Negative controls on completed deployment journals](2026-12-13-pre-genesis-engineering.md#what-qualifies-a-deployment-receipt): independently check the actual 78 signed calls; show where block + state checks still accept wrong receipt links.
@@ -126,6 +135,8 @@
 - [ ] For any eventual release: require two independent read-backs, no orphaned writes, an old reader or explicit compatibility route and a tested next-revision repair. **Keep NETWORK_HOLD.** Today the post-hold list is Sepolia only. No switch to 14853 by flag. Failed transaction rollback ≠ reverting a successful release; freeze ends upgrades, not writes.
 
 ## What still has to earn permanence
+
+Dec 15 walkthrough agenda · v2 PM with contracts and SDK: show James two visually identical names with different byte sequences (`FilesNameRule` vs NFC), a delegated post copied after key rotation with author and copier distinct, and discovery of a previously unknown relation under partial coverage. Compare what the reader can actually prove against the intended rules before a durable Realm. No change to existing IDs by implication.
 
 The existing [[2026-12-08-data-model-check-codex-reply#Foundation checks before any lasting deployment|six checks]] stay open until demonstrated end to end. Give the next person the smallest independent counterexample, not a fresh design survey.
 
