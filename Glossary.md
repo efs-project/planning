@@ -189,10 +189,13 @@ lower one.
 
 1. **EFS Data** — typed records, content identity, publication and validation;
    byte storage, commitments and locators.
-2. **EFS Graph** — places (Topics), tags, "same", "broader", the mark of a child
+2. **EFS Graph** — EFS’s property graph. In prose, use “the EFS graph” or
+   “EFS’s property graph” to avoid confusion with The Graph, the external
+   indexing protocol. The EFS graph includes places (Topics), tags, “same”,
+   “broader”, the mark of a child
    place, and the general mechanism of an attributed statement at a place
    or another node ([[#Binding]]), plus traversal of declared [[#Reference|references]].
-3. **EFS File System** — native. The file-specific rules on top of the Graph:
+3. **EFS File System** — native. The file-specific rules on top of the EFS graph:
    file identities and revisions, what a file name may be, what a directory
    entry may point at, that a file's head selects a valid revision, bounded file
    operations. A versioned, chain-checked guarantee for full deployments;

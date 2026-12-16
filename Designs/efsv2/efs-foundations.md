@@ -37,11 +37,11 @@ A single word like *folder* can mean a place, someone's decision to list it, a l
 | Question | Responsibility | Example |
 |---|---|---|
 | **What is it, and who said so?** | **Data.** Exact Types and their checks, immutable Records, publications and evidence, content commitments and ways to get bytes. | A chess move, its signed publication when available, or an image's byte commitment. |
-| **How does it connect?** | **Graph.** Identify things and follow relationships. Shared vocabulary for Topics, tags, properties, child marks and relations such as “same as”. | “Alice includes this game under chess.” |
+| **How does it connect?** | **EFS Graph.** Identify things and follow relationships. Shared vocabulary for Topics, tags, properties, child marks and relations such as “same as”. | “Alice includes this game under chess.” |
 | **What can every full deployment do as a filesystem?** | **Native Files.** File identity, revisions, names, valid placements, basic directory operations and bounded reads/writes for contracts. | Save a replay as `final.pgn`. A different contract can open it under an explicit policy. |
 | **What does this mean for a particular application?** | **App schemas and rules.** Build on whichever capabilities help. | Decide whether the move is legal, whether a result stands or who won a tournament. |
 
-These are responsibilities, **not four mandatory steps**. A chess app may publish valid moves directly as Data, add a Graph connection to a tournament, and never export a file. A third party can still build a viewer. A developer can also build a different filesystem.
+These are responsibilities, **not four mandatory steps**. A chess app may publish valid moves directly as Data, link them to a tournament, and never export a file. A third party can still build a viewer. A developer can also build a different filesystem.
 
 Why make Files special? A contract should be able to depend on **behavior** across full EFS deployments: not just finding a Type with a familiar name, but getting the agreed checks, indexes and callable operations. Why standardize tags? Two apps that share no domain model can still put things on the same public shelf. Neither guarantee requires putting chess, polls or every other application in the kernel.
 
@@ -89,7 +89,7 @@ A review brings both edges together. The Record points **to** the game it review
 
 **Who may add data sources?** Under the [[lens-spec#8. Views, links, and the guest (chapter owner: VL)|December working rule]], a View from the reader's own or site-default authors can add visible data sources last, for this place only. Plain view removes them. A sender's suggested Lens can't add them. A View cannot add decision makers, choose the reader's security settings or grant code permission. See [[lens-read-gotchas]] and [[owner-rulings|Dec 8 settings and Views]].
 
-**A community can choose a value without owning a place.** In the proposed [[living-elections#Let the community name a place|elected property]] design, the Graph stores who follows a particular ballot for a label. Apps that follow that author can independently show the winning name. The path, other authors' choices and the reader's trust stay put.
+**A community can choose a value without owning a place.** In the proposed [[living-elections#Let the community name a place|elected property]] design, the EFS graph records whose label follows which ballot. Apps that follow that author can independently show the winning name. The path, other authors' choices and the reader's trust stay put.
 
 **Read through the Lens; write against your own previous answer.** “Never set” and “released” can look identical on screen, but only the first has revision zero. Using the visible winner's revision can fail a whole save.
 
@@ -99,7 +99,7 @@ A review brings both edges together. The Record points **to** the game it review
 
 ### One election, many front pages
 
-**The Graph helps me find the alternatives. A vote tells me what a community prefers. My Lens tells the app whose judgment I accept.** Imagine a forum at `/ethereum/` choosing a default ranking. I can still read newest first, using the same posts. Winning a vote doesn't grant permission to run code or change my Lens.
+**EFS’s property graph helps me find the alternatives. A vote tells me what a community prefers. My Lens tells the app whose judgment I accept.** Imagine a forum at `/ethereum/` choosing a default ranking. I can still read newest first, using the same posts. Winning a vote doesn't grant permission to run code or change my Lens.
 
 **Credit each contribution.** Alice publishes a guide. Bob [selects that exact revision](https://github.com/efs-project/sdk-v2/blob/34dbaaa/packages/sdk/src/files/adopt.ts#L2-L13) for his readers. He curated it; he didn't publish the revision or commit to Alice's next edit. A [[community-publishers|community publisher]] can make its own selection under an explicit policy.
 
