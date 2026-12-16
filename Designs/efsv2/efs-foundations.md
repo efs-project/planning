@@ -97,6 +97,16 @@ A review brings both edges together. The Record points **to** the game it review
 
 **Why v1 still matters.** [ADR-0038](../../../contracts/docs/adr/0038-tag-only-folder-visibility.md) separated registration from explicit visibility with a special tag. [ADR-0066](../../../contracts/docs/adr/0066-index-discovery-only-no-folder-presence.md) caught how permissionless indexing could fake presence. Keep the lesson, not the old encoding: v2 gives visibility its [own relationship](https://github.com/efs-project/contracts-v2/blob/8d759d1726284ede4f363c7f2ded4ea3a9708f38/docs/design/folder-marks.md#L228-L271). Don't infer a complete SDK save walk or a working client from the contract's ability to accept marks.
 
+### One election, many front pages
+
+**The Graph helps me find the alternatives. A vote tells me what a community prefers. My Lens tells the app whose judgment I accept.** Imagine a forum at `/ethereum/` choosing a default ranking. I can still read newest first, using the same posts. Winning a vote doesn't grant permission to run code or change my Lens.
+
+**Credit each contribution.** Alice publishes a guide. Bob [selects that exact revision](https://github.com/efs-project/sdk-v2/blob/34dbaaa/packages/sdk/src/files/adopt.ts#L2-L13) for his readers. He curated it; he didn't publish the revision or commit to Alice's next edit. A [[community-publishers|community publisher]] can make its own selection under an explicit policy.
+
+**Already built:** the [standalone counter](https://github.com/efs-project/contracts-v2/blob/7eeadf7a/integrations/poll/src/GatedPoll.sol#L6-L28) counts choices under a specified eligibility rule. An unrelated app can reuse it without EFS. It doesn't authenticate the proposal's author, interpret the choices or apply a winner. Readers check the announcement and derive the poll they expect.
+
+**Design example:** several games and sites could consult one electorate's choice of a tournament map. They read the same chain, counter and poll, not separate copies of the ballot. Showing the leader is a read. Changing match rules on another chain requires an authenticated result for the agreed round and a local rule authorizing that change. See [[living-elections#How the apps fit together|from vote to effect]].
+
 ### What “look here for everything” promises
 
 [[owner-rulings#Explore relationships|James said yes]] to discovering connections even when the reader has never installed the app. **Tags answer “what did people put on this shelf?” Explore answers “what kinds of connections are there, including ones nobody thought to tag?”** They complement each other.
