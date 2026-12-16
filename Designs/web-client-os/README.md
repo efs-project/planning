@@ -1,13 +1,21 @@
 # EFS Web Client and modular Web OS — current design spine
 
-**Status:** draft set — owner-directed working baseline for iteration; no repository, runtime ABI, module profile, wallet stack, or product implementation is authorized
+**Status:** draft set — Web Client working design and longer-term OS proposals. The Humanode preview exists. Public runtime interfaces, module profiles and permanent protocol choices remain open.
 **Target repos:** planning, client, sdk
 **Depends on:** [[Designs/efsv2/README]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/sdkv2/mvp-interface]], [[Designs/open-web-app-store/README]]
 **Inputs:** [[Designs/clientv2/README]] (historical requirements and mechanism evidence)
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14), @open-web-app-store-pm boundary review (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-14 — HTML Clay evidence and document portability proposal. Historical implementation-status prose below is not current repository status.
+**Last touched:** 2026-12-15 — reconciled all three v2 repos with the public Humanode preview
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/read-path
+
+## Start with the running product
+
+Read [[Reviews/2026-12-15-web-client-reconciliation|Humanode evidence, design differences and next checks]] first for what exists. Follow [[Reviews/2026-12-13-efs-iteration-plan#Dec 15 · Client follow-up|the v2 PM handoff]] and the linked repo issues for implementation. The initial repo and MVP-C0 plans below preserve the reasoning behind the build. Their implementation holds describe their original scope.
+
+- Keep the static guest path, thin Shell and lazy first-party Files app. Shared root, Topics and authored entries can form places without an owned Directory. A personal display filter cannot determine what exists there.
+- Keep file publication and voting separate. The preview reads Files on Testnet 5 and counts on Humanode mainnet. [[Designs/efsv2/living-elections|Ranked write-ins]] and [[Designs/efsv2/community-publishers|publisher authority]] are the next design work. A vote, placement or endorsement conveys no execution grant.
+- The Web Client / OS PM owns the cold and warm guest baseline, a second independent reader using [[Reviews/2026-12-15-efs-docs/README|EFS Docs]] as the proposed case, and playback scope with the v2 PM. Keep the current in-process host private while testing those boundaries.
 
 ## Product direction
 
@@ -190,6 +198,8 @@ reconciliation, not a claim that James supplied it during the earlier
 attribution window.
 
 ## Current recommendation
+
+The original target architecture follows. The [running product comparison](../../Reviews/2026-12-15-web-client-reconciliation.md#improvements-to-preserve) takes precedence for shipped behavior.
 
 Use **one layered, versioned module graph with several boot profiles**, not a
 full OS boot for every link and not two independently implemented products.
@@ -505,6 +515,8 @@ authority.
 
 ## Current work sequence
 
+Historical sequence for the initial design. Use [[Reviews/2026-12-15-web-client-reconciliation|the Dec 15 review]] for current priorities.
+
 1. Review and iterate these design files with James and adjacent PMs.
 2. Before any authorized Web experiment or implementation, retain the selected
    guidance snapshot, reproduce or deliberately refresh the pinned standards
@@ -539,6 +551,8 @@ authority.
    product implementation without explicit authorization.
 
 ## Explicit non-authorizations
+
+These limits applied to the original proposal. The three v2 repositories and the preview now exist under separate authorizations.
 
 This draft does not authorize:
 

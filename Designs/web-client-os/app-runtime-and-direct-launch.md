@@ -5,9 +5,15 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]]
 **Inputs:** [[Designs/clientv2/fable-third-party-app-model-handoff]], [[Designs/clientv2/sdk-boundaries]]
 **Reviewers:** @direct-app-architecture (2026-08-22), @runtime-security (2026-08-22)
-**Last touched:** 2026-12-14 — HTML Clay comparison and proposed document portability test
+**Last touched:** 2026-12-15 — distinguished the shipped HTML Preview from general app activation
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy #topic/wasm #topic/wasi
+
+## Humanode Preview and the OS launch boundary
+
+James's Dec 14 direction is implemented in [the player](https://github.com/efs-project/client-v2/blob/7b668b0b/docs/design/game-player.md#when-it-runs-and-stops). In a player-enabled Preview, opening eligible verified HTML can start it even on a direct link. Reduced motion waits for Play. Focus, Stop and teardown around dialogs remain host responsibilities. Listings and the Wiki stay passive. Network use remains possible. Preserve this preview behavior in its current scope.
+
+**Proposed general policy.** A link to an ordinary document, app description, shared OS setup or ranked result opens for inspection. Unknown HTML waits for Play. A user may choose immediate start within an explicit playback context. Before expanding the preview, compare the same file opened directly, from Files, in a chosen player and from an unfamiliar publisher. Confirm which journeys imply intent with James. Separate byte verification, presentation selection, consent to run and each grant. See [[Reviews/2026-12-15-web-client-reconciliation#Choices to surface at the right time|the decision and evidence]].
 
 ## Outcome
 

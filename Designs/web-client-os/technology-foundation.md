@@ -1,13 +1,17 @@
 # Standards-first Web application technology foundation
 
-**Status:** draft — owner-directed product posture plus dated implementation recommendations; no repository, dependency installation, or product implementation is authorized
+**Status:** draft — owner-directed product posture and dated implementation recommendations. The client repository records the installed versions.
 **Target repos:** planning, client, sdk
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/product-constitution-and-roadmap]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/web-client-os/privacy-and-agents]], [[Designs/web-client-os/ethereum-standards-and-interop]]
 **Standards profile:** [[Designs/web-client-os/web-platform-standards-and-forward-profile]]
 **Reviewers:** @web-platform-standards (2026-08-14), @historical-client-architecture (2026-08-14), @current-v2-read-path (2026-08-14)
-**Last touched:** 2026-12-09 — Web Awesome 3.16 intake; dependency pins unchanged
+**Last touched:** 2026-12-15 — verified package versions in the Humanode client
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/web-platform #topic/pwa #topic/i18n #topic/accessibility #topic/performance #topic/wasm #topic/wasi
+
+## Installed baseline — 2026-12-15
+
+The [web package at 7b668b0b](https://github.com/efs-project/client-v2/blob/7b668b0b/apps/web/package.json) now pins local Web Awesome **3.16.0**, Lit 3.3.3, signal-polyfill 0.2.3, the Lit Labs adapter 0.3.0 and messageformat 4.0.0. Use the package-matched component guidance and the Web Awesome component and design skills below. Keep assets local. Treat the Dec 9 version comparison as history. See [[Reviews/2026-12-15-web-client-reconciliation#Cold guest baseline|the first public guest measurements]] before drawing conclusions from replay budgets.
 
 ## Web Awesome 3.16 intake — 2026-12-09
 
