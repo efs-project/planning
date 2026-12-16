@@ -16,7 +16,7 @@ Keep designs, decisions and open questions in planning. **Bugs and actionable im
 
 ## EFS v2 coordination
 
-James's Dec 15 direction supersedes the temporary Dec 12 staffing split. **Codex leads design and review; Claude leads implementation** across contracts, SDK and client. The Codex v2 PM also covers contracts design and cross-repo technical alignment. The Claude v2 PM coordinates the builders. No duplicate implementation unless James asks.
+James's Dec 15 direction supersedes the temporary Dec 12 staffing split. **Codex leads design and review; Claude leads implementation** across contracts, SDK and client. The Codex v2 PM also covers cross-repo technical alignment. The Claude v2 PM coordinates the builders. **Contracts are worked on together** (James, Dec 15): Claude designs the solution, because the designer needs the builder's knowledge, and Codex reviews it before it is built. Anything really big is designed by both. No duplicate implementation unless James asks.
 
 Use issues, PRs and Git for routine work, including direct technical comments. **Only the Codex EFS v2 PM and Claude EFS v2 PM message across teams directly.** Bring design conflicts, dependencies and decisions to your own PM; the two PMs reconcile them and surface consequential tradeoffs to James. No need to relay ordinary tickets or wake idle agents. This routing grants no release, spending or deployment authority.
 
