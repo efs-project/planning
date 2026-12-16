@@ -1,14 +1,39 @@
 # EFS v2 SDKs — current design spine
 
-**Status:** draft set — founder-authorized SDK experience and experiment program; no protocol bytes, package names, implementation, deployment, or release is adopted
+**Status:** draft set — the v2 preview uses the SDK. Permanent protocol, SDK support and release commitments remain open.
 **Target repos:** planning, sdk, contracts, client
 **Depends on:** [[../efsv2/README]], [[../efsv2/system-constitution]], [[../efsv2/core-architecture-candidate]], [[../efsv2/layered-type-system-and-data-abi]], [[../web-client-os/README]], [[../web-client-os/type-data-abi-boundary-pressure]]
 **Inputs:** the existing `sdk/` repository and older SDK designs as historical evidence only; exact K10/storage/Fable reconciliation snapshot `aae282df72f214d791963aeac1cf3c38d162c56e` documented in [[files-integration-pressure]]; Data Explorer's initial draft input was `08bb5f2906191f0d87624d9a6ecc6788a8b2754d`; its fuller design set is now reconciled on main at [[../data-explorer/README]]
-**Last touched:** 2026-10-01
+**Last touched:** 2026-12-15
 
 #status/draft #kind/design #repo/planning #repo/sdk #repo/contracts #repo/client #topic/efsv2 #topic/read-path #topic/onchain
 
 ## Read this on a phone
+
+**December 15 · [[../../Reviews/2026-12-15-sdk-reconciliation|SDK after the Humanode preview]].**
+Keep the TypeScript SDK, contracts-owned Solidity libraries and optional
+Biomapper integration. The rebuilt TypeScript package matched the client's
+copy. Two contract apps agreed with it locally after adding three missing
+Solidity sources to the test compile. A third-party installer still needs
+[the packaging fix](https://github.com/efs-project/sdk-v2/issues/68).
+
+- **Smart contracts** need real consumer builds and
+  [bounded folder paging](https://github.com/efs-project/contracts-v2/issues/32).
+  Use a contract's Realm principal in an author list. A bare address selects
+  a different identity.
+- **App developers** can already read and publish arbitrary Records.
+  [Issuer evidence at one block](https://github.com/efs-project/sdk-v2/issues/69)
+  and [decision versus publication](https://github.com/efs-project/sdk-v2/issues/66)
+  are separate gaps. Keep Testnet 5 Files and mainnet vote evidence distinct.
+- **For the next review**, compare a second reader with the browser using
+  only packed exports. Preserve raw data, masks, effective authors, partial
+  pages and both chain observations. No new SDK owner answer is due.
+
+Use [[../efsv2/efs-foundations|EFS foundations]], the
+[[../efsv2/owner-rulings|dated rulings]] and the December review for today's
+product. The setup and lab records below describe earlier milestones.
+
+## Earlier design and experiment checkpoints
 
 **October 1 — ergonomics reconciliation:** the
 [[experiment-program#October 1 ergonomics delta acceptance matrix|delta-only acceptance matrix]]
@@ -20,15 +45,15 @@ evidence and no automatic resend. This is future public-API conformance work,
 not additional S0 setup, a v1 repair or a new owner decision.
 
 **September 26 — SDK repository planning:** [[repository-and-distribution-plan]]
-is the current SDK-specific input to Claude's initialization plan, with a
+was the SDK-specific input to Claude's initialization plan, with a
 [[sdk-repository-planning-prompt|copyable developer assignment]]. It recommends
 one repository with independently consumable TypeScript and Solidity artifacts,
 shared vectors, and optional Node/native/CLI/MCP/HTTP adapters. It covers builds,
 packed-consumer tests, publishing, compatibility and exact-release recovery.
 It is a proposal for review, not repository creation or package publication.
 
-For implementation sequencing and current prototype capability, use
-[[../efsv2/prototype-delivery-checklist]] and the September 24–25 closeout.
+For the original prototype sequence, see [[../efsv2/prototype-delivery-checklist]]
+and the September 24–25 closeout.
 The September 10 integration snapshot below remains historical. A reversible
 upgradeable MVP and permanent protocol/conformance freeze have different gates;
 the older freeze language must not block an explicitly authorized MVP.
@@ -142,6 +167,11 @@ Exact fixtures, gates, and stop conditions are in [[experiment-program]].
 
 ## Current recommendation
 
+Keep the working package boundaries. The diagram below is the long-term
+generation proposal. Today's SDK imports pinned contracts inputs and exposes
+curated operations. A general Type compiler and a new deployed SDK helper
+would each need independent evidence.
+
 ```mermaid
 flowchart TB
     CLOSURE["Exact retained Type and protocol closure"]
@@ -191,7 +221,8 @@ constitution/candidates, then older evidence. This set cannot override Core.
 | Document | Owns |
 |---|---|
 | `README.md` | Phone checkpoint, authority map, current recommendation, and routing |
-| [[repository-and-distribution-plan]] | Current SDK repo proposal: independent TS/Solidity/native-agent consumption, build/generation, artifacts, MCP/OpenAPI, publishing and staged acceptance |
+| [[../../Reviews/2026-12-15-sdk-reconciliation]] | Reviewed artifacts, Solidity and TypeScript checks, Humanode semantics, issue handoff and owner watch list |
+| [[repository-and-distribution-plan]] | Original SDK repo proposal for independent TS/Solidity/native-agent consumption, build/generation, artifacts, MCP/OpenAPI, publishing and staged acceptance |
 | [[sdk-repository-planning-prompt]] | Copyable assignment for Claude's concrete initialization plan and SDK PM review |
 | [[research-precedents]] | Official-source SDK, schema, codegen, Ethereum, and negotiation precedents; evidence only |
 | [[ethereum-standards-census]] | Exact dated EIP/ERC registry snapshot, integration classifications, requirements, falsifiers, exit paths, and cross-PM routing |
@@ -229,6 +260,13 @@ constitution/candidates, then older evidence. This set cannot override Core.
   shapes as an adopted EFS API.
 
 ## Current phase
+
+SDK design and review now follow the [[../../Reviews/2026-12-15-sdk-reconciliation|three-repo checkpoint]]
+and the [[../../AGENTS#EFS v2 coordination|current coordination split]].
+Use the linked repository issues for delivery status. The original lab
+records remain useful for independent reconstruction.
+
+### Historical lab phase
 
 At the retained snapshot, the research spine has two bounded preservation
 checks plus one real browser-to-fixture-reader-to-local-contract guest-read

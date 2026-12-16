@@ -2,7 +2,7 @@
 
 **Status:** reference — evidence-gated SDK queue; nothing needs an immediate owner answer
 **Audience:** project owner first; SDK PM and counterpart PMs second
-**Last reconciled:** 2026-08-22
+**Last reconciled:** 2026-12-15
 **Inputs:** [[owner-rulings]], [[README]], [[architecture-candidate]], [[experiment-program]], [[../efsv2/owner-decision-inbox]]
 
 #status/reference #kind/decision #repo/planning #repo/sdk #repo/contracts #repo/client #topic/efsv2 #topic/onchain
@@ -11,6 +11,13 @@
 > SDK PM mandate and durable planning work on 2026-08-22. The current job is to
 > pressure-test the hybrid candidate and return only choices the evidence
 > cannot settle.
+
+The [[../../Reviews/2026-12-15-sdk-reconciliation|December review]] updates
+the evidence for E1–E4. The working TypeScript package, separate Solidity
+archive and optional Humanode adapter give us concrete consumers to test.
+Fix the incomplete archive and prove the actual compiler profiles first.
+The remaining owner topics concern lasting support, cross-chain authority
+and portable identity. Bring examples to the existing pre-freeze walkthrough.
 
 ## Decide after evidence — do not answer yet
 
