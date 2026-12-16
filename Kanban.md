@@ -6,6 +6,10 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] **A discussion feed readers can overrule** — [[Reviews/2026-12-15-humanode-debrief#Two product trials|Humanode debrief §7]]. Same Topic, posts and replies. A community chooses a default order; I can choose newest and switch back. Explain the order, surface incomplete rankings, never grant code or Lens permissions. [Client #126](https://github.com/efs-project/client-v2/issues/126). #repo/client
+
+- [ ] **One game club, two independent clients** — [[Reviews/2026-12-15-humanode-debrief#Two product trials|Humanode debrief §§1, 5, 8]]. Pair [[Designs/arcade/README|one-game planning]] with [SDK #72](https://github.com/efs-project/sdk-v2/issues/72): one ballot, independently matched result, different local choices. Start with offline map references. No automatic execution, launch or change of owner holds. #repo/planning #topic/arcade
+
 - [ ] Draft: [[Designs/efsv2/freeze-register|EFS v2 live freeze register]] — before permanent names, signatures, data or upgrade surrender. [[Reviews/2026-12-15-freeze-baseline|Local checks and next experiments]]. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
   — @v2-pm (harness codex, session freeze-register-1215), started 2026-12-15; weekly and at each commitment. [Contracts release check](https://github.com/efs-project/contracts-v2/issues/38).
 
