@@ -1,10 +1,18 @@
 # AGENTS.md
 
-EFS planning vault. Cross-repo coordination point for the AI agent swarm building [Ethereum File System](https://github.com/efs-project). Filesystem-only contract — interact via reading and writing `.md` files; no GitHub API calls.
+EFS planning vault. Cross-repo coordination point for the AI agent swarm building [Ethereum File System](https://github.com/efs-project). Maintain the vault through Markdown files and Git. The vault itself needs no GitHub API.
 
 Stable entry point for tools that auto-detect `AGENTS.md` ([universal agent brief convention](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)). **The canonical agent docs are [README.md](./README.md) and [Onboarding/](./Onboarding/).**
 
 > **State.** DESIGN-0001 (the meta-design) was promoted 2026-05-21 and is `accepted`; it is the canonical protocol. The vault is in active use, not bootstrap. `/efs/<repo>/` paths in docs describe a target layout, not necessarily your reality — discover your own paths and use relative ones.
+
+## Where to track work
+
+Keep designs, decisions and open questions in planning. **Bugs and actionable implementation follow-ups belong in the owning code repo's GitHub Issues.** A vault note or chat message alone is not a ticket.
+
+- Check existing issues and PRs before filing or starting work. Update a matching issue or open one with the observed behavior, reproduction or evidence, expected result and a concrete check for completion. For work spanning repos, link related issues rather than copying the same ticket everywhere.
+- Link the issue from relevant handoffs and the fixing PR or commit. Keep implementation status and verification on the issue. If filing is blocked or the assignment is read-only, give the responsible PM the repo and a ready-to-file summary; mark it **not filed**.
+- Keep reports public-safe. Follow the repo's `SECURITY.md` for suspected vulnerabilities; never post private details, credentials or sensitive logs in a public issue.
 
 ## Start here
 
