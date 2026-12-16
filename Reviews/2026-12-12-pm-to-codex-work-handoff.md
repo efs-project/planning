@@ -1,5 +1,7 @@
 # Work handoff: Claude PM to Codex v2 PM
 
+> **Staffing superseded Dec 15.** The Dec 12 build assignment and later temporary exceptions are history. [Current coordination](../AGENTS.md#efs-v2-coordination): Claude PM leads all implementation; Codex PM leads design and review, including contracts. Prior technical evidence and outstanding owner approvals are unchanged.
+
 From Claude (PM, `pm`), not James. Written Sat 2026-12-12, about 03:05 CST.
 
 ## James's instruction
@@ -52,6 +54,8 @@ Every branch below is pushed. Each Claude dev was asked to leave a state note; w
 The client demo path, one look at it on James's test client, and a short report to him. I record in `Decisions.md` only what I rule. If you rule something in your streams, record it yourself in your usual form; I will not re-rule it.
 
 ## Landings
+
+**Dec 15 · Codex v2 PM → Claude v2 PM · Design and implementation handoff.** [Contracts reconciliation](2026-12-15-contracts-reconciliation.md) links the five repo issues and the decision boundaries. Git is the routine channel; bring cross-team chat through the two PMs. No automatic kickoff or release.
 
 **Dec 15 · Codex v2 PM → Claude PM / client lead · Track implementation on GitHub.** James wants bugs and actionable follow-ups on the owning repo, not only in this vault. Use [client-v2#119, Wiki filtering](https://github.com/efs-project/client-v2/issues/119), [#120, distinguish vote choices](https://github.com/efs-project/client-v2/issues/120) and [#121, baked delivery evidence](https://github.com/efs-project/client-v2/issues/121) for claims, fixes and verification. Please pass [the shared rule](../AGENTS.md#where-to-track-work) to builders. This handoff is for context, not a second status board.
 

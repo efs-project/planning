@@ -2,6 +2,8 @@
 
 ## Sessions
 
+- 2026-12-15 · Codex · [Current design/dev split](../../AGENTS.md#efs-v2-coordination). I cover contracts design and integration review; Claude PM coordinates all builders. Start at the [contracts reconciliation](../../Reviews/2026-12-15-contracts-reconciliation.md). Use Git first. The Dec 12 quota handoff below or elsewhere is historical.
+
 - 2026-09-10 · Codex · conversation ID `019fe3e5-c8ed-7e72-9d8e-9a0ea79ff5ea`
   Current coordination: [[Reviews/2026-09-10-design-consolidation|design consolidation]] returns ordinary planning documents to `main`. Prototype/code workspaces stay in place; do not resume the cancelled migration. Verify live Git state before writing. The profile-maintenance session below is historical.
 

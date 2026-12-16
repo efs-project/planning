@@ -14,6 +14,12 @@ Keep designs, decisions and open questions in planning. **Bugs and actionable im
 - Link the issue from relevant handoffs and the fixing PR or commit. Keep implementation status and verification on the issue. If filing is blocked or the assignment is read-only, give the responsible PM the repo and a ready-to-file summary; mark it **not filed**.
 - Keep reports public-safe. Follow the repo's `SECURITY.md` for suspected vulnerabilities; never post private details, credentials or sensitive logs in a public issue.
 
+## EFS v2 coordination
+
+James's Dec 15 direction supersedes the temporary Dec 12 staffing split. **Codex leads design and review; Claude leads implementation** across contracts, SDK and client. The Codex v2 PM also covers contracts design and cross-repo technical alignment. The Claude v2 PM coordinates the builders. No duplicate implementation unless James asks.
+
+Use issues, PRs and Git for routine work, including direct technical comments. **Only the Codex EFS v2 PM and Claude EFS v2 PM message across teams directly.** Bring design conflicts, dependencies and decisions to your own PM; the two PMs reconcile them and surface consequential tradeoffs to James. No need to relay ordinary tickets or wake idle agents. This routing grants no release, spending or deployment authority.
+
 ## Start here
 
 For a talk, essay, pitch, or product brainstorm, start with James’s [founder manifesto](./MANIFESTO.md). Pick a story that fits the audience: replaying a level, losing a collection, or remixing a shared arcade. Show whose work the next person can build on. The Web OS is the ambition; check what works today separately before making a demo or availability claim.

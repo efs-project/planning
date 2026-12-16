@@ -14,7 +14,7 @@
 
 ## Global Constraints
 
-- **Preview ≠ first lasting deployment ≠ freeze.** No release or spend authorized here. Use the exact approved tuple, never a rolling main. Claude owns client edits; Codex owns SDK, contracts and integration. One writer per change, independent reader of the result.
+- **Preview ≠ first lasting deployment ≠ freeze.** No release or spend authorized here. Use the exact approved tuple, never a rolling main. [Dec 15 split](../AGENTS.md#efs-v2-coordination): Claude leads all implementation; Codex leads design and review. One writer per change, independent reader of the result. [Contracts review and live issues](2026-12-15-contracts-reconciliation.md).
 - A Topic is shared. Files are a native guarantee; marked navigation is authored. Views select data and presentation, never grant authority. A Lens isn't privacy. Unknown, partial or conflicting reads must stay visible.
 - Keep the static, IPFS-hostable client usable without our services. Operators may keep independent archives; they cannot sign as users. No bulk replay of user content, current choices or votes. No real wallets in tests.
 
