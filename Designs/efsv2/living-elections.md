@@ -14,7 +14,7 @@ Imagine a gallery at `/ethereum/art/`. You usually trust Ada. For this gallery y
 
 **Owner brief, Dec 14:** keep adding choices over time; direct participation automatically takes precedence; delegation by folder is enough to start, a global default is desirable; support more than Biomapper. The defaults below, including one hop, scope boundaries and ties, are proposals. No product changes or migration authorized here.
 
-**Owner brief, Dec 15, updated after the demo:** first version should support **open write-ins**, top five plus all choices in vote order, and setting a property. Make early handoff possible **only with participation and time protections**. Design for governed tags, optional delays, contracts branching on results, reusable communities, different eligibility rules and quadratic voting for token/NFT holders. No thresholds or implementation approved.
+**Owner brief, Dec 15, updated after the demo:** first version should support **open write-ins**, top five plus all choices in vote order, and setting a property. Make early handoff possible **only with participation and time protections**. Design for votes on a publisher’s own tag statements, optional delays, contracts branching on results, reusable communities, different eligibility rules and quadratic voting for token/NFT holders. No thresholds or implementation approved.
 
 **New recommendation:** prove direct write-ins first. The fixed ballot is a control, not the first release. Curator admission is optional, not the default. Distinguish [[#When a decision takes effect|protected succession]] from the single-round experiment. Keep the [[#What a voter experiences|one-hop liquid design]] as a separate counting mode until its costs are known. See [[community-publishers|community templates and tag decisions]] and [[../../Reviews/2026-12-15-community-decisions|research, checks and options]].
 
@@ -166,7 +166,7 @@ Show **top five**, **all values** in descending score, **recent**, **yours** and
 
 ### What can be voted on
 
-**Reference widely; apply narrowly.** Pick an immutable value of an allowed Type, including an exact revision of a File, image, guide, theme or game map. A moving File ID means “follow later edits” and must be a different explicit question. A game may pin the effective map when the match opens. A tag decision is a separate relationship, not a value hidden inside the object. See [[community-publishers#Vote on a relationship|Yes, No and withdrawing a group endorsement]].
+**Reference widely; apply narrowly.** Pick an immutable value of an allowed Type, including an exact revision of a File, image, guide, theme or game map. A moving File ID means “follow later edits” and must be a different explicit question. A game may pin the effective map when the match opens. A community vote can direct a contract to add or release its own ordinary TAG. Nobody acquires the Topic or controls another author's statements. See [[community-publishers#Vote on a relationship|Yes, No and withdrawing a group endorsement]].
 
 Pin an election's community, immutable policy, target Realm, subject kind and ID, property key or tag edge, allowed Type IDs and validation, count deployment, electorate, round and effect. Derive a candidate from that election and the exact typed result. Same bytes under different Types need not mean the same thing. Resolve an exact Type, not whatever a family accepts tomorrow. Keep nomination credit independent of authorship. For text, verify and retain bounded canonical bytes and their record ID. For a larger work, verify the exact reference and required dependencies; don't upload the image to the counter. A valid vote cannot make unavailable bytes available, grant code execution or prove the work safe.
 
@@ -247,7 +247,7 @@ No implementation PRs. Keep the user rules and current choices here. Append date
 
 ### Delivery checks
 
-Tracked by @v2-pm on [[../../Kanban|the planning board]]. Keep each result tied to its builds and evidence. Prove two apps can share an elected property first; don't make a name wait for delegation or cross-chain settlement.
+Track work and link fixes in the owning repository: [publisher writes](https://github.com/efs-project/contracts-v2/issues/25), [ranked election](https://github.com/efs-project/contracts-v2/issues/26), [SDK decisions](https://github.com/efs-project/sdk-v2/issues/66), [vote confirmation](https://github.com/efs-project/client-v2/issues/120) and [write-in UX](https://github.com/efs-project/client-v2/issues/122). Check existing issues and PRs before opening another. Keep rationale, design acceptance cases and experimental evidence here. Prove two apps can share an elected property first; don't make a name wait for delegation or cross-chain settlement.
 
 - [x] **SDK format:** round-trip the three spellings and a fourth suggestion; check exact targets. [[../../Reviews/2026-12-14-living-elections#Elected property checks|Offline only, Dec 15]].
 - [ ] **Before generic paid voting:** change and retract a vote between identically captioned revisions. Verify distinct values on selection and confirmation, and disagreeing publisher/adopter, missing evidence and no-adoption cases. Preserve fixed /1 and /2 behavior; require an explicit SDK profile for new decision rules.

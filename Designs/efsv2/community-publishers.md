@@ -51,7 +51,9 @@ Compare [[kel|the earlier key event log proposal]] with [[posting-keys-and-copie
 
 ### Vote on a relationship
 
-Example: **Should the Arcade feature this exact release of Orbit?** The ballot targets the community, Realm, registered `/ethereum/arcade/featured/` Topic and exact release record. Its result is the group's position on **one edge**, not a property named “featured” on every game, and not a referendum on future releases.
+**Govern the publisher, never the Topic.** The community contract is an ordinary author. The vote controls only its own TAG statement about an item. The Topic is a shared [[efs-foundations#One place is enough|Schelling point]]. There is no tag owner, exclusive right to publish, privileged index or automatic priority in anyone's Lens.
+
+Example: **Should the Arcade feature this exact release of Orbit?** Alice and the Arcade contract both tag release R with the same `/ethereum/arcade/featured/` Topic. The Arcade votes to withdraw. Its contract releases its own statement. Alice's survives; another group can tag R at any time. No community-specific copy of the Topic is needed.
 
 | Result | Meaning for that group |
 |---|---|
@@ -62,7 +64,9 @@ Example: **Should the Arcade feature this exact release of Orbit?** The ballot t
 
 For an endorsement-only question, declare **Yes / withdraw endorsement** instead: withdrawal must not imply a negative judgement. A vote against one game does not vote for another. To choose one featured game use a single property with competing release IDs; to feature many, use independent tag decisions. Later a community may elect a **typed score** or one of a published set of tag strengths. Votes, percentages and existing signed tag numbers are different units. Keep explanation, criterion and proof as typed data linked to the decision.
 
-**Discovery is the hard part.** A live answer to “is Orbit featured?” does not insert an entry in a normal TAG listing. First offer a paged register of governed targets per group and Topic, including candidates without an effective Yes. Batch-check decisions at one basis, filter only with known coverage, and show partial results honestly. Read the same decision for a point lookup. If normal Graph consumers need the tag, let anyone request a checked publish under the group's own Principal. Re-read the current decision at application, compare expected head, stamp source and time, and track refresh or release. An expired result cannot erase a stored TAG by itself. Never present a stale list as the effective set. Measure both paths before requiring another index.
+**Use ordinary tag reads and writes first.** The contract checks the current decision, publisher policy, exact Topic and item, and expected head before it writes. A caller can pay to apply the vote without becoming the author or choosing the result. Existing point reads, lists and Lenses see the published statement without knowing how the group voted.
+
+**A tally is not a tag.** Show the decision and the last published statement separately if they differ. Time passing cannot erase a stored TAG: a later transaction must apply a change or release. Measure the delay and cost, including who pays. A separate list of pending proposals may help the publisher; ordinary readers must not need it to discover a tag.
 
 **Keep placement and endorsement separate.** Today's `featured.poll.json` can move the current File to the top of a folder even after an edit. A TAG endorsing release R must never follow it to R+1. Neither grants execution rights. For a published TAG, test a Lens ordered [A, B] where A denies and B endorses: “Does my Lens endorse it?” is No; “Does anyone on my list endorse it?” is Yes. After A releases, both are Yes. Compare points and pages under the **same** question. [[../../Reviews/2026-12-15-community-decisions#Compatibility checks|Pinned behavior]].
 
@@ -81,7 +85,7 @@ For an endorsement-only question, declare **Yes / withdraw endorsement** instead
 ## Open questions
 
 - [ ] Can independent readers prove which overrides remain, including upgrades and emergency paths, without trusting a pasted roster?
-- [ ] Which consumers need a stored Graph statement rather than an effective read? Measure stale periods and who pays for refresh.
+- [ ] Can the publisher apply changes in the deciding transaction, and who pays for delayed activation or release after expiry? Measure lag and cost.
 - [ ] What evidence is needed for a second Realm to verify an old group approval after membership and keys change?
 
 ## Pre-promotion checklist
@@ -95,6 +99,8 @@ For an endorsement-only question, declare **Yes / withdraw endorsement** instead
 ## Implementation notes
 
 Design only. [[../../Reviews/2026-12-15-community-decisions|Research, comparison cases and acceptance traces]]. No new Core action, standard ABI, deployment or authority approved.
+
+Track implementation in [contracts #25](https://github.com/efs-project/contracts-v2/issues/25) and [SDK #66](https://github.com/efs-project/sdk-v2/issues/66). Below are design acceptance cases, not a second status tracker.
 
 - [ ] **Contracts:** two editors and a separate electorate, with the group unable to override a governed key through another write. Prove a contract can use a qualified Yes and distinguish No from missing data.
 - [ ] **SDK:** explain an individual contribution and a group selection independently. Exercise two devices, role removal, exact release vs moving head, opposing group opinions and incomplete TAG pages.

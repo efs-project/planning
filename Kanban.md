@@ -7,10 +7,10 @@ kanban-plugin: board
 ## Backlog
 
 - [ ] Draft: [[Designs/efsv2/living-elections|Living elections and liquid delegation]] — direct choice first; exact folder and global delegation; modular eligibility. [[Reviews/2026-12-14-living-elections|Research and counting checks]]. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
-  — @v2-pm (harness codex, session community-vote-1215), started 2026-12-14; [[Designs/efsv2/living-elections#Delivery checks|delivery checks]]. Next: ranked write-ins for an English label, two apps and one same-chain contract. Compare protected succession, delegation and quadratic budgets separately. Fixed format checked; no new counter deployed.
+  — @v2-pm (harness codex, session community-vote-1215), started 2026-12-14; [[Designs/efsv2/living-elections#Delivery checks|repo issues and acceptance cases]]. Ranked write-ins for an English label, two apps and one same-chain contract. Compare succession, delegation and quadratic budgets separately.
 
 - [ ] Draft: [[Designs/efsv2/community-publishers|Community publishers]] — separate roster, editors, electorate and group authority. [[Reviews/2026-12-15-community-decisions|PM review and experiments]]. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
-  — @v2-pm (harness codex, session community-vote-1215), started 2026-12-15; compare a guide selection with a governed featured-release tag. Verify authority, byline, expiry, point lookup and list agreement.
+  — @v2-pm (harness codex, session community-vote-1215), started 2026-12-15; [[Designs/efsv2/community-publishers#Implementation notes|repo issues and acceptance cases]]. A community contract publishes ordinary tags as itself. Shared Topics have no owner.
 
 - [ ] Draft: [[Designs/efsv2/efs-foundations|EFS foundations and relationship discovery]] — one vocabulary from shared places to apps; [[Reviews/2026-12-13-relationship-discovery|compare three index options]] before committing to a layout. #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
   — @v2-pm (harness codex, session graph-foundations-dec13), started 2026-12-13; design review only, separate from Humanode release work
