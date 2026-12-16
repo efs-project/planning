@@ -16,6 +16,20 @@ James wants communities that apps can reuse: a family's contributor list, a comp
 
 ## Proposal
 
+### Leave the majority's front page, keep the shared work
+
+The [[../../MANIFESTO#Who gets to keep the save file?|founder's test]]: can we disagree about the front page without starting our library over? See [[efs-foundations#One election, many front pages|one election, many front pages]].
+
+| Question | Who answers? | Limit |
+|---|---|---|
+| What did people publish, and how is it connected? | **Graph:** authored records, revisions, links and statements. | Recording a claim doesn't make it true. |
+| Which revision do we prefer together? | **Democracy:** this electorate under these rules, for a decision the publisher adopted. | The vote can direct that publisher. It cannot erase the losing work or claim the Topic. |
+| Whose judgment do I use here? | **Lens:** the reader chooses which publishers to follow and in what order. | Changing my Lens doesn't change anyone's ballot, authorship or publication. |
+
+**Proposed acceptance case (Humanode debrief §8).** At `/ethereum/`, a majority chooses Alice's guide as the community front page. Another editor recommends Bea's introduction. Both cite the same public tutorial. At fixed read blocks, a guest switches only their local Lens to that editor, then back. The front page and “why this page?” change Alice → Bea → Alice. Both times the exact tutorial link opens the same available revision with its original byline. Another reader following the community still sees Alice. No wallet prompt, new publication, copied library or recount is needed.
+
+Listings may differ. Losing a vote is not losing a record; knowing its ID is not a guarantee that its bytes remain available. The fixed demo combined a ballot and a front page; it did **not** establish this exit test. [Client #122 tests the same principle with a name](https://github.com/efs-project/client-v2/issues/122#issuecomment-7758511218).
+
 ### Choose the smallest arrangement
 
 | What someone means by “follow the group” | Use | Who authored what? |
