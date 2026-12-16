@@ -116,7 +116,7 @@ A replaceable **eligibility adapter** checks evidence at enrollment. It must say
 
 ### How the apps fit together
 
-**A ballot answers “what did we choose?” A Lens answers “whose choice do I follow?”** The Graph preserves the distinct contributions either way. A vote cannot set a reader's Lens, and switching a Lens neither casts nor withdraws a vote. See [[community-publishers#Leave the majority's front page, keep the shared work|the reader exit check]].
+**A ballot answers “what did we choose?” A Lens answers “whose choice do I follow?”** The EFS graph preserves the distinct contributions either way. A vote cannot set a reader's Lens, and switching a Lens neither casts nor withdraws a vote. See [[community-publishers#Leave the majority's front page, keep the shared work|the reader exit check]].
 
 1. **Publish and discover.** EFS holds the authored question, exact revisions, proposals, comments and references. A candidate can also be a small typed value retained directly by the voting contract. Polls are data at a Topic; the Governance View selects, loads and presents them. Candidates need not be Files. Show questions from other authors without activating them. Use known Types and bounded indexes first. See [[efs-foundations]].
 2. **Count.** A separate voting module on one count chain authenticates membership, grants, active choices and the admitted candidate register. A ballot names an immutable candidate ID, not an offset into an editable list. A guest can reproduce a result from paged contract reads. No backend, keeper or all-voters transaction required. See [[../../Reviews/2026-12-14-living-elections#Counting without updating every poll|the counting algorithm and its limits]].
