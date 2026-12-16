@@ -4,7 +4,7 @@
 **Target repos:** planning, contracts, sdk, client
 **Depends on:** [[owner-rulings]], [[system-constitution]]
 **Reviewers:** see [[../../Reviews/2026-12-13-relationship-discovery#Review record|independent reviews]]
-**Last touched:** 2026-12-13
+**Last touched:** 2026-12-15
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2
 
@@ -88,6 +88,8 @@ A review brings both edges together. The Record points **to** the game it review
 **Ordered Lens example, masks stop: Bob first, then Alice.** At the same position, Alice says yes. If Bob has said nothing or has released his answer, use Alice. If Bob says “not this” (a mask), stop. If you can't read Bob's answer, say unknown; don't quietly pick Alice. The rule operates per position: same filename competes, different tags can coexist. Other policies can surface conflicts. [Display names](https://github.com/efs-project/contracts-v2/blob/8d759d1726284ede4f363c7f2ded4ea3a9708f38/src/lib/EfsProperties.sol#L221-L229) can look for the next usable label; don't use that shortcut to decide authority. “Everyone” is an explicitly labelled broader search, not a higher authority.
 
 **Who may add data sources?** Under the [[lens-spec#8. Views, links, and the guest (chapter owner: VL)|December working rule]], a View from the reader's own or site-default authors can add visible data sources last, for this place only. Plain view removes them. A sender's suggested Lens can't add them. A View cannot add decision makers, choose the reader's security settings or grant code permission. See [[lens-read-gotchas]] and [[owner-rulings|Dec 8 settings and Views]].
+
+**A community can choose a value without owning a place.** In the proposed [[living-elections#Let the community name a place|elected property]] design, the Graph stores who follows a particular ballot for a label. Apps that follow that author can independently show the winning name. The path, other authors' choices and the reader's trust stay put.
 
 **Read through the Lens; write against your own previous answer.** “Never set” and “released” can look identical on screen, but only the first has revision zero. Using the visible winner's revision can fail a whole save.
 

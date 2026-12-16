@@ -4,7 +4,7 @@
 **Target repos:** planning, contracts, sdk, client
 **Depends on:** [[efs-foundations]], [[system-constitution]], [[lens-spec]]
 **Reviewers:** [[../../Reviews/2026-12-14-living-elections#Review record|research, counting and builder review]]
-**Last touched:** 2026-12-14
+**Last touched:** 2026-12-15
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/governance
 
@@ -14,7 +14,9 @@ Imagine a gallery at `/ethereum/art/`. You usually trust Ada. For this gallery y
 
 **Owner brief, Dec 14:** keep adding choices over time; direct participation automatically takes precedence; delegation by folder is enough to start, a global default is desirable; support more than Biomapper. The defaults below, including one hop, scope boundaries and ties, are proposals. No product changes or migration authorized here.
 
-**Read next:** [[#What a voter experiences]] · [[#What stays fixed]] · [[#Who gets a vote]] · [[#How the apps fit together]] · [[#First experiment]] · [[../../Reviews/2026-12-14-living-elections|engineering notes, evidence and alternatives]].
+**Owner brief, Dec 15:** let a community vote on a property of a shared place on any EFS chain, including a name suggested by a participant. Start with [[#Let the community name a place]]. The mechanism and rollout below are proposals.
+
+**Read next:** [[#What a voter experiences]] · [[#What stays fixed]] · [[#Who gets a vote]] · [[#How the apps fit together]] · [[#First experiment]] · [[#Delivery checks]] · [[../../Reviews/2026-12-14-living-elections|engineering notes, evidence and alternatives]].
 
 ## Problem
 
@@ -132,6 +134,32 @@ A replaceable **eligibility adapter** checks evidence at enrollment. It must say
 
 Also let me vote **for the same choice directly**: my present answer won't change, but now it won't move with Bea. If I already voted, say “You chose Sunrise. Withdrawing would follow Bea again.” Explain pending, included and counted separately. On a reordering list keep the selected ID and keyboard focus stable. Don't interrupt a reading session or apply a new theme to a wallet confirmation.
 
+### Let the community name a place
+
+> **What should we call this community in English?**
+>
+> Humanode · HumaNode · Humannode · **Suggest a name**
+
+If **HumaNode** leads, the folder heading and a community directory in another app can both say **HumaNode**. The link stays `/humanode/`. A visitor can ask **“Why this name?”** and see the winning words, count, voting rules and who chose to follow this poll. Neither app needs a moderator to copy text after each vote.
+
+**What changes?** James's `/humanode/.displayName` is shorthand for the English label (`label:en`) on one Topic in one Realm. Folder, tag page and directory card can all refer to that same node. It isn't a hidden file, a new property called `.displayName`, a rename, a chain title or a label inherited by children. Another language has its own key. See [[owner-rulings#Properties are core in v2; a node's display name is a property (2026-12-10, night)|the property guarantee]].
+
+**Who decides?** Anyone can propose. An editor the reader follows explicitly adopts the exact ballot for that property. The poll must name that same target. A different Lens may follow a different community at the very same place. Show **who can admit suggestions** and **who can replace or cancel the adoption** separately. If one editor can override the vote, say so. A community wanting stronger guarantees can follow a contract with narrow, published replacement rules instead. No poll owns a Topic.
+
+**Two honest descriptions for apps.** “Our editor follows the vote” is the first demonstration. “The community controls this name” needs more: no unilateral editor override, a published route for admitting choices and replacing an expired election, and a reader that enforces those promises. Test it by asking whether a founder who loses can quietly put their own name back. Readers always retain the right to leave or choose another Lens.
+
+**What happens to a suggestion?** The first fixed form lets the creator type individual names before publishing. The public **Suggest a name** action above comes with the living ballot. A visitor submits “Humanode Commons”. Show the exact proposed text as plain text, with attribution. No vote for an “Other” bucket whose meaning someone can fill in later. Distinguish capitalization, flag look-alikes and show the actual value next to any different campaign caption.
+
+| | Fixed ballot today (`efs-poll/2` in the SDK) | Proposed living election |
+|---|---|---|
+| Add a fourth option | Include it before publishing, or adopt a fresh edition and round. Start a new tally. | Once admitted under the published rule, it gets its own ID at zero. Existing votes stay put. Suggesting isn't voting. |
+| No votes / tied lead | First option by default / earliest tied option. Label the reason. | Show the canonical path with “No votes” / “Tie”. No winner. |
+| Can't verify the result | Show the path and “Name unavailable”. | Same. Never switch to another editor or the runner-up. |
+
+**What does “set” mean?** By default, resolve the elected value when reading the property. The chain stores the decision to follow the vote; an ordinary literal read alone does not show the winner. A separate contract can optionally publish a dated snapshot under its own identity for literal-only consumers. A stale snapshot must never masquerade as the live decision. Use the same pattern for other explicitly supported, typed choices, like a library's featured guide revision. It is not permission to write arbitrary keys.
+
+**What does “any chain” mean?** Start with independent local elections on any compatible deployment. Then allow a reader to check a separate counting chain. Sharing one result across many Realms is a third feature: each destination must explicitly accept that source and map it to one local property. The existing fixed ballot names **one** Realm; copying it doesn't retarget it. See [[../../Reviews/2026-12-14-living-elections#Elected property checks|evidence and limits]].
+
 ### First experiment
 
 **One community, two places, two decisions here and one there.** On a local chain, try a theme and a Wiki choice at `/ethereum/art/` and a featured game at `/ethereum/arcade/`. Use a test electorate, then a second deliberately different test adapter. No live votes. Aim for one voting action with no separate undelegation or required server. Never promise a particular wallet prompt count.
@@ -169,4 +197,17 @@ Fill before requesting promotion. The human scans this rather than re-reading th
 
 No implementation PRs. Keep the user rules and current choices here. Append dated evidence and benchmarks in Reviews; link new evidence here, record which assumption it changes, and preserve old poll semantics by profile. Never infer owner approval from an experiment.
 
+### Delivery checks
+
+Tracked by @v2-pm on [[../../Kanban|the planning board]]. Keep each result tied to its builds and evidence. Prove two apps can share an elected property first; don't make a name wait for delegation or cross-chain settlement.
+
+- [x] **SDK format:** round-trip the three spellings and a fourth suggestion; check exact targets. [[../../Reviews/2026-12-14-living-elections#Elected property checks|Offline only, Dec 15]].
+- [ ] **First usable slice:** publish and adopt a fixed label locally. Change the lead. A fresh guest and a second app using the same Lens and block agree, with no admin write. Verify a higher-priority literal, a mask, a different language, editor withdrawal and a failed count. Path and Topic ID never change.
+- [ ] **Contracts:** independently reproduce the same authorized label in a bounded same-chain read. Reject wrong targets and a ballot whose text contradicts its commitment. Measure cost. Repeat in a second Realm; neither installation governs the other. See the [[../../Reviews/2026-12-14-living-elections#Offline result|parity rule]].
+- [ ] **Living ballot:** admit a fourth spelling mid-election, preserve support, then show direct override and return to delegation. Compare incremental results against a complete guest count using the [[#First experiment|two-folder experiment]] and a second eligibility adapter.
+- [ ] **Separate counting chain:** test independent snapshots, missing evidence and replaced adoption. Track remote contract verification and published snapshots separately, only if a consumer needs them.
+
+### Evidence
+
 - **2026-12-14:** First review draft. [[../../Reviews/2026-12-14-living-elections|Research, tradeoffs and counter checks]].
+- **2026-12-15:** Added the elected Topic label and [[../../Reviews/2026-12-14-living-elections#Elected property checks|SDK check]]. No change to existing votes.
