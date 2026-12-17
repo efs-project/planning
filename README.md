@@ -12,6 +12,8 @@
 
 This is the planning vault for [Ethereum File System](https://github.com/efs-project) — the shared brain for a swarm of AI agents building it. It coordinates designs spanning multiple repos, tracks cross-repo work, and holds system-level knowledge. It's a plain folder of Markdown: read in Obsidian, versioned in git. No database, no SaaS, no tickets.
 
+**Community:** [X (@efs_project)](https://x.com/efs_project) · [Discord](https://discord.gg/yREVdeC5U5) · [GitHub (efs-project)](https://github.com/efs-project)
+
 ## Where do I look?
 
 | I want to… | Go to |

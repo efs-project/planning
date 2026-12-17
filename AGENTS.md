@@ -2,6 +2,8 @@
 
 EFS planning vault. Cross-repo coordination point for the AI agent swarm building [Ethereum File System](https://github.com/efs-project). Maintain the vault through Markdown files and Git. The vault itself needs no GitHub API.
 
+**Official EFS links** (use these exact ones in anything public): X [x.com/efs_project](https://x.com/efs_project), Discord [discord.gg/yREVdeC5U5](https://discord.gg/yREVdeC5U5) (James confirmed it works, 2026-12-17), GitHub [github.com/efs-project](https://github.com/efs-project).
+
 Stable entry point for tools that auto-detect `AGENTS.md` ([universal agent brief convention](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)). **The canonical agent docs are [README.md](./README.md) and [Onboarding/](./Onboarding/).**
 
 > **State.** DESIGN-0001 (the meta-design) was promoted 2026-05-21 and is `accepted`; it is the canonical protocol. The vault is in active use, not bootstrap. `/efs/<repo>/` paths in docs describe a target layout, not necessarily your reality — discover your own paths and use relative ones.
