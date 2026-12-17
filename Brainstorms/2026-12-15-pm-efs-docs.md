@@ -46,6 +46,8 @@ Use the existing [Git collaboration direction](../Designs/efsv2/owner-rulings.md
 
 ## Follow-through
 
+**Dec 17 update:** save the public inputs from this walkthrough for the [spring library handoff](./2026-12-17-pm-archive-readiness.md#proposed-spring-rehearsal). Can a second reader reconstruct the guide and its diagrams without our site or search index, then contribute a correction?
+
 The [planning backlog](../Kanban.md#backlog) tracks the walkthrough for [the v2 PM's “A book we own” trial](../Reviews/2026-12-15-humanode-docs/README.md#proposed-sequence-and-stop-conditions). Compare **native folder reading** and **publishing a compiled site** on the same reviewed Git snapshot. Neither reader writes back. A working hosted site alone does not pass the folder test.
 
 For each reader, record the source revision, which page and heading each link reached, whether search found the guide, what happened to the diagram, and the cost of publishing a correction. Route the smallest failing example to the client, SDK or Git owner. The [feasibility review](../Reviews/2026-12-15-humanode-docs/README.md) owns the publishing and partner questions. No migration, paid work, deployment or product deadline is assumed.

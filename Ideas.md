@@ -8,6 +8,10 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ## Open
 
+### Adopt a Shelf
+
+2026-12-17 → [Save the library, not just the files](Brainstorms/2026-12-17-pm-archive-readiness.md#adopt-a-shelf). Let someone offer space for a collection they care about and help repair its least protected files. Storing a copy need not mean curating it. Start with a fixed, rights-cleared snapshot and a handoff when the volunteer leaves.
+
 ### EFS Docs: open a folder, read a book
 
 James, 2026-12-15 → [Use EFS, SDK and Views documentation as our first reader test](Brainstorms/2026-12-15-pm-efs-docs.md). One folder can be a book for a newcomer and ordinary Markdown files for a contributor. Keep Git publishing useful without making a full forge a prerequisite.

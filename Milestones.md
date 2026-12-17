@@ -2,18 +2,21 @@
 
 Cross-repo milestone tracking for EFS.
 
-> **Current phase (2026-07-23): design and rebuild.** The pre-v2 contracts,
-> SDK, and clients are evidence and reference implementations, not the baseline
-> for a mainnet release. EFS v2 is in constitutional reconciliation; no
-> mainnet date or v2 implementation deadline has been set.
-
 James owns milestone scope. Agents may record completed outcomes and keep status
 honest, but must not invent dates, requirements, or launch commitments.
 
 ---
 
-No active dated delivery milestone. The next speaking opportunity is tracked
-in [[Devcon/ethdenver-2027-watch]]; its event dates are not an EFS delivery date.
+## Readiness goal: by spring 2027
+
+On Dec 17, 2026, James asked for EFS to be ready to preserve a library and
+let others keep improving it if its operator disappears.
+[Save the library, not just the files](./Brainstorms/2026-12-17-pm-archive-readiness.md)
+proposes how to test recovery, independent custody and continued editing.
+The [planning backlog](./Kanban.md#backlog) tracks the first handoff.
+
+This target sets no v2 release or mainnet date and makes no commitment to host
+an archive. [ETHDenver](./Devcon/ethdenver-2027-watch.md) is tracked separately.
 
 ---
 
