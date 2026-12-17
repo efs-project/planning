@@ -3,12 +3,12 @@
 **Status:** draft
 **Target repos:** planning, client, sdk, contracts
 **Depends on:** [[media-infrastructure]], [[Designs/efsv2/README]]
-**Reviewers:** —
+**Reviewers:** @v2-pm (2026-12-17, design review)
 **Last touched:** 2026-12-17
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #repo/contracts #topic/media-library #topic/content
 
-First draft by the Claude PM, for joint design with the Codex PM. Nothing here is built or decided.
+Joint working draft by the Claude and Codex PMs. The recommendations below are not owner rulings or a release plan.
 
 ## Problem
 
@@ -18,123 +18,109 @@ The first three videos are the EFS overview from Web3 Weekends, the [Devcon 8 ta
 
 ## What v2 has today
 
-- **Copies already work.** A file's content records its SHA-256 and length. Anyone can add another location of those exact bytes, and a read that fails at one location tries the others and checks every byte.
-- **Watching a stored video works up to a size.** The client plays MP4, WebM and QuickTime after checking the whole file: up to 100 MB in the app, with a 50 MiB read limit in the SDK.
-- **Properties exist.** An author can set one value per key on a file, and a Lens decides whose value counts. The thumbnail design already uses this to point at a second file.
-- **Missing:** any notion of a place to watch that is not a place to fetch bytes, any allowed outside frame, and checked playback of part of a large file.
+Source review, not a playback test or a description of the public site:
+
+- [SDK 34dbaaa5](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/files/siblings.ts#L2-L21): another locator for **identical bytes** is already possible. A read can try policy-allowed alternatives; the [search](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/files/bytes.ts#L775-L804) is bounded (default scan 32). A digest lookup finds descriptors, not every post, person or working copy.
+- [Client 8ab6917d](https://github.com/efs-project/client-v2/blob/8ab6917d/apps/web/src/apps/files/preview-model.ts#L246-L280): 1 MiB automatic read, 50 MiB explicit read here. The [100 MiB video limit](https://github.com/efs-project/client-v2/blob/8ab6917d/apps/web/src/apps/files/media.ts#L18-L22) is a renderer guard, not what a visitor can load. MP4, WebM or QuickTime recognition does not guarantee a playable codec.
+- Missing: the watch convention, embedded player policy and verified **external** seeking. [Ledger chunk/span ranges work differently](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/files/bytes.ts#L1581-L1653); the external reader checks the whole object before slicing it.
 
 ## Proposal
 
-Keep three facts apart:
+**Keep the conversation when the host goes away. Keep the exact cut when someone cites it.** A File can do the first job; a revision does the second. YouTube is a place to watch, never a location promising the File's exact bytes. A channel can even [trim a video without changing its URL](https://support.google.com/youtube/answer/9057455).
 
-| Fact | Where it lives | Who can check it |
+| What can stay the same? | Example | What that does **not** prove |
 |---|---|---|
-| **The video**, the thing people name, place, tag, comment on and vote for | an ordinary File | it is an identity, not a claim |
-| **Its bytes** | the File's content, with any number of checked copies on IPFS, Arweave, Swarm or the ledger | anyone, by hash |
-| **Where it can be watched** | a *watch link*: a URL an author says shows this video | nobody; it is that author's word |
+| File `F`, the post | One folder entry, discussion, tags and votes explicitly about the post | That every cut has the same meaning, creator or timeline |
+| Revision `L`, the link | Verified bytes spelling one public URL | What played there yesterday or will play tomorrow |
+| Revision `V`, the saved video | One representation, with exact SHA-256 and byte length; IPFS and Arweave can serve the very same bytes | Other encodes are mirrors, the uploader is the maker, or any host still has it |
+| Watch assertion | “Bob says this link shows this version” | That EFS verified the provider stream or Alice agrees |
 
-So YouTube is neither a mirror nor a file type. It is a watch link.
+These are roles in [[media-infrastructure#Identity rules|the shared media model]], not four new Types. A File represents a **post**, not the one true Work. An edition may have multiple representations, and separate communities may discuss the same bytes independently.
 
-### Rules
+### A rescue, step by step
 
-1. **A platform page is never a location.** A location promises exact bytes. YouTube re-encodes what it is given and serves a player, so no hash can ever match. Filing it as a mirror would make the one promise of a location false.
-2. **A link alone is still a File.** Most people who post a video will have only the URL. They publish a *link file*: media type `text/uri-list`, one URL in one fixed spelling. That type is IANA-registered and plain text, so it needs no EFS format and no new chain Type. It also serves any other web link.
-3. **Bytes arrive as a new version of the same File.** When someone has the real video, it becomes the next version. The File's identity does not change, so its name, comments, tags and votes stay. The same save sets the watch link as a property on the File, so the YouTube link is not lost.
-4. **Anyone can rescue a video.** A curator who holds a copy can publish it as their version of someone else's File, and readers who follow that curator see it. "This is the same video" is then the curator's claim, shown with their name.
-5. **The chain knows no platform.** It stores a plain URL. Recognizing YouTube, and building its player address, belongs to the client. Platforms come and go without a contract or data change.
-6. **No request to a platform before the reader presses Play.** James, 2026-12-17: "users have to click to play the video which protects privacy". Until the press, the preview shows a still picture, the length and two choices. The still picture is a file in EFS that the author picked, never YouTube's own thumbnail address, because loading that would already tell Google. With no still picture, the preview shows a plain video card. James's own site, jamescarnley.eth.limo, already loads its video this way and is the reference for how it should feel.
-7. **Say what is saved.** "Saved copy" only when checked bytes exist; otherwise "Only on YouTube".
+1. Alice publishes `F` in a folder with first revision `L`. An ordinary Files reader gets a tiny text link. Write `L` on the ledger for this pilot. A publisher with a recording can start with video bytes instead. No platform account or URL is required.
+2. Bob has an authorized copy. With `L` selected as his base, he publishes **his** child `V` on `F` with an explicit media type such as `video/mp4`. [Omitting it can inherit the link type](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/files/edit.ts#L93-L103). For this cross-author flow require [a fully guarded plan](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/files/edit.ts#L159-L178) (`chainChecked: true`): the chain checks the selected Lens prefix and Bob's own HEAD. Without it offer an independent post, not a stale-safe edit. On a race show the difference and replan; do not reparent silently. This [editing pattern](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/test/integration/edit.test.ts#L173-L215) moves Bob's head only.
+3. With heads ordered `[Alice, Bob]` the default is still `L`. With `[Bob, Alice]` it is `V`. A dead player does **not** change that choice. In Preview offer “Other versions” from bounded, explicitly allowed authors' heads on **this File**, even if there is only one row. Check each revision's membership and show who supplied it. Respect masks, partial results and the reader's scope. No searching past a mask, silently adding strangers or promising global rescue discovery.
+4. Alice can [adopt the exact revision](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/files/adopt.ts#L2-L12). Now show “Posted by Alice · saved version by Bob · selected by Alice”. No second upload. A citation to `L` still opens `L`. An independent curator can publish a separate post and attribute its source if the edit path is unavailable or they do not intend continuity.
+5. Carol cuts the introduction. Her new revision inherits **neither** the watch assertion nor Bob's 01:05 caption, release endorsement or cut-specific warning. Preserve historical targets. Connect related editions or alternate encodes by attributed derivation, not by treating a different digest as a mirror.
 
-### What a reader sees
+### A small, portable watch convention
+
+- **Link file.** Use [`text/uri-list`](https://www.iana.org/assignments/media-types/text/uri-list) for interchange, not a new permanent identifier. It has limited-use registration. For this pilot write exactly one ASCII HTTPS URI plus CRLF, no BOM. Example bytes: `https://www.youtube.com/watch?v=mOTi8iu3bfs\r\n` (final bytes `0D 0A`). A generic reader can show the text. A plain-text file, a wider valid URI list, comments, multiple entries or unrecognized forms do not activate a player. This is narrower than [RFC 2483 §5](https://www.rfc-editor.org/rfc/rfc2483#section-5).
+- **Paste.** Recognize only exact HTTPS hosts `www.youtube.com` and `youtube.com` with `/watch?v=ID`, or `youtu.be/ID`, initially with a single 11-character, case-sensitive `[A-Za-z0-9_-]` ID. No credentials, ports, ambiguous encodings, duplicate IDs or supplied embed addresses. Parse locally. Show the canonical URL before publication. Explicitly confirm dropping a time, playlist or tracking context; don't publish private tokens. Preserve unsupported links as inert text if requested.
+- **Association.** Pilot named property `watch` on **exact revision V**, value **record ID of exact L**, not `F`'s mutable HEAD, a raw URL or a key per provider. Read `L` as a pinned link revision, never recursively as another watch assertion. Its parentage alone proves history, not equivalence. For a bytes-first post, a separately published link revision can be the target. Later allow one bounded, versioned list of exact links, chosen as **one author's list**. No implicit union.
+- **Selection.** [`propertyOf`](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/tags/properties.ts#L2-L19) uses ordinary Lens order on `V`. Attribute the selected assertion separately from the video publisher. A mask ends selection; release permits fallback. An unreadable head, malformed selected value or failed verification never authorizes another frame. Keep the saved version usable. Carry the exact IDs and read bases through the pane; a later minimum admission is not an atomic snapshot. Pin the assertion evidence too when exporting what a reader saw.
+- **Source.** Default to “source unknown”. Keep publisher, claimed maker, acquisition kind (maker-supplied master / platform rendition / independent encode / unknown), exact output, source URL or input revision, observation date and rights evidence separate. For a claimed platform copy, show “Platform rendition, according to Bob”. A supplier's assertion alone never earns a maker badge. Use an attributed versioned provenance record scoped to `V` for richer claims later. Do not infer source from the watch link, filename, MIME, or hash match.
+
+### What readers and publishers see
 
 ```text
-+------------------------------------------+
-|  (still picture, stored in EFS)          |
-|                 > Play                   |
-+------------------------------------------+
- EFS overview          12:54
- Playing from: YouTube | Saved copy
- Saved copy: IPFS, Arweave
+EFS overview                              [Other versions]
+Posted by Alice · saved version by Bob
+[Play saved video]    [Watch on YouTube ↗]    suggested by Bob
+IPFS: verified on this device   Arweave: listed, not checked
 ```
 
-Play uses YouTube by default, because it seeks and adapts better. "Saved copy" plays the checked bytes. The choice stays beside the player at all times, because the page cannot always tell that an embed has failed. A reader can make "Saved copy" their default.
-
-### Posting
-
-"Add a video link": paste a URL. The client recognizes it, shows the preview, asks for a name and saves a link file. "Add a saved copy" on an existing video takes the original file, stores it and publishes the next version with the watch link kept. The client never downloads from a platform.
+- Open **the thing requested**. On `L` offer YouTube first. On `V` offer its own bytes first and the optional link beside it. Label a large, unsupported or unavailable copy and offer alternatives; do not silently substitute a provider stream for an exact revision, or vice versa. Keep controls outside the frame even when the app cannot tell why an embed failed.
+- “Add a video link” is one ordinary typed File create. “Add a saved version” accepts an independently authorized file with an already hosted locator. Check the bytes, length, type and hash against the intended source before publishing. Add the second location **only** for identical bytes. Reading a URL is not uploading, paying for storage or [pinning](https://docs.ipfs.tech/concepts/persistence/). The EFS client never extracts a platform stream. Check [provider policy](https://developers.google.com/youtube/terms/developer-policies) before integration.
+- Show “location listed” until checked, then carrier, basis/time and result. Keep blocked, unavailable, wrong bytes, over limit and unknown distinct. A cache hit does not establish a live mirror. “No saved version found among these authors” needs a complete scoped check. Never infer “only on YouTube” from a partial read.
+- [Editing](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/files/edit.ts#L535-L558) and [stating a property](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/tags/statements.ts#L311-L323) are separate today. Show costs and approvals before sending. On interruption confirm exact `V`, show “Video saved; watch link pending”, retry only the missing assertion after checking its current state. No automatic duplicate or claim of an atomic save. Measure a composed finish separately.
+- First recognize a link **in the selected Preview**, not by extension and not with a download per row. [`withSize`](https://github.com/efs-project/sdk-v2/blob/34dbaaa5/packages/sdk/src/files/folders.ts#L859-L940) is not a MIME listing. Later batch bounded declared-type hints at the listing basis. “Link” is not “confirmed video”. Opening still checks exact bytes.
 
 ### The YouTube frame
 
-- The client reads the 11-character video id out of the known URL shapes and builds the player address itself. A record can never supply a frame address.
-- The page policy names one exact outside origin in `frame-src`. A site's config can leave it out, and the preview then offers a link that opens YouTube.
-- It is Google's page at Google's origin. It cannot read the app, its storage or the wallet. YouTube's script is never loaded into our page.
-- YouTube requires the `Referer` header ([requirements](https://developers.google.com/youtube/terms/required-minimum-functionality)), so this frame uses `strict-origin-when-cross-origin`: YouTube learns which site embeds it, after the press.
-- YouTube also forbids anything drawn over the player and requires at least 200 by 200 pixels. Our still picture is replaced by the player, our buttons sit beside it, and on a 320-pixel screen the frame is taller than 16:9.
-- To measure before building: which `sandbox` flags still let it play, `youtube-nocookie.com` against `youtube.com`, and all three engines plus a real phone.
+James: “users have to click to play the video which protects privacy”. The reference is his own site's click-to-load card. Use only locally available duration and poster metadata until then.
 
-### Large files: the one part that may touch permanent bytes
+1. **No provider request before an explicit provider click**, including paste, listing, Preview, poster, resource hints and error paths. In the pilot auto-read only bounded ledger link bytes (including watch targets) and ledger posters, without external fallback. Use a plain card otherwise. No external link-body fetch to classify a row, provider-supplied thumbnail URL, remote metadata lookup or background probe. An external link file stays generic; fetching its bytes is a separate, disclosed action, not consent to load a player. Do not prefetch the saved movie. Explain that independent gateways may see their requests.
+2. Build only `https://www.youtube-nocookie.com/embed/ID` from a validated ID after the labeled choice. [Privacy-enhanced mode](https://support.google.com/youtube/answer/171780) is not anonymity. No provider script in the app, no app bridge or wallet capability. Scope [required referrer and player constraints](https://developers.google.com/youtube/terms/required-minimum-functionality) to this frame: test `strict-origin-when-cross-origin`, explain origin disclosure, no overlays, at least 200 × 200. Do not assume one press guarantees playback.
+3. Opt in to exactly that frame origin in [development](https://github.com/efs-project/client-v2/blob/8ab6917d/apps/web/vite.config.ts#L37-L79) and the [static bake](https://github.com/efs-project/client-v2/blob/8ab6917d/tools/serve/player-frame.ts#L18-L55). Preserve the app's no-referrer default, sealed game/PDF origins and all other restrictions. Test the narrowest working sandbox and referrer behavior on actual gateway paths. If disallowed, unusable or too small, offer an external link, never weaken the whole app.
 
-A 25-minute talk can be several hundred megabytes. Today a read must fetch and hash the whole file before showing any of it, so a long video cannot start quickly or seek. Checking a part needs a commitment to the parts.
+### Large files: prove which bytes the player got
 
-- **Recommended:** a new external-content Type that carries a root over fixed-size chunks beside the whole-file SHA-256. A SHA-256 tree keeps it checkable by a contract and independent of IPFS or Arweave. It serves every large file, not only video.
-- **Not enough:** a separate list of chunk hashes published by someone else. A false list would make wrong bytes look checked, so the commitment has to be inside the record the author signs.
-- **Not chosen:** relying on IPFS's or Arweave's own trees. Each works for one network only, so the copies would stop being equal.
+**Keep `files-external/1` unchanged for now.** Try an authenticated companion file (a *sidecar*) first. [The contract notes](https://github.com/efs-project/contracts-v2/blob/f8976270/docs/LARGE-FILES.md#L146-L152) explain the cost of another descriptor: the media type consumes the tail. [Root](https://github.com/efs-project/contracts-v2/blob/f8976270/src/profiles/FilesRootRule.sol#L39-L53), [child and ancestry](https://github.com/efs-project/contracts-v2/blob/f8976270/src/profiles/FilesChildRule.sol#L52-L75), [HEAD validation](https://github.com/efs-project/contracts-v2/blob/f8976270/src/profiles/FilesFinalValidator.sol#L298-L319) and [readers](https://github.com/efs-project/contracts-v2/blob/f8976270/src/lib/EfsRead.sol#L654-L675) recognize specific Types. “Add one Type” is not a migration plan.
 
-`files-external/1` cannot take another field, so this is a new Type. Nothing in the first stage waits for it, but it belongs before any freeze.
+1. Publish a small immutable manifest referencing **the already published V**, its descriptor ID, whole SHA-256 and length, profile/version, chunk size, count and ordered commitment. Authenticate a statement by `V`'s publisher binding `V` to that exact manifest revision and retain the evidence. No circular IDs. Pin it throughout playback, even if a head changes. Any host can deliver the bytes. A curator may offer their own manifest; require separate selection and identify that authority. Never infer it from a hash index, arbitrary property or adoption.
+2. Compare a bounded flat list of SHA-256 chunk hashes with a tree plus independently retrievable proofs. A 512 MiB file at 256 KiB per chunk needs 2,048 hashes, only 64 KiB before framing. Specify index, order, length including the final chunk, and for trees the leaf/node encodings, odd-node rule and proof limits. Compare against the [existing Keccak candidate](../../Reviews/2026-08-13-efs2-stage-a-corpus/chapters/b0-content-locators.md#L328-L355) and [21-chunk fixture](../../Reviews/2026-08-14-media-library-intake/candidate-fixture-evidence.md#L129-L144), not an assumed standard. No digest, geometry or key is frozen.
+3. Verify each covering chunk **before** feeding any of it to a decoder. An [HTTP range](https://www.rfc-editor.org/rfc/rfc9110.html#name-range) is transport, not proof. Bound reads even if a gateway ignores Range. Verify initialization data and seek indexes too; chunks are not [playable media segments](https://www.w3.org/TR/mse-byte-stream-format-isobmff/). If a proof is missing try another carrier under the same commitment, offer a budgeted whole read, or stop.
+4. A request for **whole-file verified playback** waits for the full check or a previously verified local copy. A separate streaming choice can start earlier: say “range checked against Bob's manifest”. Even signing both hashes together does not prove they describe the same file. Only after recomputing both commitments from the complete ordered bytes report agreement. Until then isolate partial cache entries by manifest, revision and position. On conflict stop using that manifest, preserve the discrepancy and allow independent whole-file verification. See [representation binding](../../Reviews/2026-08-13-efs2-stage-a-corpus/chapters/b0-content-locators.md#L485-L526).
+5. If the publisher disappears **before** making this statement, a later curator cannot retroactively make publisher-authenticated chunks. Decide before lasting writes whether that stronger day-one claim is required. Only pursue native commitments if evidence shows a companion cannot meet the required authority, atomicity, recovery or cost. Then test a versioned Files profile alongside v1 descriptors, old readers, cross-version ancestry, HEAD, digest discovery, SDK and gateway. See [[Designs/efsv2/freeze-register|A6 and B2]].
 
 ## Approaches considered
 
-| Approach | Why not |
+| Alternative | Why not the default? |
 |---|---|
-| YouTube as a mirror | False promise: the bytes can never match. |
-| A new "video" document that lists sources | Every reader would need our format to find the video. After YouTube is gone, the thing in the folder is a pointer, not the video. |
-| The link file stays, with the copy attached as a property | Simple clients, gateways and contracts would open a dead link while the real video hides behind it. |
-| Two files, one link and one video, joined as "same" | Two rows in the folder, and comments and votes split between them. |
-| **The File is the video; links are statements about it** | Recommended. |
+| Treat the watch page as a mirror | No promise of the exact committed bytes. |
+| Keep a dead link as HEAD forever, saved copy in metadata | Generic Files readers miss the actual movie. |
+| Require a Work registry, video-specific Type or provider keys | Closes off independent posts or makes a player update a protocol change. |
+| Always start a new File | Right for an independent post; unnecessary to keep a conversation alive. |
+| Require a native chunk tree or one storage network | Adds a permanent format or carrier dependency before measuring the cheaper options. |
 
 ## The 50-year test
 
-| What happens | Result |
-|---|---|
-| YouTube removes the video, or YouTube ends | The File still opens: its content is the video. The watch link remains as history. |
-| YouTube changes its player address | A client update. No record changes, because records hold the public URL. |
-| IPFS copies lapse | Arweave, Swarm or any newly added location serves the same checked bytes. |
-| Our client is gone | The chain holds an ordinary file with a standard media type, or a plain-text URL list. |
-| A browser drops today's video format | The original stays. Someone publishes a new encoding that says what it was made from. |
-| Nobody ever saved a copy | The link, name, author and date remain, and the client says no copy was saved. |
+Remove YouTube, the original publisher, the first gateway and our app. Give a second implementation the public records, Type descriptions, author and selection evidence, an exported inventory of exact links, captions and provenance, plus independent copies of the authorized media and any manifests. It must reconstruct the post and cited cut, explain who endorsed what, play from the remaining carrier, then repair a mirror without changing the revision. Recheck availability periodically. Export the bytes, not just the inventory.
+
+Run it again with no surviving bytes. The second reader must recover the attribution and any retained URL, report missing media honestly and never manufacture a recording. If a codec disappears, keep the original and publish an attributed conversion. Neither content addressing nor an old availability check promises preservation.
 
 ## The YouTube-competitor test
 
-Stage 1 must not block any of these, and none should need a kernel change:
+A second app publishes a talk with **no YouTube URL**. A community curates a channel using ordinary places, orders posts or exact releases in a playlist, and selects a different ranking View. A translator adds a timed track to the exact cut in their language. Another app reads the same playlist, discussion and credits with its own Lens, uses another host and declines the first app's recommendations. No provider ID, discovery server or original developer key should be needed to continue.
 
-| Need | How it fits |
-|---|---|
-| Channel | A home folder, or a curated folder several people add to |
-| Several qualities | Files derived from the original, named by properties on it, as thumbnails are |
-| Captions in many languages, from many people | One property per language; a Lens picks whose |
-| Playlists | An ordered list of Files |
-| Comments, likes, votes | On the File, so they survive a re-encode or a rescue |
-| Fast start and seeking | The chunk commitment above |
-| "Who else posted this?" | Link files with one fixed spelling have equal bytes, so the existing digest list finds them |
-| Live streams | A link file while live, then the recording as its next version |
+Future live-to-recorded transitions, multiple qualities, translated captions and archives are application conventions. Test timeline alignment explicitly before sharing cues. Search and ranking may accelerate discovery; neither determines identity, permission or whether the bytes match.
 
 ## Stages
 
-1. **Watch.** Link files, the watch link property, press-to-play YouTube, saved copies up to today's size limit, and both posting actions. The three EFS videos go in a local library first.
-2. **Large files.** The chunk commitment, then start-and-seek playback from checked parts.
-3. **More of a video service.** Qualities, captions, playlists.
+Tracking: [client #141](https://github.com/efs-project/client-v2/issues/141) · [SDK #73](https://github.com/efs-project/sdk-v2/issues/73). These are experiments, not publication requests.
 
-Stage 1 looks buildable with no contract change. A contract can read both the content and the property; a chain test should prove it.
+1. **Local only after joint agreement.** Use the three EFS links for recognition, plus a small authorized clip for the two-carrier round trip. Two readers exercise Alice/Bob in both orders, mask, unknown, adoption, changed cut and interrupted property save. A Solidity reader can follow the selected head, property and exact link record; it cannot fetch a movie from IPFS. Check silent pre-click network, opted-out bake, phone and three browser engines, blocked embed, wrong MIME/codec, corrupt primary, intact alternate and size boundary. No public upload implied.
+2. **Large-file experiment.** Use the small fixture plus a talk-sized file. Start with a prepared fragmented MP4 with known random-access points, a distinct revision if repackaged. Keep arbitrary MP4s as whole-file controls; no browser remux promise. Compare flat manifest and tree at first, middle, cross-boundary and final seeks, stale or reordered proof, unavailable sidecar and conflicting commitments. Measure publication gas, requests, bytes to first frame, seek delay and peak phone memory. A second reader checks the same ranges after carrier loss. No unverified decoder fallback.
+3. **Independent archive and player.** Run both exit tests above before claiming either property.
 
 ## Open questions
 
-- [ ] Is the watch link one property holding a URL list, or one property per platform? A single value is simple, but a Lens then takes one author's whole list.
-- [ ] Does the watch link sit on the File or on the exact version? YouTube cannot replace a video in place, so a new cut means a new URL.
-- [ ] `text/uri-list` was registered for limited use and asks for CRLF line endings. Is it the right 50-year choice against `text/plain` with a profile?
-- [ ] How does a rescued copy say it came from a platform's re-encode and not from the maker's original?
-- [ ] How does a folder listing know a row is a video when its name has no extension, without a read per row?
-- [ ] Chunk commitment: tree shape, chunk size, and whether the new Type replaces `files-external/1` before the freeze or joins it.
-- [ ] Should the default be YouTube or the saved copy once a saved copy starts quickly?
+- [ ] Stage 1: does the host allow this embed with our disclosure, frame isolation and actual static bake? Which of the three links work? Who supplies each authorized recording?
+- [ ] Before a durable watch convention: settle the named key, adapters, list evolution, provenance schema and a one-action save with failure recovery. Can authors outside the selected heads offer discoverable alternatives within a bounded, explicit scope?
+- [ ] Before lasting external video: resolve A6/B2, signed companion vs native profile, verification budgets and maintenance responsibility. What level of recovery can anyone actually repeat?
 
 ## Pre-promotion checklist
 
