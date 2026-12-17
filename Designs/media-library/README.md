@@ -108,6 +108,7 @@ not produced the aggregate media query gas/state evidence. See
 | [[booru-app]] | Public posts, tag vocabulary and claims, gallery UX, pools, moderation and crowdsourcing |
 | [[plex-jellyfin-app]] | Personal libraries, scanning, metadata, direct play, verified seeking, progress and transcoding |
 | [[query-and-indexing]] | Onchain-first placement ladder, The Graph escape hatch, completeness contract and benchmarks |
+| [[video-and-watch-links]] | Draft for joint design: videos as ordinary Files, platform pages such as YouTube as watch links, checked playback of large files |
 | [[owner-rulings]] | Dated media-product rulings without duplicating later Core mechanism history |
 | [[owner-decision-inbox]] | The set's deliberately small, evidence-gated owner queue |
 
