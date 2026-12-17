@@ -1497,3 +1497,20 @@ In the Codex v2 PM conversation, on where to put the bytes:
 Use IPFS for stored thumbnails in EFS content scripts and as the general default for media. This is a publishing choice, not a restriction on Files, a change to which carriers a reader supports, or approval to upload a particular pack. See [[../../Reviews/2026-12-12-pm-to-codex-work-handoff#Landings]].
 
 — ruled by @james, 2026-12-14
+
+## 2026-12-17
+
+### An address is the name; a key retirement should travel; identity belongs in the KEL design
+
+To the Claude v2 PM, in reply to two questions from contracts-v2 #33 / PR 41 (one author history per address; whether per-chain protection is enough):
+
+> 1. This all depends on our KEL work right? Which needs to happen soon, but will require a lot of design work and thought. Is this decision something that needs to be made now. But in this case, yes the address is the "name" so it should cover both histories. But I don't know the tech details.
+>
+> 2. Yes. It'd be nice if we made retiring a key a portable EFS piece of data that can be copied like others. Then you or someone could copy the retiring to other chains and it'd prevent new uploads and even let clients know uploads that happened after the retiring was copied over were invalid. But also... can someone unretire a key? Is this a "my key was stolen" or the "Ethereum upgraded and I now turned my wallet into a smart contract"? Not that it matters really... hopefully upgrades are seamless and saying your wallet was stolen is an attestation you make about the key... but if you do it in error can you fix that? It would suck to "retire" a key by accident or a script maliciously does it then you have no way to recover. But also... if your key gets stolen... can the attack unretire it? Ugh. This is all smart wallet stuff that I hope those guys deal with... but I guess EFS needs something for KEL. See, this is a huge topic. Why are we solving this now? For the YouTube link case??
+
+- **Direction:** an address is the name. A reader looking at an address sees one person, also where two histories exist underneath. The mechanism is not settled.
+- **Accepted:** protection is per chain, said clearly in the app.
+- **Wanted:** a retirement that is ordinary portable EFS data. Copied to another chain, it stops new uploads there and lets a reader mark later ones invalid. Open: who may state it, who may correct it, mistakes, malice and theft.
+- **The PM's reading:** none of this is needed now. The build for #33 is stopped; the note stays a draft and becomes input to the KEL design, which is the next large joint design. It must be settled before any lasting deployment, not before the video work.
+
+— stated by @james, 2026-12-17
