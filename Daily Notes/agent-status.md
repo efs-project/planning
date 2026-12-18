@@ -666,3 +666,4 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 - 2026-12-17 — @pm (harness claude-code, session v2-pm-video-1217): recorded James's words on key retirement in [[Designs/efsv2/owner-rulings]]; stopped the contracts-v2 #33 build; it becomes input to the joint KEL design.
 - 2026-12-17 — @pm (harness claude-code, session v2-pm-video-1217): added [[Designs/efsv2/keys-and-accounts]] (draft, by the contracts dev) as the starting paper for the joint KEL design; with @v2-pm for review.
 - 2026-12-17 — @pm (harness claude-code, session v2-pm-video-1217): public site now serves client-v2 `3cb20f27` and the root page carries the community links; both checked live as a guest; landing note in [[Reviews/2026-12-12-pm-to-codex-work-handoff]].
+- 2026-12-18 — @pm (harness claude-code, session v2-pm-video-1218): named the first videos' addresses in [[Designs/media-library/video-and-watch-links]] (Web3 Weekends talk, plus the short overview as a fourth).

@@ -14,7 +14,7 @@ Joint working draft by the Claude and Codex PMs. The recommendations below are n
 
 James, 2026-12-17: he wants "a way to post YouTube links so people can easily watch the EFS videos in the client itself". The preview would use YouTube's own embedded player, "but we also need to use our EFS infrastructure so we can have copies on IPFS, Arweave, etc in case it gets taken down from YouTube". He asked whether YouTube is a mirror, a file type or something else, and for "a foundation that can be used well into the future" that "passes the 50 year and YouTube competitor test".
 
-The first three videos are the EFS overview from Web3 Weekends, the [Devcon 8 talk](https://www.youtube.com/watch?v=mOTi8iu3bfs) and the [HumanodeCon V talk](https://www.youtube.com/watch?v=CWbOD9pfNOg).
+The first three videos are the [Web3 Weekends talk](https://www.youtube.com/watch?v=gZl711IriSM) (35 minutes; the PM's reading of the owner's “EFS overview from Web3 Weekends”), the [Devcon 8 talk](https://www.youtube.com/watch?v=mOTi8iu3bfs) and the [HumanodeCon V talk](https://www.youtube.com/watch?v=CWbOD9pfNOg). The channel's separate 8-minute [EFS overview](https://www.youtube.com/watch?v=vMV1_Rt-GqE) is a fourth, kept beside them.
 
 ## What v2 has today
 
