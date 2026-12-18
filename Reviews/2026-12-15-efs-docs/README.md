@@ -60,3 +60,7 @@ Source inspection, not a build or browser test. Remote main revisions checked: c
 **Proposed success test:** someone outside the core team uses only the book to do the local file exercise, another person proposes a translation or correction, and a third reader can show which edition they followed and which parts have changed. If any step needs an explanation in a private chat, that explanation is the next missing page.
 
 **What this trial leaves open:** Can a non-developer maintain a whole book without using Git? The proposed edition trial uses Git review behind the scenes. A stronger follow-up is to author a page in the browser, move it and its diagram together, save a private draft and publish a reviewed change solely with native EFS tools. That needs explicit conflict handling, a durable draft store and a single declared writing authority per book. It should not quietly create a two-way sync or require a hosted forge for all EFS folders.
+
+### Dec 18 · Evidence for the edition trial
+
+[Four-platform review and PM handoff](../2026-12-18-docs-scout/README.md) · [24 cases](../2026-12-18-docs-scout/cases.md) · [Unchanged README test](../2026-12-18-docs-scout/rehearsal.md). Two SDK snapshots have identical guide text but different linked code. Test whether a guest can recover the examples originally cited, then discover a correction without changing that citation. Compare signed static editions and independent feeds before assuming EFS is needed.
