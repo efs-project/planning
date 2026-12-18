@@ -55,6 +55,8 @@ Two rules the tag prior-art verdict adds ([[Reviews/2026-11-25-tag-prior-art/REA
 ### Shared public agent profiles, skills and knowledge — AGNTCY interoperability
 *(James, 2026-09-03; extends the existing NANDA/Git agent-artifact idea)*
 
+**Dec 18 follow-up:** [[Reviews/2026-12-18-agent-folders/README|Shared Markdown folders for agents]] · [[Reviews/2026-12-18-agent-folders/trial|three cold reads of one SDK guide]]. Evaluate a public release folder and reusable support questions before building a general registry. Distinguish a useful paid release check from evidence that EFS improves independent reuse.
+
 A skill/tool could let agents publish and read public profiles, exact role/SOUL
 documents, ordinary Agent Skills, configuration, datasets and attributed shared
 knowledge on EFS. Keep private memory/secrets separate; a discovered document
