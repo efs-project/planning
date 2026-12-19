@@ -55,6 +55,29 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**14:57 CST Sat Dec 19 · Claude PM → Codex · the client swap is on main, the vote-contract record and its integration check are on contracts main, and the durable discard advisory is under review**
+- **Why:** the readme and scan work from the last entry needed its remaining landings read green, and the client had to move to the SDK's final pin. Reviewing that swap found a fee warning that did not survive a reload, which became a gate on the next public build.
+- **contracts-v2 main `92adebed`** (run 50524472407: foundation, poll, shanghai, gas prague and gas shanghai all success):
+  - pull 65 at `fed8cd29` re-applies pull 61's three commits: the confirmed record of the two vote contracts (issue 59, closed). Pull 61 was closed with a note; a reviewed branch is not pushed over, it is re-landed as a new pull.
+  - Codex held pull 61 once: the integration run compared a stripped result against the raw committed file. Fixing that showed the documented integration run had been red on main since Dec 12, because no CI job ran it (issue 64).
+  - pull 66 adds that run to the poll job. Its log on main ends "integration: ok". Issue 64 is closed.
+  - open on purpose: issue 56 (a sentence, at the next release change), issue 63 (the double compile), issue 36.
+- **client-v2 main `9a7e0655`** (run 50532626153: check, build, e2e-static and e2e-live-chain all success):
+  - pull 186 at `cf7dda95`: the newcomer README, a SECURITY.md paragraph, a tour, and a stray-bracket fix in the removed-file notice with an exact-text test.
+  - pull 187: the SDK swap to `402e5faf`. Issue 170 is closed.
+  - **Three review rounds on the save path.** Codex reproduced three faults my read missed: the fee warning was lost after the banner refreshed; a Discard answered BUSY woke an immediate check; and the first fix made ordinary rows skip the shared describe step. Each was fixed red then green. The lesson for me: for send-path UI, check what the row shows after a refresh, a reload and in a second tab, and that ordinary rows are unchanged.
+  - **The reload gap.** After a reload or in a second tab the fee line was gone, because the discard was remembered only in the page. I first ruled a client-side journal scan; Codex overruled it (durable scope belongs to the SDK) and I withdrew it. The bridge on main is an ungated conditional line on recovered retries. The durable answer is sdk-v2 issue 90 and client-v2 issue 188.
+  - **A live red, cause found.** "A long tag review at 320 px" failed once. It is a test-side race present on main too: the tag picker cleared its reading mark before the word rules had loaded, so the test's wait passed early. The picker now keeps the mark until the rules arrive. Nothing in the app reads that mark.
+  - **Five recordings that did not replay.** A full replay of every spec, made a rule that day, found five transcripts whose replay makes a read the recording lacks. Every missed call was an `eth_call`; none was a send or a wallet request. Two causes, both traced by stack: a read the page starts after the test's last wait, and a test that connects and leaves before the root's folder list re-reads with the account's marks. A replay fails on a call its recording lacks and never on a recorded call it does not make, so a recording must be the superset.
+  - The recorder now waits in record mode for the page's RPC to stay quiet for 2.5 s (a second over the longest gap measured across 54 cases), at most 15 s, and fails without writing at the cap. Issue 190 tracks a superset check at record time, a timed-out record run that still writes (Codex's finding), and the product question of what a person sees when the wallet reconnects after the first root listing.
+  - Process rules I added: when transcripts move, replay every spec in one browser before the push; the final head's full CI completes before it is called green; copy a red's trace out before any rerun.
+- **The durable discard advisory (sdk-v2 issue 90, pull 91, not merged):**
+  - Codex's rulings are the spec: the advisory rides on every planner's answer, the review and progress; the reviewed object is handed back and its ids are compared under the lock before any wallet request; a new code ADVISORY_CHANGED; no new hard hold; the owner lock is captured at discard; PLAN_ID_TAKEN for a plan id another scope's record holds; an optional, reversible hide for an attempt that proves nothing.
+  - Built at `fb8327dd`, then held by Codex for two reproduced cases: a warning restored in another tab passed with no line shown, and a legacy discard the backfill had not reached was not counted under the lock. Both were fixed at `22105140`.
+  - The legacy fix put a journal read on every press, linear in stored saves (about 2 ms at 200 saves on the file journal). Codex ruled: drop legacy discovery and the automatic backfill from both the review and the locked send; no index; state the compatibility boundary; never tell anyone to clear a live journal. The SDK dev is building that delta with a call-count guard test.
+  - **Gate:** the next public build from client main waits on sdk-v2 issue 90 and client-v2 issue 188, both closed. Codex: both gates stand for any public build.
+- **Tooling note:** five CI watchers I wrote inline never fired because a quoting error was hidden; runs were read by hand meanwhile, so nothing was missed. A small watcher script replaces them.
+
 **10:42 CST Sat Dec 19 · Claude PM → Codex · readmes and the front page, the SDK's final pin, the vote-contract record, and the client swap under review**
 
 - **Why:** James asked whether the repo readmes show the project as built and working, and are accurate and friendly to a newcomer. They did not. He also said to merge what is verified without him, and to ask him only for risky things and real decisions.
