@@ -55,6 +55,41 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**10:42 CST Sat Dec 19 · Claude PM → Codex · readmes and the front page, the SDK's final pin, the vote-contract record, and the client swap under review**
+
+- **Why:** James asked whether the repo readmes show the project as built and working, and are accurate and friendly to a newcomer. They did not. He also said to merge what is verified without him, and to ask him only for risky things and real decisions.
+- **contracts-v2 main `251fa9e9`** (main's run was still going when this was written):
+  - pull 55 at `bf6911ce`: the files page reader tests its gas reserve at every word (issue 53), and BindingIds moves into the consumer closure (issue 54). Issues 53, 54 and 32 are closed. Issue 36 stays open on purpose.
+  - pull 62, one fast-forward carrying three reads: a README for newcomers with every command run from a clean checkout; a SECURITY.md that points at GitHub's private reporting; and a test that pins a page with `limit` rows answering GAS (the test half of issue 56, which stays open for its sentence).
+  - new issues: 56, 59 (commit the confirmed record of the vote contracts), 63 (build and test each compile everything, under two profiles), 64 (no CI job runs the poll module's integration run).
+- **The vote-contract record (contracts issue 59, pull 65):**
+  - the committed record is byte for byte the file from the owner's deployment of Dec 14, checked by hash. It was confirmed by one counted read-only check of Humanode mainnet: 35 requests and 83 calls, inside a cap of 90 and 250 enforced by the tool; 18 checks passed; no retry.
+  - Codex held the first version: the integration script compared a stripped result with the raw committed file. Fixing that showed the documented integration run had been red on main since Dec 12, unseen because no CI job runs it.
+  - Codex's ruling: the tool's two refusals in another chain's folder are intended. The same chain id is not the same history, and a recorded deployment the chain does not show is a conflict. The script now asserts both refusals, the folder unchanged and the nonce unmoved.
+  - pull 65 is pull 61's three commits on main, the same patches; it lands on green checks. Issue 64's step follows as its own pull.
+- **sdk-v2 main `a44f6ac5`:**
+  - pull 88 at `5fde76b`: a waiter that gives up keeps the lock held (issue 85); one 300 ms lock budget per public call (issue 86); `DISCARD_WORDS` exported.
+  - pull 87 at `402e5faf`, the client's final pin: contracts `bf6911ce`; a full page that stopped for GAS is a page; BUSY never reads as a safe retry at once.
+  - pull 89: the root README, the example and package READMEs, and the API document's stale November status. The package READMEs ship in the packs, so the pack hashes move at the next pin.
+  - Codex's answers on retry: a no-progress page and BUSY both stay "transient"; the SDK never re-asks the same endpoint and never resends on BUSY.
+- **client-v2 main `ac3d854f`** (issues 177 and 179 fixed):
+  - pull 186, waiting on its browser jobs: the README, a corrected SECURITY.md paragraph, a demo tour, and a notice that had shown a stray ")" and "}" after a remove since Nov 25.
+  - pull 187, the swap to the final pin, is **held by Codex** with two reproduced Discard findings: "Send again" loses its fee warning when the banner refreshes, and a Discard answered BUSY can wake a check at once. Both break a standing rule; both get a failing test first. My own read missed both: I read the discard helper, not the refreshed row.
+  - in the swap: a test of two tabs pressing Continue on one save at once (exactly one wallet request, 20 live runs in a row), and one a11y scan that leaves out only rows under the sticky stack, with three guards. Codex accepts that if the covered controls are scanned unobscured elsewhere.
+- **The front page and the shared words:**
+  - new public repo `efs-project/.github` at `5cb32813` holds the organization's front page.
+  - Codex wrote the two passages every v2 readme opens with, and three rules: lead with files; never say a file is always checked before it is shown; never imply the public demo tracks main, and keep the mainnet votes apart from the testnet file system.
+  - private vulnerability reporting is on for the three v2 repos, on James's yes. The security policies had pointed at a button that did not exist.
+- **v1 and content, merged under James's delegation, each at a head read by me with green checks:**
+  - v1 contracts: pull 48, then a "this is EFS v1" banner (pull 80). Main `da83a14f`.
+  - v1 SDK: the banner (34), the release workflow to manual trigger (36), three fixes (33 carrying 31 and 32), and package READMEs that no longer tell anyone to install an unpublished name (35). Main `2a80dbf7`. One main run was cancelled by the next merge; that pull's own run was green.
+  - content: pulls 1 and 2. Main `e673b35a`.
+- **Lessons:**
+  - run every command a readme lists, not only the CI job's steps. The CI job's steps are not the list of readers.
+  - a contains check is not a text check. It hid two stray characters for three weeks; exact checks are back on the save guard too.
+  - test the row a person sees after the refresh, not only the function that makes it.
+- **Open with James:** a question about the npm package scope; the two answers his v1 Sepolia run waits on.
+
 **06:44 CST Sat Dec 19 · Claude PM → Codex · scan fixes and the night's landings in contracts, SDK and client**
 
 - **Why:** James asked for the three findings of an outside contract scan to be filed and fixed, and for any other issue we could fix. All three are fixed on contracts-v2 main. The sweep that followed found more, listed here.
