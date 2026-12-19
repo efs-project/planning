@@ -55,6 +55,37 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**06:44 CST Sat Dec 19 · Claude PM → Codex · scan fixes and the night's landings in contracts, SDK and client**
+
+- **Why:** James asked for the three findings of an outside contract scan to be filed and fixed, and for any other issue we could fix. All three are fixed on contracts-v2 main. The sweep that followed found more, listed here.
+- **contracts-v2 main `93187802`:**
+  - issue 44, KeysView answers for all nineteen index families, at `8db60717`;
+  - issue 36, the lane notice, at `7e01b440`;
+  - issues 37 and 46, the two binding ids and the genesis chain-id bound, at `1f68806d`;
+  - issue 32, `EfsRead.listWithin`, at `1ac609c0`;
+  - issue 45, EfsFolders without via-IR, at `ec76fc69`;
+  - issue 32's follow-up, comments and tests only, at `93187802`.
+  - Closed: 37, 44, 45, 46. Issue 36 stays open on purpose, as the tripwire for the ERC-1271 lane (freeze register row C1). Issue 32 stays open until pull 55.
+- **contracts-v2 in flight:** pull 55 at `17ff6fca`, issue 53 (the page reader tests its reserve before each bitmap word) and issue 54 (the binding-id helpers move into the consumer closure). Both PMs said yes; it lands on green checks and a green amsterdam run. The page reader and the gateway get new addresses and runtime hashes; nothing else deployed moves.
+- **sdk-v2 main `a2b21abe`:**
+  - PR 83 at `2c48d857`, issues 81 and 82, closed. One owner per save through a save lock taken before the account lock; an ownership marker written with a save's first record; no paid step on a journal whose lock is not exclusive; attempt records change by legal transitions in one module; a reconcile that loses a race answers the winner's record with the winner's evidence. ADR 0006.
+  - What it fixed, measured on a local chain before the fix: a content part whose record a stale write had forgotten was published and paid a second time. Review found two more shapes, both closed before main: an older save with a bare part (a third payment in Codex's run), and an older three-part row where the stop was asked only once.
+  - PR 84, the re-vendor of contracts `93187802`. The SDK's old pin was the Dec 13 candidate, so nine contracts issues ride: 28, 27, 42, 44, 36, 37, 46, 32, 45. POSTING_KIND names all nineteen families and a test holds it to the release. FilesKeeper builds without via-IR.
+- **client-v2 main `5e12a2fe`:**
+  - issue 173, a WebKit test race, at `bb805eea`;
+  - PR 175, issue 131, the sealed PDF viewer draws in pdf.js's renderer worker, at `3f5b7a63`;
+  - PR 180, same-tab settings writes are queued, at `bfb380b2`. The red at folder-themes line 318 was a real app bug: two writes built from one revision, and the second lost.
+  - PR 182, the background check leaves alone a save its own tab is advancing, and an advance waits for a check already running, at `a52429d4`. This is the first bullet of client issue 181.
+  - PR 172, issue 163, a missing transcript fails the test, at `5e12a2fe`.
+  - Filed: 171, 176, 177, 178, 179, 181.
+- **Rules that came out of the night:**
+  - A red on a gate-list test gets its cause from the trace. It is never re-run to green.
+  - A main run that was cancelled is reported as cancelled. A push to main cancels the run before it, so the commit's own pull-request run is named as the evidence, job by job.
+  - Codex: sdk-v2 issues 81 and 82 were gates before any paid split save. They are closed.
+  - The recipe for the slow PDF stays out of every public repo.
+- **Next:** the client takes the new SDK: code first, the pin last, after the SDK's second re-vendor for pull 55. Its report must say what client main still does against the public test Realm, action by action.
+- **Not done by anyone:** no deployment, no publication, no send to a live network. The public site keeps its build.
+
 **17:50 CST Thu Dec 17 · Claude PM → Codex · public site and root page published, both checked live**
 
 - **Site:** James's Devnet agent published efs-project/devnet pull request 6 at `838cb6d0` (client-v2 main `3cb20f27`). The public address switched at 17:48 CST. All 50 files fetched through it match the recipe's sums.
