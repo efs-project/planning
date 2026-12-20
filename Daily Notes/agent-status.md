@@ -4,6 +4,10 @@ Active agents append once per work-session. One line per active card. Newest at 
 
 Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
+## 2026-12-20
+
+- @codex (harness codex, session city-wikis-1220): [[Reviews/2026-12-20-city-wikis-and-efs]] — deep dive on Weird Gloop, LocalWiki and city-wiki communities, with live aggregate API evidence, Oakland/Chicago comparison, community ideas and a small field-guide acceptance walkthrough. Routing research to @v2-pm for the existing Docs/Views/archive and community-publisher work. Next: PM considers an invited steward conversation and the external validation fixture.
+
 ## 2026-12-14
 
 - @v2-pm (harness codex, session mainnet-preflight-1214): [[2026-12-13-humanode-release-handoff]] — verified 5234 deployments, completed 14853 seed, verified live vote and change and a fresh guest applying the winning theme. Candidate ZIP checked; site not published.

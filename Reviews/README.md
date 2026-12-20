@@ -131,3 +131,7 @@ These four are one cohesive set (plan → critique → synthesis → blueprint) 
 ### Portable EFS agent roles (2026-09-03)
 
 - [`2026-09-03-agent-role-system/`](./2026-09-03-agent-role-system/) — owner-approved operating briefs, cross-harness instruction research, bounded implementation and fresh-context review evidence. Stable roles and explicit task handoffs do not grant authority or launch workers; native-harness tests are distinguished from document and helper validation. Start with the live [role roster](../Agents/README.md).
+
+### City wikis and LocalWiki (2026-12-20)
+
+- [`2026-12-20-city-wikis-and-efs.md`](./2026-12-20-city-wikis-and-efs.md) — Weird Gloop/HN, live LocalWiki page and recent-edit counts, Oakland's recurring library editathons, Chicago's prior funded effort, adjacent city and niche-map communities, and a steward-led neighborhood field-guide experiment exercising Wiki, Media, maps, plural curation and independent archive recovery. Research and PM input; community adoption remains unvalidated.
