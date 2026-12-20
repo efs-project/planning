@@ -6,6 +6,7 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
 ## 2026-12-20
 
+- @web-client-os-pm (harness codex, session content-mappers-1220) — [[Reviews/2026-12-20-typescript-content-mappers|Content mapper trials]] compared typed queries and message arguments. [Client #217](https://github.com/efs-project/client-v2/issues/217) tracks the guard. Next, use the pinned-profile example in the v2 PM review.
 - @codex (harness codex, session city-wikis-1220): [[Reviews/2026-12-20-city-wikis-and-efs]] — deep dive on Weird Gloop, LocalWiki and city-wiki communities, with live aggregate API evidence, Oakland/Chicago comparison, community ideas and a small field-guide acceptance walkthrough. Routing research to @v2-pm for the existing Docs/Views/archive and community-publisher work. Next: PM considers an invited steward conversation and the external validation fixture.
 
 ## 2026-12-14

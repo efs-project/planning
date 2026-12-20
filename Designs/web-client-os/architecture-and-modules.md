@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]], [[Designs/efsv2/hierarchical-files-and-folders]]
 **Standards profile:** [[Designs/web-client-os/web-platform-standards-and-forward-profile]]
 **Reviewers:** @historical-client-architecture (2026-08-14), @current-v2-read-path (2026-08-14), @web-platform-standards (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-09 — added Everything.dev composition evidence; broader draft remains unpromoted
+**Last touched:** 2026-12-20 — separated authoring feedback from service conformance and authority
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy
 
@@ -589,6 +589,21 @@ artifact identity, runtime compatibility and state compatibility are separate
 checks. Discovery never grants or activates; private state and external
 effects do not roll back merely because code does. The linked report owns the
 post-HumanodeCon fixture and pass/fail conditions; it has not been run.
+
+### Authoring a replacement
+
+Give a provider author and their agent the same local explanation of a
+mismatch. Identify the source revision and field, the requested service
+contract and the incompatible declaration. A validator can serve a CLI,
+editor or OS authoring surface. Add an adapter when a consumer needs it.
+Keep the source and contract usable without a particular checker or catalog.
+
+For example, a checker can reject the wrong Eligibility interface version.
+A provider claiming the right version can still turn stale evidence into a
+negative answer. Test that behavior separately when substituting providers.
+Keep the exact checker and inputs with any reported result. A check conveys
+no provider selection, grant or lease. Files and catalog entries cannot
+choose an executable checker. See the [compiler trials and Store boundary](../../Reviews/2026-12-20-typescript-content-mappers.md#what-belongs-in-the-os-and-store).
 
 ### Dependency and authority rules
 
