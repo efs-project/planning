@@ -8,6 +8,10 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ## Open
 
+### Voluntary support for EFS maintenance
+
+James, 2026-12-20 → [Help keep EFS open](Brainstorms/2026-12-20-pm-voluntary-support.md). Could someone give back when saving a guide, or once after many saves? Compare a network-cost suggestion, a fixed gift and no prompt. [Client #205](https://github.com/efs-project/client-v2/issues/205) is design only.
+
 ### Sync across chains
 
 [Design and integration tracker: client-v2 #201](https://github.com/efs-project/client-v2/issues/201)
