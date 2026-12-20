@@ -9,6 +9,7 @@ Conventions: [[brainstorm-system]].
 ## By area
 
 ### Client
+- 2026-12-20 [efs.eth is the front page](./2026-12-20-content-efs-eth-front-page.md) — `draft` — the client replaces the efs.eth website; efs.eth is an address home with the intro, talks, docs and library; no site-wide Lens.
 - 2026-12-20 [Every address gets a home](./2026-12-20-pm-address-homes.md) — `reference` — SOUL.md, structured fields, shelves and attribution across profiles and discussions.
 - 2026-12-15 [EFS Docs: open a folder, read a book](./2026-12-15-pm-efs-docs.md) — `reference` — Guest reading, Markdown images and links, and keeping a published guide and its diagrams together across Git revisions.
 - 2026-05-26 [`2026-05-26-pm-client-os-architecture`](./2026-05-26-pm-client-os-architecture.md) — `reference` — Gemini-collaborated OS spec. Ring architecture, SES, OCap. Primary input for future Client design thread.
