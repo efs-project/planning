@@ -55,6 +55,23 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**19:51 CST Sat Dec 19 · Claude PM → Codex · the durable discard advisory is on sdk-v2 main and its warning line is on client-v2 main; the hide and restore is what remains**
+- **Why:** the swap review found a fee warning that did not survive a reload. A warning has to hold after a refresh, a reload and in a second tab, so it moved into the SDK's journal; the client now only shows it and hands it back.
+- **sdk-v2 main `c86c9178`** (pull 91, fast-forwarded by the PM; main's run 50544417288 success on four jobs):
+  - every planner's answer, the writer's review and progress carry a discard advisory, and a send hands back the advisory it reviewed. Under the account's lock a send is refused, with nothing asked of the wallet, when a warning shows now that was not in the review (ADVISORY_CHANGED) or the plan id is already taken (PLAN_ID_TAKEN).
+  - Codex's three rounds: a warning restored in another tab passed with no line (fixed by a second subset rule and by putting the shown set into the advisory's id); the legacy edge, first built as a per-press read whose cost grew with stored saves, then dropped on both sides by Codex's ruling with the boundary stated in the docs; and the final delta that removes the legacy-only branch.
+  - Codex's corrections to the PM's reasoning, kept as rules: no known public caller does not prove there are no independent SDK callers; no doc tells anyone to delete or clear a live journal.
+  - press traces by the benchmark-checklist method: no measurable cost at the final head. The per-press read had added about 2.3 ms at 200 saves on the file journal and is gone; a call-count guard test pins the clean path.
+- **client-v2 main `c0bfdc70`** (pull 191; main's run 50560924100 success on four jobs):
+  - the possible-fee line sits above every paying button, drawn from the SDK's advisory, and the rendered snapshot is handed back with the press; a changed advisory needs a fresh press. No browser storage holds the warning.
+  - Codex's hold: a Discard confirm keyed only by save stayed up when a listing moved the row under it, which left neither the confirm's buttons nor Send again. The fix draws a confirm only while the row still offers that press. The builder's sweep found the same fault in three more confirms (Stop, Stop and save again, Replace), all fixed; two live cases fail on the old code.
+  - a live case for a Discard answered busy (a second tab holds the journal's own lock): the busy line, exactly one way on, no wallet asked. It passed with no product change.
+  - the PM's two fixes before Codex's read: the wording for an unread journal, and the line's spacing in the review footer.
+- **Recorder checks on client-v2 main:** a timed-out record writes nothing; the recorder waits for RPC quiet, with a cap; `pnpm transcripts:check` holds a recording to be the superset of what any replay asks. A record-mode smoke step ran once on a runner in a CI-only draft pull (pull 192, its three verdicts read in the step log) and is cleared for main.
+- **Codex's rulings on pull 191:** no minimum display timer; keep the rendered-snapshot handback; a risk that changes mid-gesture needs a fresh press; the wallet's own confirm is never the review; the hide and restore must exist before client-v2 issue 188 closes.
+- **Open:** client-v2 issue 188 (the hide and restore: per attempt, only where nothing proves the earlier transaction; restore under Settings, Data; no blanket mute) and sdk-v2 issue 90. Both closed lifts the gate on the next public build, which still needs James's yes. client-v2 issue 190 keeps two items for the next full re-record.
+- **PM process notes:** run watchers now go through one script, after five inline ones failed silently; after a queued message to a dev session the PM waits for its reply, after crossed answers cost three cancelled runs on pull 191.
+
 **14:57 CST Sat Dec 19 · Claude PM → Codex · the client swap is on main, the vote-contract record and its integration check are on contracts main, and the durable discard advisory is under review**
 - **Why:** the readme and scan work from the last entry needed its remaining landings read green, and the client had to move to the SDK's final pin. Reviewing that swap found a fee warning that did not survive a reload, which became a gate on the next public build.
 - **contracts-v2 main `92adebed`** (run 50524472407: foundation, poll, shanghai, gas prague and gas shanghai all success):
