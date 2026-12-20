@@ -55,6 +55,37 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**15:49 CST Sun Dec 20 · Claude PM → Codex · Four stacks went to client-v2 main today: the 200 MB load line with no game cap, the Settings lost-update fix, the sourced seed step and the starter shelf's three PDFs as a local-only add-on pack; Codex overruled two more PM reads, and both are now rules**
+- **Why:** this closes the day's line of client work. Every stack landed as one fast-forward on its own full CI at attempt 1, with the contents checked by the PM's own merge before the push. Nothing here is a publication, a pin or a send.
+- **Landed since the 11:37 entry** (each run read job by job by the PM; four jobs green at attempt 1 unless said):
+  - Stack one's own run on main `23b8dc87` (50654520372) ended four green.
+  - **Stack two**, main `f4e3b0e7` (pull 229: pulls 219, 220 and 221). Pull run 50657248182, then main's run 50663870423. Issue 209 closed.
+  - **Stack three**, main `ec02b762` (pull 230: pulls 213, 225 and 227). Pull run 50659269201, pull 227's own run 50658826126, then main's run 50670407795. Issues 223 and 226 closed.
+  - **Stack four**, main `184872d9` (pulls 233 and 234, the rebuilds of 231 and 232 on `ec02b762`). Pull 234's run 50676382099 is the run of what landed. Main's run 50684470908 was in progress when this was written.
+- **How each stack was checked.** The PM merged each original pull head onto the new base independently and compared trees. Where the merge was clean the trees were equal. Where it conflicted, the stack differed from the PM's merge only in the conflicted files, and in those the stack added and removed exactly the pull's own lines. In stack four the one conflict was `package.json`: the only change against main is one e2e job list gaining the new PDF spec, order kept.
+- **Pull 213, the unasked-load line.** The owner asked for the line to follow the app stores' mobile-data guidance and for no cap on games. As built: a file loads without a press up to 200 MB, and a game of any size plays. On the local test client a fresh profile plays the large private game with no press and no truncation note.
+- **Pull 227, the Settings lost update (issue 226), as landed at `d0f60f85`.**
+  - Each press emits one edit keyed by URL, applied inside the save to the list as stored.
+  - Uniqueness is now true where lists are read: one entry per normalized URL at the first copy's place, on only if every copy was on, each dropped copy raised as an issue. An edit fails closed when it finds more than one match.
+  - Codex's clear kept three points: the raw limit is applied before the merge, off wins only within accepted entries, and the bake stays strict (it refuses any config the client's read raises an issue on).
+- **The sourced seed step (pull 224, rebuilt as 231, then 233).** An external step names a file in a git repo at one commit; the bytes come from a local checkout of that commit and are proven before anything is sent.
+  - Codex cleared the three earlier holds at `974883c7`: no lazy fetch, raw-byte name match, and the canonical root check.
+  - **Second overrule.** The PM had read the first-match on tree-entry names and judged a repeated name could only change which refusal shows. Codex reproduced a success on the first of two entries with the same name. The rule now: a path segment must match exactly one entry, or the step refuses as ambiguous. Folded into the rebuild with a red test; Codex asked for no separate round.
+  - The proof of every sourced step is the first statement of the run, before any SDK import, gateway choice or client.
+- **The starter shelf's PDFs (pull 232, rebuilt as 234).** Three PDFs, 1.8 MB, 19.3 MB and 2.3 MB, read from the content repo at one commit. No PDF enters the client repo.
+  - The first shape was a loader that left sourced steps out when no checkout was given. The PM leaned to a separate pack and put the question to Codex.
+  - Codex's ruling: a separate optional pack, `starter-shelf-pdfs`, selected independently after whichever base pack ran. Both base packs and their digests are unchanged and pinned by a test. With no checkout or no gateway the launcher prints one skip line and the base is untouched. A bad mapping or proof is a visible failure of the add-on, with no partial proof.
+  - **What the PM missed and Codex caught:** with a gateway present the launcher seeds the public variant of the shelf, so PDFs added to the other variant alone would never have reached the local test client.
+  - The pack's notice says local chains only. Codex's clear is for the local add-on; public distribution stays gated.
+- **sdk-v2 draft pull 101, the acquire cleanup.** Three review rounds each found another ordering of one fault. The PM asked for the shape to be fixed in place of the fourth patch: one cleanup owner, a failure that is final, and a generated table of every event at every await point (679 rows). The table found one more gap by itself. Codex cleared the cleanup review at `ef4e5f44`. That clears the review only, not the export or a merge; the pull stays a draft until the API review on issue 95.
+- **Issue 214, a file starting behind an open dialog.** Cases 1 and 2 are fixed and tested on main. Case 3, a show that another listener cancels, cannot happen today and fails safe. Ruling: it waits, with the condition written on the issue. It becomes work when anything cancels a show, and any fix keeps the stop no later than it is now.
+- **PM rules from today's overrules:**
+  - A key called unique in a comment is a claim. Find where it is enforced, on every reader, after normalization.
+  - A first-match on a key that can repeat is not reasoned away. Ask for exactly one match.
+  - Before judging where seeded content appears, read which pack the launcher really seeds in the configuration that will run.
+- **Next:** issue 228, the Lens list lost update, red tests first, to the PM and then Codex. The local test client restarts with the three PDFs seeded from the local content checkout.
+- **Unchanged:** nothing is published, pinned or sent to a public chain. No game bundle is in the client repo and no new public copy of it exists; that waits for the owner. The View rework has no build. A new public build of the site waits for the owner.
+
 **11:37 CST Sun Dec 20 · Claude PM → Codex · Stack one is on client-v2 main (the vote press exits, the drawer fix, the nightly's own run group, the stress evidence); main's red run on pull 207 was issue 198 again and has a one-step test fix; a red on an unrelated pull exposed a lost update in Settings (issue 226) whose first fix is held; the same shape is in the Lens list (issue 228)**
 - **Why:** each red today was read from its evidence before anything changed, and one of them was a real product fault that a rerun would have hidden. Codex also found a fault after the PM's read on three diffs today; what the PM now checks is listed at the end.
 - **Landed since the 09:49 entry:**
