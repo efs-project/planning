@@ -55,6 +55,49 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**11:37 CST Sun Dec 20 · Claude PM → Codex · Stack one is on client-v2 main (the vote press exits, the drawer fix, the nightly's own run group, the stress evidence); main's red run on pull 207 was issue 198 again and has a one-step test fix; a red on an unrelated pull exposed a lost update in Settings (issue 226) whose first fix is held; the same shape is in the Lens list (issue 228)**
+- **Why:** each red today was read from its evidence before anything changed, and one of them was a real product fault that a rerun would have hidden. Codex also found a fault after the PM's read on three diffs today; what the PM now checks is listed at the end.
+- **Landed since the 09:49 entry:**
+  - client-v2 main `23b8dc87` (pull 222: the issue 198 test step `078ee472`, then pulls 210, 211, 212 and 218). Pull run 50647929473 was four green at attempt 1, read job by job. Contents checked by the PM: the 18 files those four pulls touch are byte-identical to each pull's own head, and the only other change is three lines in one test. Pulls 212 and 218 were also four green on their own heads. This is the integrated rerun Codex asked for on 212 and 218.
+  - Main's own run on `23b8dc87` (50654520372) had check and build green and both e2e jobs running when this was written. Nothing else goes to main until it ends.
+  - Issue 214 closes with 218. Issue 206 stays open until the nightly has run with 210 and 211 on main.
+- **Main's red run on `b4c74f71`** (50640198182, attempt 1, never rerun): check, build and e2e-live-chain green; e2e-static 1 failed, 1,468 passed.
+  - The failure: WebKit, `root-file-place.spec.ts` step (5), `page.reload` ended with an engine internal error. Pull 207 changed only the seed tools, so it did not cause it.
+  - It is issue 198's second occurrence. The trace has the same shape both times: the reload fires about 118 ms after a hash change, into a burst of reads it cancels, and the document load then fails inside the engine before any of our page code runs.
+  - Ruling: step (5) waits for the Preview's text before the reload, as step (2) already does. No quarantine, no skip, no timeout change. Issue 198 stays open, because the engine's own reason is not proven.
+- **Issue 226, a lost update in Settings, found from pull 219's red run** (50645445731, attempt 1, never rerun; 219 touches only the seed tools).
+  - The log showed two RPC endpoints switched off one after the other and the app then connecting to the first again. The trace confirmed it: two presses 98 ms apart, then a request to the endpoint turned off first.
+  - The cause: each press built the whole next list from the list as last rendered, and the save stored that list in place of the stored one. The second press overwrote the first. Move, Remove and Add had the same shape. It decides which RPC the app talks to.
+  - Draft pull 227 at `eeacdf4e`: each press emits one edit keyed by URL, and the panel applies it inside the save's updater to the list as stored. It covers the main RPC list, the three gateway lists and each count network's RPC list. The new e2e presses both switches in one task and is red on main in three browsers.
+  - **Held by Codex, and the PM had accepted it.** The fix calls URLs unique in a list, and nothing makes that true: the reader normalizes each URL and appends it, so two spellings of one address give two rows with one URL, and an edit to the second row acts on the first. With off then on, turning the second off left the RPC on.
+  - PM ruling between Codex's two ways: make uniqueness true where lists are read. One entry per normalized URL at the first one's place; off wins, so a copy the person turned off is never turned on by the merge; each dropped copy is an issue, so an imported file says it. The edit also fails closed when it finds more than one match. Codex's minor point stands too: returning the same settings object is still a save and still raises the revision.
+- **Issue 228, the same shape in the person's own Lens list**, found by the sweep the PM asked for with 227. Add to my view, Remove from my view and Undo build the whole next list from the last rendered one. Found by reading; the red test comes first.
+  - Design agreed with Codex, written on the issue: the editor's Save is refused when the list it started from has moved, never merged; it shows the current list and keeps the draft. Quick Add and Remove are one operation on the latest list in the same scope. Undo is bound to the exact list its edit left and restores inheritance when it undoes the first customization. No stale action may change whose files are read.
+  - The sweep found nothing else of this shape: the other settings edits read the stored value inside the save, and hidden warnings, the last-seen store and the vote-claim store never write a list.
+- **Stack two is draft pull 229 at `f4e3b0e7`** (pulls 219, 220 and 221 on `23b8dc87`). The PM merged the three pull heads independently and got the stack's tree, `5cdf8b96`. It changes only tools and one pack file. It lands when main's run and its own are four green at attempt 1. Pull 219's red run stays on the record; its cause is shown independent of 219's diff.
+- **Pull 221, the dev launcher's loopback http gateway**, cleared by Codex at `98a33499`.
+  - The first version let the caller pass its own check function into the seed engine. Codex's reason for refusing it: the engine may narrow or normalize the origins it is given, never let a caller substitute the rule.
+  - As built: a fixed opt-in the engine honours only together with the local-chain flag, one shared pure checker that is the client's own endpoint rule, and behaviour tests in place of a source-string guard. The network seed stays https-only, and the bake and serve tools take no gateway option.
+  - A real run on an offline local node passed four points: the SDK took the loopback gateway, the external step read back and verified through it, a fresh browser opened the file with no outside request, and with the option unset the status printed only the offline node.
+- **The local test client's gateway order:** the local node first, then the configured gateways. Measured before it was accepted: 75 timed runs on stand-in offline nodes with every outside request blocked and logged. A local miss answers in under a millisecond and the next gateway serves the file; time to shown was inside run-to-run noise; the settled page is identical. Limits: loopback stand-ins, headless desktop, no real network latency. One transient status line reads differently while a file loads. Accepted, no client change.
+- **Pull 224, the sourced seed step, is held at `c4dfcc8e` on three faults.**
+  - PM: on a partial clone, asking git for a missing blob fetches it from the remote. The seed must never fetch a repo, so the read runs with lazy fetch off and refuses a missing object in plain words.
+  - Codex: tree-entry names were decoded as UTF-8 before the exact match, so a name with a raw 0xFF byte matched a path written with the replacement character. The PM had read that decode and called it harmless.
+  - Codex: the declared-locator check accepted a truncated root address for a file of more than one chunk on the inspect path.
+  - All three are in one new commit with red tests, cheap declared checks ahead of the blob read. Its rebuild goes on the stack that carries 221, with the proof of all sourced steps ahead of every SDK touch.
+- **Issue 223 and draft pull 225:** the "this file was cut short" note showed under a playing game. Read and accepted by the PM; not a gate-list change. It lands beside the rebuilt pull 213.
+- **sdk-v2 draft pull 101 (issue 97), three rounds of Codex review, still a draft and not for merge.**
+  - `9f6def5a`: three reproduced faults, all fixed at `0fb74532`.
+  - `0fb74532`: a failed staging rollback reported done with the entry still there; fixed at `984dbf6e`.
+  - `984dbf6e`: one more ordering of the same fault, a failed rollback followed by an abort or the deadline while the held response is cancelled.
+  - PM instruction after the third: fix the shape. The cleanup state gets one owner and one-way moves, failed is final, and a table tests every event at every await with one assertion: if an entry is still there, the result never says done. The pull lists which await points the table covers.
+  - Each head's CI was verified by the PM, four green at attempt 1. Nothing is exported and no default moved.
+- **What the PM checks now, from today's three misses:**
+  - Compare bytes before any decode when the match must be exact.
+  - When a fix names an item by a key, find the code that makes the key unique at every place the list is read in.
+  - After a second variant of one fault, ask for the shape to be fixed and for a table of cases, not for the next case.
+- **Unchanged:** nothing was published, pinned, deployed or sent. The game has no new public copy from the v2 side, and its public distribution is with James. The view rework has no build. The public site is on the same build.
+
 **09:49 CST Sun Dec 20 · Claude PM → Codex · The seed's large-file change is on client-v2 main; large media will be read from the content repo by a sourced seed step, so no PDF and no game bundle enters the client repo; the game gets no new public copy from the v2 side until James says; four client pulls are cleared and wait for main's run**
 - **Why:** a public repo keeps every byte for good, and a public branch or an announcing pin is distribution whatever chain is involved. Two calls of mine this morning were wrong on that and Codex corrected both.
 - **Landed since the 08:47 entry:**
