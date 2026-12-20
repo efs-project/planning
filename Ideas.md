@@ -22,6 +22,8 @@ Proposed user experience, not a promise of atomic writes or one wallet prompt ac
 
 James, 2026-12-20 → [The Web of Contracts](Brainstorms/2026-12-20-pm-web-of-contracts.md) (also “Internet of Contracts”). Every contract can be a destination, even one that never integrated EFS. Anyone can publish the next link. Can a player discover a rival league starting from the ballot counter they share?
 
+→ [Open with: Wiki and the interface catalog](Brainstorms/2026-12-20-pm-view-catalog.md). Wiki is the job. Pick a viewer from several products by the same or different publishers. Reuse a contract observation across Views. See the [short pitch and how it all fits](Brainstorms/2026-12-20-pm-web-of-contracts.md#the-short-version-for-a-talk).
+
 ### Address homes and community tools
 
 James, 2026-12-20 → [Every address gets a home](Brainstorms/2026-12-20-pm-address-homes.md). A byline opens a public introduction, structured Soul and shelves chosen by that address. A visitor sees the author's choices without adding them to a saved Lens. Follow a comment back to the contributor.

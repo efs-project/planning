@@ -16,6 +16,40 @@ anchors:
 
 **Every contract can be a destination. Anyone can publish the next link.** The person who knows the most useful next stop might arrive five years after the contract shipped. They shouldn't need a deploy key, a slot in our directory or a change to our browser to help the next visitor.
 
+## The short version for a talk
+
+> Ethereum gave us a world computer. What if EFS gave that computer a World Wide Web?
+
+Imagine opening a contract as naturally as you open a web page. You follow a link to another project, visit its developer and find three communities using the same voting system. A stranger built a better way to read the results. You try it and share a link. Your friend prefers a different reader.
+
+**You're surfing Ethereum.** Neither original developer had to anticipate those connections. Even a contract deployed years before EFS can be the subject of a page. Without integration it may never publish anything itself.
+
+Anyone can enrich the web without controlling the thing they're enriching. A person can follow the link, a developer can build a different interface, and another contract can read the same structured connection.
+
+```text
+Humanode voting contract                         Illustrative home
+  About                       Related contracts
+  Documentation               Applications using this contract
+  Source code                 Community-built interfaces
+  Discussions                 Governance
+  History
+```
+
+An example, not a live inventory or partner commitment. Credit the source of each item. “Applications using this contract” needs evidence of use, not just a link.
+
+## How this connects everything we are building
+
+- Address homes give the web its destinations.
+- Properties and relationships give it hyperlinks.
+- Views give it applications.
+- Lenses give it personal choice.
+- Governance gives it communities.
+- The Web OS gives it a home.
+
+**Ethereum is the world computer. EFS is the web that connects it.** A line for the vision, not a claim that every contract or chain works today.
+
+James sees this as a possible first product people would seek out. [EFS documentation](2026-12-15-pm-efs-docs.md) gives us a reason to try it now: send one link that answers “How does this work?” and lets the reader check the answer. [Open with: Wiki and the interface catalog](2026-12-20-pm-view-catalog.md) connects that page to apps people can choose.
+
 ## The moment to demonstrate
 
 A friend sends you a tournament contract. You want to know **who picked this map?**
@@ -54,5 +88,9 @@ Source review on Dec 20, not a runtime test. Use the [View proposal](../Reviews/
 2. **What changed since I used this?** Let a reader or agent watch selected links and flag that a community replaced a counter or that a guide describes an older implementation. Compare the [live reading](../Reviews/2026-09-12-efs21-live-contract-files.md) with a citation. Offer a change report, not automatic migration or signing.
 3. **Alternative front ends.** A developer publishes a better read-only view for an old contract. Communities can recommend different ones. The reader can always get back to the plain evidence. This is a path from a contract page to the Web OS without making the app store the arbiter of reality.
 4. **A shared maintenance service.** If teams actually reuse the links, test charging for monitored changes and maintained docs while leaving public references portable. First signal: another maintainer voluntarily publishes a correction and an unrelated reader picks it up without us editing a directory.
+5. **Agent discovery.** A human finds a voting contract, its documented methods and its guide. Can an agent use the same descriptions to answer “Who can vote here?” and cite its sources without a bespoke integration? Discovery grants no tools or permission to act.
+6. **Software archaeology.** Start with an old contract whose original interface is gone. Recover an attributed guide and rebuild one read-only screen from publicly recoverable inputs. Show exactly what is missing if the original ABI, data, or history is lost.
+
+**Separate bets to revisit:** a living documentation service, a community interface catalog, agent discovery, dependency monitoring, software recovery, and paid developer tooling or replaceable indexing. An early revenue question: will a maintainer pay to be told *which guides and apps might need review after a change*, while anyone can still read and reuse the underlying links for free? No buyer or delivery commitment implied.
 
 **Interoperate where it helps.** [ERC-7572](https://eips.ethereum.org/EIPS/eip-7572) describes a contract's own metadata URI, [ERC-4804](https://eips.ethereum.org/EIPS/eip-4804) maps web3 URLs to EVM calls, and [ERC-7930](https://eips.ethereum.org/EIPS/eip-7930) describes chain-specific addresses. Evaluate them at the edges. Our bet is that independent people can add connections even when the original contract implements none of them. No new URL scheme, global reputation score or all-chain crawler required to try it.

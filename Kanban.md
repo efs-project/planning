@@ -6,6 +6,8 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] **[[Brainstorms/2026-12-20-pm-view-catalog|One guide, several Wiki viewers]]** — [reader choice #203](https://github.com/efs-project/client-v2/issues/203) · [typed reads #93](https://github.com/efs-project/sdk-v2/issues/93) · [interface catalog #204](https://github.com/efs-project/client-v2/issues/204). Try EFS docs first, then two Views of the same contract observation. @pm product follow-up; @v2-pm owns technical review. #repo/planning
+
 - [ ] **efs.eth is the front page** — [[Brainstorms/2026-12-20-content-efs-eth-front-page|brief]]. The client replaces the efs.eth website; a guest lands on efs.eth's home (intro, talks, docs, picked shelves, people) with no site-wide Lens. Waits on James's pick of the publishing account and on [client #199](https://github.com/efs-project/client-v2/issues/199). @content-lead owns the project; @v2-pm leads the technical design. #repo/client
 
 - [ ] **From a byline to a contributor's home and back** — [[Brainstorms/2026-12-20-pm-address-homes|Address homes]] · [client #199](https://github.com/efs-project/client-v2/issues/199) and [#200](https://github.com/efs-project/client-v2/issues/200). Guest opens Bob's introduction, follows Alice's guide chosen by Bob, opens its discussion, visits a commenter and returns. Check attribution and the unchanged saved Lens. @v2-pm leads technical design and review; Claude PM coordinates builder input. #repo/client
