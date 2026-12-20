@@ -4,6 +4,10 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ## Contents
 
+### Browsing and publishing data maps (2026-12-20)
+
+- [Data Map](./2026-12-20-data-map/README.md): branching history, reusable public guides, Tapestry and JSON Canvas samples, alternatives and tests for a possible second app.
+
 ### Design consolidation and recovered reviews (2026-09-10)
 
 - [[2026-09-10-design-consolidation]] — main-visible Core, SDK, Explorer and product designs, exact source checkpoints, and prototype/evidence locations left unchanged. Documentation integration, not new validation or protocol adoption.

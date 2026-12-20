@@ -1,0 +1,36 @@
+# What people actually use maps for
+
+20 Dec 2026 · [Overview](README.md) · [Interchange](formats.md) · [Implementation options](trial.md)
+
+## Six reported experiences
+
+Purposive sample of public firsthand accounts across note taking, whiteboards and workshops. Searched for sharing, exporting, workarounds and moving between tools. One incident per task below. Reports, not reproductions, prevalence estimates or evidence anyone will switch to EFS. Vendor pages and independent projects are checks, not extra interviews. No login, private-board access or outreach. Dates refer to posts. Product versions and subscriptions are unknown unless stated.
+
+| Task and original report | Consequence and response | What we can check now and still need to learn |
+| --- | --- | --- |
+| [Explain family vs business relationships, 22 Jan 2026](https://danallosso.substack.com/p/gilded-ages-web) | A historian assembled a Heptabase board, labeled family ties and used backlinks. Linked notes alone made it harder to survey several connections. | [Heptabase](https://support.heptabase.com/en/articles/12121546-publish-a-whiteboard) offers live links, with fixed snapshots restricted to earlier publishers. The account is positive; no independent reader outcome or board inspection. Can a stranger explain two different relations? |
+| [Send a complete board, 22 Dec 2024](https://forum.obsidian.md/t/export-canvas-file-along-with-the-embedded-material/93617) | Obsidian cards traveled but referenced documents and images didn't. The writer proposed packaging them together. | [The format](https://jsoncanvas.org/spec/1.0/) does reference paths. Does bundling the right directory solve the whole problem? Try the [sample](formats.md) without the vault. |
+| [Publish a nonprofit resource, 11 Jan 2025](https://forum.obsidian.md/t/publish-support-canvas/49206/45) | An author discovered the sharing constraint after investing time and feared abandoning the resource. No successful workaround reported there. | [Obsidian's roadmap](https://obsidian.md/roadmap/) lists Canvas for Publish. Compare a [static HTML exporter](https://github.com/rmoff/obsidian-canvas-export) before asking anyone to change platform. Would a simple link suffice? |
+| [Navigate by image, 6 Mar 2026](https://forum.obsidian.md/t/canvas-images-as-links/49746/8) | An image-heavy user built a [plugin](https://github.com/jffaust/obsidian-canvas-images-as-links) to use pictures as links. Earlier replies used Markdown in text cards. | Would linked thumbnails with meaningful labels suffice, especially on a phone? |
+| [Extract process steps, 23 Jan 2023](https://forum.obsidian.md/t/export-get-canvas-content-as-a-text-list/52948) | A process author needed one entry per step in text or CSV and copied titles manually. | [Canvas2Document](https://github.com/slnsys/obsidian-canvas2document) offers conversion. Does a proposed route retain order and deliberate revisits when viewed as text? |
+| [Keep comments attached, 5 Apr 2021](https://community.miro.com/ideas/export-to-pdf-with-comments-245/index2.html) | A statewide workshop evaluator could carry comments via a Padlet PDF into a spreadsheet. A final switch was not established. | [Miro says](https://help.miro.com/hc/en-us/articles/360017730873-Comments) board duplication retains comments but normal export does not. What belongs with the page, what belongs with the editor, and which remarks were intended to be public? |
+
+A capable authoring environment can still have different formats for publishing, moving and restoring. Compare [Heptabase's full backup and Markdown export](https://support.heptabase.com/en/articles/10364279-business-sustainability-and-data-portability) with an [independent migration tool](https://github.com/memocubee/heptabase-to-obsidian-canvas). Test every referenced medium after migration. A screenshot of a restored layout is weak evidence.
+
+## Pick the best comparison for each job
+
+- **Find an old branch.** [Tangent](https://www.tangentnotes.com/Features) is the closest interaction to try. Its map grows out of linked reading. Compare [Xanatoo and a compact activity panel](trails.md), not just an empty board.
+- **Collect a common reference.** [Are.na](https://help.are.na/docs/getting-started/blocks) lets the same block acquire context through several channels. This is close to two communities featuring the same guide. Show who put it in each collection, and don't treat collection as endorsement.
+- **Publish a network of typed notes.** [Cosma](https://cosma.arthurperret.fr/getting-started.html) can generate an interactive HTML graph from Markdown or CSV. It is a serious alternative for an archive maintained in Git. [Kumu presentations](https://docs.kumu.io/guides/presentations) can guide an audience around a map; [the JSON blueprint](https://docs.kumu.io/guides/export) omits presentations. Verify the guide survives outside the builder.
+- **Explore nearby work.** [Connected Papers](https://www.connectedpapers.com/about) illustrates why a similarity edge must not become “cites”. [ResearchRabbit](https://www.researchrabbit.ai/) is a model for growing a reading list. Label suggestions, identify the provider, and let readers decline inferred connections.
+- **Tell a story or let the visitor choose.** [Twine's story map](https://www.twinery.org/reference/en/editing-stories/navigating.html) is for authors. The [published reader experience](https://w.twinery.org/reference/en/publishing/publishing.html) need not show the editing diagram. A visitor can take a guided route or branch without needing spatial editing tools.
+- **Exhibit and teach.** [Bob Stein's introduction](https://cesta.stanford.edu/events/bob-stein-welcome-tapestries) places Tapestries in the HyperCard tradition. The [DWeb Camp account](https://2026.dwebcamp.org/projects/) describes making archival materials useful through new compositions. [IIIF and Tapestry](formats.md) are strong when the collection itself matters more than the drawing tools.
+- **Sketch together.** [Obsidian Canvas](https://obsidian.md/help/plugins/canvas) works well for arranging linked local notes. [Miro](https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board) and [Excalidraw](https://github.com/excalidraw/excalidraw) are useful baselines for a workshop. Avoid competing on drawing tools unless authors repeatedly need them to convey a relationship.
+
+## What would make EFS worth the trouble?
+
+Start with the best conventional answer. Give an independent editor a directory with a guide and retained sources, a browsable HTML export and Git history. Let them fork and publish it on a second static host. That can be an excellent solution to every case in the table.
+
+Then ask two unrelated communities to keep different routes through the same evolving collection. Can a reader distinguish the author of the original from each curator, find another account of the material, verify exactly what changed and carry the useful part into a third guide? Can they still do it when the first editor is gone?
+
+That is a test of EFS's value. Its costs include publication and storage, software to resolve references, an explicit trust choice, handling conflicting claims, and the possibility that nobody keeps a copy. Don't add them to a good local notebook for the sake of a prettier graph.

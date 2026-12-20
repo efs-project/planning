@@ -6,6 +6,8 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] **[[Reviews/2026-12-20-data-map/README|Data Map and useful waypoints]]**: @pm compare Back and bookmarks with a private branch list and a guide another person can fork. [Client #216](https://github.com/efs-project/client-v2/issues/216) tracks the separate Tapestry reader question for @v2-pm review. No build scheduled. #repo/planning
+
 - [ ] **[[Brainstorms/2026-12-20-pm-voluntary-support|Voluntary maintenance support]]** — [client #205](https://github.com/efs-project/client-v2/issues/205). @pm compare mock costs and consent with no prompt. @v2-pm review before any wallet work. Design only. #repo/planning
 
 - [ ] **[[Brainstorms/2026-12-20-pm-view-catalog|One guide, several Wiki viewers]]** — [reader choice #203](https://github.com/efs-project/client-v2/issues/203) · [typed reads #93](https://github.com/efs-project/sdk-v2/issues/93) · [interface catalog #204](https://github.com/efs-project/client-v2/issues/204). Try EFS docs first, then two Views of the same contract observation. @pm product follow-up; @v2-pm owns technical review. #repo/planning

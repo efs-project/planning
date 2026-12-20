@@ -8,6 +8,10 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ## Open
 
+### Data Map and branching history
+
+James, 2026-12-20 → [Data Browser or second app?](Reviews/2026-12-20-data-map/README.md) Keep a private trail when exploring. Mark useful waypoints and share only a deliberate guide. [Xanatoo and spatial rooms](Reviews/2026-12-20-data-map/trails.md) · [Tapestry and JSON Canvas checks](Reviews/2026-12-20-data-map/formats.md) · [client #216](https://github.com/efs-project/client-v2/issues/216). Product research, no app selection.
+
 ### Voluntary support for EFS maintenance
 
 James, 2026-12-20 → [Help keep EFS open](Brainstorms/2026-12-20-pm-voluntary-support.md). Could someone give back when saving a guide, or once after many saves? Compare a network-cost suggestion, a fixed gift and no prompt. [Client #205](https://github.com/efs-project/client-v2/issues/205) is design only.
