@@ -37,15 +37,15 @@ A guest needs no wallet, follow or Lens change to read any of it. Leaving efs.et
 
 The efs.eth Safe owns the name. Each file, edit and pick is a transaction from whichever account publishes it.
 
-- **A. The Safe publishes.** The address is the Safe itself. It's simple, but every file and edit is a Safe signing, and on Sepolia the same Safe holds the contract upgrade and deploy powers. A content edit and a contract upgrade would go through the same signing.
-- **B. efs.eth points to a publishing account (recommended).** The Safe keeps the name and can repoint it at any time. The name's address record points to a separate account that James holds and uses only for EFS content. Visitors see efs.eth, the raw address works too, and the Safe never signs content.
+- **A. The Safe publishes.** Every file and edit would be a Safe signing, and on Sepolia the same Safe holds the contract upgrade and deploy powers. A Safe is a contract on one chain: the same address on the EFS chain proves nothing about its code or owners there. A would need that checked, and a real Safe write path tested, first.
+- **B. A separate content account (recommended).** The Safe keeps the name. A separate account that James holds, used only for EFS content, publishes on the EFS chain, and the Safe never signs content. The name's ordinary address record is **not** changed: that is where people send money to efs.eth. The name is tied to the content account by its own explicit EFS home record instead (a versioned text record naming the chain, deployment and address, or a dedicated subname). Format to be designed and tested.
 - **C. content.efs.eth.** A subname for the publishing account, linked from a small efs.eth home. That keeps the two apart, but visitors land one click away from the content, and the main name says little.
 
-B gives the short name and keeps the content separate from the Safe. If James picks B, the devs check how the client turns a name into an address on the chain it's reading (item 1 below) before anything is set up.
+B keeps the short name and keeps the content separate from the Safe. The preview needs no name lookup: the site opens the content account's home by its raw address, showing address and network. (Corrected Dec 20 from Codex's read, relayed by the PM: the first version of B repointed the address record, which could redirect payments.)
 
 ## Technical asks (for the v2 PM)
 
-1. **Name links.** Typing or linking `efs.eth` opens that name's home. ENS lookup is a stub in the client today. Which record maps a name to an address for a given EFS chain? Show the resolved address and network on the page.
+1. **Name links.** Typing or linking `efs.eth` opens that name's home. The client has no ENS code today. Codex's rules: a plain address record, a multichain fallback, a reverse name or owning the name never authorizes publishing by itself; a name is looked up only when someone navigates by name, through configured Ethereum reads with a stated privacy policy; guests and bylines use raw addresses; repointing a name never rewrites old authors or moves their files.
 2. **Front page for a guest.** Opening the site with no path shows the efs.eth home. This is a per-site setting, not a Lens entry.
 3. **Drop the fixed Lens list.** The guest reads themselves, then the home, then everyone (optional). Check that the Humanode front page and its polls still read the same.
 4. **Home panes the front page needs.** Introduction, picked shelves (another author's file shown with both credits), a People shelf, Watch. [Issue 199](https://github.com/efs-project/client-v2/issues/199) covers the introduction and one picked shelf.
