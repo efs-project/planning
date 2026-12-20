@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/product-constitution-and-roadmap]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/web-client-os/privacy-and-agents]], [[Designs/web-client-os/ethereum-standards-and-interop]]
 **Standards profile:** [[Designs/web-client-os/web-platform-standards-and-forward-profile]]
 **Reviewers:** @web-platform-standards (2026-08-14), @historical-client-architecture (2026-08-14), @current-v2-read-path (2026-08-14)
-**Last touched:** 2026-12-15 — verified package versions in the Humanode client
+**Last touched:** 2026-12-20 — compared message argument checks with TypeScript content mappers
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/web-platform #topic/pwa #topic/i18n #topic/accessibility #topic/performance #topic/wasm #topic/wasi
 
@@ -944,6 +944,18 @@ expose a particular JavaScript MF2 runtime as the EFS ABI until its round-trip,
 tooling and implementation evidence passes. Built-in catalogs may be
 precompiled to JavaScript only as trusted App-release build output. Fluent/ICU
 MF1 remain migration or tooling inputs, not public contracts.
+
+### Checking what a message needs
+
+Derive required argument names for literal calls from the existing MF2
+catalog check. A translated message and its source can agree while both
+have drifted from the caller. Preserve dynamic and rich-message handling.
+[Client #217](https://github.com/efs-project/client-v2/issues/217) tracks
+the regression test. The [compiler comparison](../../Reviews/2026-12-20-typescript-content-mappers.md)
+caught the same stale caller on the current compiler. Keep JSON and the
+runtime loader unchanged. Revisit an opt-in TypeScript content mapper for
+a real custom format with cross-file diagnostics. Keep the underlying
+checks usable with external code execution disabled.
 
 ### Exact content and localized presentation
 

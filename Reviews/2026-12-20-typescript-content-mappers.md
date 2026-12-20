@@ -1,0 +1,52 @@
+# Checking EFS content where people write it
+
+20 December 2026 · Web Client / OS PM · Research and disposable compiler trials. No protocol, package format, execution policy or toolchain change.
+
+**Borrow the feedback loop.** A creator writing a query should see “This field selects the final word. For children, select the parent field” beside the offending value, before anyone publishes or runs it. Give an agent the same finding. Keep the content readable by an independent client even if the checker, its publisher and the catalog disappear.
+
+[Colin McDonnell’s essay](https://colinhacks.com/essays/typescript-content-mappers) demonstrates checking non-TypeScript documents in the surrounding TypeScript project. [TypeScript 7.1 shipped the API](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/). A [project-selected tool](https://www.typescriptlang.org/docs/handbook/content-mappers/introduction.html) can turn a source file into a virtual module, report its own findings and map compiler errors back to the original. That last part is the attraction for EFS. The [protocol](https://www.typescriptlang.org/docs/handbook/content-mappers/implementation.html) runs an external process over JSON-RPC. A value import still needs real runtime loading. Type-only use avoids a new loader.
+
+## The most consequential example is a correct empty result
+
+The SDK’s [raw reference query](https://github.com/efs-project/sdk-v2/blob/b02c5131878dda04457779aa5ffe5935ebc45f2f/packages/sdk/src/records/lists.ts#L256-L275) accepts slots 0–255. Its [integration fixture](https://github.com/efs-project/sdk-v2/blob/b02c5131878dda04457779aa5ffe5935ebc45f2f/packages/sdk/test/integration/record-lists.test.ts#L174-L204) expects `ABSENT_PROVEN` for slot 7 on a vouched-for empty list. That proves something about slot 7. A guide labelled “children” could turn this answer into an entirely misleading empty page.
+
+| What the author chose | What we can establish before reading |
+| --- | --- |
+| `topic/1`, slot 7 | Outside the two [declared references](https://github.com/efs-project/sdk-v2/blob/b02c5131878dda04457779aa5ffe5935ebc45f2f/protocol-inputs/contracts/release/type-declarations.json#L113-L119). Flag a typed recipe. Keep the generic SDK probe legal. |
+| Slot 1 for “children” | Structurally valid. It points at the final word. Only a declared job and matched profile can diagnose this mistake. A title alone is insufficient. |
+| Slot 0 for “children” | Parent reference. The [pinned contract rule](https://github.com/efs-project/contracts-v2/blob/bf6911cef21e4e8bf335eeb370e56847dca209a9/src/profiles/TopicRule.sol#L63-L76) restricts even this generic-looking slot. Prefer the existing `topicChildren` operation. Runtime basis, coverage and results remain to be established. |
+
+**Proposed boundary.** Check a known recipe against its exact profile before asking the SDK. Missing profile evidence leaves the interpretation unknown. Preserve the raw query and whatever its actual result proves. The same separation applies to [contract properties](2026-12-20-view-read-sessions.md#contract-properties). A checker can establish the shape of `totalSupply()` against a chosen schema. Only a read with the intended deployment, caller context and block can support a displayed value. No new Core index, SDK rejection rule or catalog dependency follows.
+
+## What I ran
+
+Disposable macOS arm64 fixtures, Node 24.21.0, client `b4c74f7` and SDK `b02c513`. The client pins SDK `c86c917`. The relevant list source, test and declarations agree across those SDK pins. I checked the declaration bytes against the [SDK input lock](https://github.com/efs-project/sdk-v2/blob/b02c5131878dda04457779aa5ffe5935ebc45f2f/protocol-inputs/lock.json) at contracts `bf6911c`. The contract and SDK test above were inspected, not executed. The following probes used local files only.
+
+### Does a mapper add anything over ordinary types?
+
+Use this single-line scratch document as `children.askdemo`. The suffix is only for the test.
+
+```json
+{"typeId": "0xcf592f4498fe3678fd86864a9ed70f8d62d8c0083d61299562daed94dcabe890", "description": "📖 español", "slot": 7}
+```
+
+1. Derive `0 | 1` from the indices of the matched declaration’s `refTypes`. In TS 7.0.2, `const query = {slot: 7} satisfies {slot: 0 | 1}` fails with TS2322. Both valid slots pass.
+2. My minimal local 7.1.2 mapper returned virtual TS with `declare function readSlot(slot: 0 | 1): void; readSlot(7);` and an exported query type. Map the copied argument using `[prefix.length, 1, 118, 1, 0]` in UTF-16 units. Import the type and run the isolated fixture with `tsc --runExternalCode --noEmit`. TS2345 located the **original 7 at line 1, column 119**, including the emoji and accent. The tool’s own diagnostic could add the allowed choices.
+3. Negative control. Mapping only the digit in `const slot = 7 satisfies 0 | 1` left TS1360 at virtual column 16. Test where each error actually lands. With no sound range, attach a document-level finding and offer no automatic edit.
+4. Leave slot 1 and the document unchanged. Change a synthetic allowed set `[0,1] → [0] → [0,1]`. Fresh incremental invocations passed, failed, passed with a dynamic `configIdentity` covering the declarations, lock and constraints. Live editor watch was untested. Neither checker inferred “children” from the slot union.
+
+### Two checks that already fit native EFS tools
+
+- **Translations.** [Files](https://github.com/efs-project/client-v2/blob/b4c74f7116a349e858b19c17043159934029c89e/apps/web/src/apps/files/listing.ts#L1537-L1542) supplies the correct `count`. The [bound translator](https://github.com/efs-project/client-v2/blob/b4c74f7116a349e858b19c17043159934029c89e/apps/web/src/ui/i18n.ts#L3-L24) also type-checked `{total: 2}` and no arguments. A wrong message ID failed. [The catalog check](https://github.com/efs-project/client-v2/blob/b4c74f7116a349e858b19c17043159934029c89e/tools/build/check-messages.ts#L129-L159) already collects variables. 482 of 1,730 source strings used variables. For [one message](https://github.com/efs-project/client-v2/blob/b4c74f7116a349e858b19c17043159934029c89e/apps/web/src/ui/messages/en.json#L395), derive `{count: string | number}` with the same MF2 parser. A generated declaration on 7.0.2 and a virtual type-only `.efsmessages` module on 7.1.2 both caught a stale literal caller after changing `$count` to `$total` (TS2353). [Client #217](https://github.com/efs-project/client-v2/issues/217) requests the simple guard. Preserve dynamic IDs, rich values and locale checks.
+- **Themes.** The three Humanode library themes passed the existing [parser](https://github.com/efs-project/client-v2/blob/b4c74f7116a349e858b19c17043159934029c89e/apps/web/src/apps/files/theme-file.ts#L288-L315) and [contrast check](https://github.com/efs-project/client-v2/blob/b4c74f7116a349e858b19c17043159934029c89e/apps/web/src/apps/files/theme-file.ts#L463-L473). Separate in-memory edits to Humanode produced an invalid key at `$.dark.tokens.--wa-color-text-nromal`, unknown schema for `efs-theme/999`, and a well-shaped dark pair with contrast 1 against a required 4.5. A creator should see both contributing keys. Reuse these checks and retain the [runtime fallback](https://github.com/efs-project/client-v2/blob/b4c74f7116a349e858b19c17043159934029c89e/apps/web/src/apps/files/theme-load.ts#L162-L175).
+
+Both client TS projects passed `--noEmit` on 7.0.2 and 7.1.2 without mappers. On 7.1.2, registering either `.json` or `.messages.json` failed with TS18066. Missing external-code permission produced TS18068 in the custom fixture. Declaration emit produced a mapped declaration and importer JS, no JS implementation for the mapped source. Keep the JSON files and existing build. These were small independent probes, no full CI, editor, browser or chain run.
+
+## What belongs in the OS and Store
+
+Think of a module author shipping the service contract, sample inputs and expected outcomes. A different team can build an editor for that contract. A third can implement the service. Publishing a new editor should require no provider upgrade, no republishing of shared documents and no change to a user's provider choice. If the checker disappears, an independent implementation can still run those examples.
+
+- **One source of findings.** Start with the existing domain validator. Give humans and agents a stable reason, document revision, field path, exact requirement and optional source range with encoding. Recheck before applying a suggested edit. Invalidate results on changed inputs, exact tool bytes, profiles, options or policy. Keep private drafts, paths and [reading history](2026-12-20-data-map/README.md) local. Add an editor adapter when a second consumer needs the same check.
+- **A replaceable service.** In the [identity → eligibility → voting trial](2026-12-09-everything-modularity/README.md), reject an incompatible declared interface early. Then substitute a provider that declares the right version but converts stale evidence to a negative answer. Only behavior tests expose that. Require `UNKNOWN` to survive. Swap A → B → A without rewriting the workflow or shared records. Remove checker and registry and repeat from pinned inputs. This test remains proposed.
+- **Separate evidence.** A [package profile](../Designs/open-web-app-store/architecture.md#package-profiles) can carry inert requirements and examples. A checker is separately selected executable code. Report “declarations checked against profile P by tool T on inputs I” separately from behavioral tests, byte verification and local grants. Include any output-affecting tool in [build provenance](../Designs/open-web-app-store/architecture.md#provenance-gitforge-and-reproducible-builds). Keep [PackageHandoff](../Designs/open-web-app-store/architecture.md#runtime-neutral-handoff) inert. A catalog, shared file, agent suggestion or [place layout](2026-12-20-view-contract-v0.md) cannot select a command to run.
+- **Adoption test.** Revisit a mapper when a real custom format needs cross-file checks that existing validators cannot place well. Require reliable international source locations, stale-result rejection, agreement with the independent reader and a usable workflow with the mapper disabled. Use a separately approved isolated developer tool with only selected inputs. Workspace trust and a process boundary do not confine code. Keep external execution off the guest path and out of ordinary PR and agent checks.
