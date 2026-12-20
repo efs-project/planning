@@ -9,6 +9,7 @@ Conventions: [[brainstorm-system]].
 ## By area
 
 ### Client
+- 2026-12-20 [Every address gets a home](./2026-12-20-pm-address-homes.md) — `reference` — SOUL.md, structured fields, shelves and attribution across profiles and discussions.
 - 2026-12-15 [EFS Docs: open a folder, read a book](./2026-12-15-pm-efs-docs.md) — `reference` — Guest reading, Markdown images and links, and keeping a published guide and its diagrams together across Git revisions.
 - 2026-05-26 [`2026-05-26-pm-client-os-architecture`](./2026-05-26-pm-client-os-architecture.md) — `reference` — Gemini-collaborated OS spec. Ring architecture, SES, OCap. Primary input for future Client design thread.
 
@@ -27,6 +28,7 @@ Conventions: [[brainstorm-system]].
 - 2026-05-26 [`2026-05-26-bs-system-design-perspectives-v1-contract-surface-from-n-angles`](./2026-05-26-bs-system-design-perspectives-v1-contract-surface-from-n-angles.md) — `raw` — 8 perspectives (L2 sequencer, indexer node, hardware wallet, search engine, privacy preserver, cross-chain bridge, archival node, lens curator). **Sharpest architectural ask: `EFSUploadGateway` wrapper** — single change addressing 8-prompt detonation + L2 amortization + AA bundling.
 
 ### Meta / cross-cutting
+- 2026-12-20 [Governance in a box](./2026-12-20-pm-governance-in-a-box.md) — `reference` — Reusable community tools from the first comment to an independently chosen front page.
 - 2026-12-17 [Save the library, not just the files](./2026-12-17-pm-archive-readiness.md) — `reference` — Spring archive readiness, independent recovery and Adopt a Shelf.
 - 2026-12-09 [What would an EFS Foundation be for?](./2026-12-09-pm-efs-foundation.md) — `reference` — founder principles, possible charter, funding and universal media library.
 - 2026-10-20 [[2026-10-20-pm-sovereign-software-vision]]: `reference`. James's original vision, user-chosen upgrades and shared-rule consent, existing EFS roots, open questions and the Devcon presentation compass.
@@ -57,6 +59,8 @@ entries are selective reference additions; see the warning at the top.
 *(none yet)*
 
 ### Reference (durable context)
+- 2026-12-20-pm-address-homes
+- 2026-12-20-pm-governance-in-a-box
 - 2026-12-17-pm-archive-readiness
 - 2026-12-15-pm-efs-docs
 - 2026-10-20-pm-sovereign-software-vision

@@ -6,6 +6,10 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] **From a byline to a contributor's home and back** — [[Brainstorms/2026-12-20-pm-address-homes|Address homes]] · [client #199](https://github.com/efs-project/client-v2/issues/199) and [#200](https://github.com/efs-project/client-v2/issues/200). Guest opens Bob's introduction, follows Alice's guide chosen by Bob, opens its discussion, visits a commenter and returns. Check attribution and the unchanged saved Lens. @v2-pm leads technical design and review; Claude PM coordinates builder input. #repo/client
+
+- [ ] **[[Brainstorms/2026-12-20-pm-governance-in-a-box|Governance in a box]]** — try one club and one docs team with the [[Designs/efsv2/community-publishers|community desk]]. Show who can propose, decide and publish, who can override, and how a reader can leave with the same links. Product exploration; reuse the community and election work below. #repo/planning
+
 - [ ] Draft: [[Designs/media-library/video-and-watch-links|Watch a talk, keep the discussion, cite a cut]] — [local Preview #141](https://github.com/efs-project/client-v2/issues/141) and [external range evidence #73](https://github.com/efs-project/sdk-v2/issues/73). #kind/design #repo/client #repo/sdk #topic/media-library
   — @v2-pm (harness codex, session video-watch-1217) with Claude PM, started 2026-12-17; agree the local slice before implementation.
 

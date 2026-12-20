@@ -8,6 +8,12 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ## Open
 
+### Address homes and community tools
+
+James, 2026-12-20 → [Every address gets a home](Brainstorms/2026-12-20-pm-address-homes.md). A byline opens a public introduction, structured Soul and shelves chosen by that address. A visitor sees the author's choices without adding them to a saved Lens. Follow a comment back to the contributor.
+
+→ [Governance in a box](Brainstorms/2026-12-20-pm-governance-in-a-box.md). Give a club or documentation team a place to gather, discuss a contribution, decide what to feature and explain the outcome. Let the next group use the same work and choose differently.
+
 ### Adopt a Shelf
 
 2026-12-17 → [Save the library, not just the files](Brainstorms/2026-12-17-pm-archive-readiness.md#adopt-a-shelf). Let someone offer space for a collection they care about and help repair its least protected files. Storing a copy need not mean curating it. Start with a fixed, rights-cleared snapshot and a handoff when the volunteer leaves.
