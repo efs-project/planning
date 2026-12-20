@@ -31,6 +31,12 @@ These rules apply to **every operation offered by a snapshot**, not a silent cha
 
 **Regression fixtures:** change a name between ordinary pages, resume a nested walk with a different Lens, simulate a cached header with pruned state and silent zeroes, warm the cache at B with a record absent at A, then abort one of two subscribers. Check the same-hash retry and the no-serving-endpoint outcome. Compare opening cost with the first pin. Keep the paid press fresh and compare its request trace independently.
 
+## Second consumer: read-only OS Drives
+
+[SDK #95](https://github.com/efs-project/sdk-v2/issues/95) tracks two checks in order: the same snapshot across operations, then a proven whole directory. Include path resolution, marked Topic children and supported Property lookups. Test 65+ siblings with forced paging. Validate continuous progress from origin to exhaustion, every scope and inventory pin, and each included source's coverage before issuing stable host aliases. A suffix, a final empty page or one complete source cannot certify the union.
+
+Keep exact names and typed targets through host projection (freeze A9). Drives owns aliases and read-only callbacks (B2). An open handle keeps the exact selected revision across rename or HEAD change. Verified bytes may arrive later. Unavailable bytes are not EOF. [External ranges #73](https://github.com/efs-project/sdk-v2/issues/73) remain parallel under A6. First try small verified bodies and existing chunk/span reads. No separate snapshot interface or demonstrated Core change.
+
 ## Contract properties
 
 For the [Web of Contracts](../Brainstorms/2026-12-20-pm-web-of-contracts.md), browse a catalog of interface descriptions and named properties. Select a pinned ABI/schema and explicit typed read, not executable code from the catalog. [ERC-165](https://eips.ethereum.org/EIPS/eip-165) reports claimed support for a queried ID. It does not enumerate functions, prove behavior or grant access. A contract without it can still be read through an independently supplied, reader-selected schema. Label declaration, third-party description, observed return and unavailable evidence separately.
