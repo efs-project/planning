@@ -4,11 +4,13 @@
 **Target repos:** planning, contracts, sdk, client
 **Depends on:** [[efs-foundations]], [[lens-spec]], [[posting-keys-and-copied-authorship]]
 **Reviewers:** [[../../Reviews/2026-12-15-community-decisions#Design review|EFS v2 PM, Web Client / OS PM and specialist reviews]]
-**Last touched:** 2026-12-15
+**Last touched:** 2026-12-20 — community contract templates and two-group acceptance case
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/governance
 
 **Alice writes a guide. Two editors recommend her revision. Thousands of readers elect it as their front page. Alice still wrote it.** Another community can use the same guide, translate it or choose a different introduction. Neither controls the shared Topic.
+
+**Start a group:** [[#Governance in a box|Community contract templates]] · [contracts #67](https://github.com/efs-project/contracts-v2/issues/67). **Change how it votes:** [[living-elections]]. **Endorse or withdraw:** [[#Vote on a relationship]]. These are proposals; the fixed demo is not the kit.
 
 ## Problem
 
@@ -56,6 +58,63 @@ The publisher need not vote. The voter need not publish. No group owns a name or
 - A grant names the group, chain/Realm, action, exact subject or bounded collection, allowed property or tag, result Type, time range and policy revision. A decision is bound to the same target and evidence. Check current role, expected head and current policy **when acting**. A stale approval for yesterday's editor set cannot select a new release today. Don't expose a catch-all group write method. Check all ways to replace a selection, including masking, releasing and upgrading.
 - Resolve the chosen publisher under explicit reader policy, then the effective answer. A reader may choose another source. Return the exact result **and an explanation**: source author, group, authority and replacement rights, basis, rule, decision status, value and validity. Distinguish a literal, a live decision and a published snapshot. Never skip an unreadable authority or a mask.
 - Preserve historic credit on departure. Revoking an editor stops future acts, not already admitted work. Separately release or replace a current group position. Withdrawing a publication is not releasing a binding. Export the source references, policy and evidence; a copy is not automatically a new community mandate.
+
+### Governance in a box
+
+**The first useful DAO tool is a way to say “we recommend this” and let a stranger check who “we” are.** A chess club can have an address you visit, a charter you can read and a guide its members picked. An SDK team can recommend a different edition at the same shared Topic. The guide, its author and both communities are destinations in the same [[../../Brainstorms/2026-12-20-pm-web-of-contracts|Web of Contracts]].
+
+The [[../../Brainstorms/2026-12-20-pm-governance-in-a-box|product brief]] asks for reusable tools. The presets and numbers below are design proposals for local tests, not standing governance rules. **Pass condition:** a second organizer can configure, launch and verify their own group from the same release without writing Solidity, contacting us, changing a client or inheriting the first group's authority.
+
+#### Approaches
+
+A roster is enough for a feed but can't issue one collective answer. A general DAO executor can do much more than select a guide, including things a voter never meant to authorize. Start between them: **one narrowly scoped publisher per group, with interchangeable ways of authorizing a decision**. An existing DAO can supply the authority later. No token, treasury, arbitrary calls, central registry or new Core permission is required. One setup flow does not require one giant contract, a factory or a shared upgrade key.
+
+| Preset | Who can authorize this publication? | Example |
+|---|---|---|
+| Personal curator | One person acting directly, or one controller for a separate group address | My chess bookshelf; use direct publication as the control |
+| Editorial team | Any currently authorized editor within that editor's scope | A help desk recommends a translated guide |
+| Council | A threshold of distinct eligible approvers on exactly the same proposal | Two of three SDK editors select the docs edition |
+| Democracy | An identified electorate under a published counting and activation rule | Chess members pick the league guide |
+| DAO | An identified governance system supplies a checkable decision under its own rules | A cooperative votes with delegated or weighted power |
+
+These are recipes, not five identity kinds. A DAO may use a council for docs and a direct vote for its front page. Give each mandate a separate scope. No preset confers a right over anyone else's work.
+
+#### What an organizer takes away
+
+1. **Configure.** Pick the chain and EFS deployment, charter revision, shared subject, one permitted action and the people or contracts in each role above. Preview a plain-language example of who can win, block, apply, release and change the rules, including the deployer and any upstream administrators. Separate a promise in the charter from a rule enforced by code. Surface public membership and ballot exposure before setup.
+2. **Create and check.** Return a shareable [[../../Brainstorms/2026-12-20-pm-address-homes|address home]] and a portable setup record: template release and inputs, network, Realm, group address and resolved Principal, exact charter, policy version and dependencies, initialization receipts and where to read authority. Check installed code, configuration and effective privileges against the preview after setup. An incomplete setup is not a working community. The organizer can repeat the recipe with fresh participants; copying it carries no approvals or trust.
+3. **Use and explain.** A guest can follow the group → recommendation → exact revision → original publisher, or the decision → rule → counter and electorate. A discussion can cite the proposal; comments and followers are not votes. Show a group's own statement separately from a third party's statement about it. A declared counter link is not evidence it counted this ballot. A missing guide, policy or tally does not become a negative vote.
+
+#### One guide, two governments
+
+Use one disposable Realm. Alice publishes **How to read a tournament ballot**, File F with editions R1 and R2. A personal curator sets a test Property such as `recommended-guide` on a shared Topic to R1. Now both groups use that **same subject and key**. Each has its own binding. A single-valued Property answers “which edition?”; ordinary TAGs answer “which guides belong on this shelf?” Neither the key nor the address route is a new reserved name.
+
+| Local exercise | Chess club | Docs council |
+|---|---|---|
+| Configure | Five fixed accounts; founding proposal fixed at setup; direct public votes; three votes for the same choice qualify. | Three named editors; any editor can propose; two distinct current editors must approve that exact action. |
+| Select R1 | Members choose between R1, R2 and no recommendation. Show 2–2–1 as unresolved, then 3–1–1 for R1. | One approval twice is insufficient. A second editor agrees on R1. |
+| Apply | A nonmember pays. The club publishes R1. Change a vote afterwards: the current count changes, the recorded decision and published R1 do not. | A different payer applies. The team publishes R1, then separately approves and applies R2. |
+| Leave | Guest picks club → council → club; sees R1 → R2 → R1 without changing a saved Lens. | Two editors explicitly release their selection. Neither the club nor the curator loses theirs. Alice's R1 still opens if available. |
+
+**What counts as consent in this experiment?** Bind the proposer, group and Realm, active policy version, proposal/round, exact options or action, subject, key, File, allowed revision Types and expected group head revision. No substitution by path, caption or newer File HEAD. The club admits one ballot with a fixed menu at setup; electing future agendas is a separate power. Direct votes go from each member to the counter. The council can consider concurrent proposals: the first valid application advances the head and invalidates stale alternatives. No implicit installer override.
+
+**Apply is a separate transaction.** Anyone may pay; nobody chooses different terms. Recheck the live rule, support and expected head at execution. Verify the record is a revision of F. Require a fresh, unconsumed decision and atomically record qualification evidence and any group write, or neither. Capture the exact inputs, counts or approvers, applied result and resulting head at this action, not just a link to a mutable tally or end-of-block state. A new proposal needs fresh authority. A tie, insufficient support, unreadable evidence or failed write leaves the prior publication intact.
+
+**Consent defaults for the local exercise:**
+
+- An editor can revoke an approval until execution, including after the second approval. Each proposal names a last valid block; check support and expiry when applying. Chain order decides a race. Try revoking the second approval before application and retrying after expiry. Neither attempt writes. An expired proposal leaves its predecessor in place.
+- The club uses the count **at application**, not a count reconstructed at a later deadline. Its founding mandate also has a last valid block. A qualified “no recommendation” releases an existing selection. On a never-used key it records the decision without writing a binding. Either successful application consumes the mandate. Subsequent votes can change the counter but cannot reopen the mandate. No negative or mask. This is a one-shot control, not a fair closing-time election.
+
+**Handover test.** For the council only, two current editors may replace one editor with a distinct new one under a separate proposal. This changes the policy version, not the group Principal. Queue a guide selection before replacement; even with two old approvals, it must fail afterwards. Require fresh approvals. Prior decisions still identify the old council. Test a changed charter text alone: it grants no new power. Disclose the lack of recovery if the threshold is lost. The club's fixed membership and single ballot are a control, not a sustainable constitution.
+
+**Start with a known deployment and group address.** A guest with the kit reader must find the charter reference, policy, dependencies, current selection and decision evidence from there. The organizer's export helps reproduce setup; it cannot be the only way to find the rules. A missing document is a visible gap. Knowing a template interface alone does not prove it is the published implementation. If code, configuration or replacement powers cannot be checked, don't call the group self-governing.
+
+**Two levels of verification.** Resolve the group Principal on that Realm at the same block as the Property read. For “from the club,” ask only that Principal, not the home listing's combined Lens. Add a competing publisher, then a newer R3. Neither overrides the club.
+
+- A same-chain consumer that already trusts this publisher checks the exact subject, key, standing head, revision Type and File. It can use **what the group published** without recounting votes. Missing or wrong-kind data is not a selection.
+- A guest checking **why** also verifies the policy in force and the matching application evidence for that head. Count distinct approvals or check the recorded support against the rule. State which code and evidence this relies on; a poster's explanation is not a proof. Missing historical evidence leaves the publication visible with the reason unknown. A live tally alone cannot repair the gap.
+
+**Next choices, in order.** First compare a configuration-only local setup and its independent readback. Then let a second organizer use the same recipe unaided. Before production, prove repeatable agenda setting, safe succession, delays and liveness under [[living-elections#When a decision takes effect|protected handover]]. Follow with write-ins, direct-over-delegated voting, alternative gates and DAO adapters. A fixed test ballot does not replace the open nomination requirement for the first living election. Leave packaging, contract split, evidence encoding and setup interface to the builder's proposal; justify new permanent facts with a failing trace in the [[freeze-register]].
 
 ### Identity is related, not interchangeable
 
@@ -114,7 +173,11 @@ For an endorsement-only question, declare **Yes / withdraw endorsement** instead
 
 Design only. [[../../Reviews/2026-12-15-community-decisions|Research, comparison cases and acceptance traces]]. No new Core action, standard ABI, deployment or authority approved.
 
-Track implementation in [contracts #25](https://github.com/efs-project/contracts-v2/issues/25) and [SDK #66](https://github.com/efs-project/sdk-v2/issues/66). Below are design acceptance cases, not a second status tracker.
+**Dec 20 evidence, not a kit test.** At contracts `92adebe`, [ten existing local checks passed](https://github.com/efs-project/contracts-v2/issues/67#issuecomment-7887717811): five for voting and five for contract authorship, Property reads, a competing author, release vs mask and original revision credit. [The example publisher](https://github.com/efs-project/contracts-v2/blob/92adebedc2770de2a139729f6638e8613ffd3014/examples/OnchainProperties.sol#L20-L27) has no access control. [The Property helper](https://github.com/efs-project/contracts-v2/blob/92adebedc2770de2a139729f6638e8613ffd3014/src/lib/EfsProperties.sol#L27-L42) doesn't enforce “revision of F.” [The counter](https://github.com/efs-project/contracts-v2/blob/92adebedc2770de2a139729f6638e8613ffd3014/integrations/poll/src/GatedPoll.sol#L73-L118) allows retraction even when the gate cannot answer. Neither its current tally nor the fixed [most-votes projection](https://github.com/efs-project/contracts-v2/blob/92adebedc2770de2a139729f6638e8613ffd3014/integrations/poll/src/PollEffect.sol#L163-L200) proves authority to publish or the three-vote rule. Never change fixed tie or zero semantics to run this experiment.
+
+**Reader check, source only.** [SDK home](https://github.com/efs-project/sdk-v2/blob/c86c917874a64980a9f6528a36978608678aa0aa/packages/sdk/src/files/folders.ts#L2817-L2865) and [Property](https://github.com/efs-project/sdk-v2/blob/c86c917874a64980a9f6528a36978608678aa0aa/packages/sdk/src/tags/properties.ts#L426-L471) each select a block. Check a common basis or report the gap; do not infer that two calls to latest agree. Reuse [the shared snapshot work](https://github.com/efs-project/sdk-v2/issues/95).
+
+**Community kit:** [contracts #67](https://github.com/efs-project/contracts-v2/issues/67) owns reusable setup and the two-group fixture. Related, independent work: [ordinary TAGs #25](https://github.com/efs-project/contracts-v2/issues/25), [open elections #26](https://github.com/efs-project/contracts-v2/issues/26), [decision vs publication #66](https://github.com/efs-project/sdk-v2/issues/66), [known link #92](https://github.com/efs-project/sdk-v2/issues/92), [address homes #199](https://github.com/efs-project/client-v2/issues/199) and [guest traversal #202](https://github.com/efs-project/client-v2/issues/202). The kit can start from a known group without solving reverse discovery. Below are design acceptance cases, not a second status tracker.
 
 - [ ] **Contracts:** two editors and a separate electorate, with the group unable to override a governed key through another write. Prove a contract can use a qualified Yes and distinguish No from missing data.
 - [ ] **SDK:** explain an individual contribution and a group selection independently. Exercise two devices, role removal, exact release vs moving head, opposing group opinions and incomplete TAG pages.

@@ -2,6 +2,8 @@
 
 ## Sessions
 
+- 2026-12-20 · Codex Voting PM · James asked this lane to take point on **DAO tooling** design, review and follow-through within @v2-pm. Start at [[Designs/efsv2/community-publishers#Governance in a box|community templates]] and [contracts #67](https://github.com/efs-project/contracts-v2/issues/67). Bring changes to the elections, authority or reader experience back to the relevant PMs. The existing joint contracts review and Claude PM implementation split stands.
+
 - 2026-12-15 · Codex · [Current design/dev split](../../AGENTS.md#efs-v2-coordination). I cover contracts design and integration review; Claude PM coordinates all builders. Start at the [contracts reconciliation](../../Reviews/2026-12-15-contracts-reconciliation.md). Use Git first. The Dec 12 quota handoff below or elsewhere is historical.
 
 - 2026-09-10 · Codex · conversation ID `019fe3e5-c8ed-7e72-9d8e-9a0ea79ff5ea`
