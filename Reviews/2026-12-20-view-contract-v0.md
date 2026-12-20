@@ -4,6 +4,8 @@ Proposal for James, 2026-12-20. No build order, new onchain contract, wire forma
 
 **Open Bob's home.** A guest can read his introduction beside Files. Selecting Alice's guide opens the revision Bob featured. Following a commenter's byline and pressing Back restores the guide and thread. On a phone the same Views can fill one screen in sequence. Bob never gets to replace the address bar, trust labels or wallet review.
 
+**Reading order for James:** this page for the product, [the implementation sequence and snapshot rules](2026-12-20-view-read-sessions.md) for what must work, then [the SDK gaps](2026-12-20-view-read-sessions-sdk-gaps.md) for evidence. The [pane inventory](2026-12-20-view-builder-inventory.md) is reference material. Start with picture and Markdown as the smallest port. Files beside Wiki remains the first proof that independent Views can share one coherent place.
+
 **The interface.** A View declares what subjects and Types it understands, what bounded data it needs and how to present it. The host gives it a subject, validated options, scoped reads and cancellation. It returns content with evidence references and can propose selection, navigation or an action. The host resolves references, owns history and draws attribution, permission prompts and exact transaction effects. An empty grant works for a guest. A View never needs to find a sibling pane.
 
 1. **One kind of View.** Files, Wiki, Governance, Media and Tagged are peers. Each may reuse the existing [DataViewSpec](https://github.com/efs-project/client-v2/blob/1ae89daa/apps/web/src/apps/files/data-views.ts) as a listing recipe. A filter like “images only” stays an option. A Wiki must not disappear when Files filters out Markdown.
