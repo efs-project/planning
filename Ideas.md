@@ -10,6 +10,8 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ### Sync across chains
 
+[Design and integration tracker: client-v2 #201](https://github.com/efs-project/client-v2/issues/201)
+
 James, 2026-12-20: “You click the button and it just happens.” Select any EFS data, from a single record to a whole folder or everything you publish. Press **Sync**, pick Base, Arbitrum, Ethereum mainnet or all supported chains, review the scope and fees, then confirm once. Offer **Sync now** for a copy and **Keep in sync** for future edits. The goal is one logical database across the chains you choose. Someone reading any synced chain should be able to use the data even if the original chain is unavailable.
 
 **Data model test:** Sync a guide with images, tags and a revision by another author. Bring along the Types, references and evidence needed to read it. Preserve IDs and distinguish the original author from the copier. Copying a post grants no right to publish as its author. Show what each chain verified, skip unchanged data and resume only missing work. If Base and Arbitrum edit the same revision independently, preserve both and surface the conflict. Ongoing sync needs explicit, revocable limits on scope and spend.
