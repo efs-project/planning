@@ -10,6 +10,8 @@ kanban-plugin: board
 
 - [ ] **From a byline to a contributor's home and back** — [[Brainstorms/2026-12-20-pm-address-homes|Address homes]] · [client #199](https://github.com/efs-project/client-v2/issues/199) and [#200](https://github.com/efs-project/client-v2/issues/200). Guest opens Bob's introduction, follows Alice's guide chosen by Bob, opens its discussion, visits a commenter and returns. Check attribution and the unchanged saved Lens. @v2-pm leads technical design and review; Claude PM coordinates builder input. #repo/client
 
+- [ ] **[[Brainstorms/2026-12-20-pm-web-of-contracts|Web of Contracts]]** — [guest trip #202](https://github.com/efs-project/client-v2/issues/202) · [two readers #92](https://github.com/efs-project/sdk-v2/issues/92) · [incoming links #31](https://github.com/efs-project/contracts-v2/issues/31#issuecomment-7885608440). Follow a league's link to a counter and a third party's guide. Then start at the counter alone and find another league. @pm product follow-up; technical review via @v2-pm. #repo/planning
+
 - [ ] **[[Brainstorms/2026-12-20-pm-governance-in-a-box|Governance in a box]]** — try one club and one docs team with the [[Designs/efsv2/community-publishers|community desk]]. Show who can propose, decide and publish, who can override, and how a reader can leave with the same links. Product exploration; reuse the community and election work below. #repo/planning
 
 - [ ] Draft: [[Designs/media-library/video-and-watch-links|Watch a talk, keep the discussion, cite a cut]] — [local Preview #141](https://github.com/efs-project/client-v2/issues/141) and [external range evidence #73](https://github.com/efs-project/sdk-v2/issues/73). #kind/design #repo/client #repo/sdk #topic/media-library

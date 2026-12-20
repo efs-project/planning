@@ -29,6 +29,7 @@ Conventions: [[brainstorm-system]].
 - 2026-05-26 [`2026-05-26-bs-system-design-perspectives-v1-contract-surface-from-n-angles`](./2026-05-26-bs-system-design-perspectives-v1-contract-surface-from-n-angles.md) — `raw` — 8 perspectives (L2 sequencer, indexer node, hardware wallet, search engine, privacy preserver, cross-chain bridge, archival node, lens curator). **Sharpest architectural ask: `EFSUploadGateway` wrapper** — single change addressing 8-prompt detonation + L2 amortization + AA bundling.
 
 ### Meta / cross-cutting
+- 2026-12-20 [The Web of Contracts](./2026-12-20-pm-web-of-contracts.md) — `reference` — a guest follows a link between contracts, a stranger adds a guide, a second reader checks the same evidence.
 - 2026-12-20 [Governance in a box](./2026-12-20-pm-governance-in-a-box.md) — `reference` — Reusable community tools from the first comment to an independently chosen front page.
 - 2026-12-17 [Save the library, not just the files](./2026-12-17-pm-archive-readiness.md) — `reference` — Spring archive readiness, independent recovery and Adopt a Shelf.
 - 2026-12-09 [What would an EFS Foundation be for?](./2026-12-09-pm-efs-foundation.md) — `reference` — founder principles, possible charter, funding and universal media library.
@@ -60,6 +61,7 @@ entries are selective reference additions; see the warning at the top.
 *(none yet)*
 
 ### Reference (durable context)
+- 2026-12-20-pm-web-of-contracts
 - 2026-12-20-pm-address-homes
 - 2026-12-20-pm-governance-in-a-box
 - 2026-12-17-pm-archive-readiness

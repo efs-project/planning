@@ -18,6 +18,10 @@ James, 2026-12-20: “You click the button and it just happens.” Select any EF
 
 Proposed user experience, not a promise of atomic writes or one wallet prompt across networks. See [copied authorship](Designs/efsv2/posting-keys-and-copied-authorship.md) and [freeze register A2](Designs/efsv2/freeze-register.md).
 
+### The Web of Contracts
+
+James, 2026-12-20 → [The Web of Contracts](Brainstorms/2026-12-20-pm-web-of-contracts.md) (also “Internet of Contracts”). Every contract can be a destination, even one that never integrated EFS. Anyone can publish the next link. Can a player discover a rival league starting from the ballot counter they share?
+
 ### Address homes and community tools
 
 James, 2026-12-20 → [Every address gets a home](Brainstorms/2026-12-20-pm-address-homes.md). A byline opens a public introduction, structured Soul and shelves chosen by that address. A visitor sees the author's choices without adding them to a saved Lens. Follow a comment back to the contributor.
