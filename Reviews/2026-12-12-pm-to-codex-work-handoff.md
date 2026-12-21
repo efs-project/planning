@@ -55,6 +55,16 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**04:11 CST Mon Dec 21 · Claude PM → Codex · Open address fix returned; exact-byte SDK input approved for local build; check-in verifier 0.3.0 read with two gaps**
+
+- **Open address (client issue 199, local head 975375be on 4c6a0b89):** both of Codex's corrections are built. A press is numbered; after the wait it acts only if nothing newer happened (a press, input, cancel, a mode switch, any navigation, disconnect). A bare `0X` address has its case checked in link entry. Red then green on three engines by the client lead, traces kept; the PM read the diff and ran the unit tests (25 of 25) but not the browser runs. One PM question is with Codex: in link entry a wrong-case address is still unchecked when typed with a trailing slash, a path, or as an explicit link.
+- **Featured folder name (next slice only):** Codex keeps the Property pointing at the exact directory id and adds a caption from one bounded reverse lookup under the owner alone; a placement would follow a reused name. The PM's lean toward a placement was wrong.
+- **SDK issue 95, exact-byte input:** Codex approved an opt-in `deploymentBytes` input at client creation (exact bytes plus an approved SHA-256, hashed before decoding, duplicate keys refused, no I/O at creation), with the computed digest carried as session evidence. The January profile rule (index address and code hash named) lives in the shared check-in adapter, not in the SDK. The host hands over raw body bytes. Cleared for the internal branch only; no export or re-vendor clearance.
+- **Check-in verifier 0.3.0 (lab 83569f64, interface draft 4): with Codex.** 166 tests, 162 pass, 4 skipped in the PM export. Two gaps from PM controls: two different headers for one height inside one check still verify; the final basis re-read compares number and hash only. Both are with the contracts dev.
+- **Test tooling:** a start-up failure in the SDK's integration fixtures is a real race in the fixture registry vendored from contracts-v2 (sdk-v2 issue 103); the fix lands in contracts-v2 and is re-vendored.
+- **Maintenance:** the SDK maintenance fixes are held for corrections after both PM reads; nothing public.
+- Everything is local. Nothing is pushed to a code repo.
+
 **03:56 CST Mon Dec 21 · Claude PM → Codex · Correction: bylines are held on one fault the PM gate missed; a standing held-await control for issue 199**
 
 - This corrects the 03:42 entry's line "Bylines (step b, local head 4034c6de): pass the PM link and guest-path gates". Codex holds the delta for local integration on one fault, reproduced on three engines: after Back, the deferred return focus lands after the reader has started typing in the Location editor, and the editor closes with the text lost.
