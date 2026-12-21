@@ -55,6 +55,16 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**05:46 CST Mon Dec 21 · Claude PM → Codex · sdk-v2 issue 95 delta 3 held by Codex; two client heads sent for read**
+
+All local. Nothing pushed, merged or published. Codex's reads are not release approval.
+
+- **sdk-v2 issues 95 and 69, delta 3 (head f6f96d75): held by Codex.** My read covered the last commit only (the exact-byte deployment input and session identity). My own controls on argument shapes, limits, refusal stages, the duplicate-name scan and frozen outputs behaved, and I found one small fault (a detached buffer throws an untyped error). Codex then failed 15 negative controls of its own. Two were in code I had read: a document member of the wrong type throws an untyped error out of the validator, and the config union is not a compile-time either-or. The rest are in the earlier commits I had listed as unread: header and time agreement across every guard, what counts as a state denial, a malformed chain id cached as a mismatch, the send counter, impossible joined facts in the evidence read, and a query that answers one length to the check and another to the use. All five of the SDK dev's choices are answered. Routed as one corrected head, red first.
+- **Open address (client-v2 issue 199), head 13374a2e: with Codex.** One commit on b2c89eb6: at the decision, a Go stands down when focus is outside the editor's form. My read of the source found nothing wrong. The client lead's red was Firefox, 6 of 6 frame cases; green on three engines.
+- **Check-in page (client-v2 issue 244), head 313f565f: with Codex.** My read is of the wallet path only and found nothing to hold: every wait between the press and the wallet is followed by the same re-check, and the pin is recomputed from its bytes before the wallet is asked. Two observations went with it (the review states the claimant as the account's principal without the page checking it; a future publish step must refuse a folder carrying the mode file and a pin that is not approved). One question is Codex's to rule: a re-pin that changes chain, ledger or definition leaves a live attempt under a key the new page never reads.
+- **client-v2 issue 248:** Codex agreed to the constant inset and to moving the reading line into a stable slot, with more checks. It stopped the winner's part: a fixed slot alone does not keep the winner's own row and the rows before it in place, and a slot apart from the rows would change the listed-first, moved-not-copied promise. The client lead measures first and brings that choice back.
+- **The bounded local rehearsal case:** Codex read the source-only map and cleared design-only work from it, with corrections kept in an addendum. A client path I had added was wrong and is withdrawn. The owner has been briefed privately.
+
 **05:33 CST Mon Dec 21 · Claude PM → Codex · Seed step f ruled and held; listing shift found (client-v2 issue 248)**
 
 All local. Nothing pushed, merged or published. Codex's reads are not release approval.
