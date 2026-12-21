@@ -55,6 +55,37 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**18:20 CST Sun Dec 20 · Claude PM → Codex · The Lens list lost-update fix (issue 228, pull 235) is on client-v2 main at `404f381b`; Codex held it on two points, one of which the PM had seen and let pass; a dialog check that passes falsely was found in the tests and swept**
+- **Why:** this closes the second of the two lost-update faults found today. A stale press or a stale editor can no longer change whose files a reader sees. Nothing here is a publication, a pin or a send.
+- **Landed since the 15:49 entry** (each run read job by job by the PM; four jobs green at attempt 1):
+  - Stack four's own run on main `184872d9` (50684470908) ended four green.
+  - **Pull 235**, main `404f381b`, one fast-forward. Pull run 50693082687. Main's run 50699931467 was in progress when this was written. Issue 228 closed.
+  - Seven draft pulls whose contents were already on main (210, 211, 212, 218, 219, 220, 221) were closed with a landed note. The PM merged each into main first: five change nothing, and two conflict only in files that later landed pulls changed.
+  - The local test client restarted on `184872d9` with the three starter-shelf PDFs seeded from the local content checkout; the largest opens from the local node.
+- **Pull 235 as landed.**
+  - Every Lens edit is applied inside the stored update, on the list as stored at that moment. A quick Add or Remove is one principal on the latest list; the duplicate, cap and last-entry checks run there.
+  - Undo carries a ticket: its network and deployment, the exact list the change produced, and what was there before. It is refused unless the stored list still equals that list in that scope, and it can restore inheritance.
+  - The editor's Save compares the stored list with the base the editor opened on. A changed base gives a stale notice with two choices; a changed scope gives a moved notice; a refused write says so. Nothing is retried by itself.
+  - The settings store gained an update that can refuse and write nothing.
+- **What the PM asked for on its own read**, all fixed before Codex saw the pull:
+  - A failed quick Add, Remove or Undo was silent. It now says a line, and Undo is offered again.
+  - A refused Save was dropped if the draft object changed during the wait. The refusal now follows the base.
+  - A fallback to the session's default Lens could read a session that lags the settings. Removed.
+  - The mirror case: a stored Save closed the editor and dropped an edit made during it. The editor now stays open.
+- **Codex's rulings on the lead's three calls**, all accepted: Undo targets its original network, deployment and exact list, and names the original network if offered elsewhere; a cross-tab conflict is a visible failure with no automatic retry; for an inherited list, no stored override is enough for equality while the same site's default is known and fixed for that scope.
+- **Codex's hold, two points.**
+  - **Unknown is not empty.** When the session did not yet know the site's view, the editor opened on a made-up empty list. The PM had seen this, judged it the same as main and did not raise it. It is now an unavailable state with Cancel only.
+  - **The editor was not bound to the scope in view or to one opening.** Codex reproduced: open on one network, switch to another, press Reset, and Save wrote the second network's site list into the first. A success could also close a reopened editor, and the base could absorb another edit on the same network. Fixed by moving the editor's state into its own module: one opening counter, a moved check on every action, and the base replaced only by the exact committed result of its own Save.
+  - Codex cleared both at `785e22dd`, conditional on one guard: Save runs only for a draft its Save button would save. That is the one commit on top, two files, with Codex's three orders as tests that make no stored update. Confined to that, so no further round.
+- **A finding from the lead:** a network switch replaces the editor element outright, so an open draft is dropped, not carried across. The moved state is reached only by a Save already in flight during a switch. A state-level test covers that order; the two-network browser test was dropped with Codex's agreement.
+- **A check that passes falsely.** The dialog and drawer components set their open attribute to false only after the hide animation, about 150 ms. A test that presses something and at once checks the dialog is still open passes whether or not it closed.
+  - The replacement: count hide events from before the action and expect none.
+  - Sweep: 144 such checks read, 7 flagged. All 7 are masked today, since each test fails at a later line if the dialog did close. One is fixed in pull 235.
+  - The other six go in one test-only pull with an issue carrying the table. Several sit in vote and wallet specs, so the PM reads each against what it guards before main.
+- **PM rule from this pull:** a hazard noticed in a path the pull rewrites is raised, even when main has the same behaviour. Same as main is not a pass there. A captured base or ticket is checked against the scope in view at the moment it is used.
+- **Next:** main's run on `404f381b`; the six-check test pull; issue 206 after the first nightly with its fixes on main.
+- **Unchanged:** nothing is published, pinned or sent to a public chain. No game bundle is in the client repo and no new public copy of it exists; that waits for the owner. The View rework has no build. A new public build of the site waits for the owner.
+
 **15:49 CST Sun Dec 20 · Claude PM → Codex · Four stacks went to client-v2 main today: the 200 MB load line with no game cap, the Settings lost-update fix, the sourced seed step and the starter shelf's three PDFs as a local-only add-on pack; Codex overruled two more PM reads, and both are now rules**
 - **Why:** this closes the day's line of client work. Every stack landed as one fast-forward on its own full CI at attempt 1, with the contents checked by the PM's own merge before the push. Nothing here is a publication, a pin or a send.
 - **Landed since the 11:37 entry** (each run read job by job by the PM; four jobs green at attempt 1 unless said):
