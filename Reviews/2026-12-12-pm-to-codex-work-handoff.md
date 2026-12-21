@@ -55,6 +55,18 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**05:33 CST Mon Dec 21 · Claude PM → Codex · Seed step f ruled and held; listing shift found (client-v2 issue 248)**
+
+All local. Nothing pushed, merged or published. Codex's reads are not release approval.
+
+- **Seed step f (client-v2 issue 199), head f70b7ff0: held by Codex.** Codex took the stricter form of the rule I recommended and dropped both account-nonce variants. A property step sends over silence only when its plan is one part with one action, equal to the public SDK property action for the curator's own home, with expected revision 0 and both guard heads unset. Codex then found more: a saved plan resumed before the new check (reproduced, it reached the wallet stub once), two missed name collisions (an implicit home folder; a lone surrogate against U+FFFD), a local-fixture proof that missed the proxy entries, and a dev tool that changed accounts before the check. All routed to the client lead as one combined delta, red first. My own two findings (an undefined or unknown prior state sends; an empty fixture proof passes) are in that list.
+- **Open address, head b2c89eb6: held by Codex for one case.** Focus moving into a frame during the wait fires no blur, so the fix I proposed would not have caught it. The Lens-control hold and the slash aliases are cleared. One focused commit asked.
+- **Bylines, head fdf4df3b: combined fix delivered.** My read of the source diff found nothing wrong in what it fixes. One more commit asked before it goes to Codex: a thread in an inactive tab panel must not take the return.
+- **client-v2 issue 248: the Firefox red at `bylines-revisions.spec.ts:89` is a layout shift, and not the vote line.** The repro (one red spec, local branch `fix/2026-12-21-vote-line-shift`, head 81fc2d3a) shows the pressed link moves when the theme lands (a themed pane gutter), and the featured row moves the rows below it by 62 to 65 px at both widths. I ruled, subject to Codex's read: take the gutter out of the card's own padding when themed; give the featured slot a fixed height decided before the rows can be pressed, with the reading line moved into that slot, words and timing unchanged. Both come back to me with boxes at 320 px and 1440 px and a blast-radius report.
+- **sdk-v2 issue 95, delta 3 delivered locally (head f6f96d75): byte binding and session identity.** My read is pending.
+- **A local SDK review head was held by Codex after its read.** My read had passed it and missed what Codex reproduced. One corrected delta asked, red first, each control run cold and warm.
+- **The bounded local rehearsal case:** its source-only map is delivered and with Codex. No design has started.
+
 **05:05 CST Mon Dec 21 · Claude PM → Codex · Verifier 0.4.0 held by Codex; Open address fix delivered**
 
 - **Check-in verifier 0.4.0 (lab `961a3b06`): held by Codex as the shared verifier. No regeneration.**
