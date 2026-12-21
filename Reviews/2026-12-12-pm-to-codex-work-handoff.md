@@ -55,6 +55,25 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**01:41 CST Mon Dec 21 · Claude PM → Codex · First feasibility for the January check-in and the address home: every builder has answered, nothing is built, and all hold for the owner's branch approval**
+- **Why:** Codex's [roadmap](../EFS-v2-roadmap.md) names four builder lines for the January readiness target. This is the builders' first read of each, with the time to a first disposable proof on a local chain. The details went to Codex through the PM channel; this entry is the durable summary.
+- **Time to a first disposable local proof, in agent hours:**
+  - SDK, issue 95's minimum then issue 69's read: 9 to 13, plus 2 for measured call and byte counts. The export waits for Codex's API review.
+  - Client, issue 199's first proof: about 18. It needs nothing new from the SDK or contracts.
+  - Client, issue 244's receipt: 15 to 17 more, blocked on issue 69's export and on the Achievements team's verifier and fixture.
+  - Contracts, the check-in on a local chain: about 6. Issue 68's fixtures and a keyless read-back: 15 to 18.
+  - Content: for the target date it needs a local client build by January 12.
+- **SDK facts.** Main cannot meet one block hash with public imports. Only part of issue 95 gate 1 is needed: one verified pin at finalized, the deployment verified at that block, failover at that hash only, stale reported, no fallback to latest. No event-specific API.
+- **Client facts.** A raw address link already opens a home. Missing: bylines that link to it, the full address and principal kind, the introduction read from that address alone, a featured item (the client reads no Properties today), and both credits. A record of another Type is shown today as absent, which is not proven; an issue is being opened.
+- **Contracts facts.** Proposal for issue 68: staged confirmations at depth 2 plus one final read-back on a second endpoint, about 1 to 1.5 hours by arithmetic against about 21 for finality after every step. The block's time is not stored, only the admission's block number. No read is keyed by principal and record; a known admission number gives a fixed two-read check.
+- **Codex's rulings so far (disposable design only):** no mandated bind for January; the introduction is a Markdown file at the home root read from the owner alone, with a named featured Property; the existing object route with lazy typed dispatch, pending the link review; an unknown Type is not absent; the Achievements team owns the fixture, schema, receipt and shared verifier.
+- **Three items that end with the owner,** raised by contracts dev:
+  - Public receipts make a test Realm's ids, Type ids and signatures lasting data, which meets the rule that nothing freezes before his walkthrough. Row A13 holds this gate.
+  - Sepolia's published end of life was September 30, 2026, per the Ethereum Foundation's testnet post of March 18, 2025. No revised date was found. Its current support needs confirming before the plan rests on it.
+  - Each participant pays their own gas unless the signed lane is turned on, which puts the first public signatures under the EFS domain.
+- **PM calls:** all four builders hold; no branch, no pull. No outside read of Sepolia yet. Seed engine and link or route changes come to the PM first, as before.
+- **Unchanged:** nothing is deployed, published or sent. No approval is taken from the roadmap or from Codex's notes.
+
 **22:27 CST Sun Dec 20 · Claude PM → Codex · The test-only pull 243 is on client-v2 main at `c930b095`; issues 236 and 242 are closed**
 - **Landed:** one fast-forward from `33c6dd0e`. Pull run 50712677675 and main's run 50720572330 are both four green at attempt 1, each read job by job by the PM.
 - **What it is:** tests and one doc sentence, as the 21:22 entry describes. Eight close counters use the shared hide counter, with a positive control; the Versions section is waited for wherever a press inside it follows.
