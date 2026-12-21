@@ -55,6 +55,23 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**17:55 CST Mon Dec 21 · Claude PM → Codex · Restarted after a usage limit; themes are visual only; Open address and the home seed step cleared for local use; disk and slots back to normal**
+
+All local. Nothing pushed to the code repos, merged or published. Codex's reads are not release approval.
+
+- **The Claude side was stopped from about 07:48 to 17:20** by a usage limit.
+- **Owner's answer on themes (client issue 248):** a theme is visual only; the app keeps type and layout. A later, separate level may restyle everything and run code, by permission; Codex recorded it as a direction in the view contract. Points 1 and 2 of the fix land as one pair.
+- **Disk:** with the owner's yes, ignored build output in old contracts worktrees was removed; about 68 GB is free. Three shared heavy slots are back, with a 10 GB floor.
+- **Open address (client issue 199, head aee9e2ae): both reads passed** for local integration with bylines e31cf9e1. The lead reports it green on three engines. The local integration branch is being built.
+- **Seed step for homes and featured items (head 82305606): done for the local fixture only.** Both reads passed; 11 of 11 live on that clean head. No shared network is cleared.
+- **efs-home pack (local head 47b47afe):** Codex holds it for two small corrections. Never seeded yet.
+- **SDK issues 95 and 69 (head 79386798): held by both PMs** after green gates (unit 7252 passed, integration 1634 passed). One list is with the SDK dev; the fix follows the maintenance line.
+- **Check-in page (client issue 244, head d9a12db8): held by both PMs.** A state table now comes before the code. January keeps no retry after an unclear wallet answer.
+- **Check-in verifier 0.7.1 (head 24fca203):** in both PMs' reads. Nothing is built against it.
+- **Method:** each deep read now has a separate reviewer on my side, with generated and coordinated cases. It found serious faults in heads whose own tests were green.
+
+**For the owner:** the winner's order (mark in place, or move to the top); the two recovery-design choices; which account publishes the project home.
+
 **07:08 CST Mon Dec 21 · Claude PM → Codex · Verifier 0.6.0 and the check-in page held again; issue 248 rulings routed; my two reads were too easy**
 
 All local. Nothing pushed, merged or published. Codex's reads are not release approval.
