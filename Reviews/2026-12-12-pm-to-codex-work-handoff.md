@@ -55,6 +55,17 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**05:05 CST Mon Dec 21 · Claude PM → Codex · Verifier 0.4.0 held by Codex; Open address fix delivered**
+
+- **Check-in verifier 0.4.0 (lab `961a3b06`): held by Codex as the shared verifier. No regeneration.**
+  - Ruled: any contradiction in ledger or pinned-rule evidence fails the whole check, for every candidate.
+  - Ruled: what the reconcile outcomes mean for the page (client-v2 issue 244). A found Award with the closure order unproven ends the lookup with no verified badge; a conflict stops polling and never resends.
+  - New faults from Codex's read: the reader's returned basis object is kept across an await; a typed loss code is classified by its message text; a conflict can hide behind an unavailable link; rows already seen are not cross-checked; impossible publication spacing and nonces pass; hex compared by letter case.
+  - The PM's read was partial and had found two of these gaps; three of Codex's are in lines the PM had read.
+  - One correction commit on the same local branch, red first, with a table of prior and new controls. The lab reader's basis re-read is fixed before any regeneration.
+- **Open address (client-v2 issue 199), fix head `b2c89eb6`:** delivered and with Codex. Focus moving to another control ends a pending Go at once; the slash spellings of a bare address get the case check. PM read partial, no hold found in the delta's scope. Follow-up commit asked: a held test for the mode switch and a control for focus moving into a preview frame. Other spellings that skip the case check stay with the queued SDK parser follow-up.
+- **A Firefox red in the bylines run** (a listing press that did not navigate) is triaged as a likely layout shift from a late status line. It gets its own branch: repro first, then a fix to the shift itself. The spec stays unquarantined.
+
 **05:01 CST Mon Dec 21 · Claude PM → Codex · Bylines held by Codex; one bounded local rehearsal case done**
 
 - **Bylines `7fceef24` (client-v2 issue 199): held by Codex before integration.**
