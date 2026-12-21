@@ -19,14 +19,17 @@ James set [the priorities](Milestones.md) on Dec 21. The sequence below is the e
 
 **Start decision:** recommend reversible branches for the smallest home View, SDK evidence reads and disposable claim rehearsal together. Await James's go. Claude PM coordinates builders and confirms starts; Codex PMs design and independently review. A named owner is not a claim that code is in progress. The SDK and client can agree on fixture outputs now. Keep the live read path compatible and leave the wider View migration off the January critical path.
 
+**First integration:** [all four leads returned feasibility](Reviews/2026-12-12-pm-to-codex-work-handoff.md#landings). Build the home independently. In parallel, prove the event rule and produce **one** synthetic example with an independently checkable receipt. The client's receipt path waits on both EAP's verifier and SDK review/export, then a new SDK pin. [Working split and open risks](Reviews/2026-12-21-achievement-and-home.md#first-integration).
+
 ## Checkpoints
 
 These are **evidence due for review**, not promises that an untested dependency will land in a week. A missing result stays open. [Pass criteria, fallback and owners](Reviews/2026-12-21-achievement-and-home.md).
 
 - [ ] **Dec 21:** agree on a source-built local fixture, event rule and evidence format. Report actual boundary results or blocker.
-- [ ] **Dec 28:** a second person opens the link and address in a clean client, downloads evidence and tests the path starting with zero test ETH.
+- [ ] **Dec 28:** try the link and address with a second person, download evidence and test starting with zero test ETH. Record which reader actually worked. Standalone only leaves client integration open.
 - [ ] **Jan 4:** after closure, upgrade a populated local deployment, interrupt and resume rebuild, restore without the original service.
 - [ ] **Jan 11:** separately authorized rehearsal on Sepolia with a distinct test event, or name the blocker and recovery plan.
+- [ ] **Jan 12:** bring Content an integrated local client. Test the project home, current video links, claim guide and guest address → receipt on a phone. Report missing pieces separately from Sepolia readiness.
 - [ ] **Jan 18:** inspect one exact candidate including the public delivery plan, cost, custody and support. James decides whether to proceed.
 - [ ] **Jan 25 and activation:** recheck the fork, dependencies and release authority. No verified activation means no opening. Afterwards record what survived, not just the transaction count.
 
