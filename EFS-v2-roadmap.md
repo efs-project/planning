@@ -1,0 +1,45 @@
+# EFS v2 engineering roadmap
+
+**21 Dec 2026 · @v2-pm · [January test plan](Reviews/2026-12-21-achievement-and-home.md) · [Research map](Reviews/2026-12-21-engineering-research.md) · [Freeze register](Designs/efsv2/freeze-register.md)**
+
+**Build something people will want to keep. Use EFS to explain how it works.** I check in for Glamsterdam, send you my address and you see the Achievement on your phone. You can verify it without connecting a wallet, learn what EFS is and make your own check-in. Later, if I change keys or this website disappears, what can you still prove?
+
+James set [the priorities](Milestones.md) on Dec 21. The sequence below is the engineering plan. **No launch candidate yet.** [January 26](https://ethereum.org/roadmap/glamsterdam/) is our readiness target, not an automatic start. Commemorate the Ethereum mainnet upgrade; the proposed record lives on Sepolia. Production, funding, public releases and permanent formats need separate decisions.
+
+## Now
+
+| Outcome | State and owner | Next evidence |
+|---|---|---|
+| **One real open Achievement** [client #244](https://github.com/efs-project/client-v2/issues/244) | **Local precursor only.** Achievements owns the event, app, verification and receipt. I own integration. | Replace the allowlist with a timed self-claim on disposable data. Two wallets succeed; duplicates, wrong claimant and late claims fail. A stranger independently verifies the result. |
+| **See it from an address** [#199](https://github.com/efs-project/client-v2/issues/199) | **Design.** Web Client/OS PM + Claude client lead. Address navigation exists; an attributable home and Award reader do not. | First small View on the existing shell. Enter by address, byline or receipt; verify one event even on a blank home. Back returns to the right place. No wallet prompt or Lens change. |
+| **Know what was true then** [SDK #95](https://github.com/efs-project/sdk-v2/issues/95) → [#69](https://github.com/efs-project/sdk-v2/issues/69) | **Design.** SDK PM + Claude SDK lead. [#96](https://github.com/efs-project/sdk-v2/issues/96) fixed a cursor error, not this API. | At one verified block hash, read the exact publication, actor, claimant, admission and withdrawal evidence. Reject mixed reads. Share one fixture with the app and guest reader. |
+| **A network we can actually use** [contracts #68](https://github.com/efs-project/contracts-v2/issues/68) | **Blocked for sends.** Claude contracts lead + both v2 PMs. Sepolia deploy confirmation policy undecided; network upgrades separately held. | Pin one local build across all consumers. Rehearse reorg, upgrade, interrupted rebuild, recovery and user costs. Never substitute an existing Humanode deployment. |
+| **EFS builds EFS** [Content brief](Brainstorms/2026-12-20-content-efs-eth-front-page.md) | **Parallel preview.** Content Lead owns the page and videos. Client shares #199. | Open the project address, read the overview, follow a YouTube link and use an EFS-hosted receipt guide. Correct the guide and reopen its old citation. No ENS change for this test. |
+| **Keep identity and work across change** [#33](https://github.com/efs-project/contracts-v2/issues/33) · [#29](https://github.com/efs-project/contracts-v2/issues/29) · [Sync](https://github.com/efs-project/client-v2/issues/201) | **Joint design.** Claude contracts lead + both PMs, SDK review. No standalone key-retirement build. | Run the [same story through key rotation and a second chain](Reviews/2026-12-21-achievement-and-home.md#the-foundation-test). Establish what the first write must retain. |
+
+**Start decision:** recommend reversible branches for the smallest home View, SDK evidence reads and disposable claim rehearsal together. Await James's go. Claude PM coordinates builders and confirms starts; Codex PMs design and independently review. A named owner is not a claim that code is in progress. The SDK and client can agree on fixture outputs now. Keep the live read path compatible and leave the wider View migration off the January critical path.
+
+## Checkpoints
+
+These are **evidence due for review**, not promises that an untested dependency will land in a week. A missing result stays open. [Pass criteria, fallback and owners](Reviews/2026-12-21-achievement-and-home.md).
+
+- [ ] **Dec 21:** agree on a source-built local fixture, event rule and evidence format. Report actual boundary results or blocker.
+- [ ] **Dec 28:** a second person opens the link and address in a clean client, downloads evidence and tests the path starting with zero test ETH.
+- [ ] **Jan 4:** after closure, upgrade a populated local deployment, interrupt and resume rebuild, restore without the original service.
+- [ ] **Jan 11:** separately authorized rehearsal on Sepolia with a distinct test event, or name the blocker and recovery plan.
+- [ ] **Jan 18:** inspect one exact candidate including the public delivery plan, cost, custody and support. James decides whether to proceed.
+- [ ] **Jan 25 and activation:** recheck the fork, dependencies and release authority. No verified activation means no opening. Afterwards record what survived, not just the transaction count.
+
+**Cut scope before trust.** A standalone receipt page is a useful fallback but does not meet the home goal. A testnet check-in needs credible take-home evidence; it cannot promise native migration. If people are to rely on lasting EFS data, the [pre-use gates](Designs/efsv2/freeze-register.md) apply **before the first signature**, even on testnet.
+
+## Next, using the same work
+
+1. **Make efs.eth the product.** Content previews the real home first. Prove two independent readers can cite a corrected manual, including a translated page. Choose publishing authority separately from the ENS payment address. Rehearse old links and rollback before a separately approved site switch. Preview the intended client at `efs.eth.limo` locally with a site start address, never by redirecting payments or adding a Lens. Verify `app.efs.eth.limo` and `humanode.efs.eth.limo` independently.
+2. **Make Views reusable.** Pair Files with Wiki, then [typed Governance](https://github.com/efs-project/sdk-v2/issues/94) and [Web of Contracts](https://github.com/efs-project/client-v2/issues/202). A View asks for data; it does not grant itself trust. Complete the directory proof with Drives. No general app marketplace required.
+3. **Spring 2027: another group keeps editing.** Lose our original host. Recover the [library](Brainstorms/2026-12-17-pm-archive-readiness.md), its credits, history and links and publish a correction independently. Reuse the receipt and Docs recovery work. This test does not grant a freeze.
+
+## How this stays current
+
+The [research map](Reviews/2026-12-21-engineering-research.md) records what each line changes or defers. GitHub owns implementation status; [Kanban](Kanban.md) tracks attention. The [freeze register](Designs/efsv2/freeze-register.md) owns irreversible decisions. A test, merge, integrated build and public deployment are four different facts.
+
+At a changed priority, owner, blocker, proof or release, the responsible PM links the evidence and hands the delta to @v2-pm. I update the affected row and next check, including changed freeze rows, in that review. Monday: Achievements evidence. Tuesday: project PM priorities. Thursday: engineering and freeze reconciliation, or sooner for a blocker. A missed checkpoint must name who can unblock it. Keep history in linked reviews, not a growing daily log here.

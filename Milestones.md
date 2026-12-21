@@ -7,6 +7,19 @@ honest, but must not invent dates, requirements, or launch commitments.
 
 ---
 
+## Readiness target: Glamsterdam, January 26, 2027
+
+On Dec 21, James made a real open Achievement and basic address viewing by
+the upgrade a primary goal. A guest should be able to see and verify the
+check-in. Use EFS to document EFS. The Content Lead owns the parallel
+efs.eth overview and YouTube links. The site switch has no January deadline.
+
+[January 26 is a target](https://ethereum.org/roadmap/glamsterdam/), not a
+clock trigger or a release approval. See the [engineering roadmap](EFS-v2-roadmap.md)
+and [board](Kanban.md#backlog). No deployment, permanent-data promise or freeze implied.
+
+---
+
 ## Readiness goal: by spring 2027
 
 On Dec 17, 2026, James asked for EFS to be ready to preserve a library and

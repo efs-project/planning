@@ -8,9 +8,11 @@
 
 **This README is for humans. Agents start at [`AGENTS.md`](./AGENTS.md).**
 
+**What are we building next?** [EFS v2 engineering roadmap](./EFS-v2-roadmap.md) · [evidence and research](./Reviews/2026-12-21-engineering-research.md) · [milestones](./Milestones.md)
+
 **How does EFS v2 work?** Start with [one place, many ways to use it](./Designs/efsv2/efs-foundations.md) and the [glossary](./Glossary.md). The design distinguishes goals from what the contracts already do.
 
-This is the planning vault for [Ethereum File System](https://github.com/efs-project) — the shared brain for a swarm of AI agents building it. It coordinates designs spanning multiple repos, tracks cross-repo work, and holds system-level knowledge. It's a plain folder of Markdown: read in Obsidian, versioned in git. No database, no SaaS, no tickets.
+This is the planning vault for [Ethereum File System](https://github.com/efs-project). It coordinates designs spanning multiple repos, tracks cross-repo work, and holds system-level knowledge. It's a plain folder of Markdown: read in Obsidian, versioned in git. Implementation tickets live in the owning GitHub repositories.
 
 **Community:** [X (@efs_project)](https://x.com/efs_project) · [Discord](https://discord.gg/yREVdeC5U5) · [GitHub (efs-project)](https://github.com/efs-project)
 

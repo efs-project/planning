@@ -10,6 +10,8 @@ without passing the greenfield requirements and product traces.
 
 ## Read this on a phone
 
+**What we build next:** [Living engineering roadmap](../../EFS-v2-roadmap.md) · [Achievement and guest address home](../../Reviews/2026-12-21-achievement-and-home.md) · [research decisions](../../Reviews/2026-12-21-engineering-research.md).
+
 **Before anything becomes permanent:** [[freeze-register|Live freeze register]] — what needs proof before keeping data, fixing protocol bytes or giving up upgrades. Add new one-way decisions here; the July checklist is historical.
 
 **Contracts · December 15:** [[../../Reviews/2026-12-15-contracts-reconciliation|What is built, what standard deployments enable, and what still needs proof]]. Start there for the contracts issues and the [[../../Reviews/2026-12-15-web-client-reconciliation|Web Client comparison]]. A dated implementation check is not a change to the protocol.

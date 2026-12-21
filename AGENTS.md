@@ -18,6 +18,8 @@ Keep designs, decisions and open questions in planning. **Bugs and actionable im
 
 ## EFS v2 coordination
 
+For **priorities, dependencies or handoffs**, read the [engineering roadmap](./EFS-v2-roadmap.md). When a finding, decision, release or blocker changes the next proof, link the owning issue and evidence to @v2-pm. The v2 PM updates the roadmap and any affected freeze rows in that review. The [research map](./Reviews/2026-12-21-engineering-research.md) tracks what changes or waits.
+
 Before changing anything that may become permanent in EFS v2 (including first registrations, signatures, indexes and lasting links), check the [live freeze register](./Designs/efsv2/freeze-register.md). Add or reopen affected rows with evidence and the owning issue in the same review. Check again before a lasting deployment or surrender of upgrades. A closed issue is not freeze approval.
 
 James's Dec 15 direction supersedes the temporary Dec 12 staffing split. **Codex leads design and review; Claude leads implementation** across contracts, SDK and client. The Codex v2 PM also covers cross-repo technical alignment. The Claude v2 PM coordinates the builders. **Contracts are worked on together** (James, Dec 15): Claude designs the solution, because the designer needs the builder's knowledge, and Codex reviews it before it is built. Anything really big is designed by both. No duplicate implementation unless James asks.
