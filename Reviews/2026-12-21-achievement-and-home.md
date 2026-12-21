@@ -21,6 +21,8 @@
 
 ## One fixture shared across teams
 
+**December 21 local scope.** Use synthetic identities and a disposable chain only. For this trial, one authenticated Definition and one Award per principal per Definition are each single-use, including after withdrawal. Verify that the Definition is live at the moment an Award is admitted. Under this proposed policy, closing the event stops new claims but preserves earlier ones with a closure notice. James has not adopted this as public policy. Claimant withdrawal is a separate action.
+
 Use two synthetic principals plus an unrelated publisher, a named test organizer, a deliberately similar false Definition and a controllable event clock. Keep the manifest independent of the IDs it generates. Publish a separate announcement binding the recognized Definition to the expected organizer and release. Exact versions only. The same fixture must travel through the app, SDK, client and independent verifier.
 
 | Owner | Evidence required |
@@ -47,6 +49,17 @@ A plain reader must be able to reproduce the verdict without this website. Share
 - **Verification.** Pin one finalized source hash for joined reads. Check historical admission block ancestry and exact order within a block; distinguish current withdrawal from historical acceptance. Keep live profile freshness separate. A deployment confirmation or wallet receipt is not proof of either chain's finality. If the organizer withdraws the Definition in the same block as a claim, a boolean cannot establish precedence. Test both orders and require checked admission positions or say unknown.
 
 Show **pending**, **verified here**, **proven absent for this event here**, **withdrawn / not recognized**, or **cannot verify**. Pruned history, missing witness, unsupported rules, a stale endpoint or a mixed basis never proves absence. Do not turn a lookup failure into a second claim invitation.
+
+### Closing an event while someone checks in
+
+Use an already live Definition. Let A be a claim and W be the organizer's withdrawal targeting the Definition's exact admission. Confirm W's principal, target and position at the same verified source hash. A supplied locator is a hint, not proof. If W cannot be established, keep any verified facts and label the unresolved ordering unknown.
+
+| Local case | Claim then close | Close then claim |
+|---|---|---|
+| Two transactions in one block | Both succeed. A precedes W. Show the receipt and closure. | W commits. A fails, so there is no A admission. The event stays closed. |
+| Organizer claims personally, both actions in [one atomic publication](https://github.com/efs-project/contracts-v2/blob/92adebed/src/core/LedgerCore.sol#L261-L273) | Same publication and receipt, consecutive admission ordinals. Both readers must distinguish the two actions. | The claim fails and the entire publication rolls back. The event stays open, no A or W is admitted, and the EFS publication nonce is unchanged. |
+
+These are expected results, not measurements. Check status from each guest path and repeat with the withdrawal evidence withheld. Do not confuse the EFS nonce with the wallet's transaction nonce.
 
 ### What survives
 

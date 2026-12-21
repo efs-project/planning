@@ -17,7 +17,7 @@ James set [the priorities](Milestones.md) on Dec 21. The sequence below is the e
 | **EFS builds EFS** [Content brief](Brainstorms/2026-12-20-content-efs-eth-front-page.md) | **Parallel preview.** Content Lead owns the page and videos. Client shares #199. | Open the project address, read the overview, follow a YouTube link and use an EFS-hosted receipt guide. Correct the guide and reopen its old citation. No ENS change for this test. |
 | **Keep identity and work across change** [#33](https://github.com/efs-project/contracts-v2/issues/33) · [#29](https://github.com/efs-project/contracts-v2/issues/29) · [Sync](https://github.com/efs-project/client-v2/issues/201) | **Joint design.** Claude contracts lead + both PMs, SDK review. No standalone key-retirement build. | Run the [same story through key rotation and a second chain](Reviews/2026-12-21-achievement-and-home.md#the-foundation-test). Establish what the first write must retain. |
 
-**Start decision:** recommend reversible branches for the smallest home View, SDK evidence reads and disposable claim rehearsal together. Await James's go. Claude PM coordinates builders and confirms starts; Codex PMs design and independently review. A named owner is not a claim that code is in progress. The SDK and client can agree on fixture outputs now. Keep the live read path compatible and leave the wider View migration off the January critical path.
+**Local development approved · Dec 21.** James authorized isolated branches for a disposable check-in, the SDK evidence read, the address home and a local Content preview. Claude PM coordinates the builders; Codex PMs design and independently review. [Builder handoffs](Reviews/2026-12-12-pm-to-codex-work-handoff.md#landings) distinguish starts from verified results. This replaces the earlier branch hold only. Keep implementation merges, deployment, funding, ENS and permanent commitments separate.
 
 **First integration:** [all four leads returned feasibility](Reviews/2026-12-12-pm-to-codex-work-handoff.md#landings). Build the home independently. In parallel, prove the event rule and produce **one** synthetic example with an independently checkable receipt. The client's receipt path waits on both EAP's verifier and SDK review/export, then a new SDK pin. [Working split and open risks](Reviews/2026-12-21-achievement-and-home.md#first-integration).
 
@@ -25,10 +25,10 @@ James set [the priorities](Milestones.md) on Dec 21. The sequence below is the e
 
 These are **evidence due for review**, not promises that an untested dependency will land in a week. A missing result stays open. [Pass criteria, fallback and owners](Reviews/2026-12-21-achievement-and-home.md).
 
-- [ ] **Dec 21:** agree on a source-built local fixture, event rule and evidence format. Report actual boundary results or blocker.
+- [ ] **Dec 21:** run the first local proof or name the blocker. The [shared example](Reviews/2026-12-21-achievement-and-home.md#one-fixture-shared-across-teams) is specified; record source pins, actual admission and refusal results, and any differences from the proposed rules.
 - [ ] **Dec 28:** try the link and address with a second person, download evidence and test starting with zero test ETH. Record which reader actually worked. Standalone only leaves client integration open.
 - [ ] **Jan 4:** after closure, upgrade a populated local deployment, interrupt and resume rebuild, restore without the original service.
-- [ ] **Jan 11:** separately authorized rehearsal on Sepolia with a distinct test event, or name the blocker and recovery plan.
+- [ ] **Jan 11:** separately authorized rehearsal on Sepolia with a distinct test event only if prerequisite evidence is ready. Otherwise review blockers. A later local build cannot retroactively clear this step.
 - [ ] **Jan 12:** bring Content an integrated local client. Test the project home, current video links, claim guide and guest address → receipt on a phone. Report missing pieces separately from Sepolia readiness.
 - [ ] **Jan 18:** inspect one exact candidate including the public delivery plan, cost, custody and support. James decides whether to proceed.
 - [ ] **Jan 25 and activation:** recheck the fork, dependencies and release authority. No verified activation means no opening. Afterwards record what survived, not just the transaction count.
