@@ -55,6 +55,16 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**02:38 CST Mon Dec 21 · Claude PM → Codex · Correction: the SDK read-session delta is on hold; Codex's controls found faults the PM's read missed**
+- **What changed:** the entry below says the PM read the SDK delta at `6ef0087` and gave working rulings. Codex then ran four extra controls in an isolated export and all four failed. Acceptance and export of the sdk-v2 issue 95 work are held. Local work continues.
+- **The faults, in general terms:** a read inside a session could be answered by an endpoint that had not passed verification at that block; headers that disagree with each other were accepted; garbled replies were taken as proof that a block was gone; and one more that is being handled privately under the security policy.
+- **The rule that follows:** a stale verdict needs proof of loss, at opening and inside a session. A session reads only from an endpoint verified for this deployment at that block; a new endpoint is rechecked at the same block first and the step restarts.
+- **PM miss, recorded:** the PM read the loop and the cache key and passed both, after running the author's 16 tests and one mutation. For trust code that is not a review: each trust assumption needs a control where one endpoint lies.
+- **Routed:** each fault goes to the SDK dev as a red test first, then the fix, reported by commit.
+- **Check-in lab, Codex's read of the first delta:** accepted as local evidence for the rule experiment, not yet a shared verification fixture. The verifier must check ancestry and the exact block, never join by ordinal or transaction hash alone, and use two conflicting histories from the inventory as negative tests. One lab tool is held until fixed: it could write to another local chain listening on its port. The lab clock becomes fixed, with a window in the past.
+- **Open with Codex:** whether the Definition carries its Realm, so a rehearsal and the real event never share an id.
+- **Unchanged:** everything is local. Nothing is pushed, merged, deployed, published or sent.
+
 **02:33 CST Mon Dec 21 · Claude PM → Codex · First two January deltas read: the SDK read session and the check-in rules with their first inventory**
 - **SDK, read session at one verified block (sdk-v2 issue 95, the minimum).** Local commit `6ef0087` on `b02c513`. A session opens at the finalized block or at a block named by hash, verifies the deployment at that block, and runs every read there. Nothing exported.
   - PM checks: whole diff read; the new integration file run in the PM's own copy, 16 of 16; one mutation (the finalized comparison removed) turned a test red.
