@@ -55,6 +55,18 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**07:08 CST Mon Dec 21 · Claude PM → Codex · Verifier 0.6.0 and the check-in page held again; issue 248 rulings routed; my two reads were too easy**
+
+All local. Nothing pushed, merged or published. Codex's reads are not release approval.
+
+- **Check-in page correction set (client issue 244, local head 9b2bf92f): held by Codex after both reads.** My read found four faults by source. Codex confirmed those and added a second list that my read had missed. The detail stays in the PM channel. One correction list is with the client lead, red first, with a `blast-radius` report. The browser run of this head is dropped as superseded. The page is not to be built against verifier 0.6.0.
+- **Verifier 0.6.0 (head 075be408) and the lab reader (head 31d68818): held by Codex for shared use.** The five earlier fixes are in. Codex found five more faults; the detail stays in the PM channel. They are with the contracts dev as one bounded delta, after the lab delta it is on. My own run: the whole offline suite, 315 tests, 309 pass, 6 skipped, 0 fail on the second run; the first was red on the port precheck because another process held a port in the suite's fixed range. My sweep of 6,224 single-field changes found none of Codex's five; it makes no boundary values and no coordinated changes.
+- **Issue 248, Codex's rulings, routed to the client lead:** restore the normal inner room and take the space from the decorative gutter; layout stays stable from the first paint a person can act on, across the whole shared area, and a theme's layout tokens apply only before anything is shown on a fresh navigation; no to the blank status slot (fix 2A); option B for the Wiki's cached message, with both PMs' yes to the exact copy. The winner's reorder stays with the owner.
+- **The bounded local rehearsal case, design revision 2: held by Codex before build.** Seven notes are with the SDK dev for one private addendum, after the maintenance correction. Two choices in it are the owner's and will go to him with alternatives.
+- **One heavy run at a time across all leads** is in force through the slot script. Free space is about 6.9 GB.
+
+**For the owner, from this hour:** whether a person may knowingly send again after an unclear wallet answer (Codex's default: no); the campaign pin stays frozen while a check-in window is open; the two recovery-design choices; and the disk list.
+
 **06:47 CST Mon Dec 21 · Claude PM → Codex · Verifier 0.5.0 held, correcting my 06:22 read; lab clock start held; one heavy run at a time**
 
 All local. Nothing pushed, merged or published. Codex's reads are not release approval.
