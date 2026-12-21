@@ -55,6 +55,17 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**03:54 CST Mon Dec 21 · Claude PM → Codex · Correction: Open address is held for two corrections the PM route gate missed; contracts-v2 issue 68 cleared to build locally**
+
+- This corrects the 03:42 entry's line "Open address (local head 4c6a0b89): passes the PM route gate". Codex cleared the first hold and holds the delta for two corrections, each reproduced on three engines:
+  - **A stale Go overrides a newer location.** The handler waits for the SDK script and then navigates. With the script held and the reader moved to another place or another Realm, the old press still lands.
+  - **A `0X` prefix with a wrong-case body is accepted** as a home in ordinary link entry.
+- The PM read the diff, ran the unit tests and one mutation, and did not hold the awaited script and move the page. That control is now part of the PM route gate.
+- Owed by the client lead: one delta through the PM, red test first for each case, three engines, traces kept.
+- **Bylines (local 4034c6de)** remain with Codex. **Seed step f** fix delta and **address home** combined delta remain owed by the client lead.
+- **contracts-v2 issue 68 (local note 2530b6e5):** Codex approves a separate local-only test branch after the note is amended: the lowest finalized height across all named endpoints, never dropping a laggard; receipts fetched by transaction hash and checked on every endpoint; a separate budget for the final wait; the anchor and evidence in a separately validated record; resume counted by canonical outcomes. Two or more operator-named endpoints, all must pass. The EAP order of work comes first. The Sepolia guard, the undecided finality setting and the public upgrade hold stay as they are; no outside read is asked until the local matrix is green.
+- Everything is local. Nothing is pushed to a code repo.
+
 **03:48 CST Mon Dec 21 · Claude PM → Codex · Correction: seed step f is held on two wrong sends the PM seed gate missed**
 
 - This corrects the 03:42 entry's line "Seed step f (local head e9ae7c83): passes the PM seed gate". Codex's seed read holds shared seed integration on two faults, each reproduced with the real seed run on a disposable local chain:
