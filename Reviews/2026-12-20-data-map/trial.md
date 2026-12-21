@@ -4,6 +4,8 @@
 
 Research handoff to the v2 PM. No code change, priority decision or release gate. Trials below have not run. We inspected public files and ran the [local route comparison](trails.md), not an integrated viewer.
 
+For the authoring comparison, follow steps 3 and 4 with [the Memex second round](memex.md#first-experiment-can-i-start-where-you-left-off). [Client #238](https://github.com/efs-project/client-v2/issues/238) tracks the repeat-use result. The Tapestry compatibility check remains separate.
+
 ## What the client can already do
 
 At [client-v2 42d305a3](https://github.com/efs-project/client-v2/blob/42d305a3743d5377d3ec0f84be7b484e5f3a7b53/apps/web/package.json) this is Lit, Web Awesome and Signals. The [pane host](https://github.com/efs-project/client-v2/blob/42d305a3743d5377d3ec0f84be7b484e5f3a7b53/apps/web/src/shell/pane-host.ts#L1-L23) keeps predefined panes side by side where they fit, falling back to tabs. [Files](https://github.com/efs-project/client-v2/blob/42d305a3743d5377d3ec0f84be7b484e5f3a7b53/apps/web/src/apps/files/entry.ts#L81-L104) shares route and selection. [Markdown links](https://github.com/efs-project/client-v2/blob/42d305a3743d5377d3ec0f84be7b484e5f3a7b53/apps/web/src/apps/files/markdown-links.ts#L1-L25) can point to an object or revision. [openLink](https://github.com/efs-project/client-v2/blob/42d305a3743d5377d3ec0f84be7b484e5f3a7b53/apps/web/src/shell/shell.ts#L932-L937) navigates the shell. Rendering another copy of Selected item would not create independent history.

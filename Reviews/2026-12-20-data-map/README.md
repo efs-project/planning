@@ -6,6 +6,8 @@
 
 **My recommendation: let the map grow while someone reads.** Start with a private branch list, not a blank canvas. Mark useful stops. Turn a handful into a guide. Let the next person follow it, challenge a step or make a different guide without starting over.
 
+**Memex follow-up:** [What if we saved the paths people took to understand things?](memex.md) Try the [four-stop reading trail](memex-reading.md). [Client #238](https://github.com/efs-project/client-v2/issues/238) asks whether another curator can reuse and extend the work. A map is one way to read it.
+
 [Why history comes first](trails.md) · [Six user stories and alternatives](field-guide.md) · [Three real files and the format comparison](formats.md) · [Build vs reuse, checks and stop conditions](trial.md) · [Tapestry reader question](https://github.com/efs-project/client-v2/issues/216)
 
 ## What would make this memorable?

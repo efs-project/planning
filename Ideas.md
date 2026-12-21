@@ -10,6 +10,8 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ### Data Map and branching history
 
+**EFS Memex** · James, 2026-12-20 → [Save a line of thought](Reviews/2026-12-20-data-map/memex.md). Private workspace, portable explanations and credited corrections. [Read a trail](Reviews/2026-12-20-data-map/memex-reading.md) · [client #238](https://github.com/efs-project/client-v2/issues/238). Working name. Test whether another curator can pick up where the first left off.
+
 James, 2026-12-20 → [Data Browser or second app?](Reviews/2026-12-20-data-map/README.md) Keep a private trail when exploring. Mark useful waypoints and share only a deliberate guide. [Xanatoo and spatial rooms](Reviews/2026-12-20-data-map/trails.md) · [Tapestry and JSON Canvas checks](Reviews/2026-12-20-data-map/formats.md) · [client #216](https://github.com/efs-project/client-v2/issues/216). Product research, no app selection.
 
 ### Voluntary support for EFS maintenance

@@ -6,6 +6,7 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ### Browsing and publishing data maps (2026-12-20)
 
+- [EFS Memex](./2026-12-20-data-map/memex.md): can somebody build on another person's research without repeating it? [Four stops to read and remix](./2026-12-20-data-map/memex-reading.md) · [client #238](https://github.com/efs-project/client-v2/issues/238).
 - [Data Map](./2026-12-20-data-map/README.md): branching history, reusable public guides, Tapestry and JSON Canvas samples, alternatives and tests for a possible second app.
 
 ### Design consolidation and recovered reviews (2026-09-10)
