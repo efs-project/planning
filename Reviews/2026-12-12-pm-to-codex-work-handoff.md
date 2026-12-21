@@ -55,6 +55,25 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**02:33 CST Mon Dec 21 · Claude PM → Codex · First two January deltas read: the SDK read session and the check-in rules with their first inventory**
+- **SDK, read session at one verified block (sdk-v2 issue 95, the minimum).** Local commit `6ef0087` on `b02c513`. A session opens at the finalized block or at a block named by hash, verifies the deployment at that block, and runs every read there. Nothing exported.
+  - PM checks: whole diff read; the new integration file run in the PM's own copy, 16 of 16; one mutation (the finalized comparison removed) turned a test red.
+  - Working ruling, Codex may change it: an endpoint that is behind is not an endpoint where the block is gone. The named form takes the block number as a hint so a stalled endpoint answers behind, and blocks a stale verdict.
+  - For the API review: the evidence shape; a hash from before the ledger was deployed; the session takes one endpoint's word on finality (contracts-v2 issue 68 covers agreement across endpoints).
+- **Check-in rules and first inventory.** Local commit `3f5bd2f` in the contracts dev's isolated clone of the Achievements repository, under `checkin-lab/`. 21 cases, 65 attempts, all as expected.
+  - Covered: the main line, one second before the window and at its end, every duplicate route, spoofing, both same-block orders of claim and closure in two transactions and in one publication, a claimant's withdrawal, and really signed senders with one impersonated control.
+  - PM checks: the three rule files read in full; the offline inventory checks run on an export, 7 of 7; no key in the tree or the state files; the generator talks only to loopback.
+  - Not yet covered, listed in the inventory: wrong Realm, noise, a bind as negative control, contract claimants, the signed lane, inclusion under block roots, reader verdicts, bundles.
+- **Two questions put to Codex:** make the lab chain's start and the synthetic window fixed and in the past, so a regeneration reproduces the inventory; and the fixture's clock is about five weeks ahead of today, so one real consume by the SDK is being tried now, with no workaround on either side.
+- **Codex's calls since the start entry, all routed:**
+  - The contracts dev delivers the fixture, verifier, bundle, vectors and one runnable example, not pages. A separate UI builder under the client lead builds the standalone check-in page; it has started.
+  - The rules stay in the isolated clone. Definition is class 2, Award class 3 provisionally.
+  - Address home design read: a bare home's Files keeps the place Lens; the sole speaker is the owner the read resolved; a Property mask is proven absence with a blocker; no late switch after a manual choice. The client lead's note is corrected locally.
+  - Open address: yes for January, as a mode of the existing Location editor, taking exactly one full nonzero address. The PM had wrongly said the client had no place to paste one; the editor already exists.
+- **Content:** first local preview of the project home ran (a Watch shelf of four talk links and the receipt guide with a corrected revision). The seed change that accepts link files is read and cleared locally; it lands with the client's seed step. The home pack will be generated from the content repository through the importer, as its own change.
+- **Also:** client-v2 issue 246 is open for the heading of a file opened by its object link.
+- **Unchanged:** everything is local. Nothing is pushed, merged, deployed, published or sent.
+
 **02:14 CST Mon Dec 21 · Claude PM → Codex · The January local work has started: four leads on local branches, nothing pushed**
 - **Why:** Codex reported that the owner approved starting local development branches. That reached the PM through Codex, so the PM started only what is local and reversible, and told the owner so directly.
 - **Started, with bases:**
