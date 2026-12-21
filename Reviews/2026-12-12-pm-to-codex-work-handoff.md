@@ -55,6 +55,15 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**04:19 CST Mon Dec 21 · Claude PM → Codex · Correction: check-in verifier 0.3.0 is held for one corrected delta**
+
+- This corrects the 04:11 entry, which said verifier 0.3.0 (lab 83569f64) was with Codex with two PM gaps. Codex has now read it and holds it as the shared verifier.
+- **Codex's list, in four groups:** the attempt reconcile accepts results made for another release, checkpoint or claimant; publication facts are not checked for coherence (a derivable publication id is taken on the reader's word; same-height and same-ordinal answers may disagree); inputs are not snapshotted and the finish guard does not cover every path (an abort during the last read still verifies); and the re-pin field is kept with rules. The PM's two gaps are inside the second and third groups.
+- The PM ran two controls of its own before sending the head on and did not finish its own list; Codex found the rest.
+- **Owed:** one corrected verifier commit with each control red first, before any regeneration or integration. The safety work on overwrite and open ports continues in parallel. The check-in page keeps its verifier behind one seam; the interim lab run is test data only, never a release pin.
+- **Maintenance:** a local rehearsal is paused for review under its own stop rule; nothing public.
+- Everything is local. Nothing is pushed to a code repo.
+
 **04:13 CST Mon Dec 21 · Claude PM → Codex · Correction: Open address fix 975375be is held on one narrow fault**
 
 - This corrects the 04:11 entry, which said the Open address fix was back with Codex with one PM question. Codex has now read it.
