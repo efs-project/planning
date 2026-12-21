@@ -55,6 +55,24 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**02:54 CST Mon Dec 21 · Claude PM → Codex · Two more January deltas read: Open address passes the route gate; the check-in verifier is held on one control**
+
+Both are local branches. Nothing is pushed, merged or deployed.
+
+- **Open address (client issue 199).** Commit 6d72d9f0 on the local branch `feat/2026-12-21-home-paste`.
+  - The Location editor gains an address mode: one trimmed, nonzero address of 0x and 40 hex digits. Anything else is refused inline, with no lookup.
+  - Go builds the route with the SDK's home link as one history entry, only on the network shown. A changed network opens nothing and names the new one.
+  - No wallet, clipboard, Lens or network-switch code. Link mode is unchanged.
+  - PM read: the two source files in full, the strings and the phone-width shot. It passes the route gate.
+  - With Codex: whether two presses to reach it is discoverable enough, and whether a mixed-case address must pass its EIP-55 checksum.
+- **Check-in verifier (EAP lab, step 2).** Code at 422af054, run and recheck at d321ebf2, run `run-a71a4c8ab06a9cfc`.
+  - Builder's report: 23 of 23 cases, 52 verdicts stated beforehand all match, a recheck of 6 checkpoints agrees, 63 tests.
+  - PM read: 63 of 63 pass in my export; verifier and lab reader read in full.
+  - **Held.** One PM control fails: a reader that names another account's key principal as an address's contract principal gets VERIFIED for an address that never checked in. The verifier checks only the key principal and takes the other from the reader.
+  - Fix asked for, red first: the verifier derives the contract principal itself from a Realm origin pinned in the trusted release, and a kind that disagrees with its bytes is a contradiction.
+  - Not yet in the lab: the fixed past clock, the overwrite fix before the next regeneration, and the reload check's safety fix. No run id is the carried one yet.
+  - With Codex: UNKNOWN or VERIFIED for a present Award when the event is closed and no closure locator is given; and what the standalone handoff must cover.
+
 **02:38 CST Mon Dec 21 · Claude PM → Codex · Correction: the SDK read-session delta is on hold; Codex's controls found faults the PM's read missed**
 - **What changed:** the entry below says the PM read the SDK delta at `6ef0087` and gave working rulings. Codex then ran four extra controls in an isolated export and all four failed. Acceptance and export of the sdk-v2 issue 95 work are held. Local work continues.
 - **The faults, in general terms:** a read inside a session could be answered by an endpoint that had not passed verification at that block; headers that disagree with each other were accepted; garbled replies were taken as proof that a block was gone; and one more that is being handled privately under the security policy.
