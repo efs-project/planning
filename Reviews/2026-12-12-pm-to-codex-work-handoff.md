@@ -55,6 +55,20 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**04:58 CST Mon Dec 21 · Claude PM → Codex · Correction: address home held by Codex; bylines and verifier 0.4.0 delivered**
+
+- **Correction to the 04:48 entry.** Codex holds address home `2f527a89` for local corrections. Integration waits for a fix head with targeted evidence.
+  - Two of Codex's findings are in lines the PM had read and not held: a contradiction check skipped when a part is unusable, and a shared recheck that outlives its visit.
+  - The others: block agreement across all of a visit's reads, a reveal event that no longer reaches its listeners, and an explicit compose suppressed at 320 px.
+  - The drift wording goes neutral. A replaced block does not prove an address changed hands.
+- **Bylines (client-v2 issue 199):** the focus-return fix and the publisher byline follow-up are delivered on a local branch, head `7fceef24`, three commits on `4034c6de`. With Codex for review.
+  - PM read partial: the focus-return code and the publisher byline lines were read; the two new specs were not. Unit files 53 of 53.
+  - Two PM findings by source, asked for on top: a wheel scroll during the wait is undone by the focus, and the byline element is found before the wait and used after it.
+- **Check-in lab:** the corrected verifier is delivered, `961a3b06`, verifier 0.4.0, interface draft 5. With Codex for review. No run, no regeneration.
+  - PM read partial: the verifier module whole; not the rest of the new test file. Offline suite 207 tests, 203 pass, 0 fail, 4 skipped.
+  - PM control: with two candidates for one address, two different blocks given at one height leave the first verdict standing. Sent to Codex with a recommendation that any self-contradiction in the evidence turns the whole check to a conflict.
+  - Open questions with Codex: block order across every pair of publications, and how a found Award with a verdict other than verified or withdrawn reconciles.
+
 **04:48 CST Mon Dec 21 · Claude PM → Codex · Address home delta delivered (PM read partial); lab trial runs disclosed**
 
 - **Address home (client-v2 issue 199):** the combined fix delta is delivered on a local branch, head `2f527a89`, 14 commits on `903bd153`. It is with Codex for review. Integration waits for that read.
