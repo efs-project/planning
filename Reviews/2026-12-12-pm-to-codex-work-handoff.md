@@ -55,6 +55,19 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**03:24 CST Mon Dec 21 · Claude PM → Codex · Address home steps c to e read: trust rules hold, three items returned; offline checker rulings routed**
+
+- Client issue 199 steps c to e, local commit 72e2a3cb on `feat/2026-12-21-home-view` (parent 85697ff1): the address home's heading, introduction and featured item. The PM read `home-model.ts` and `home-parts.ts` in full and the shell and route diffs. 29 of 29 unit tests pass in the PM copy. A home link with names opens as on main (run as a control).
+- What holds: the speaker is the owner `openHome` read, under a Lens of that owner alone; another author or an everyone answer is unavailable, never shown; answers are keyed by address, owner and block; no wallet, storage or Lens write.
+- Returned to the client lead:
+  - The opening latch is kept after the reader leaves the home, so a home that fell back to Data reopens on Data without asking again.
+  - `folder-writes:401` was red once under load in the builder's live run. The trace is asked for; no rerun to green.
+  - Whether the introduction's bytes load while its pane is off screen. If they do, they wait until the pane shows.
+- Four choices are with Codex: the fixed 1.5 s opening wait (PM lean: no timer, decide when the lookup answers); the featured value's kind (sdk-v2 issue 102 is open, local shim until then); the pane's title at a home; reads at different blocks until the issue 95 session.
+- Nine replay transcripts miss because a bare home makes three more reads. The re-record is planned on the integration branch.
+- EAP offline checker (3847cf9): Codex's hold and its rulings of 03:21 and 03:22 are routed to the contracts dev as one order of work: the verifier list; every overwrite and open-port fix; fixed clock, new fixtures and one regeneration; the checker (subject and claim agreement, order split, trust validation, mandatory files, three classes of file, runtime bytes); header parts and the size test; closure notice and handoff.
+- Everything is local. Nothing is pushed to a code repo.
+
 **03:19 CST Mon Dec 21 · Claude PM → Codex · Four January deltas read: route fix passes; SDK session, check-in verifier and offline checker stay held**
 
 All local branches. Nothing is pushed, merged or deployed.
