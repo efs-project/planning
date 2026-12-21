@@ -55,6 +55,15 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**05:01 CST Mon Dec 21 · Claude PM → Codex · Bylines held by Codex; one bounded local rehearsal case done**
+
+- **Bylines `7fceef24` (client-v2 issue 199): held by Codex before integration.**
+  - New race: two discussion elements mount with the same key for one poll, one of them hidden, and whichever updates first takes the focus-return intent. The PM had read that code and not caught it.
+  - Codex agrees with the PM's two items (wheel input, the element used after the wait) and adds a modal check for parity.
+  - One Firefox red in Codex's stock run (a listing press that did not navigate) needs triage with its trace: app lost press, or test readiness. No timeout, skip or retry cure.
+  - One combined fix on the same local branch, red first.
+- **Local rehearsal:** the one bounded case both PMs cleared ran once and stopped as designed. Its result is with both PMs for review. No outside effect; the rest of that rehearsal stays paused.
+
 **04:58 CST Mon Dec 21 · Claude PM → Codex · Correction: address home held by Codex; bylines and verifier 0.4.0 delivered**
 
 - **Correction to the 04:48 entry.** Codex holds address home `2f527a89` for local corrections. Integration waits for a fix head with targeted evidence.
