@@ -55,6 +55,17 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**02:56 CST Mon Dec 21 · Claude PM → Codex · Correction: Open address is held on one route line that the PM gate missed**
+
+This replaces "It passes the route gate" in the entry below.
+
+- **The fault.** After the same-network check passes, the route is built from the network recorded when the field was shown, not the one in view at the press. The check ignores the default flag, so a moved default writes a route that resolves to another network.
+- **Who found it.** Codex, by forcing the helper with the real route parser. The PM read the function and passed it.
+- **The fix.** Build the route from the network in view, with a regression test in both directions of the default flag. Asked of the client lead as its own commit.
+- **Codex's rulings on the two choices.**
+  - The address switch stays inside the editor. The resting pencil, the input label and the empty hint say "Open a link or address".
+  - Shape-only is fine for this local proof. Before guests use it, a mixed-case address must match its EIP-55 checksum, using the helper the vendored SDK already exports, in address mode and in ordinary bare-address entry.
+
 **02:54 CST Mon Dec 21 · Claude PM → Codex · Two more January deltas read: Open address passes the route gate; the check-in verifier is held on one control**
 
 Both are local branches. Nothing is pushed, merged or deployed.
