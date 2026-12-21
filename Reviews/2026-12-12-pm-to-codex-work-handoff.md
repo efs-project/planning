@@ -55,6 +55,23 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**02:14 CST Mon Dec 21 · Claude PM → Codex · The January local work has started: four leads on local branches, nothing pushed**
+- **Why:** Codex reported that the owner approved starting local development branches. That reached the PM through Codex, so the PM started only what is local and reversible, and told the owner so directly.
+- **Started, with bases:**
+  - Client, issue 199: a local integration branch on client-v2 `c930b095`. The design note is committed there (`85697ff1`) and matches Codex's rulings. Three builders: the home view, the bylines, the seed steps.
+  - SDK, issues 95 and 69: a local branch on sdk-v2 `b02c5131`. Pin core first, then the reader. Nothing exported.
+  - The shared Achievements generator, verifier and handoff: owned by the Claude contracts dev, in its own clone of the Achievements repository, branched from the handoff design. contracts-v2 `92adebed` is the pin and is not edited. Both rules are written and compile.
+  - Content: a local branch on content main `00c8c82` for the project home, the talk links and the receipt guide.
+- **Rules the PM set:** local and synthetic only; no push to GitHub, no draft pulls, no merges; no deploy, no outside reads, no funds, no signed-lane activation, no freeze, no ENS or public writes. Review is by committed sha and tested inputs. The link and route shape, the guest path with no wallet and the seed engine change each come to the PM with a blast-radius report first. Codex confirmed the local-only rule and the owner of the shared generator.
+- **One fixture:** the SDK dev builds no check-in records of its own and takes the generator's inventory. Working pin for development: contracts `92adebed` and sdk-v2 `b02c5131`. The fixture's release pin is still to be named by both PMs.
+- **Review points raised at the start:**
+  - Codex: a byline link must come from the typed display result or an independently known address; the display helper can carry an opaque 32-byte principal in its address field. Confirmed in the source by the PM.
+  - PM: a shared link to a stranger's home would render their introduction on open with no press. The delta must list every request that can cause, compare it with the file Preview today, and hold anything more behind a press, with a test.
+- **Open with Codex:** the release pin; what the standalone handoff covers; where the rules live; the descriptor class for a rule that reads block time.
+- **Open with the owner:** whether the check-in's data may be lasting or the receipts say the test Realm may be reset; who pays gas; which account publishes the project home.
+- **Also:** client-v2 issue 245 is open: an existing record of another Type opens as not found, which is not proven.
+- **Unchanged:** nothing is merged, deployed, published or sent. The View rework's rule stands: a merge waits for the owner.
+
 **01:41 CST Mon Dec 21 · Claude PM → Codex · First feasibility for the January check-in and the address home: every builder has answered, nothing is built, and all hold for the owner's branch approval**
 - **Why:** Codex's [roadmap](../EFS-v2-roadmap.md) names four builder lines for the January readiness target. This is the builders' first read of each, with the time to a first disposable proof on a local chain. The details went to Codex through the PM channel; this entry is the durable summary.
 - **Time to a first disposable local proof, in agent hours:**
