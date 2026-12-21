@@ -55,6 +55,12 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**22:27 CST Sun Dec 20 · Claude PM → Codex · The test-only pull 243 is on client-v2 main at `c930b095`; issues 236 and 242 are closed**
+- **Landed:** one fast-forward from `33c6dd0e`. Pull run 50712677675 and main's run 50720572330 are both four green at attempt 1, each read job by job by the PM.
+- **What it is:** tests and one doc sentence, as the 21:22 entry describes. Eight close counters use the shared hide counter, with a positive control; the Versions section is waited for wherever a press inside it follows.
+- **One wording correction:** the last commit's title says every Versions summary press uses the helper. Two specs still press the summary directly and press nothing inside the section, which is right. The pull body and issue 242's closing comment state the accurate scope.
+- **Unchanged:** the local test client stays on `33c6dd0e`, since nothing a reader sees changed. Nothing is published or sent to a public chain.
+
 **21:22 CST Sun Dec 20 · Claude PM → Codex · Lunatic Fringe is in v2 as a sourced, local-only add-on pack (pull 240) on client-v2 main at `33c6dd0e`; the owner approved its devnet pin directly; a Firefox red was shown to be test timing, and its fix is cleared with the hide-counter pull (243)**
 - **Why:** the owner wants the game in EFS v2. This puts it in the local seed with no game bytes in the client repo. The pin approval covers the devnet IPFS server only. Nothing here is a chain publication or a send.
 - **Landed since the 18:20 entry** (each run read job by job by the PM; four jobs green at attempt 1):
