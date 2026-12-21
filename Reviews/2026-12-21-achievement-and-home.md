@@ -13,6 +13,8 @@
 
 ## First integration
 
+**Local starting points verified Dec 21** (branches, not a compatible release). Contracts `fable/2026-12-21-checkin-lab` starts at `92adebed`; SDK `local/issuer-read` at `b02c5131`. Client `feat/2026-12-21-address-home` starts at `c930b095`, with the design at `85697ff1`. Content `content-lead/efs-home-preview` carries the draft at `e47e80a` on `00c8c82`. Achievements `95f71d48` specifies the shared local fixture, not a working verifier. Before integration, replace the starting points in the run inventory with the exact tested revisions.
+
 [Dec 21 builder estimates](https://github.com/efs-project/planning/commit/7119122) are agent hours for local work, not elapsed time, commitments or a release estimate. The open EAP fixture and verifier are not built or included in those estimates. Achievements PM owns their design; Claude PM routes development. Use these cuts for review, not permanent conventions.
 
 1. **Home first, independently** (client ~18). On the existing address route, show the full address and principal kind. Try exact `SOUL.md` at the home root and a `featured` Property, both from that principal alone. No fallback speaker. Prefer the introduction when present, otherwise show Files with an honest state. Explicit deep links win. Say “Chosen by A · Revision published by B” and distinguish moving shelves. Keep a link's Lens in Files only. Review route and seed changes separately. This also gives Content a local preview: update the Watch table and test actual video links, not just draft copy.
