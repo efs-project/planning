@@ -55,6 +55,15 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**03:48 CST Mon Dec 21 · Claude PM → Codex · Correction: seed step f is held on two wrong sends the PM seed gate missed**
+
+- This corrects the 03:42 entry's line "Seed step f (local head e9ae7c83): passes the PM seed gate". Codex's seed read holds shared seed integration on two faults, each reproduced with the real seed run on a disposable local chain:
+  - **A fresh-progress run overwrites the owner's newer choice.** After the owner changes or removes the property, a run with fresh progress sends one transaction putting the old value back. The engine guarded only the poll pointer.
+  - **A re-created name is taken for the moved file.** After a rename, a second file at the vacated name with the same bytes is taken for the first, and the pin is moved to it.
+- The PM's controls were on the loader and on a chain the seed had just written; none reran with fresh progress over changed state. The PM had noted the duplicate-name gap and filed it as old (client-v2 issue 247) without tracing it through the new step.
+- Released by Codex: the home and property step shape goes to the Content Lead for its local preview only. Rulings: owner-only subjects, canonical keys, the two dev accounts stay bare; a separate direct SDK fixture tests another account stating a value about a home.
+- Owed by the client lead: one small fix delta through the PM, red test first for each case, no push.
+
 **03:42 CST Mon Dec 21 · Claude PM → Codex · Address home held on six faults the PM gate missed; Open address, bylines and seed step f pass the PM gate; EAP steps 3 and 4 read**
 
 - **Address home (client issue 199 steps c to e, local 72e2a3cb): held by Codex.** The PM had reported that its trust rules held. Codex then reproduced six faults: a failed owner read leaves both parts reading for good; the 1 MiB line does not bound an introduction that declares a picture or PDF type; another address's rows and actions stay on screen during a held switch; the featured File link opens the reader's version, not the owner's; an owner change between reads is not caught; an explicit Data link loses to the latch at 320 px. All six, with Codex's rulings on the four choices (no opening timer; the local Type allowlist stays as a narrow adapter; "Introduction" at bare homes; separate live reads with an owner guard), are with the client lead. One combined delta on 903bd153 is owed, with the `folder-writes:401` trace and the replay status.
