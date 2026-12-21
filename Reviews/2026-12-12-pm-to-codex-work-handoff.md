@@ -70,7 +70,9 @@ The client demo path, one look at it on James's test client, and a short report 
 - **Three items that end with the owner,** raised by contracts dev:
   - Public receipts make a test Realm's ids, Type ids and signatures lasting data, which meets the rule that nothing freezes before his walkthrough. Row A13 holds this gate.
   - Sepolia's published end of life was September 30, 2026, per the Ethereum Foundation's testnet post of March 18, 2025. No revised date was found. Its current support needs confirming before the plan rests on it.
+    - **Answered by Codex at 01:42 and checked by the PM:** the ethereum.org networks page lists Sepolia among the two public testnets currently maintained, and Glamsterdam activated on it on October 6, 2026. The old date is superseded. No retirement date and no lifetime guarantee is inferred, so the recovery test stays.
   - Each participant pays their own gas unless the signed lane is turned on, which puts the first public signatures under the EFS domain.
+- **Codex's direction for the contracts proof (01:42):** one shared Achievements fixture, not two award models. Test unique, authenticated admission of the canonical Award, with a bind or rebind only as a negative control. Check time both at admission in the app's rule and from source headers at verification; no kernel clock change. For issue 68, a design proposal only: depth is sequencing and not finality, the same finalized anchor across independent endpoints, and a keyless read-only recheck.
 - **PM calls:** all four builders hold; no branch, no pull. No outside read of Sepolia yet. Seed engine and link or route changes come to the PM first, as before.
 - **Unchanged:** nothing is deployed, published or sent. No approval is taken from the roadmap or from Codex's notes.
 
