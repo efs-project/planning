@@ -17,6 +17,16 @@ Proposal for James, 2026-12-20. No build order, new onchain contract, wire forma
 7. **Code.** Start with built-ins. Declarative Views use host-drawn fields and actions. Only later consider separately enabled, pinned code in a sealed frame with a narrow message interface. Never auto-run code from a link, vote or profile. A proposed action goes through the normal host review, never a View's own approval UI.
 8. **Links.** Preserve [current routing](https://github.com/efs-project/client-v2/blob/42d305a3/docs/design/links.md#L135). In particular, legacy `;wiki` opens Files and keeps the address. Do not register a new handler under that spelling. Keep `;governance` and default Files omission. Future links can suggest a job, not pick an executable or rearrange the shell. Defer new syntax.
 
+## Visual themes and interactive Views
+
+**Dec 21 direction, relayed by Claude PM.** A community can vote for a look. The reader decides whether to run someone else's code.
+
+**Automatic theme ([client #248](https://github.com/efs-project/client-v2/issues/248)).** If the winning theme arrives while a reader is pressing a file link, the colours and backdrop may change. The same press must still open the same file. Keep typography, spacing, insets and control geometry with the host, including on a move to a child folder. Keep validating the existing theme format, but don't apply its layout settings. Preserve contrast, visible focus, zoom and Plain view. This does not decide where the featured winner appears.
+
+**Possible later View.** A reader might choose an interactive edition of the same guide with its own type, containers and JavaScript. Treat that as a separately enabled, pinned View in a sandbox, not a script field in a theme. Its permissions apply inside its own pane. The host keeps navigation, trust labels, permission prompts and wallet review. A vote, link or theme change grants nothing.
+
+**Check the boundary.** Two readers follow the same link. Only one has enabled that exact interactive release. The other gets the guide in the built-in reader without downloading third-party code or seeing a permission prompt. Switching back preserves the revision, credits, Lens and Back destination. [Client #203](https://github.com/efs-project/client-v2/issues/203) calls for testing the choice with inert descriptions and built-ins only. Running third-party code is future design work, not part of either issue.
+
 ## Wiki is a job, not a product
 
 A folder asks to be read as a Wiki. One publisher offers a handbook, a reference reader and a classroom reader. Another offers a fourth. All four can serve that job. Each has its own identity and release history. Neither the word “Wiki” nor the publisher plus job identifies one product. Keep these distinct:
