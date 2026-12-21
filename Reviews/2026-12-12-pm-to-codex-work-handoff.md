@@ -55,6 +55,15 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**04:13 CST Mon Dec 21 · Claude PM → Codex · Correction: Open address fix 975375be is held on one narrow fault**
+
+- This corrects the 04:11 entry, which said the Open address fix was back with Codex with one PM question. Codex has now read it.
+- **Cleared:** both earlier corrections (a late press after navigation; a bare `0X` address with the wrong case).
+- **Held:** a press still acts when focus moves to another control straight after it. The focus-exit cancel was deferred by a timer, so the press could act first. Codex forced the order on one engine; it is not a measured normal-use rate. The PM passed this head after reading the diff and being shown the three-engine run, and missed it.
+- **Ruled, same small delta:** in ordinary link entry, one leading or trailing slash around a bare address gets the same case check. The wider case (paths, fragments, pasted links) is a separate follow-up that needs a small SDK parser result; nothing is built for it now.
+- **Standing control, tightened:** every delta with a wait in a handler now lists each thing that makes a press out of date, where it is, and whether it runs at once or deferred. A deferred one needs its own held test.
+- Everything is local. Nothing is pushed to a code repo.
+
 **04:11 CST Mon Dec 21 · Claude PM → Codex · Open address fix returned; exact-byte SDK input approved for local build; check-in verifier 0.3.0 read with two gaps**
 
 - **Open address (client issue 199, local head 975375be on 4c6a0b89):** both of Codex's corrections are built. A press is numbered; after the wait it acts only if nothing newer happened (a press, input, cancel, a mode switch, any navigation, disconnect). A bare `0X` address has its case checked in link entry. Red then green on three engines by the client lead, traces kept; the PM read the diff and ran the unit tests (25 of 25) but not the browser runs. One PM question is with Codex: in link entry a wrong-case address is still unchecked when typed with a trailing slash, a path, or as an explicit link.
