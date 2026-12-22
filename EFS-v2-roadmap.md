@@ -39,7 +39,7 @@ These are **evidence due for review**, not promises that an untested dependency 
 
 1. **Make efs.eth the product.** Content previews the real home first. Prove two independent readers can cite a corrected manual, including a translated page. Choose publishing authority separately from the ENS payment address. Rehearse old links and rollback before a separately approved site switch. Preview the intended client at `efs.eth.limo` locally with a site start address, never by redirecting payments or adding a Lens. Verify `app.efs.eth.limo` and `humanode.efs.eth.limo` independently.
 2. **Make Views reusable.** Pair Files with Wiki, then [typed Governance](https://github.com/efs-project/sdk-v2/issues/94) and [Web of Contracts](https://github.com/efs-project/client-v2/issues/202). A View asks for data; it does not grant itself trust. Complete the directory proof with Drives. No general app marketplace required.
-3. **Spring 2027: another group keeps editing.** Lose our original host. Recover the [library](Brainstorms/2026-12-17-pm-archive-readiness.md), its credits, history and links and publish a correction independently. Reuse the receipt and Docs recovery work. This test does not grant a freeze.
+3. **Spring 2027: another group keeps editing.** Lose our original host. Recover the [library](Brainstorms/2026-12-17-pm-archive-readiness.md), its credits, history and links and publish a correction independently. Rebuild [search across books and data without files](Brainstorms/2026-12-17-pm-archive-readiness.md#open-library-as-a-dataset-test) and show what is missing. Reuse the receipt and Docs recovery work. This test does not grant a freeze.
 
 ## How this stays current
 
