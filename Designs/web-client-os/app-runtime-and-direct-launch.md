@@ -41,7 +41,7 @@ The head selects a configured network, not an authority. Match the exact event a
 
 **Now:** port the lab's screens, wording and state tests into the lazy native App. Preserve the source file. Do not load its HTML entry, boot a second router, create a frame or add a message protocol. Show readable event details even without artwork. Dispose the View and cancel stale reads on exit; the shell keeps pending transactions.
 
-**Later:** keep the same network head, App id, resource suffix and mount lifecycle. A trusted adapter could mount a sealed runner instead of a native View. Only the registered adapter receives the host interface. Its guest would receive minimal public context and could at most suggest an action under a separately reviewed policy. The host would still verify, display trusted results, review and send. The link never selects privilege, supplies code or overrides a built-in. No runner, package resolver, bridge or grant system in this cut.
+**Later:** keep the same network head, App id, resource suffix and mount lifecycle. A trusted adapter could mount a [sealed third-party App](#opaque-full-web-app) instead of a native View. Only the adapter receives the host interface. The frame gets no private data and can only suggest actions. EFS shows trusted results and controls outside it. The link never selects privilege, supplies code or overrides a built-in. No runner, package resolver, bridge or grant system in this cut.
 
 ### One publication
 
@@ -731,6 +731,13 @@ to equal the frozen launch plan. Strict-CSP, blob/object-URL Worker, source-map,
 static-host and IPFS behavior remain measured profile questions.
 
 ### Opaque full-Web App
+
+**Future sealed Apps (not January work).** The existing HTML player and PDF viewer are precedents, not a general App host. Keep two rules even with an empty grant list:
+
+1. **Nothing private goes in.** The [player tests](https://github.com/efs-project/client-v2/blob/c930b0953908386867ffea0ef3fae1e944207efb/docs/design/game-player.md#L152-L157) found a WebRTC path even with ordinary network requests blocked. Assume anything handed to a frame can leave. Pass only public inputs needed for that visit. Keep the connected account, its association with the reader, private Lens, saved state and wallet results in EFS. A public address does not make “this is my wallet” public.
+2. **Pixels are not proof or consent.** A frame can paint “Verified” or imitate a wallet prompt. EFS independently checks the subject and draws the authoritative verdict, exact effects and action controls outside the frame. Follow the [PDF link pattern](https://github.com/efs-project/client-v2/blob/c930b0953908386867ffea0ef3fae1e944207efb/apps/web/src/apps/files/pdf-view.ts#L17-L21): validate a typed suggestion, then require a fresh press on the host control. Neither a frame message nor a click inside counts as approval.
+
+Before enabling this adapter, demonstrate bounded public input and a visit-scoped channel, sizing, language, colours, text scaling and focus return. The player stops and restarts around dialogs; that is not pause. Prove safe suspension and resumption separately or keep explicit stop and restart. A simulated badge or prompt must produce no host action, and a message from the previous visit must do nothing.
 
 The full-Web lane permits arbitrary internal Web Components, React, Vue,
 Svelte, Canvas, media, and game code inside its own document. It receives:
