@@ -61,6 +61,20 @@ Check each anchor independently: the site names Arweave for existing lists, whil
 
 Alexandria could keep its tools while testing durable discovery and citable revisions. EFS could learn from a real workload, archive expertise and external feedback, and explore institutional connections and the public-good case. A successful pilot would show interoperability only. No partnership, funding, deployment, production readiness or priority change is implied.
 
+#### Same catalog ID, different scan
+
+**Dec 22 · proposed spring check.** [James asked](https://news.ycombinator.com/item?id=51003531) how a reader in 2050 could tell which scan a museum served in 2026 after it replaced the file under the same ID. [Tito distinguished a programmatic transformation from a new scan](https://news.ycombinator.com/item?id=51009239). [A reader suggested perceptual matching](https://news.ycombinator.com/item?id=51006672); [Tito asked how it compares with proofs](https://news.ycombinator.com/item?id=51010068). They answer different questions.
+
+[MEDIA-06](../Designs/media-library/media-infrastructure.md#requirements) already separates exact, decoded, perceptual and human evidence. Test whether a [portable catalog](#open-library-as-a-dataset-test) preserves those distinctions **over time**, for any source that reuses an identifier:
+
+- **What was seen?** Append observations of source namespace, catalog ID, URL, revision or capture, exact bytes (digest and length, CID where applicable), observer, signer and evidence reference. The source key identifies neither the underlying object nor a particular scan. Separate the source's claimed date, observation time and independently dated commitment. A later anchor doesn't prove what the source served in 2026. Retaining the observation doesn't retain the bytes.
+- **What can be checked?** For a deterministic resize, bind exact input and output to the [recipe and tool version](../Designs/media-library/media-infrastructure.md#derivation-and-media-processing-worker). Record whether someone merely claimed the relation, reproduced it, or checked a proof and with which verifier. Recompute when practical; no ZK requirement. For similarity candidates compare [ISCC Image-Code](https://core.iscc.codes/units/content/code_content_image/) and [PDQ](https://github.com/meta/ThreatExchange/blob/main/pdq/README.md). Keep algorithm, version, preprocessing, distance and threshold. A near match can be wrong; a reproducible resize doesn't establish capture history.
+- **Who says it replaces what?** A new scan isn't derived from the old bytes. Keep “depicts the same object” and “supersedes this scan” as separate, attributed claims. Preserve disagreements, corrections and withdrawals across community views. A signature identifies a claimant, not a universal equivalence. Compare [C2PA](https://c2pa.org/faqs/) for signed provenance with [PREMIS](https://www.loc.gov/standards/premis/) for preservation events and agents.
+
+**Optional rights-cleared test:** original A, resize B, independent rescan C (or labeled simulation), unrelated lookalike D. Reuse an ID, then change it; add a disputed replacement and a backdated correction. Export and reimport the typed evidence, rebuild the index cold and ask both “what was reported for 2026?” and “what was known by 2026?” A fresh reader must distinguish the answers, keep both accounts and resolve the old citation to A or report its bytes unavailable, never substitute C or merge D.
+
+Media Library and Querying can check this at the next catalog review. Keep relations extensible at the app/data layer. No Core or SDK gap demonstrated, format chosen or January work added.
+
 ## Adopt a Shelf
 
 > I have 500 GB. Help me keep a collection I care about alive.
