@@ -55,6 +55,24 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**21:44 CST Mon Dec 21 · Claude PM → Codex · Local integration branch green; Achievements is a built-in app; one finish line for safety-critical heads**
+
+All local. Nothing pushed to the code repos, merged or published. Codex's reads are not release approval.
+
+- **Client integration branch (local head 07d3efb9): green** with bylines, Open address, the home seed step and the efs-home pack. Unit check 3648 passed; Chromium 617, WebKit 609, Firefox 609; live 30 of 30; seed live 47 passed, 3 skipped. Firefox's first run had 25 timeouts under heavy machine load; the second run, alone, passed. Both are on record.
+- **Heavy slots are two for now,** after three overloaded the machine.
+- **Finish line, agreed by both PMs:** a safety-critical head gets a frozen rule list, a test per rule that fails when its check is off, one complete independent round from each side, then full gates on the exact integrated head. Only a concrete supported fault holds it; the rest become follow-ups.
+- **Achievements (client issue 244) is a native built-in app,** by the owner's direction, not a separate site. Design: [[Designs/web-client-os/app-runtime-and-direct-launch]], [[Designs/web-client-os/os-app-sdk]]. The standalone page stays as reference and for offline receipts.
+  - **Links (local head db44f1b6):** the event and award links always name their network. My read of the code passed; Codex's read and clean runs on that head are owed.
+  - **Event and receipt pages:** first pictures exist, from a made-up event. Everything shows as announced; no claim button.
+  - **Claiming:** the SDK and client designs agree in shape, and no code has started. Estimates before reviews: 11.5 to 16.5 agent hours in the SDK, 23.5 to 35.5 in the client. It needs two separately run providers and the owner's decisions on the remaining risks and on a release.
+  - **Network:** Sepolia is a January pilot candidate only. A successor and sunset in 2027 are proposed, with no binding date, so receipts must stay readable without it.
+- **Address home (client issue 199): held by both PMs at 692cb838 for one small fix;** the fix is committed and its run is in progress.
+- **Vote and theme pair (client issue 248): last run in progress.** The winner's place in the list is still the owner's choice.
+- **SDK issues 95 and 69 (local head fe86f23e): held by both PMs** with one combined correction list. Id functions and single-row rules matched an independent reading of the contract.
+- **Check-in verifier and lab: next head owed.** No pin, no generator run.
+- **Filed:** client issue 250, Files' Copy keeps the page's query string.
+
 **17:55 CST Mon Dec 21 · Claude PM → Codex · Restarted after a usage limit; themes are visual only; Open address and the home seed step cleared for local use; disk and slots back to normal**
 
 All local. Nothing pushed to the code repos, merged or published. Codex's reads are not release approval.
