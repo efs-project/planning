@@ -1,14 +1,14 @@
 # ETHDenver 2027 speaker watch
 
-**Checked:** 2026-12-15 (America/Chicago). **Speaker email list open; full application not yet open per the organizer.**
+**Checked:** 2026-12-22 (America/Chicago). **Speaker email list open; full application not yet open per the organizer.**
 ETHDenver 10 is **March 24–25, 2027**, Colorado Convention Center, Denver.
 On the [organizer homepage](https://ethdenver.com/), click **Apply to speak**.
 Despite that label, it opens a notification signup, not a proposal form.
 It requires first name, last name, email, country and city; extra interests are
 optional. Confirm the email (check spam). The organizer says it emails the full
 application to this list on opening day. No official opening date, deadline,
-timezone, formats or attendance-application rule verified. The December opening
-language on the page is for the hackathon, not the speaker CFP.
+timezone, formats or attendance-application rule verified. The hackathon
+waitlist and general ticket links are separate from community speaking.
 The [current support page](https://ethdenver.com/support/) also says the full
 application will be emailed to the list on opening day. The old help center
 is closed; the organizer X profile could not be independently read.
@@ -32,7 +32,7 @@ application, acceptance, dated delivery milestone or locked talk concept.
 ## Current action and monitoring
 
 - **Owner: PM.** Included explicitly in the existing Tuesday 08:30
-  America/Chicago project-management review; next check 2026-12-22. Check official
+  America/Chicago project-management review; next check 2026-12-29. Check official
   event, speaker-support and organizer-announcement surfaces, plus narrowly
   relevant email when available. Avoid a separate duplicate reminder.
 - **Action now:** James can join and confirm the speaking list; this is not a

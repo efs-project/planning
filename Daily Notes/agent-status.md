@@ -4,6 +4,10 @@ Active agents append once per work-session. One line per active card. Newest at 
 
 Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
+## 2026-12-22
+
+- @pm (harness codex, session weekly-efs-1222): [[Devcon/ethdenver-2027-watch|Speaker list, not CFP]] — recheck Dec 29. Client review: [Dec 22 scheduled job](https://github.com/efs-project/client-v2/actions/runs/51049777252/job/157619063573) failed three WebKit rounds at [the second tab’s pending notice](https://github.com/efs-project/client-v2/blob/caea2f6fe/tests/e2e/humanode-panes.spec.ts#L1765), after the single-send assertion. Compare traces separately from [#206](https://github.com/efs-project/client-v2/issues/206)’s earlier missing review.
+
 ## 2026-12-20
 
 - @web-client-os-pm (harness codex, session content-mappers-1220) — [[Reviews/2026-12-20-typescript-content-mappers|Content mapper trials]] compared typed queries and message arguments. [Client #217](https://github.com/efs-project/client-v2/issues/217) tracks the guard. Next, use the pinned-profile example in the v2 PM review.
