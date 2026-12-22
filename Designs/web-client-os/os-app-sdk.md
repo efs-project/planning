@@ -4,7 +4,8 @@
 **Target repos:** planning, client, sdk
 **Depends on:** [[app-runtime-and-direct-launch]], [[architecture-and-modules]], [[../sdkv2/web-client-os-boundary-pressure]]
 **Owner:** @web-client-os-pm
-**Last touched:** 2026-12-21 — first hosted consumer and SDK boundary
+**Reviewers:** @sdk-pm (2026-12-21, design review of 7baaf7c)
+**Last touched:** 2026-12-21 — SDK review, historical attribution and attempt lifetime
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/app-model #topic/efsv2
 
@@ -34,6 +35,8 @@ App controller → OS App SDK operation → trusted host adapter
 
 Reuse public SDK value types and pure helpers behind the interface where they fit. Re-export only portable values that earn a second consumer. No fork, private SDK imports or copy of every SDK method. An RPC transport shim alone would let an app choose arbitrary calls and read targets, and make the host reconstruct a user's intent from low-level traffic. Keep that intent intact. A missing generic evidence primitive goes to the SDK PM. A missing permission or disclosure rule belongs here. See [public SDK and private Kernel services](../sdkv2/web-client-os-boundary-pressure.md#public-sdk-versus-private-kernel-spi).
 
+**Keep even a pinned session private.** In the SDK review candidate `fe86f23`, `packages/sdk/src/deployment/session.ts:125–180` lets a `ReadSession.read(step)` callback make arbitrary contract calls via `AtBlock.calls`. A block hash constrains when a read happens in chain history. It says nothing about which reads the app may make. Accept data only. Host code chooses the query, validates each referenced target before fetching it and checks scope again before returning any result, including a cache hit.
+
 ### Build this much in client-v2
 
 1. Reuse `AppDescriptor.load → AppEntry.mount(host, scope)`. At the trusted `apps/achievements/entry.ts` boundary construct a **fresh** object containing only the operations granted for this mount. Bind the resolved source, current route generation and cancellation scope there. Keep SDK access in that adapter and its trusted services. No spread, cast or `Pick<AppHost>` as a boundary.
@@ -46,13 +49,17 @@ Reuse public SDK value types and pure helpers behind the interface where they fi
 
 For a receipt use a [verified finalized session](../../Reviews/2026-12-21-achievement-and-home.md#minimum-sdk-contract-for-review). Retry another endpoint only at that hash. Keep [selection, named publication and other live occurrences](https://github.com/efs-project/sdk-v2/issues/69#issuecomment-7905324220) separate. A second publisher or later reuse cannot repair a missing admission. If the event rule cannot establish the claimant uniquely, return `UNKNOWN` with the missing fact. Do not scan the person's entire history.
 
-Return only the allowed result and enough evidence to explain it. Preserve source chain, Realm and deployment, exact identities and relevant occurrence, block hash and height, finality, freshness, coverage and any gaps. Keep integer precision. Distinguish denial, unsupported operation, verified absence at a complete basis, incomplete evidence, conflicting evidence and unavailable verification. Include a safe reason and recovery option. Withhold endpoint URLs, raw diagnostics, private wallet state and journal contents.
+**From an address.** Keep the raw address as the subject. Ask the official SDK for the possible key and Realm-qualified contract Principals at the verified source. Check each candidate's exact historical evidence separately. `openHome` at latest cannot answer that question. If one check fails, keep any verified match and label the search `PARTIAL`. Do not infer absence, merge identities or transfer an Award to today's controller. The [public derivation path](https://github.com/efs-project/sdk-v2/issues/69#issuecomment-7936008156) still needs demonstration. The exact link already supplies D and A.
 
-**Check in.** The app asks for review of an exact event. The host owns account selection, the exact public effect, costs, deadline, confirmation and one SDK `planActions → review → send → reconcile` path. The app can follow its own attempt with a scoped reference. It cannot supply calldata, obtain a signer or invoke a generic retry. Follow the [joint claim gate](../../Reviews/2026-12-21-app-delivery.md#3-claim-gate--client-and-sdk-leads-together) for durable ownership across tabs, final permission immediately before the wallet and recovery across plans. Leaving cancels presentation. An unresolved submission survives in the host. Expiry alone never invites another paid attempt. Transaction success and a verified Award are separate results.
+Return only permitted bytes and facts. Preserve chain, Realm, ledger and deployment, exact Type, Record and reference IDs, historical author, named admission, acceptance and withdrawal evidence, block hash and height, finality, freshness, coverage and gaps. A provider's header alone cannot prove ancestry. Keep integer precision. Distinguish denial, unsupported, proven absence at a complete basis, `PARTIAL`, `UNKNOWN`, stale and conflicting evidence. Include a safe reason and recovery option. Withhold endpoint URLs, raw diagnostics, effective grants, private wallet state and journal contents.
+
+**Check in.** The app asks for review of an exact event. Bind the source, Definition, Principal, effect, costs and deadline to that review. The host owns account selection, confirmation and one SDK `planActions → review → send → reconcile` path. Follow the [joint claim gate](../../Reviews/2026-12-21-app-delivery.md#3-claim-gate--client-and-sdk-leads-together) for durable ownership across tabs and plans and a final synchronous permission check immediately before calling the wallet.
+
+The app receives an observation-only reference to its attempt. Teardown revokes observation. The host retains recovery responsibility. Keep local refusal, wallet rejection, uncertain submission, transaction outcome and independently verified Award distinct. No app-supplied calldata, signer or retry authority. Expiry alone never invites another paid attempt.
 
 ### Prove the boundary before expanding it
 
-- Exercise the real controller against a tiny fake host. Check its actual keys and import graph. No Shell singleton, SDK session, RPC, wallet or Files writer in controller or View. Compare the permitted facts with the same SDK evidence through address home.
+- Exercise the real controller against a tiny fake host. Check its actual keys and import graph. No Shell singleton, session callback, RPC, wallet or Files writer in controller or View. Run one fixture through exact link, address home and an independent reader. Compare the permitted facts and basis, including a later account-kind change.
 - Open the exact receipt with a remembered account. Observe zero provider calls and no Files code. Try a different source or out-of-scope ID and expect zero additional I/O. Navigate during a read. A late result cannot populate the next screen. Check cold Files separately.
 - Change account or route during review, then test two tabs and reload after an uncertain send. Require zero stale prompts and no duplicate paid request. Use the [delivery evidence](../../Reviews/2026-12-21-app-delivery.md) and [permanence gates](../efsv2/freeze-register.md) already in force.
 
@@ -81,5 +88,5 @@ Fill before requesting promotion. The human scans this rather than re-reading th
 
 Claude coordinates implementation through the v2 PMs. Route the first host interface and import diff, then the guest and recovery evidence, to @web-client-os-pm. Include the SDK PM for public API or writer changes. Reopen the boundary when adding authority, isolation or an independent release.
 
-- [ ] [client-v2 #244](https://github.com/efs-project/client-v2/issues/244) — native mount, scoped adapter and evidence. Link the implementing PR here.
-- [ ] [sdk-v2 #95](https://github.com/efs-project/sdk-v2/issues/95) / [#69](https://github.com/efs-project/sdk-v2/issues/69) — evidence dependency. No new SDK distribution requested.
+- [ ] [client-v2 #244](https://github.com/efs-project/client-v2/issues/244#issuecomment-7935960067) — native mount, scoped adapter and evidence. Link the implementing PR here.
+- [ ] [sdk-v2 #95](https://github.com/efs-project/sdk-v2/issues/95) / [#69](https://github.com/efs-project/sdk-v2/issues/69#issuecomment-7936008156) — pinned evidence and historical claimant lookup. SDK PM supports the split. Public exports and the writer gate remain under review.
