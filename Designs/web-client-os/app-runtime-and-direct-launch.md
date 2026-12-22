@@ -11,7 +11,7 @@
 
 ## January cut: Achievements inside EFS
 
-**James's direction, Dec 21:** Open EFS straight into Achievements, including the specific achievement to claim. Keep the little page useful inside EFS. Build only what the event needs, with almost no permissions. [Client #244](https://github.com/efs-project/client-v2/issues/244) · [local delivery checks](../../Reviews/2026-12-21-app-delivery.md) · [event evidence](../../Reviews/2026-12-21-achievement-and-home.md). This is a working client design, not a permanent URL or third-party execution standard.
+**James's direction, Dec 21:** “This is a built in app.” Open EFS straight into Achievements, including the specific achievement to claim. Keep the standalone prototype for reuse, not as a second site. The sealed host is for later non-built-ins. [Client #244](https://github.com/efs-project/client-v2/issues/244) · [local delivery checks](../../Reviews/2026-12-21-app-delivery.md) · [event evidence](../../Reviews/2026-12-21-achievement-and-home.md). This is a working client design, not a permanent URL or third-party execution standard.
 
 **From a phone.** A QR code opens the event, not Files or onboarding. See the artwork and what the check-in means. EFS names the organizer, recording network and verified window before any wallet request. Check in → select my account → review the public record and cost → **Publish my check-in**. Cancel returns to that event. A friend opens the exact receipt without a wallet, follows the address and presses Back. The [Achievements PM's product checks](../../Reviews/2026-12-21-achievement-and-home.md#what-two-people-should-be-able-to-do) apply at both entrances.
 
@@ -19,7 +19,7 @@
 
 Extend the existing private registry, not the File previewer. Files stays the default. A second built-in entry has a stable id (`achievements`), translated name, local icon and literal lazy import. Offer both destinations in existing navigation. A descriptor identifies a product in this build, not a globally owned name. **App** owns its route vocabulary, arranges Views and proposes actions. A [View](../../Reviews/2026-12-20-view-contract-v0.md) renders one subject, including an event or Award. Use one reading View with root, event and receipt states. The address home opens that same receipt View. The shell owns history, attribution, focus, wallet review and teardown.
 
-Use the existing scoped mount with a small host adapter: resolved network and route, translation and colour scheme, scoped verified reads, navigation, and one reviewed action. Keep these private. A normal built-in with the entire Files host would be quick but unsafe to hand to a little page. A general package installer or permission manager buys nothing for this event.
+Like Files, Achievements ships in the trusted client build and mounts directly (`AppDescriptor.load() → AppEntry.mount(host, scope) → AppMount`). Use just the resolved network and route, translation and scheme, scoped verified reads, navigation and a reviewed claim. This is a private code interface, not isolation. Event data and artwork are not executable just because the App is trusted.
 
 ### Links to copy
 
@@ -35,11 +35,11 @@ Recognize the reserved app prefix with or without a valid network head **before*
 
 The head selects a configured network, not an authority. Match the exact event against the client's reviewed source and announcement (chain, genesis, ledger, Realm and origin, Definition, organizer and release). Verify the Award belongs to D at one independently selected checkpoint. No guessing across deployments. Reject malformed or extra input; unknown app, unsupported event, unavailable network and unverified evidence are distinct. Never accept endpoints, trust roots, grants, a signer or auto-claim from a link.
 
-### The little page shows; EFS acts
+### One App contract, different trust
 
-Preserve the lab page as source material. Extract its event presentation as a self-contained document in a dedicated opaque frame. One replaceable presenter takes reviewed public bytes and a mount scope, returns disposal. Resolve those bytes by event from the pinned build now; a separately authorized exact EFS revision could supply them later. Render only the checked bytes, never a second fetch. Empty sandbox, no scripts, outside references, controls, links, forms, ports, wallet, storage or private inputs. No changes to the game or PDF bridges. Test the actual packaged page under existing CSP; don't weaken it or promise a browser frame prevents every outgoing signal.
+**Now:** port the lab's screens, wording and state tests into the lazy native App. Preserve the source file. Do not load its HTML entry, boot a second router, create a frame or add a message protocol. Show readable event details even without artwork. Dispose the View and cancel stale reads on exit; the shell keeps pending transactions.
 
-**No message channel yet.** If interaction becomes necessary, consider a versioned suggestion for the current visit and subject, never a permission or a prompt. The trusted host already knows D. EFS draws the event identity, time, status, claim button and receipt outside the frame. First paint and keyboard access never wait for decoration. Dispose on navigation and before sensitive dialogs; remount from public data only. Host-owned pending work outlives the frame. Do not load arbitrary pages from a link.
+**Later:** keep the same network head, App id, resource suffix and mount lifecycle. A trusted adapter could mount a sealed runner instead of a native View. Only the registered adapter receives the host interface. Its guest would receive minimal public context and could at most suggest an action under a separately reviewed policy. The host would still verify, display trusted results, review and send. The link never selects privilege, supplies code or overrides a built-in. No runner, package resolver, bridge or grant system in this cut.
 
 ### One publication
 

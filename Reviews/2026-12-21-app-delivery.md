@@ -1,12 +1,12 @@
 # Achievements inside EFS implementation plan
 
 **Goal:** scan an event link, check in once inside EFS, share the exact receipt with a guest.
-**Architecture:** [January App design](../Designs/web-client-os/app-runtime-and-direct-launch.md#january-cut-achievements-inside-efs). One lazy trusted adapter, one scriptless presentation, one host writer. Keep the existing Lit, Web Awesome, TypeScript and SDK stack.
+**Architecture:** [January App design](../Designs/web-client-os/app-runtime-and-direct-launch.md#january-cut-achievements-inside-efs). A trusted, lazy built-in like Files, one native View and one host writer. No iframe or message channel. Keep the existing Lit, Web Awesome, TypeScript and SDK stack.
 **Scope:** [client #244](https://github.com/efs-project/client-v2/issues/244). Claude PM coordinates implementation and first review, Codex reviews integration. Local client base `07d3efb9`; record actual heads. No new chain run, merge, public deployment, permanent syntax or release authorized here.
 
 ## Global constraints and review focus
 
-Use the [shared event, clock, evidence and gates](2026-12-21-achievement-and-home.md). No Files detour, remembered-wallet contact, executable page grants, ambient Lens changes or automatic sends. Test changed defaults, stale results on Back, failed presentation, two plans for one Award and recovery after navigation. Keep the initial 256,000-byte compressed build gate including icons. Report guest event and receipt marks alongside the existing 800/3,800 ms replay references, not as live timings.
+Use the [shared event, clock, evidence and gates](2026-12-21-achievement-and-home.md). No Files detour, remembered-wallet contact, ambient Lens changes or automatic sends. Test changed defaults, stale results on Back, unavailable artwork, two plans for one Award and recovery after navigation. Keep the initial 256,000-byte compressed build gate including icons. Report guest event and receipt marks alongside the existing 800/3,800 ms replay references, not as live timings.
 
 ### 1. Direct launch · client lead
 
@@ -15,10 +15,10 @@ Use the [shared event, clock, evidence and gates](2026-12-21-achievement-and-hom
 - [ ] Add `achievements` to `apps/registry.ts` with lazy `apps/achievements/entry.ts`. Use the existing scoped mount and one reading View; own strict suffix parsing there, not in the shell. Keep the Shell's Files Lens control off this View without changing preferences. Back restores the previous subject. No global interception of Record links.
 - [ ] In `boot/main.ts` defer remembered-wallet restore **before** session creation on guest App launch. In `tests/e2e/achievements.spec.ts` start once clean and once with a remembered wallet; zero provider access, no Files entry, no writer. Confirm ordinary Files boot separately. Check `pnpm check` and `pnpm build`; commit the route proof for review.
 
-### 2. Presentation and guest proof · client + EAP
+### 2. Native View and guest proof · client + EAP
 
-- [ ] First use a tiny inert fixture. In `apps/achievements/presentation.ts` map the selected event to one reviewed bounded document and digest. Test missing, changed and mismatched bytes, actual style rendering and teardown under packaged CSP with both player-origin configurations. No new shell permissions. A blocked illustration leaves accessible host text; an unverified event never offers Claim.
-- [ ] Replace the fixture with the extracted public presentation. Put non-startup words in the lazy App. Use the same pinned verifier and reviewed [#95](https://github.com/efs-project/sdk-v2/issues/95)/[#69](https://github.com/efs-project/sdk-v2/issues/69) reader from receipt and [#199](https://github.com/efs-project/client-v2/issues/199). Reject an Award under the wrong D; change the feature and repeat. Delay Alice's result until Bob opens. Show only this event's scoped status; no association by today's controller.
+- [ ] Port the prototype's event, review and receipt screens and wording into the native reading View under `apps/achievements/`. Keep the lab file as a reference. Test with missing art, mismatched event, stale reads and teardown. Assert the App mounts directly with no separate page, frame or private sender. An unverified event never offers Claim.
+- [ ] Put non-startup words in the lazy App. Use the same pinned verifier and reviewed [#95](https://github.com/efs-project/sdk-v2/issues/95)/[#69](https://github.com/efs-project/sdk-v2/issues/69) reader from receipt and [#199](https://github.com/efs-project/client-v2/issues/199). Reject an Award under the wrong D; change the feature and repeat. Delay Alice's result until Bob opens. Show only this event's scoped status; no association by today's controller.
 - [ ] Run `pnpm exec playwright test tests/e2e/achievements.spec.ts` in the assigned slot. Preserve traces, chunk list, keyboard and phone checks, Back and deep gateway prefix. Commit guest proof separately; Achievements PM reviews actual words and flow.
 
 ### 3. Claim gate · client and SDK leads together
