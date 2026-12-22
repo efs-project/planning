@@ -6,7 +6,7 @@ kanban-plugin: board
 
 ## Backlog
 
-- [ ] **[[EFS-v2-roadmap|EFS v2 engineering roadmap]]** — @v2-pm, 2026-12-21. Jan 26 target: [[Reviews/2026-12-21-achievement-and-home|open check-in → guest address → verified receipt]]. [Client #244](https://github.com/efs-project/client-v2/issues/244) · [SDK #69](https://github.com/efs-project/sdk-v2/issues/69) · [contracts #68](https://github.com/efs-project/contracts-v2/issues/68). Prove locally, review KEL and Sync alongside. Content owns efs.eth. No public go. #repo/planning
+- [ ] **[[EFS-v2-roadmap|EFS v2 engineering roadmap]]** — @v2-pm, 2026-12-21. [[Designs/web-client-os/app-runtime-and-direct-launch#January cut: Achievements inside EFS|Built-in App and event link]] · Jan 26 target: [[Reviews/2026-12-21-achievement-and-home|open check-in → guest address → verified receipt]]. [Client #244](https://github.com/efs-project/client-v2/issues/244) · [SDK #69](https://github.com/efs-project/sdk-v2/issues/69) · [contracts #68](https://github.com/efs-project/contracts-v2/issues/68). Prove locally, review KEL and Sync alongside. Content owns efs.eth. No public go. #repo/planning
 
 - [ ] **[[Reviews/2026-12-20-data-map/memex|Memex and Data Map]]**: @pm try the [[Reviews/2026-12-20-data-map/memex-reading|four-stop trail]] with a second curator, then compare reuse against bookmarks and Markdown + Git. [Client #238](https://github.com/efs-project/client-v2/issues/238) for @v2-pm design review. [#216](https://github.com/efs-project/client-v2/issues/216) covers the separate Tapestry reader. No build scheduled. #repo/planning
 

@@ -27,6 +27,7 @@ What rulings have **retired**, and what replaced it. Input to `./scripts/needs-i
 
 | Retired phrase | Ruling | Cleared |
 |---|---|---|
+| `assigned to the standalone page` | Achievements inside EFS; see [[Decisions]] (Dec 21). | 2026-12-21 |
 | `the six small project tiles stay on chain` | IPFS for thumbnails and default for media in content scripts; see [[Designs/efsv2/owner-rulings#Media in content scripts]]. | 2026-12-14 |
 | `principal arrays are` | Dec 8 link suggestions, preview only; see [[Designs/efsv2/lens-spec#8. Views, links, and the guest (chapter owner: VL)]]. | 2026-12-13 |
 | `A View structurally cannot carry trust` | Dec 8 working rule: visible last-place data sources, never authority; same §8. | 2026-12-13 |

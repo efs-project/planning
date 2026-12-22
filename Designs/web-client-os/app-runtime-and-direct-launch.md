@@ -5,9 +5,45 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]]
 **Inputs:** [[Designs/clientv2/fable-third-party-app-model-handoff]], [[Designs/clientv2/sdk-boundaries]]
 **Reviewers:** @direct-app-architecture (2026-08-22), @runtime-security (2026-08-22)
-**Last touched:** 2026-12-15 — distinguished the shipped HTML Preview from general app activation
+**Last touched:** 2026-12-21 — first small App inside EFS, with a network-qualified event link
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy #topic/wasm #topic/wasi
+
+## January cut: Achievements inside EFS
+
+**James's direction, Dec 21:** Open EFS straight into Achievements, including the specific achievement to claim. Keep the little page useful inside EFS. Build only what the event needs, with almost no permissions. [Client #244](https://github.com/efs-project/client-v2/issues/244) · [local delivery checks](../../Reviews/2026-12-21-app-delivery.md) · [event evidence](../../Reviews/2026-12-21-achievement-and-home.md). This is a working client design, not a permanent URL or third-party execution standard.
+
+**From a phone.** A QR code opens the event, not Files or onboarding. See the artwork and what the check-in means. EFS names the organizer, recording network and verified window before any wallet request. Check in → select my account → review the public record and cost → **Publish my check-in**. Cancel returns to that event. A friend opens the exact receipt without a wallet, follows the address and presses Back. The [Achievements PM's product checks](../../Reviews/2026-12-21-achievement-and-home.md#what-two-people-should-be-able-to-do) apply at both entrances.
+
+### One App, ordinary Views
+
+Extend the existing private registry, not the File previewer. Files stays the default. A second built-in entry has a stable id (`achievements`), translated name, local icon and literal lazy import. Offer both destinations in existing navigation. A descriptor identifies a product in this build, not a globally owned name. **App** owns its route vocabulary, arranges Views and proposes actions. A [View](../../Reviews/2026-12-20-view-contract-v0.md) renders one subject, including an event or Award. Use one reading View with root, event and receipt states. The address home opens that same receipt View. The shell owns history, attribution, focus, wallet review and teardown.
+
+Use the existing scoped mount with a small host adapter: resolved network and route, translation and colour scheme, scoped verified reads, navigation, and one reviewed action. Keep these private. A normal built-in with the entire Files host would be quick but unsafe to hand to a little page. A general package installer or permission manager buys nothing for this event.
+
+### Links to copy
+
+Example heads below are illustrative, not a live event. Append the fragment to the existing client base, including any gateway path. D and A stand for full 32-byte Record IDs (`0x` and 64 hex digits, emit lowercase).
+
+| Destination | Fragment |
+|---|---|
+| Achievements | `#sep/~efs/app/achievements/` |
+| This event, claim here | `#sep/~efs/app/achievements/event/<D>` |
+| This receipt | `#sep/~efs/app/achievements/event/<D>/award/<A>` |
+
+Recognize the reserved app prefix with or without a valid network head **before** Files dispatch. Resolve the head with the existing network rules, never by picking the reader's default on failure. Preserve headless app roots, Files links, ordinary paths and View suffixes. Require an explicit head for exact event and Award targets; never strip it at the default. Only the root may feature the one supported event. No general list, roster or scan. Changing the feature must not retarget a QR. Keep support for issued links across client updates; retain the underlying source-qualified IDs and evidence independently of this UI.
+
+The head selects a configured network, not an authority. Match the exact event against the client's reviewed source and announcement (chain, genesis, ledger, Realm and origin, Definition, organizer and release). Verify the Award belongs to D at one independently selected checkpoint. No guessing across deployments. Reject malformed or extra input; unknown app, unsupported event, unavailable network and unverified evidence are distinct. Never accept endpoints, trust roots, grants, a signer or auto-claim from a link.
+
+### The little page shows; EFS acts
+
+Preserve the lab page as source material. Extract its event presentation as a self-contained document in a dedicated opaque frame. One replaceable presenter takes reviewed public bytes and a mount scope, returns disposal. Resolve those bytes by event from the pinned build now; a separately authorized exact EFS revision could supply them later. Render only the checked bytes, never a second fetch. Empty sandbox, no scripts, outside references, controls, links, forms, ports, wallet, storage or private inputs. No changes to the game or PDF bridges. Test the actual packaged page under existing CSP; don't weaken it or promise a browser frame prevents every outgoing signal.
+
+**No message channel yet.** If interaction becomes necessary, consider a versioned suggestion for the current visit and subject, never a permission or a prompt. The trusted host already knows D. EFS draws the event identity, time, status, claim button and receipt outside the frame. First paint and keyboard access never wait for decoration. Dispose on navigation and before sensitive dialogs; remount from public data only. Host-owned pending work outlives the frame. Do not load arbitrary pages from a link.
+
+### One publication
+
+Keep the [event's claim and evidence rules](../../Reviews/2026-12-21-achievement-and-home.md), not the separate site's wallet, router or database. Only an explicit EFS press starts account selection. EFS derives one Award for the selected principal. Use the shell's SDK writer for one reviewed publication and its journal. The host must also guard the **same claim across different plans**. Reserve by stable source, event and principal across tabs before prompting; tie the attempt to the reviewed plan. A new release or new plan id must not evade a hold. Keep late answers after leaving the App. Never offer Files retry or discard for a claim. A transaction hash is not a verified Award. No safe integration means no claim button.
 
 ## Humanode Preview and the OS launch boundary
 
@@ -103,7 +139,7 @@ security certification.
 
 ### Route intent
 
-Illustrative hash routes are:
+The following are future package-selection sketches only, not client routes. Use the January forms above for the built-in App:
 
 ```text
 #/app/exact/<AppReleaseRef>/<ResolvedPackageSetRef>/<EntryRef>/<ResourceRef>
