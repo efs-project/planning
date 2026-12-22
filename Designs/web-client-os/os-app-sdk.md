@@ -1,0 +1,85 @@
+# OS App SDK for hosted EFS apps
+
+**Status:** draft
+**Target repos:** planning, client, sdk
+**Depends on:** [[app-runtime-and-direct-launch]], [[architecture-and-modules]], [[../sdkv2/web-client-os-boundary-pressure]]
+**Owner:** @web-client-os-pm
+**Last touched:** 2026-12-21 — first hosted consumer and SDK boundary
+
+#status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/app-model #topic/efsv2
+
+## Problem
+
+James wants an app to read EFS data and propose transactions even when it cannot contact RPC servers. An app author should only need the **OS App SDK** for these jobs. We want the same EFS answers as a direct reader, with the permissions, recovery and privacy of a hosted app.
+
+The [January built-in](app-runtime-and-direct-launch.md#january-cut-achievements-inside-efs) gives us a first consumer. Today `client-v2` at `07d3efb9` gives trusted Files an `AppHost` with the tab's live reader, network, settings and save services (`apps/web/src/shell/apps.ts`). Passing that object through a smaller TypeScript type would still expose it at runtime. [Client #244](https://github.com/efs-project/client-v2/issues/244#issuecomment-7934909075) is the opportunity to establish the smaller boundary.
+
+## Proposal
+
+### One way in for the app
+
+Keep the official `@efs/sdk` pinned once in the trusted client. Give app code a small object with typed operations and data it can use directly. An app developer writes the same call whether the implementation is local or later crosses a message channel.
+
+```text
+App controller → OS App SDK operation → trusted host adapter
+  read   → official SDK session → verified evidence → product verifier → allowed result
+  action → official SDK plan → Shell review → official SDK send and recovery
+```
+
+| Owner | Contract |
+| --- | --- |
+| Official SDK | Public EFS types, codecs, deployment and basis checks, evidence reads, byte verification, planning, submission journal and reconciliation. Direct clients and tools can still use it independently. |
+| OS App SDK | App lifecycle, scoped read and action requests, results safe to disclose, navigation and cancellation. The host enforces scope, budgets and review. |
+| Product | Its routes, how domain evidence is interpreted and what to display. For Achievements the trusted verifier serves both the App and [address home](https://github.com/efs-project/client-v2/issues/199). The Shell need never learn what qualifies for an Award. |
+
+Reuse public SDK value types and pure helpers behind the interface where they fit. Re-export only portable values that earn a second consumer. No fork, private SDK imports or copy of every SDK method. An RPC transport shim alone would let an app choose arbitrary calls and read targets, and make the host reconstruct a user's intent from low-level traffic. Keep that intent intact. A missing generic evidence primitive goes to the SDK PM. A missing permission or disclosure rule belongs here. See [public SDK and private Kernel services](../sdkv2/web-client-os-boundary-pressure.md#public-sdk-versus-private-kernel-spi).
+
+### Build this much in client-v2
+
+1. Reuse `AppDescriptor.load → AppEntry.mount(host, scope)`. At the trusted `apps/achievements/entry.ts` boundary construct a **fresh** object containing only the operations granted for this mount. Bind the resolved source, current route generation and cancellation scope there. Keep SDK access in that adapter and its trusted services. No spread, cast or `Pick<AppHost>` as a boundary.
+2. Keep a private TypeScript interface beside its first consumer under `apps/web/src`. Give the controller location, permitted navigation, scoped reads and one reviewed action when available. The View gets data and named callbacks. Keep translation and display helpers local. An unavailable operation is omitted or explicitly unsupported. No successful placeholder grants.
+3. Keep the Files path and lazy loading intact. A trusted native built-in shares the page's JavaScript environment. This interface helps reviewers catch mistakes. It cannot contain hostile code or enforce network isolation.
+
+### Trace a read and a write
+
+**Read.** Open `#sep/~efs/app/achievements/event/<D>/award/<A>`. Both IDs are 32-byte Record IDs. Retain both even while loading or unavailable. A product call such as `readReceipt({definition: D, award: A}, signal)` illustrates the shape. The host checks the bound target before I/O, limits the evidence it will follow and uses one verified read basis for related facts. The product verifier checks the exact Award under D, its admission and historical claimant. Show an address only with evidence for that association. Never infer it from A or the current wallet.
+
+For a receipt use a [verified finalized session](../../Reviews/2026-12-21-achievement-and-home.md#minimum-sdk-contract-for-review). Retry another endpoint only at that hash. Keep [selection, named publication and other live occurrences](https://github.com/efs-project/sdk-v2/issues/69#issuecomment-7905324220) separate. A second publisher or later reuse cannot repair a missing admission. If the event rule cannot establish the claimant uniquely, return `UNKNOWN` with the missing fact. Do not scan the person's entire history.
+
+Return only the allowed result and enough evidence to explain it. Preserve source chain, Realm and deployment, exact identities and relevant occurrence, block hash and height, finality, freshness, coverage and any gaps. Keep integer precision. Distinguish denial, unsupported operation, verified absence at a complete basis, incomplete evidence, conflicting evidence and unavailable verification. Include a safe reason and recovery option. Withhold endpoint URLs, raw diagnostics, private wallet state and journal contents.
+
+**Check in.** The app asks for review of an exact event. The host owns account selection, the exact public effect, costs, deadline, confirmation and one SDK `planActions → review → send → reconcile` path. The app can follow its own attempt with a scoped reference. It cannot supply calldata, obtain a signer or invoke a generic retry. Follow the [joint claim gate](../../Reviews/2026-12-21-app-delivery.md#3-claim-gate--client-and-sdk-leads-together) for durable ownership across tabs, final permission immediately before the wallet and recovery across plans. Leaving cancels presentation. An unresolved submission survives in the host. Expiry alone never invites another paid attempt. Transaction success and a verified Award are separate results.
+
+### Prove the boundary before expanding it
+
+- Exercise the real controller against a tiny fake host. Check its actual keys and import graph. No Shell singleton, SDK session, RPC, wallet or Files writer in controller or View. Compare the permitted facts with the same SDK evidence through address home.
+- Open the exact receipt with a remembered account. Observe zero provider calls and no Files code. Try a different source or out-of-scope ID and expect zero additional I/O. Navigate during a read. A late result cannot populate the next screen. Check cold Files separately.
+- Change account or route during review, then test two tabs and reload after an uncertain send. Require zero stale prompts and no duplicate paid request. Use the [delivery evidence](../../Reviews/2026-12-21-app-delivery.md) and [permanence gates](../efsv2/freeze-register.md) already in force.
+
+### Grow only where there is evidence
+
+For a second app, extract the operations with identical meaning and test both consumers. For example, app logic could consume `records.read(ref)` through either a direct adapter or an OS adapter. Use the same public EFS value types and evidence fixtures. Only the OS adapter asks the host to resolve the scoped reference. Reject denied or unsupported calls explicitly, with no direct-network fallback. `readReceipt` stays product-specific. Keep shared code private in the client until independent consumers need a versioned package. Consider a separate repo only with a separate release and compatibility obligation.
+
+For the first isolated app, replay the same fixtures through a versioned channel. Bind requests to the host-issued instance and grants, validate inputs and limits, recheck before effects and delivery, and revoke on teardown. Zero grants permit only supplied display data. Never inherit a caller's grants when composing modules. Defer transport machinery, persistent app storage, package installation and a public ABI until a consumer needs each.
+
+## Open questions
+
+- [ ] Which public SDK evidence survives the [#95](https://github.com/efs-project/sdk-v2/issues/95) → [#69](https://github.com/efs-project/sdk-v2/issues/69) review? Compare actual receipt and home fixtures before fixing any exported shape.
+- [ ] Which read or action is genuinely shared by a second app? Keep candidate names private until that comparison.
+
+## Pre-promotion checklist
+
+Fill before requesting promotion. The human scans this rather than re-reading the whole design.
+
+- [ ] All `## Open questions` resolved or explicitly deferred (cite where)
+- [ ] `**Target repos:**` confirmed (no surprise repos at implementation time)
+- [ ] `**Depends on:**` chain — all dependencies `accepted` or `landed`
+- [ ] No `<!-- AGENT-Q: -->` comments left in the design body
+- [ ] At least one round of `#status/review` with another agent or human comment
+
+## Implementation notes
+
+Claude coordinates implementation through the v2 PMs. Route the first host interface and import diff, then the guest and recovery evidence, to @web-client-os-pm. Include the SDK PM for public API or writer changes. Reopen the boundary when adding authority, isolation or an independent release.
+
+- [ ] [client-v2 #244](https://github.com/efs-project/client-v2/issues/244) — native mount, scoped adapter and evidence. Link the implementing PR here.
+- [ ] [sdk-v2 #95](https://github.com/efs-project/sdk-v2/issues/95) / [#69](https://github.com/efs-project/sdk-v2/issues/69) — evidence dependency. No new SDK distribution requested.

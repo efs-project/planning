@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/efsv2/README]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/sdkv2/mvp-interface]], [[Designs/open-web-app-store/README]]
 **Inputs:** [[Designs/clientv2/README]] (historical requirements and mechanism evidence)
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14), @open-web-app-store-pm boundary review (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-20 — added authoring checks and their limits
+**Last touched:** 2026-12-21 — scoped OS App SDK and first hosted consumer
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/read-path
 
@@ -15,6 +15,7 @@ Read [[Reviews/2026-12-15-web-client-reconciliation|Humanode evidence, design di
 
 - Keep the static guest path, thin Shell and lazy first-party Files app. Shared root, Topics and authored entries can form places without an owned Directory. A personal display filter cannot determine what exists there.
 - [January: built-in Achievements](app-runtime-and-direct-launch.md#january-cut-achievements-inside-efs). Reuse the shell for the exact event and receipt. Mount natively like Files. A sealed adapter for external apps is future work. [Client #244](https://github.com/efs-project/client-v2/issues/244).
+- [OS App SDK](os-app-sdk.md) gives hosted apps one interface for scoped EFS access. The host runs the official SDK. Start privately in `client-v2` and test Achievements before extracting shared services.
 - Keep file publication and voting separate. The preview reads Files on Testnet 5 and counts on Humanode mainnet. [[Designs/efsv2/living-elections|Ranked write-ins]] and [[Designs/efsv2/community-publishers|publisher authority]] are the next design work. A vote, placement or endorsement conveys no execution grant.
 - The Web Client / OS PM owns the cold and warm guest baseline, a second independent reader using [[Reviews/2026-12-15-efs-docs/README|EFS Docs]] as the proposed case, and playback scope with the v2 PM. Keep the current in-process host private while testing those boundaries.
 - For people and agents authoring queries, modules or translations, see [the content mapper trials](../../Reviews/2026-12-20-typescript-content-mappers.md). They show how a valid query can answer the wrong question and which checks already fit the client.
@@ -312,6 +313,7 @@ rule. Neither intake changes the conference build or installs dependencies.
 | [[product-constitution-and-roadmap]] | Product constitution, complete requirement ledger, feature horizons, non-goals, and staged roadmap |
 | [[architecture-and-modules]] | Boot layers, logical package boundaries, module interfaces/configuration, lazy loading, fallback, security classes, and repository/tooling recommendation |
 | [[app-runtime-and-direct-launch]] | Generic exact/follow App deep links, direct minimum-time-to-data launch, start classes, SES/LavaMoat/Endo, opaque iframe and Wasm lanes, instance leases, App SDK and fallback contracts |
+| [[os-app-sdk]] | What a hosted app gets from EFS, what the host keeps private, and what the first two consumers should prove before packaging |
 | [[technology-foundation]] | Standards-first dynamic SPA, Signals state, Web Components/Lit/Web Awesome boundary, EFS design language, responsive/installable/offline delivery, i18n/accessibility, app lifecycle, and build/release posture |
 | [[client-repository-and-development]] | Client-specific initialization input: small workspace/source layout, compilation/import boundaries, pinned SDK/contract artifacts, one-command development, concurrent ports/chains/browser users, process ownership, static/PWA test profiles, CI/releases and human/AI workflow; proposal for Claude's plan review, no creation authorization |
 | [[web-platform-standards-and-forward-profile]] | Reproducible four-catalog Web/ECMAScript/Wasm/WASI index plus primary-family review, non-conservative feature dispositions, named delivery/runtime profiles, negative selections and conformance program |
@@ -478,7 +480,7 @@ horizons and falsifiers show which seams must remain open.
 | Concern | This set owns | Neighbor owns |
 |---|---|---|
 | Core and Realm | How the client supplies, pins, displays, and preserves read/write context | EFS v2 owns Core semantics, Realm bootstrap, Principal, admission, indexes, Bindings, and Lens mechanics |
-| SDK | File Browser inputs, trusted preview/prompt UX, and presentation of qualified outcomes | [[Designs/sdkv2/mvp-interface|SDK MVP-C0]] owns exact codecs, the five shared seams, deterministic planning, authorization verification, submission evidence, and canonical read-back |
+| SDK | OS App SDK, host adapters, scoped permissions, trusted review and presentation of qualified outcomes | [[Designs/sdkv2/mvp-interface|Official EFS SDK]] owns protocol codecs, verification, planning, submission evidence and canonical read-back. See [[os-app-sdk]] for the split. |
 | Files | Web/OS consumption, File Browser UX, module interfaces, semantic opened-file/view pinning, and honest states | Files design owns stable objects, paths, enumeration, revisions, content, resolver contracts, and certified write semantics |
 | Data Explorer | Direct routing remains optional; File Browser may reuse the shared Inspector presentation | [[Designs/data-explorer/README|Data Explorer]] owns its separate typed-data workspace, navigation, selection, layout, and later projections; it owns no route gateway or write machinery |
 | Packages/catalogs | Installation, activation, local grants, runtime selection, lazy loading, rollback UI, and configured defaults | [[Designs/open-web-app-store/README|Open Web App Store]] owns generic Project/Release/package/dependency/catalog/trust/update evidence and the runtime-neutral `PackageHandoff` |
