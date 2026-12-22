@@ -49,6 +49,12 @@ Start with [EFS's own SDK and Views guides](./2026-12-15-pm-efs-docs.md), includ
 
 The v2 PM collects the comparison. Keep the pack an app experiment unless both datasets expose the same missing operation. Revisit [freeze rows A3, A6, A7 and B2](../Designs/efsv2/freeze-register.md) before standardizing identity, references, indexing or a lasting deployment. Route concrete gaps to the owning repo; these checks do not assign a build.
 
+### Alexandria as an interoperability example
+
+[Alexandria's Dec 21 progress report](https://alexandria-progress.netlify.app/) estimates 1,325 TB read and about 1 GB of hashes for 852 TB at the Smithsonian. The four large lists still awaited checking and dating. These are project reports, not independent measurements or evidence of custody. Its earlier public lists distinguish Project Gutenberg SHA-256 observations from Internet Archive-supplied SHA-1 identifiers. Keep the archive, observer and list publisher separate. The [author invited collaborators](https://news.ycombinator.com/item?id=50998128); no outreach is authorized.
+
+**Optional offline test:** use a tiny rights-cleared list and a few known files. Hash near the source and compare bytes moved with copying the corpus. Preserve the original list bytes, algorithm, coverage and dated evidence separately from the normalized catalog. Look up a file locally and independently verify its membership against the dated list. If a compact proof needs a new tree, name that root separately and verify its derivation. Check each anchor's evidence independently: the site names Arweave for existing lists, while the discussion mentions initial OpenTimestamps work. Do not assume Ethereum or any second anchor covers a particular list. A verified date bounds the commitment, not authorship, truth or authentic origin. No match is not evidence of a fake. A [BEP 52](https://www.bittorrent.org/beps/bep_0052.html) pieces root for range reads is a separate experiment, never a substitute for the whole-file digest or catalog commitment.
+
 ## Adopt a Shelf
 
 > I have 500 GB. Help me keep a collection I care about alive.
