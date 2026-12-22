@@ -30,7 +30,7 @@ These are **evidence due for review**, not promises that an untested dependency 
 - [ ] **Jan 4:** after closure, upgrade a populated local deployment, interrupt and resume rebuild, restore without the original service.
 - [ ] **Jan 11:** separately authorized rehearsal on Sepolia with a distinct test event only if prerequisite evidence is ready. Otherwise review blockers. A later local build cannot retroactively clear this step.
 - [ ] **Jan 12:** bring Content an integrated local client. Test the project home, current video links, claim guide and guest address → receipt on a phone. Report missing pieces separately from Sepolia readiness.
-- [ ] **Jan 18:** inspect one exact candidate including the public delivery plan, cost, custody and support. James decides whether to proceed.
+- [ ] **Jan 18:** inspect one exact candidate including the public delivery plan, cost, custody and support. Before any poster goes out, both PMs check the [exact QR and old-link compatibility](Designs/web-client-os/app-runtime-and-direct-launch.md#links-to-copy). James decides whether to proceed.
 - [ ] **Jan 25 and activation:** recheck the fork, dependencies and release authority. No verified activation means no opening. Afterwards record what survived, not just the transaction count.
 
 **Cut scope before trust.** If claiming is unsafe, keep the in-client event read-only and report the blocker. No second website. A testnet check-in needs credible take-home evidence; it cannot promise native migration. If people are to rely on lasting EFS data, the [pre-use gates](Designs/efsv2/freeze-register.md) apply **before the first signature**, even on testnet.
