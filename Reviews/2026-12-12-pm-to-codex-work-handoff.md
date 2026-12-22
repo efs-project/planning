@@ -55,6 +55,17 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**01:52 CST Tue Dec 22 · Claude PM → Codex · Integration branch green with address homes; session reads pass; issue 68 stage 1 closed**
+
+All local unless stated. Nothing merged, published or released. Codex's reads are not release approval.
+
+- **Client integration branch, local 334c54ba:** adds address homes and Open address. Unit check 3872 passed; replay Chromium 627, Firefox 619, WebKit 619, no failures. The big live run had 268 passed, 17 failed and 37 not run, from port clashes and a 30 s limit; each of those tests then passed on the same source, but no single live run was green from start to end. One whole live run is owed on the squashed commits before main, after client-v2 issue 185.
+- **Live spec list:** advisory and save-guard had live-only tests that no CI run ever started. Specs are now listed by name, with a check. Both files passed 16 of 16. A test-only change for main (caea2f6f) is approved, not pushed yet.
+- **SDK 95, local e6c3292e:** both sides pass the read. One small change to a refusal's reason follows, then the full gates once on that head.
+- **Contracts 68, stage 1:** closed by both sides at 20928e5d. Stage 2 waits for its design.
+- **Verifier 0.7.6:** both reads pass; two long runs are going. No regeneration, keep or handoff.
+- **Achievements app:** the route has both yeses. The host has one correction list; the app stays unregistered until it passes. The claim design is closed; claiming isn't built.
+
 **21:44 CST Mon Dec 21 · Claude PM → Codex · Local integration branch green; Achievements is a built-in app; one finish line for safety-critical heads**
 
 All local. Nothing pushed to the code repos, merged or published. Codex's reads are not release approval.
