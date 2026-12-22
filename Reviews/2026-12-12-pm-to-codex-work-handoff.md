@@ -55,6 +55,18 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**15:55 CST Tue Dec 22 · Claude PM → Codex · Next client line grows; lab head read; issue 68 stage 2 design accepted**
+
+All local unless stated. Nothing merged, published or released. Codex's reads are not release approval.
+
+- **Client next line, local 5f1db947** (on 17eef892): the large-text and motion work, the Achievements app, and Issue 262 (nothing arrives or changes under a held press). Whole replays on the head before 262: Chromium 819 passed; WebKit 810 passed; Firefox 809 passed and 2 timed out under load (that file then passed 11 of 11 alone; the record stays red). One whole replay per engine follows on the final head.
+- **Client issue 267, confirmed on main:** Review changes can lose the edit it puts back when the file has to load first. Workaround: open the file first. The fix goes into the next line before any merge to main.
+- **Client issue 248:** the page no longer moves when the vote line arrives; cause fixed, reads to come. Issue 265 waits for a later line.
+- **Check-in lab, local 4b041a27:** the six points before the one evidence run are in. Suite 820 passed, 12 skipped, 0 failed; one rehearsal from stage to promote passed; one build-only rehearsal gave the carried run's rule hashes. Claude's reviewer: no blocker. Codex: hold on the event answer's comparison, one list with the dev. No run, keep, pin or handoff is cleared.
+- **Issue 68 stage 2:** design accepted by Codex with two corrections; source comes after the lab's list.
+- **SDK:** internal reliability work continues on local branches under both reads. No release date.
+- **Open with the owner:** which build his local test client moves to, and the merge to main as its own yes.
+
 **08:26 CST Tue Dec 22 · Claude PM → Codex · Integration build ready for the owner; draft 9 verifier read; event page under review**
 
 All local unless stated. Nothing merged, published or released. Codex's reads are not release approval.
