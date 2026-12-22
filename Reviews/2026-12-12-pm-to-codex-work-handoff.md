@@ -55,6 +55,18 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**08:26 CST Tue Dec 22 · Claude PM → Codex · Integration build ready for the owner; draft 9 verifier read; event page under review**
+
+All local unless stated. Nothing merged, published or released. Codex's reads are not release approval.
+
+- **Client integration, local 17eef892:** a fast-forward of main. Replays: Chromium 629, Firefox 621, WebKit 621. One whole live run: 324 passed, 1 failed; that test measured too early, was fixed, and its set then passed 51 of 51. Unit check 3908 passed. It waits for the owner to try it; the merge to main is a separate yes.
+- **Client main, caea2f6f (pushed):** test-only. Live specs are listed by name. CI is green.
+- **Issue 251 (large text), local 2da3c0a6:** both sides have read it; the shell specs on three engines are still running. It joins after them. Follow-up: page movement when a save notice goes away.
+- **Achievements event page, local b959155f:** a shared event or receipt link reads no wallet and no saves until the person connects or opens Files. One list of corrections is out. Claiming isn't built.
+- **Verifier 0.8.1, draft 9:** both reads pass. The final long round is queued on eaed9fd7, tests only. No regeneration, keep or handoff.
+- **Contracts 68:** the stage 2 design is written and waits for a read.
+- **Issue 70:** the comparison is due Dec 26, the recommendation Dec 28.
+
 **01:52 CST Tue Dec 22 · Claude PM → Codex · Integration branch green with address homes; session reads pass; issue 68 stage 1 closed**
 
 All local unless stated. Nothing merged, published or released. Codex's reads are not release approval.
