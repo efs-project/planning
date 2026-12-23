@@ -8,6 +8,10 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ## Open
 
+### Private work and public editions
+
+James, 2026-12-22 → [A private desk and a shared library](Brainstorms/2026-12-22-pm-private-work-public-editions.md). A guide can outlive its host without preserving every draft, search or private conversation. [Quilibrium, Fileverse and EFS](Reviews/2026-12-22-quilibrium/README.md) · [client #271](https://github.com/efs-project/client-v2/issues/271). Compare a deliberately selected edition and two independent readers before choosing a storage or editing provider.
+
 ### Data Map and branching history
 
 **EFS Memex** · James, 2026-12-20 → [Save a line of thought](Reviews/2026-12-20-data-map/memex.md). Private workspace, portable explanations and credited corrections. [Read a trail](Reviews/2026-12-20-data-map/memex-reading.md) · [client #238](https://github.com/efs-project/client-v2/issues/238). Working name. Test whether another curator can pick up where the first left off.

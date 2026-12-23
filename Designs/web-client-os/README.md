@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/efsv2/README]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/sdkv2/mvp-interface]], [[Designs/open-web-app-store/README]]
 **Inputs:** [[Designs/clientv2/README]] (historical requirements and mechanism evidence)
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14), @open-web-app-store-pm boundary review (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-21 — scoped OS App SDK and first hosted consumer
+**Last touched:** 2026-12-22 — link the private draft and public edition review
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/read-path
 
@@ -28,6 +28,7 @@ Review changes at the point where another app, host or user would have to live w
 | --- | --- |
 | Startup, routing or a shared Shell control | An ordinary link works without unrelated apps. The Shell can show an author without a Files implementation import ([#124](https://github.com/efs-project/client-v2/issues/124)). |
 | Background reads, identity lookup, caches or new providers | Show which services learned of the visit and what the browser retained. A nested guide still opens with unused services offline ([#125](https://github.com/efs-project/client-v2/issues/125)). |
+| Drafts, imports, publishing, sharing or Sync | [Private work → public edition](../../Reviews/2026-12-22-quilibrium/checks.md) · [#271](https://github.com/efs-project/client-v2/issues/271). What leaves the device before signing? Show exactly what the guest receives, what stays local and what remains public if interrupted. [Existing policy and evidence](../../Reviews/2026-12-22-quilibrium/client.md). |
 | A second app, executable preview or agent action | Show the smallest data and actions needed, what requires user intent and what ends on exit. Keep the trusted Files host private. Verify the same document opens in another reader. |
 | Durable links, storage or upgrades | Open an old citation and retain unfinished work across the proposed change. Distinguish replaceable cache from drafts, pending submissions and grants. |
 
