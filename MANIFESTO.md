@@ -64,4 +64,4 @@ I want every generation to inherit a richer foundation from which to explore the
 
 Earlier notes: [Software that outlasts us](./Brainstorms/2026-10-20-pm-sovereign-software-vision.md).
 
-Further exploration: [Stewardship without ownership](./Brainstorms/2026-12-09-pm-efs-foundation.md) and [the Denver talk](./Devcon/ethdenver-2027-talk.md).
+Further exploration: [Lines and stories for talks](./STORIES.md), [Stewardship without ownership](./Brainstorms/2026-12-09-pm-efs-foundation.md) and [the Denver talk](./Devcon/ethdenver-2027-talk.md).

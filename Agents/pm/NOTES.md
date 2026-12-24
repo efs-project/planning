@@ -26,6 +26,11 @@ save a useful idea. Check the owning design and existing issues first.
   for actionable implementation work.
 - Keep private context out of public notes. Distinguish evidence, proposals
   and approved scope. A lead doesn't authorize a build, a release or outreach.
+- When a line from either side of a conversation makes a principle easier
+  to picture or gives a speaker a memorable way to explain it, keep the best
+  version in [EFS in a few good stories](../../STORIES.md). Pair it with a scene.
+  Link exact quotes to their public source; label new wording as a draft.
+  Prefer a stronger example over a second version of the same thought.
 - Tell James where it landed. Distinguish a sent handoff from an acknowledged
   one and a local edit from a verified push. Flag any blocker.
 

@@ -1,0 +1,57 @@
+# EFS in a few good stories
+
+## Who gets the head start?
+
+> The next time I have an idea, I get to start with the interesting part.
+
+Open on a programmer reaching for a little function he wrote years ago. It still works. He gets to spend tonight on the idea he just had.
+
+Come back to that line at the end. This time, two siblings find a game they used to play. One adds a link. A curator figures out how to run it. Someone neither of them knows builds an arcade just for games two people can play on one keyboard.
+
+> That last person gets to start with the interesting part.
+
+Both lines are James Carnley’s, from [the toolbox](MANIFESTO.md) and [the imagined arcade](MANIFESTO.md#the-web-i-want-to-live-in). On the second slide, leave **the interesting part** exactly where it was. Let the audience notice who changed.
+
+That’s the promise behind **“I want to give humanity a better save system.”** What used to take one person a lifetime to collect could be someone else’s starting point.
+
+## What did we lose if we saved every game?
+
+> The collection itself was something they made.
+
+[James, on starting over](MANIFESTO.md#what-we-lose-when-we-start-over). For archivists, show a shelf of games with ten years of credits, corrections and notes about which games still work. Take those notes away. The game count hasn’t changed. How much human time just disappeared?
+
+## Why shouldn’t the founder be in charge?
+
+> I wouldn’t trust me with that job.
+
+[James, on who keeps the save file](MANIFESTO.md#who-gets-to-keep-the-save-file). Give the line a beat. Then ask: Who never brought you an idea because they thought you’d say no? How would you ever find out what the rest of us missed?
+
+## Can we disagree and keep building together?
+
+> A community should be able to change its mind without losing its memory.
+
+[HumanodeCon V closing line](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=722s) · [recorded front-page vote](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=388s). The vote changed the default. [Two communities choosing different front pages](Devcon/ethdenver-2027-talk.md#where-to-resume) is a follow-up to try, not what that clip proves.
+
+For a future forum, put two phones side by side. The club wants the liveliest discussion first. You want the newest. Open the same reply on both. **Nobody has to fork the discussion to disagree with its ordering.** [Debrief line and proposed test](Reviews/2026-12-15-humanode-debrief.md#two-product-trials).
+
+## What if “Open with…” worked for a single thing an app does?
+
+An archivist puts each recording beside its transcript. An arcade curator borrows the trick to pair games with manuals. A teacher adapts it for exercises and hints. Three people who would never choose the same app have a reason to improve the same little tool.
+
+**A better save system for humanity includes saving our capabilities, not just our knowledge.**
+
+Draft for builders, December 24, 2026 · [Imagined component story](Reviews/2026-12-24-web-of-components.md#the-mod-i-want-from-your-library).
+
+## Turn the AI off. What does the next person get to keep?
+
+**AI makes software abundant. EFS could make the benefits of that abundance cumulative.**
+
+Back to the siblings. An assistant helps them find games they can play together. A friend gets the sorting rule, without their private notes. A year later the assistant is gone. The friend adds a game nobody had heard of back then. Does it turn up in the right place?
+
+That last game is the difference between inheriting a list and inheriting a working tool.
+
+Draft for an AI audience, December 24, 2026 · [Proposed reuse test inspired by VioletOS](Reviews/2026-12-24-web-of-components.md#violetos-find-it-before-you-build-it).
+
+---
+
+[Founder manifesto](MANIFESTO.md) · [More scenes to explore](Ideas.md#stories-worth-retelling) · [Denver talk sketches](Devcon/ethdenver-2027-talk.md). Drafts are suggested language, not quotations from James or the projects that inspired them.
