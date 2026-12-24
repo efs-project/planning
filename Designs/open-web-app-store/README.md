@@ -53,11 +53,17 @@ or evidence sources, never package identity or completeness authority. Local
 installation, activation, grants, `StateBranch` contents, and state
 attachments belong to the Web Client/OS.
 
-Full model and falsifiers: [[architecture]].
-Later design tests: [one release on many shelves](architecture.md#one-release-on-many-shelves)
-and [who reproduced what?](architecture.md#who-reproduced-what).
-[Paid review and sponsored order](architecture.md#paid-review-and-sponsored-order-are-different-claims)
-are separate experiments. None expands the MVP or changes the unpaid baseline.
+See the [architecture and proposed tests](architecture.md#falsifying-fixture-program).
+Four questions guide review of the draft.
+
+- Can a guest [explore from a release](architecture.md#explore-from-a-release)
+  even if none of the [shelves](architecture.md#one-release-on-many-shelves) list it?
+- When [choosing a Wiki reader](architecture.md#choosing-a-wiki-reader),
+  can two people use different products and still cite the same guide?
+- [Who reproduced what?](architecture.md#who-reproduced-what) Does a
+  finding still apply [after a dependency or setting changes](architecture.md#update-review)?
+- Can a reader explain [who paid for a check and why an app ranks first](architecture.md#paid-review-and-sponsored-order-are-different-claims)?
+  The sponsorship comparisons leave the unpaid baseline and MVP unchanged.
 
 ## Authority map
 
@@ -70,6 +76,10 @@ are separate experiments. None expands the MVP or changes the unpaid baseline.
   direct access.
 - The direct guest Web path must work without an account, wallet prompt,
   Commons, or OS boot.
+- People must be able to [[Designs/efsv2/owner-rulings#Explore relationships|discover unfamiliar kinds of relationships]]
+  starting from an item alone. The index design and counting rules remain
+  open under [[Designs/efsv2/freeze-register|A7]].
+
 See [[Designs/efsv2/system-constitution]],
 [[Designs/efsv2/owner-rulings]], and
 [[Designs/efsv2/owner-decision-inbox]].

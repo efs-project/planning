@@ -42,11 +42,13 @@ execution authority.
   than malformed apps.
 - **Package** is the immutable release envelope and payload, not project
   identity, catalog identity, installation state, or a mutable name/version.
-- **Lens** retains the current EFS meaning: an explicit bounded
-  `ResolutionPlan` and result semantics. Search, ranking, moderation, and wide
-  catalog enumeration are not renamed Lens operations.
-- **Presentation** names a third-party folder/media/file UI extension. “View”
-  alone is avoided where it could be confused with Lens/trust policy.
+- A **Lens** selects whose statements count for a question. A **View**
+  chooses which data to request and how to display it. See
+  [[Designs/efsv2/efs-foundations#What people see|EFS foundations]].
+  B0's bounded `ResolutionPlan` is one proposed way to answer a point
+  question. Catalog search, sorting and moderation need their own rules.
+- **Presentation** is the package vocabulary here for a declarative or
+  executable extension that can supply a View.
 
 ## Authority and status
 
@@ -76,12 +78,12 @@ remain separate gates.
 | OWS-R4 | Versions are immutable and exactly identifiable. | A manifest, requested capability ceiling, payload closure, or release-subject change creates a new Release. Labels such as `1.2.3` are testimony, never identity or global ordering. |
 | OWS-R5 | Dependencies are locked before use. | Runtime never follows a bare name, range, tag, branch, URL, or ambient registry. The exact selected multigraph is independently enumerable and exportable. |
 | OWS-R6 | Discovery, acquisition, verification, installation, authorization, execution, endorsement, and update authority are separate. | No transition implies the next; package declarations request ceilings and compatibility but grant nothing. |
-| OWS-R7 | Catalogs and search are plural and honest. | Every result names catalog/index sources, Realm/basis, coverage, freshness, cursor, and completeness. Unknown ecosystem-wide absence is never claimed. |
+| OWS-R7 | Catalogs and search are plural and honest. | Name sources, Realm, basis, coverage, freshness, continuation and completeness. A complete edition can coexist with incomplete discovery of other public relationships at a Release. Never infer global absence. |
 | OWS-R8 | Names and namespaces cannot silently redirect dependencies. | Requirements name an exact Project plus accepted release-authority constraints; resolved Sets name exact Releases. Locators and registry URLs are acquisition evidence only. Forks, succession, or namespace transfers never retarget an existing lock. |
 | OWS-R9 | Updates are optional and non-mutating. | Approving an update candidate may authorize preparation and creation of a successor OS-owned immutable install binding; activation/selection is a separate explicit decision and receipt. A combined “Update now” ceremony may commit both atomically without collapsing them. Pin, defer, reject, export, and rollback remain available; old Releases and Sets do not mutate. |
 | OWS-R10 | Yanks, advisories, deprecation, succession, and compatibility are issuer-qualified evidence. | They do not erase Releases, delete retained bytes, mutate locks, globally revoke every catalog, or automatically block execution. |
 | OWS-R11 | Publisher and curator compromise do not rewrite retained history. | Retained Releases, Sets, bytes, and immutable bindings referenced by the last-healthy selection survive any later compromise. Preventing a malicious new update additionally requires at least one uncompromised independently trusted policy authority plus visible authority changes, local anti-rollback state, and capability/dependency/provenance diffs. |
-| OWS-R12 | Git and builds are evidence, not package identity. | A package may use zero, one, or many repos; source migration and non-Git publication do not change the stable Project. |
+| OWS-R12 | Each finding covers only what was checked. | A Project can use any number of repositories and survive source migration. A build match covers the compared output. A behavioral finding about a release must identify the exact Release, Set, configuration and rules tested. |
 | OWS-R13 | Availability is distinct from integrity and identity. | Locators, custody, probes, latency, and durability observations remain plural claims; missing bytes are `UNKNOWN`/unavailable, not nonexistent. |
 | OWS-R14 | Exit is a product requirement. | Users can inspect, pin, export, mirror, reseed, reconstruct, and run retained software after the original publisher, catalog, registry, forge, index, and service disappear. |
 | OWS-R15 | Profiles remain distinct. | Passive assets, declarative Presentation, executable Presentation/renderers, apps, libraries, tools, agents, and remote connectors share an envelope but not one validation or runtime contract. |
@@ -614,12 +616,33 @@ The runtime must guarantee:
 
 ## Folder Presentation and content handlers
 
-Concrete product example: [a folder stylesheet for a business directory](../../Ideas.md#folder-stylesheets-the-business-directory). It should be possible to change how a folder is displayed without changing its data or running an executable app.
+### Choosing a Wiki reader
+
+“Read as Wiki” names a **job** with versioned input requirements. A
+**product** is a publisher-qualified `SoftwareProject`. One publisher
+can offer three readers and another can reuse the name “Handbook”.
+Renaming one preserves its identity. Each **Release** names an exact
+implementation and requested powers. Show compatibility for that Release.
+See [[Reviews/2026-12-20-view-contract-v0#Wiki is a job, not a product|the View selection proposal]].
+
+For a guide link, keep the revision, credits, Lens and Back destination
+when switching readers. Use only enabled, compatible releases within
+existing grants. Explain any fallback to a built-in if the preferred
+viewer is unavailable. For a link naming an exact reader Release,
+show what is missing and offer the guide separately. Never pass off a
+substitute as the requested reader. Trying a viewer once leaves the saved
+choice alone. [Client #203](https://github.com/efs-project/client-v2/issues/203)
+proposes this comparison with built-ins and inert candidates.
+
+### Presentation offers
+
+Even [a folder stylesheet for a business directory](../../Ideas.md#folder-stylesheets-the-business-directory)
+can change the display without changing the data or running an app.
 
 A `PresentationOffer` is an authored discovery/compatibility claim. It names:
 
+- job, accepted subjects and versioned input profiles;
 - stable Presentation Project and exact tested Release;
-- target Folder/File/media/input profiles and versions;
 - declarative versus executable class;
 - runner, capability, and resource requests;
 - options/schema; and
@@ -639,6 +662,24 @@ granted and default denied.
 
 ## Catalog discovery, ranking, moderation, and spam
 
+### Explore from a release
+
+Apply the [[Designs/efsv2/owner-rulings#Explore relationships|December discovery ruling]]
+to a guest who has only a Release ID and a deployment. At one verified
+snapshot, let them page through incoming and outgoing public relationship
+kinds, including ones introduced by an app they have never installed.
+With no label or decoder, show the kind ID and links to the raw statements.
+Keep unfamiliar evidence inspectable without running a handler or counting
+it as an endorsement.
+
+A reference tells us which Record mentions the Release. Check publication
+evidence before naming an author. If a curator replaces one review with
+another, show both publications and check the curator's current selection
+separately. A complete catalog tells us what its author included. It cannot
+rule out an independent advisory.
+If only known kinds can be queried, mark broader discovery incomplete.
+An empty result for the wrong reference field says nothing about advisories.
+
 ### Honest completeness
 
 - A direct exact link is complete for the named object only after its exact
@@ -651,6 +692,14 @@ granted and default denied.
   advisories unless the universe is explicitly finite and proven.
 - `PARTIAL(cursor)` and `UNKNOWN` cannot become empty search, 404, no advisory,
   safe, or current.
+
+Adapt the [archive recovery test](../../Reviews/2026-12-24-uk-web-archive.md#a-reunion-test-for-spring).
+Pin R1 and freeze search at the catalog edition that lists it. The publisher
+issues R2 while a third party files an advisory against R1. A direct R1 page
+should show the advisory as soon as it has the evidence. Otherwise it must
+disclose the gap in coverage. Feed both claims into the index twice.
+Each claim should appear once under its own author.
+The R1 link and the user's installed selection must still point to R1.
 
 ### Search and ranking
 
@@ -677,12 +726,22 @@ deletes raw evidence or governs every independent gateway.
 why an app is first, who reviewed it and which bytes they checked. The
 three answers may name different people.
 
-- **Commission a check.** A possible EFS curator account publishes its
-  versioned rulebook as an EFS file. A report names the exact release,
-  configuration, rules, checker and limits. Show payer relationship and
-  conflicting reports. Buying the work cannot buy the verdict. Match the
-  [rebuild evidence](#who-reproduced-what) to the same subject without
-  conflating a passing check with safe software.
+- **Commission a check.** Anyone can publish a versioned rulebook and
+  [[Brainstorms/2026-12-24-pm-funding-shared-software#Review this release under these rules|itemized findings]].
+  One possible reviewer is an EFS curator publishing its rules as a public
+  EFS document. Cite the exact edition. Other reviewers can reuse it or
+  publish their own. Name the exact candidate or Release, reviewer and
+  payer relationship.
+  For behavior, identify the [tested dependencies and configuration](#update-review).
+  Show evidence and limits for each pass, failure or unknown. Keep
+  disagreements, corrections, withdrawals and expiry visible.
+  Separate repeatable tests, optional AI observations and human judgment.
+  Retain the rules, fixture, tool versions and any model and prompt versions
+  needed to attempt a repeat. Mark what others could not reproduce.
+  Agree on disclosure up front so a payer cannot cherry-pick published
+  results. Follow private reporting procedures for suspected vulnerabilities.
+  Paying for a check buys no favorable verdict or placement. Repeating a
+  commission with the same evidence earns no extra weight in unpaid results.
 - **Back an app.** James proposed a selectable ranking by pooled remaining
   support, possibly the initial order. That would be an explicit exception
   to no paid placement, **not adopted**. Compare a labeled sponsored tab,
@@ -691,9 +750,21 @@ three answers may name different people.
   direct links, package identity, grants or updates. The ranker has no
   privileged position in EFS. Leave Arcade's own rules intact.
 
-Use the [service and sponsorship comparison](../../Brainstorms/2026-12-24-pm-funding-shared-software.md)
-for a test with a self-funded first result, conflicting reports and a
-reader who declines both services. No public account or fee policy selected.
+In the [[Brainstorms/2026-12-24-pm-funding-shared-software#Back this app|sponsorship comparison]],
+anyone can back a publisher-qualified Project. Show the offered Release
+separately. Name the recipient, contributions, operations deductions,
+remaining balance, time and known concentration. Mark unknown funder
+relationships `UNKNOWN`. A contribution alone proves neither developer
+involvement nor independent backing.
+
+With no other flows, retaining the same positive fraction of every balance
+preserves their order before rounding. Compare expiring support if rotation
+matters. Keep missing funding history visible.
+
+Test an unsafe, self-funded first result with conflicting reports. Can a
+guest explain why it leads and switch to unpaid results? A shared ranking
+must retain its sponsorship disclosure and leave the recipient's preferences
+alone. A direct Release citation carries no ranking. No fee policy selected.
 
 ### Spam and economics
 
@@ -722,11 +793,19 @@ revision. A Git specialization names repo identity, algorithm-tagged object
 format/OID, object kind, and optional raw subpath. A tag object and peeled
 target remain separate.
 
-`BuildAttestation` binds exact source, build recipe, locked toolchain and
-dependency inputs, and exact output closure. `RebuildObservation` reports
-independent exact-match, mismatch, resource abort, or unknown with retained
-logs/evidence. `ReleaseSourceLink` connects these claims to the exact Package
-Release.
+Before signing, a reviewer can compare a candidate against independently
+retained source, recipe, toolchain, build dependency lock, configuration
+and expected digests. Record where the expectations came from. The
+candidate can be checked even if the publisher never issues a Release.
+
+`BuildAttestation` binds the source, recipe, toolchain, build dependencies
+and build configuration to the exact output closure.
+`RebuildObservation` records match, mismatch, resource abort or unknown,
+with evidence per comparison. Missing independent expectations leave the
+comparison unknown. Once published, use `ReleaseSourceLink` to identify the
+exact authored Release and verify which of its bytes match the candidate.
+Keep the original observation intact even if the publisher shipped different
+bytes.
 
 Package identity never derives from a repository URL, repo ID, branch, commit,
 tree, tag, checkpoint, bundle digest, CI job, or forge release page. This
@@ -752,12 +831,13 @@ author, exact inputs, output, observation basis, date and missing evidence:
    runtime requests, browser assumptions or external services remain outside
    that check? A matching bundle does not verify the running session.
 
-Show mismatches alongside matches. Seven bots using one CI operator are
-not seven independent witnesses. Group known shared infrastructure and mark
-unknown independence as `UNKNOWN`. An optional agent could watch selected
-releases, compare evidence and alert its reader to changes. Never run a
-recipe on discovery. Independent rebuilds require a separately approved,
-isolated environment. A match grants no permissions and is no safety verdict.
+Show mismatches alongside matches. Group known shared operators, runners,
+dependency caches and toolchains. Seven bots on one runner give one shared
+source of evidence. Mark unknown independence as `UNKNOWN`. An optional
+agent could watch selected releases, compare evidence and alert its reader
+to changes. Never run a recipe on discovery. Independent rebuilds require
+a separately approved, isolated environment. A match grants no permissions
+and is no safety verdict.
 
 [Client #277](https://github.com/efs-project/client-v2/issues/277) tracks
 the local rebuild comparison only. [Devnet #7](https://github.com/efs-project/devnet/issues/7)
@@ -804,6 +884,16 @@ never global or timestamp-derived. The client compares the candidate against
 the currently selected exact Release/Set and OS-local binding.
 
 ### Update review
+
+On both the guest page and the update screen, compare each behavioral
+report with the exact authored Release, `ResolvedPackageSetId`, tested
+configuration, environment and rulebook edition. Keep private settings
+local. Show which checks still apply, which differ and which lack evidence.
+Revisiting an old Set cannot renew an expired review.
+If the proposed Set changes a runtime library or the user selects a
+different external endpoint, the old offline test remains historical. Show
+`UNKNOWN` for the new combination until checked. A matching static build
+can remain visible alongside that gap. Neither result grants permissions.
 
 Review includes:
 
@@ -920,7 +1010,7 @@ All mappings are candidate/B0 hypotheses, not adopted protocol:
 | Locators/availability | `Locator/1` plus observations | Locator scoring/rotation and availability semantics above Core |
 | Runtime request | inert `RuntimeRequest/1` | Profile-specific vocabulary; unknown dimensions deny; OS enforcement |
 
-### No proven Core change
+### No proven package-specific Core change
 
 Current evidence supports application Types over the candidate mandatory Core
 index bundle, plus replaceable derived search/ranking indexes, before any
@@ -928,7 +1018,14 @@ package-specific Core addition. Current Lens cannot and should not perform
 global search, ranking, moderation, dependency solving, availability judgment,
 install, grants, or execution.
 
-Two conditional generic seams require Stage B fixtures:
+[[Designs/efsv2/freeze-register|Freeze register A7]] tracks the generic gap
+behind [[#Explore from a release]]. Test unfamiliar kinds through
+[contracts #31](https://github.com/efs-project/contracts-v2/issues/31)
+and distinguish a valid empty read from the wrong query using
+[SDK #94](https://github.com/efs-project/sdk-v2/issues/94). The finite
+catalog experiment below can proceed independently. It cannot close A7.
+
+Two other questions need separate experiments.
 
 1. **Portable authorship:** mirroring and steward-death recovery need the
    original authored claim to remain verifiable independently of destination
@@ -1021,15 +1118,20 @@ its runtime semantics into that envelope.
 |---|---|---|
 | Identity mutation matrix | Manifest/capability/payload/Project change creates new Release; Locator/provenance/review change does not; transitive change creates new Set only | Mutable version, self-hash cycle, or authored provenance collapse |
 | Catalog plurality | Direct link and two conflicting catalogs resolve the same exact Releases; each edition has finite scoped completeness | Global official/latest bit, catalog removal breaks direct access, or hosted DB becomes only source |
+| Unfamiliar relationships | From one Release, find an unfamiliar incoming review and an outgoing reference without an app dictionary. Page at a pinned snapshot. Keep two published reviews visible when only one is currently selected. | A missing page, unknown kind or wrong field yields “no advisories”, or inspection requires executing a handler |
+| Paid influence | Hold catalog, findings, reviewer and policy fixed. Compare a volunteer report, a commissioned copy and ten repeats. Unpaid order and warnings stay fixed. Raise one pool above another and only their labeled sponsored positions swap. A new adverse finding still surfaces. | Payment or repetition buys independent votes, changes preferences, grants or updates, or loses its disclosure on sharing |
 | Catalog scale/spam | Rebuild 100k-entry catalog after curator/index disappearance amid one million forged backlinks with bounded pages and honest coverage | Global history scan, hidden completeness service, or unaffordable mandatory writer fan-out |
 | Dependency scale | TS and Rust resolve a 10k-node multigraph with cycles, peers, platforms, duplicate versions, typosquats, dependency confusion, yank, fork, corrupt primary, and good mirror to the same Set ID | Name/range execution, silent source fallback, non-deterministic Set identity, or unbounded traversal |
 | Publisher/curator compromise | Conflicting/stale heads across two Realms do not silently update; the recoverable last-healthy selection can still activate its retained exact Set and immutable bindings; authority and capability diffs are visible; a still-independent policy authority blocks the malicious candidate | Compromise mutates installed software/grants, or the design claims to prevent malicious updates after its whole authorized trust base is lost |
 | Update/state rollback | Update may stop after preparation, grant decision, or a successor immutable `InstallBindingGeneration`; a separate activation/selection decision has its own receipt, byte rollback works, and mutable-state restore works or is honestly unsupported | Existing Release/binding mutates, status changes binding identity, an earlier stage implies activation, the old binding disappears, or data loss is labeled rollback success |
 | Steward death | Publisher, curator, registry, forge, and original Locators disappear; exported exact Set remains inspectable, verifiable, runnable, and reseedable; updates become stale/UNKNOWN | Mandatory operator, live forge, or registry required for use/reconstruction |
 | Provenance rebuild | Exact Git/non-Git source, recipe, toolchain, and inputs reproduce or explicitly mismatch output without becoming publisher authority | “Signed/reproducible” becomes safe/official or Git identity becomes package identity |
+| Independent expectations | Alter a candidate file and regenerate its checksums. Comparison with retained expected bytes fails. Remove the independent reference and the comparison becomes `UNKNOWN`. | Candidate supplies its own passing expectations, or a pre-signing match attests to different published bytes |
+| Review scope | Keep root Release and static build fixed. Change just a transitive runtime dependency, then test just a configuration change. Guest and update views preserve the build match and show `UNKNOWN` for each untested combination. | Old behavioral pass follows the title, Release or build digest alone, or restoring the old Set refreshes expired evidence |
 | EVM helper discovery/deployment drift | One exact helper Release discovered through a code index, conventional factory and external content resolver retains exact source/build/initcode/runtime/factory/dependency/authority evidence; after the index/resolver/forge disappear and the named factory is unavailable or code-mismatched, a clean client either reconstructs the same initcode/runtime/dependency closure, recomputes the claimed factory result and records any alternate local deployment separately, or reports `UNKNOWN`; proxy/facet/code/authority drift creates new evidence or an update candidate while the old Release remains unchanged; no discovery step deploys, upgrades, calls or grants `delegatecall` authority | Address, listing, proxy slot or resolver URL becomes identity/currentness; a live index/factory/gateway is required; drift mutates a Release; or discovery authorizes deployment, upgrade, call or execution |
 | Path/resource attack | Independent validators reject traversal, Unicode/case collisions, symlinks, special files, decompression bombs, oversized graphs, and malformed closures identically | Runner-dependent meaning or resource exhaustion before rejection |
 | Folder Presentation authority | Selection changes presentation only; no wallet/network/write/secret/Shell authority; update capability diff blocks widening | Discovery, compatibility, or curator recommendation becomes a grant |
+| Wiki reader choice | Offer three products from A and a fourth from B with a duplicate title. Give one product two releases. Rename it, disable the chosen release and reopen the same guide. Keep revision, credits, Lens and Back intact. | Job or title selects a product by itself, fallback downloads code or changes a saved choice, or a substitute appears as the exact linked Release |
 | Direct guest | Clean browser opens exact link, verifies/exports, and explicitly Plays supported exact closure without account/wallet/Commons/OS | Guest path boots OS, requires canonical index, hides basis, or executes before verification |
 
 A package profile requiring a custom package-specific Core contract or private
