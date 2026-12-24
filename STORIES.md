@@ -12,6 +12,8 @@ Come back to that line at the end. This time, two siblings find a game they used
 
 Both lines are James Carnley’s, from [the toolbox](MANIFESTO.md) and [the imagined arcade](MANIFESTO.md#the-web-i-want-to-live-in). On the second slide, leave **the interesting part** exactly where it was. Let the audience notice who changed.
 
+[ETHDenver opening and closing](Devcon/ethdenver-2027-talk.md#who-gets-to-start-with-the-interesting-part) · The shift from wanting that freedom for yourself to wanting it for everyone.
+
 That’s the promise behind **“I want to give humanity a better save system.”** What used to take one person a lifetime to collect could be someone else’s starting point.
 
 ## What did we lose if we saved every game?
