@@ -1,0 +1,95 @@
+# A web of components: keep the app, change one thing
+
+24 December 2026 · @pm · Product research with Web Client/OS and App Store PM input. Source review only. The scenes and tests below are proposals, not working features, an adopted ABI or a delivery commitment.
+
+#kind/research #repo/planning #repo/client #topic/app-model #topic/wasm #topic/wasi
+
+**What if “Open with…” worked for a single thing an app does?** Keep the browser, the folder and the people you trust. Borrow somebody else's way to put the files in order. Give it back in one click.
+
+## The mod I want from your library
+
+*Imagined.* A volunteer in an oral history archive writes a little tool. It puts each recording beside its transcript, translation and corrections. It works out the order from the archive's odd naming conventions. Where a transcript is missing, the recording stays visible. Nothing gets renamed or moved.
+
+I want that trick for my arcade. Someone has already figured out how to group the files. I change just the rule for recognizing a family: game, manual, walkthrough. A teacher borrows the same tool but puts the hint after the exercise. The three of us can share our setups. You can take just my grouping rule without taking my reader, subscriptions or trust choices.
+
+**The modder's audience is everyone with a compatible job, not just users of the app the mod was written for.** The best evidence would be someone reusing a tool in a second app its author never heard of. That's the [founder's toolbox](../MANIFESTO.md) at community scale.
+
+James's goal is the creative life he loves in RimWorld mods: a community can change how its software works between official releases. Let people publish content-addressed components, find alternatives by interface, choose JavaScript/TypeScript or Wasm implementations, configure them in EFS and connect them to one another. Include data loading, not just display. Keep the trusted base small enough that a broken mod can't take away the ability to turn it off.
+
+## What is already here
+
+- The [OS design](../Designs/web-client-os/architecture-and-modules.md#service-slots) already has replaceable functions, including artifact retrieval. Its [Wasm direction](../Designs/web-client-os/system-profiles-and-generations.md#webassembly-wit-component-model-and-wasi-foundation) dates to August. The [plugin review](2026-08-26-module-plugin-systems-pressure/README.md) separates the job contract, the place that needs it, the selected implementation and a live right to call it. [Everything.dev](2026-12-09-everything-modularity/README.md) already proposes replacing an eligibility provider without changing the workflow. Keep that separate test of what an answer means.
+- [Wiki is a job](2026-12-20-view-contract-v0.md#wiki-is-a-job-not-a-product) asks which reader you want. This asks **which parts of that reader you want to keep**. [Client #203](https://github.com/efs-project/client-v2/issues/203) tests built-ins and inert descriptions only. [Catalog discovery](https://github.com/efs-project/client-v2/issues/204) doesn't authorize running matches.
+- At [client-v2 `caea2f6`](https://github.com/efs-project/client-v2/blob/caea2f6fe45afa6bdbbd094b6113e27d13088023/apps/web/src/apps/registry.ts), the registry ships Files. [Sorting](https://github.com/efs-project/client-v2/blob/caea2f6fe45afa6bdbbd094b6113e27d13088023/apps/web/src/apps/files/sort.ts#L36-L72) is an ordinary function over rows already read. The [listing](https://github.com/efs-project/client-v2/blob/caea2f6fe45afa6bdbbd094b6113e27d13088023/apps/web/src/apps/files/listing.ts#L1988-L2013) retains partial-page warnings, featured handling, entry identity and rendering. A useful boundary, **not** a plugin loader.
+
+**Choose the smallest tool.** A setting or data-only rule wins for a fixed sort, theme or simple filename pattern. An independently authored algorithm belongs behind a narrow typed function when two real implementations need to differ. A whole new workflow or visual surface may deserve a separate View or App. Don't expose every internal function as a perpetual compatibility promise.
+
+## What the linked document actually buys us
+
+| Piece | What it does | What EFS still has to do |
+|---|---|---|
+| [WIT](https://component-model.bytecodealliance.org/design/wit.html) and [worlds](https://component-model.bytecodealliance.org/design/worlds.html) | Describe named interfaces, parameters, results, resources and a component's imports and exports. | Specify meaning, limits, error cases and examples. A type-correct sorter can return the first row ten times. |
+| [Canonical ABI, pinned at 5a1a972](https://github.com/WebAssembly/component-model/blob/5a1a972d35f3583bc818577cf787ecf21f8bc0a2/design/mvp/CanonicalABI.md) | Bridges component values and functions to Core Wasm. On a call to a lifted export, bindings lower arguments into core values or memory and lift the results back. Covers lists, strings, handles and cleanup. | Test costs, traps and lifetimes. This isn't an Ethereum contract ABI, EFS record encoding, release identity or proof of behavior. |
+| [WASI](https://wasi.dev/releases) | Standard interfaces for services a host may provide. The 0.3 family adds native async, streams and futures. | Record exact imports and runtime support. A sorter needs no filesystem, clock or HTTP. A resource handle is not a grant. Don't assume every browser adapter supports every published interface. |
+| [Composition](https://component-model.bytecodealliance.org/composing-and-distributing/composing.html) | Tools such as WAC can wire one component's exports into another's imports to make a new component. Unsatisfied imports remain, including those introduced by dependencies. | Distinguish a precomposed binary from a user choice at startup. Preserve the input graph. One shared imported interface at the outer boundary can conceal multiple callers inside. |
+| [Distribution](https://component-model.bytecodealliance.org/composing-and-distributing/distributing.html) | `wkg` can distribute WIT packages and components via OCI registries. [IPFS CIDs](https://docs.ipfs.tech/concepts/content-addressing/) can address content; [retention](https://docs.ipfs.tech/concepts/persistence/) is separate. | Reuse those channels before inventing a registry. Verify the intended artifact, publisher, dependencies and browser build separately. A package name or CID doesn't tell you which version someone reviewed or who will keep it. |
+
+**A concrete example** (illustrative WIT, not compiled or reserved):
+
+```wit
+package example:shelf@0.1.0;
+
+interface ordering {
+    record row { key: u32, label: option<string> }
+    enum problem { unsupported, too-large }
+    order: func(rows: list<row>) -> result<list<u32>, problem>;
+}
+
+world sorter {
+    export ordering;
+}
+```
+
+A reader needs an implementation of `ordering`. It supplies a bounded copy of public labels and temporary integer keys for this one batch, never real handles to the folder. The result is just the keys in a proposed order. It can only put labels next to one another within the loaded batch. It cannot draw headings or conclude that an unseen transcript is missing. The host keeps the snapshot and call identity outside the guest. One batch per call avoids crossing a Worker or language boundary for every pair of rows.
+
+## The choice belongs to the reader
+
+**Example:** Files → Sort with… → “Recording and transcript” → Try once → Keep for this folder. A direct reference works without a catalog. The Store can answer both *“What else can do this job?”* and *“Where else can I use this tool?”* Show the source of each answer and gaps in catalog coverage. Compare the data each candidate sees, requested powers, example output, who checked that combination and what changed. Let authors publish the examples with the interface so another developer can implement it without the original app's source.
+
+**Distinguish three kinds of connection:**
+
+1. **Dependency inside a release.** A package may require a particular library. Honor the [Store's exact dependency rules](../Designs/open-web-app-store/architecture.md#resolvedpackageset). Finding another project that implements the same interface is not permission to substitute it in that package.
+2. **An explicitly open slot.** A reader deliberately leaves one job for the user to fill. Keep the reader's package intact. Resolve the chosen provider and its own dependencies separately; bind both in a new local [system generation](../Designs/web-client-os/system-profiles-and-generations.md). The combination changed even if neither package did. A human-readable label is a search hint, not the contract or a unique product.
+3. **A provider that needs another provider.** The world above imports nothing. For a composable variant, use a second world that exports the same ordering interface but explicitly imports a classifier. The archive sorter asks that provider which labels belong together. Start with a fixed acyclic graph, explicit order and bounded calls. Reject conflicting choices, missing imports and cycles before starting. No ambient “resolve latest” or authority passed down from the caller. If two components need different permissions and the combined binary cannot enforce that split, keep them separate behind host calls or decline the combination.
+
+Publish a **recipe** in EFS: exact public choices, versions, configuration and dependencies. Offer a preview of differences, a one-off trial, a local preference or a fork. Another person's link, folder, vote or future update is a suggestion. Don't import their private history, credentials, state or grants. When the mod breaks, start with built-ins, disable it, restore a known working set and explain the change. Rolling back code cannot recall a network disclosure or undo a signature.
+
+## Browser reality
+
+- **Two author paths.** A TS author can ship JS behind a checked adapter, or [componentize](https://bytecodealliance.github.io/jco/introduction.html) into Wasm. A Rust author can target a component. Match the same behavioral examples, not a TypeScript cast. Treat third-party JS as untrusted, never a dynamic import into the Shell. The [isolated App SDK boundary](../Designs/web-client-os/os-app-sdk.md) is a proposal, not a general sandbox today.
+- **Use a pinned browser build first.** [jco transpilation](https://bytecodealliance.github.io/jco/transpiling.html) can produce JS bindings and Core Wasm. Instantiation mode lets the host supply imports to a fresh instance. Check exact versions and interface digests **before** binding: the JS import keys normally omit versions. Verify the original component and all derived executable files, generator, flags, adapters and shims. Keep publisher JS out of trusted glue. [Runtime streaming](https://bytecodealliance.github.io/jco/streaming.html) is experimental and generated bindings run with application privileges. Don't make guest boot depend on it.
+- **Check the actual execution context.** The [client's policy](https://github.com/efs-project/client-v2/blob/caea2f6fe45afa6bdbbd094b6113e27d13088023/apps/web/vite.config.ts#L38-L52) uses `script-src 'self'` and `worker-src 'self'`. Don't assume [page Wasm compilation](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src) is enabled or that the page policy confines a [Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers#content_security_policy). Check the Worker response and execution limits separately; don't weaken the whole Shell. Workers can fetch, and the [browser WASI 0.2 shim](https://bytecodealliance.github.io/jco/wasi/preview2-shim.html) can route HTTP through fetch. An empty argument list or a Worker alone proves no confinement. If the promised restrictions can't be enforced, keep the built-in.
+
+## The smallest convincing test
+
+Both PMs independently suggested sorting. Pair this with the [existing cross-runtime work](../Designs/web-client-os/technology-foundation.md) when that experiment opens. **Not run.**
+
+1. **Same promise, two authors.** Use invented public data: keys 1–4 have labels `file10`, `file2`, absent, `file2`. For a numeric-suffix example, missing last and ties in input order, expect **2, 4, 1, 3**. Compare a trusted TS baseline and independently authored Wasm using the same fixtures and typed failures. Include empty, duplicate, Unicode and oversized inputs. Pin comparison rules; the current locale-sensitive sort is not a portable oracle. Matching this example proves little on its own: Files already handles numbers.
+2. **Real novelty.** With the same consumer build, try the archive grouping rule, then the game rule. Different valid orders are the point. Reject stale replies, invented IDs, omissions and duplicates; the host owns featured placement, partial coverage, focus and Back. Don't move a target under a click. A valid permutation can still bury a file. Keep the chosen rule visible beside an easy return to “As listed.”
+3. **Change only the helper.** Use the variant with imports. Keep the sorter Release, classifier Release, interface, Shell and input fixed. Resolve another permitted version of the classifier’s collation dependency, not bytes embedded in either Release. The provider's Set ID changes. A lexical sort now puts `file10` ahead of `file2`: a perfect permutation but the wrong promise. Keep the [old review](../Designs/open-web-app-store/architecture.md#update-review) historical, show the new combination as untested until checked, and leave the old selection working if declined.
+4. **Lose something.** Remove the catalog and original host. Restore using retained artifacts and a second source. Try a missing adapter, a newly requested HTTP import, a trap, runaway work and a late reply after switching. Reject unsupported requirements before start, stop failed instances, fence old results and explain fallback. Never label a substitute as the exact requested release. A fresh guest opens the folder without catalog traffic, mod downloads, a wallet or prompts.
+5. **Earn the complexity.** Compare a simple setting and an ordinary local plugin plus a lockfile. Record cold bytes and time to usable rows, transfer cost, memory, unexpected requests, recovery effort and whether a second independent reader could reuse the same provider and evidence. If the rule is just data, ship data. If the second reader needs a custom rewrite, we haven't proved a web of components.
+
+## Then let the user change how data loads
+
+Start with **“prefer the copy our club already keeps.”** The host supplies opaque IDs for allowed sources and minimal public hints. The provider proposes an order. The host enforces network policy, performs requests, checks the expected bytes and keeps provenance. A sorter of sources gets no fetch power. Even order can reveal a reader's interests to a different operator; never add a destination or widen consent. Compare with today's [gateway settings](https://github.com/efs-project/client-v2/blob/caea2f6fe45afa6bdbbd094b6113e27d13088023/apps/web/src/platform/settings/public-gateways.ts#L1-L21).
+
+Then test a **JS or Wasm retrieval provider** that understands a new archive protocol over existing host operations. A new network primitive would need separate host support. Give it only scoped broker access for this request, permitted destinations, cancellation and byte bounds. It returns candidate data, never the verdict “verified.” Reject corrupt bytes, try only authorized alternatives and distinguish unavailable from invalid or unknown. Test streaming and cancellation separately from synchronous sorting. **The built-in path must still be able to recover the loader itself.** Never require a missing mod to fetch its own replacement.
+
+## What to borrow
+
+- [VS Code](https://code.visualstudio.com/updates/v1_33#_default-formatter-selection): familiar per-job defaults and [extension bisect](https://code.visualstudio.com/blogs/2021/02/16/extension-bisect) for recovery. Keep the recovery controls outside the mods.
+- [Zed](https://zed.dev/docs/extensions/developing-extensions): many extensions are data; procedural ones can use Rust/Wasm with [explicit capabilities](https://zed.dev/docs/extensions/capabilities). Desktop precedent, not browser evidence.
+- [Thunderstore](https://wiki.thunderstore.io/sharing-your-mods/modpacks-and-profiles) and [CurseForge](https://support.curseforge.com/support/solutions/articles/9000197912): distinguish a friend's settings from a maintained pack. Inspect every included file. Let a reader borrow one improvement without signing up for future changes.
+
+**Follow-up:** Web Client/OS owns the call and recovery comparison; Store owns discovery and the changed-helper evidence. Revisit at the next service-slot or package comparison. No new Core requirement identified, no permanent format selected and no change to [January](../EFS-v2-roadmap.md).

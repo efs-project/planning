@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/efsv2/README]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/sdkv2/mvp-interface]], [[Designs/open-web-app-store/README]]
 **Inputs:** [[Designs/clientv2/README]] (historical requirements and mechanism evidence)
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14), @open-web-app-store-pm boundary review (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-24 — QR sharing, public starter kits and independent author test
+**Last touched:** 2026-12-24 — QR sharing, public starter kits, independent author test and user-selected functions
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/read-path
 
@@ -35,6 +35,7 @@ Review changes at the point where another app, host or user would have to live w
 | Background reads, identity lookup, caches or new providers | Show which services learned of the visit and what the browser retained. A nested guide still opens with unused services offline ([#125](https://github.com/efs-project/client-v2/issues/125)). |
 | Drafts, imports, publishing, sharing or Sync | [Private work → public edition](../../Reviews/2026-12-22-quilibrium/checks.md) · [#271](https://github.com/efs-project/client-v2/issues/271). What leaves the device before signing? Show exactly what the guest receives, what stays local and what remains public if interrupted. [Existing policy and evidence](../../Reviews/2026-12-22-quilibrium/client.md). |
 | A second app, executable preview or agent action | Show the smallest data and actions needed, what requires user intent and what ends on exit. Keep the trusted Files host private. Verify the same document opens in another reader. |
+| A replaceable function inside an app | [Keep the app, change the sorter](../../Reviews/2026-12-24-web-of-components.md#the-smallest-convincing-test). Can an independent author supply one operation without rebuilding the Shell? Show what happens if the provider goes away. |
 | Durable links, storage or upgrades | Open an old citation and retain unfinished work across the proposed change. Distinguish replaceable cache from drafts, pending submissions and grants. |
 
 Prefer a small regression test for a repeatable mistake. Keep undecided behavior here with its next real test. Track concrete fixes and closure evidence on the owning issue. Route cross-team design conflicts through the v2 PM per [[AGENTS#EFS v2 coordination|current responsibilities]]. Ordinary UI changes need no new approval step.

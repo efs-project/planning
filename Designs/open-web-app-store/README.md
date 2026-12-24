@@ -54,12 +54,15 @@ installation, activation, grants, `StateBranch` contents, and state
 attachments belong to the Web Client/OS.
 
 See the [architecture and proposed tests](architecture.md#falsifying-fixture-program).
-Four questions guide review of the draft.
+Five questions guide review of the draft.
 
 - Can a guest [explore from a release](architecture.md#explore-from-a-release)
   even if none of the [shelves](architecture.md#one-release-on-many-shelves) list it?
 - When [choosing a Wiki reader](architecture.md#choosing-a-wiki-reader),
   can two people use different products and still cite the same guide?
+- Can I [keep my reader but borrow your sorter](../../Reviews/2026-12-24-web-of-components.md#the-choice-belongs-to-the-reader)?
+  Find alternatives by interface. Show what each can see and whether a
+  review covers its exact helpers. A match cannot replace a pinned dependency.
 - [Who reproduced what?](architecture.md#who-reproduced-what) Does a
   finding still apply [after a dependency or setting changes](architecture.md#update-review)?
 - Can a reader explain [who paid for a check and why an app ranks first](architecture.md#paid-review-and-sponsored-order-are-different-claims)?

@@ -12,6 +12,7 @@ These are imagined outcomes. Follow each link for the evidence and limits. Start
 
 - **“Why did you get a different result?”** Two friends compare last night's vote and today's correction by [scanning one screen](Designs/web-client-os/app-runtime-and-direct-launch.md#share-this-place-or-show-what-i-saw). Neither has to give the other their account. Compare [the two feeds](Reviews/2026-12-15-humanode-debrief.md#two-product-trials).
 - **“You can keep the reader, too.”** A teacher takes home a [starter kit](Designs/web-client-os/system-profiles-and-generations.md#share-a-tool-or-a-starter-kit), swaps the software and teaches from the same collection. A student makes a [tiny replacement](Designs/web-client-os/os-app-sdk.md#can-a-newcomer-share-a-useful-tool-in-one-afternoon).
+- **“Can I borrow just that bit?”** An archivist puts transcripts beside recordings. An arcade curator [reuses the grouping tool](Reviews/2026-12-24-web-of-components.md#the-mod-i-want-from-your-library) for games and manuals. Neither waits for a new browser release.
 - **“We lost our host, not our work.”** A club's volunteer moves on. The new caretaker [finds the missing diagram](Brainstorms/2026-12-24-pm-funding-shared-software.md#keep-this-edition-usable) and hands the complete edition to the next club.
 - **“Did anyone save our club's page?”** A fan has a tournament postcard, but the archive's search stops years before the match. [What can we tell her?](Reviews/2026-12-24-uk-web-archive.md) A community correction and the library's later capture should both survive its return.
 - **“Keep the correction, not my notebook.”** Two groups reuse a [public guide](Brainstorms/2026-12-22-pm-private-work-public-editions.md) and choose different captions. A third curator follows a [selected trail](Reviews/2026-12-20-data-map/memex.md) without seeing either author's private research.
@@ -28,6 +29,7 @@ PM working set, 2026-12-24. Each row points to the full idea. Review on the trig
 | Next [independent release comparison](https://github.com/efs-project/client-v2/issues/277) · App Store PM | Can a guest distinguish [which rules passed](Brainstorms/2026-12-24-pm-funding-shared-software.md#review-this-release-under-these-rules) from a matching build? Keep a counterexample and a disagreement. |
 | Before choosing a catalog default · App Store PM and project PM | Does an unsafe, self-funded first result look like an endorsement? Compare [three sponsorship presentations](Brainstorms/2026-12-24-pm-funding-shared-software.md#back-this-app) against the unpaid store. |
 | Next external app author trial · Web Client/OS with SDK | Can a newcomer [share one useful reader](Designs/web-client-os/os-app-sdk.md#can-a-newcomer-share-a-useful-tool-in-one-afternoon) without a server or an edit to the shell? |
+| Next service slot or package comparison · Web Client/OS and App Store | Can we [swap one JS or Wasm function](Reviews/2026-12-24-web-of-components.md#the-smallest-convincing-test) without changing the reader? Change just a helper, then lose the catalog. Which checks still apply and can we get back? |
 
 ## Open
 

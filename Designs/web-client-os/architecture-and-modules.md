@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]], [[Designs/efsv2/hierarchical-files-and-folders]]
 **Standards profile:** [[Designs/web-client-os/web-platform-standards-and-forward-profile]]
 **Reviewers:** @historical-client-architecture (2026-08-14), @current-v2-read-path (2026-08-14), @web-platform-standards (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-20 — separated authoring feedback from service conformance and authority
+**Last touched:** 2026-12-24 — link the reader's choice of individual functions to the existing service slots
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy
 
@@ -372,6 +372,14 @@ secrets, state bindings and live instances stay outside both objects.
 ### Service slots
 
 A service slot names a function the system needs, not one implementation.
+
+James wants readers to be able to change **one operation inside an App**
+without waiting for a Shell release. See [A web of components](../../Reviews/2026-12-24-web-of-components.md)
+for the proposed JS and Wasm comparison. Keep an explicitly replaceable
+slot separate from an internal dependency. Try ordering already-read rows
+before [loading data](../../Reviews/2026-12-24-web-of-components.md#then-let-the-user-change-how-data-loads).
+The host still checks the bytes and can recover without the chosen loader.
+
 Illustrative slots include:
 
 ```text
