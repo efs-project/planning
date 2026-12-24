@@ -40,6 +40,8 @@ save a useful idea. Check the owning design and existing issues first.
   at the regular PM pass. Start with [client #244](https://github.com/efs-project/client-v2/issues/244).
   Can a fresh reader find the current decision, writer and next guest proof
   without replaying the entire history? Check against the longer record.
+  In the same sample, [test which lead messages matter](../../Reviews/2026-12-24-efs-organization/routing.md)
+  and compare the [live review queue](../../Reviews/2026-12-24-efs-organization/github.md) with actual receipts.
   Report the result or insufficient evidence and remove this reminder at close.
   [Organization options](../../Reviews/2026-12-24-efs-organization/README.md) and
   [v1 preflight](../../Reviews/2026-12-24-efs-organization/cutover.md) remain proposals.

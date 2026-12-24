@@ -6,6 +6,8 @@
 
 Keep the teams. Give the outcome a single integrator. Spend less on rediscovering work and more on proving it. No evidence yet that a third management layer or a new platform would help. We counted 71 merged v2 PRs in seven days. That is substantial activity, not 71 shipped improvements. We also found a live issue whose opening description would send a new builder down the wrong path. [Why this matters](pilot.md#replay).
 
+**Follow-up after the challenge:** keep the people responsible for outcomes, but don't make work travel up and down the org chart. [Model choices and exceptions](routing.md) · [GitHub audit and live review queue](github.md) · [Community research and OKF 0.3](knowledge.md) · [Rename inventory](cutover.md#what-search-and-replace-can-do). These are proposals, not extra reading required at startup.
+
 ## What to call people
 
 These are **display names to try in conversation**, not renames, job descriptions imposed on contributors or permission grants. Keep the role IDs, history and direct communications boundary. Start with the two ambiguous PM labels, not a mass change.
