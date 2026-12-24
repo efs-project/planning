@@ -54,6 +54,14 @@ That last game is the difference between inheriting a list and inheriting a work
 
 Draft for an AI audience, December 24, 2026 · [Proposed reuse test inspired by VioletOS](Reviews/2026-12-24-web-of-components.md#violetos-find-it-before-you-build-it).
 
+## What if the app only needs to last one night?
+
+**I want to throw away the app without throwing away what we learned.**
+
+On Saturday a club makes a little checklist to test which games two people can play on one keyboard. On Sunday they retire it. On Monday two kids on a different site find a game they can play together because somebody on Saturday tried it.
+
+Draft for builders, December 24, 2026 · [Imagined playtest and handoff](Reviews/2026-12-24-web-of-components.md#the-app-we-only-needed-for-one-night). Pair with the previous scene: sometimes the tool is the gift. Sometimes it’s the answer.
+
 ---
 
 [Founder manifesto](MANIFESTO.md) · [More scenes to explore](Ideas.md#stories-worth-retelling) · [Denver talk sketches](Devcon/ethdenver-2027-talk.md). Drafts are suggested language, not quotations from James or the projects that inspired them.
