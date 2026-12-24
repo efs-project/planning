@@ -20,6 +20,9 @@
   [[Devcon/attendance-checklist|Devcon/attendance-checklist]]. Keep
   sensitive identity, visa, ticket and itinerary data out of Git.
 - Current funding state lives in [[Grants/proposals|Grants/proposals]].
+  For the Dec 29 weekly pass, check the TheDAO row with the grants lead:
+  [[Grants/thedao-release-evidence|which outside team would use the check?]]
+  Keep the release proof useful even if the funding route closes.
   James authorized one FUTO status follow-up, which was sent and verified in the
   original Gmail thread on 2026-09-11; await a response without repeating or
   reframing it. The grants agent's same-day refresh is published on `main`.

@@ -15,6 +15,17 @@ Rows touched:
 Next check:
 ```
 
+## 2026-12-24 - TheDAO: a closed vote and a separate community route
+
+The [mab.xyz announcement](https://x.com/thedaofund/status/2135813910380835309)
+prompted a second look after [[Grants/funding-scan-2026-11-24]]. The ballot
+exclusion stands. [Proposals through January](https://paragraph.com/@thedao.fund/400-eth-for-ethereum-security-how-initiatives-get-funded-by-thedao)
+and [community fundraising until Jan 31](https://paragraph.com/@thedao.fund/voting-is-live-which-security-initiatives-will-make-s-tier)
+are distinct from receiving TheDAO funds. The [guide](https://initiatives.thedao.fund/submit.md)
+requires outside adoption. [[Grants/thedao-release-evidence]] compares
+funded work, a Safe benchmark and a concrete first release to study.
+Updated [[Grants/programs]] and [[Grants/proposals]]; the latter owns the next check.
+
 ## 2026-12-14 - Ethereum Kernel and neutral funding
 
 EF Funding Coordination's [Introducing the Ethereum Kernel](https://blog.ethereum.org/2026/12/09/introducing-kernel)
