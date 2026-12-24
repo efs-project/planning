@@ -30,6 +30,8 @@ production deployment/protocol freeze is authorized. The local successor
 directories were absent on 2026-09-23; remote-only existence was not checked.
 Coordinate repository creation and implementation scope with the owning PM.
 
+**Dec 24 planning:** [v1 retirement and name reuse preflight](../Reviews/2026-12-24-efs-organization/cutover.md). A site cutover and a repository rename have different failure modes. Neither is authorized by this note.
+
 **October 20 visibility update:** successor repositories now exist, with accepted
 repository foundations on remote main: `contracts-v2` at `90ddbf5`, `sdk-v2`
 at `af11602`, and `client-v2` at `060c9fd`. Discover the accepted checkouts through
@@ -86,9 +88,9 @@ Task worktrees may live under a repo or beside the sibling repos. Resolve paths
 from the worktree you actually occupy. Never assume a fixed number of `../`
 segments without checking.
 
-`planning/` is normally a shared main checkout rather than a worktree. Pull
-before reading or writing and follow the PM concurrency rules in
-`Agents/pm.md`.
+Follow [Git sync](./conventions.md#git-sync) for the shared planning vault.
+Inspect status, worktrees and current claims; fetch to check freshness.
+Update only an owned clean checkout. Never pull over another writer’s work.
 
 ## Cross-repo reads and writes
 

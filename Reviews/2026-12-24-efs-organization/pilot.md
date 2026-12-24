@@ -1,0 +1,50 @@
+# Can a fresh agent pick up the right work?
+
+[Proposal](README.md) · [Evidence](evidence.md) · [Roadmap](../../EFS-v2-roadmap.md) · [Existing optional handoff](../../Agents/handoff-template.md). PM experiment, not a new form, tracker, authority or requirement for other agents.
+
+## Replay
+
+A real failure to guard against, reconstructed on Dec 24. A cold reader starts from [client #244](https://github.com/efs-project/client-v2/issues/244). Stopping at the earlier standalone path risks building a second destination. The [direction change](https://github.com/efs-project/client-v2/issues/244#issuecomment-7934909075) instead calls for a lazy native App in EFS. The [host boundary](https://github.com/efs-project/client-v2/issues/244#issuecomment-7935960067) and [network follow-up](https://github.com/efs-project/client-v2/issues/244#issuecomment-7936379291) matter. A local lab result doesn't establish that the guest path works.
+
+**What I would hand to a fresh reviewer right now:**
+
+> Codex v2 PM, integration review only. On [#244](https://github.com/efs-project/client-v2/issues/244) use the [updated direction](https://github.com/efs-project/client-v2/issues/244#issuecomment-7934909075), not a separate app. Ask for one matched client/SDK/ledger build and the active writer's checkpoint. Can a guest open the same Award by link and [address #199](https://github.com/efs-project/client-v2/issues/199) with no wallet? Check [SDK #95](https://github.com/efs-project/sdk-v2/issues/95#issuecomment-7887739896) and [#69](https://github.com/efs-project/sdk-v2/issues/69#issuecomment-7936008156): exact evidence at one finalized block, not mixed reads. Return the matching result or first missing dependency. No shared candidate demonstrated here; do not duplicate a local writer, merge, send, switch networks or publish.
+
+The human test: two people can disagree on the best app while independently verifying the same receipt. The counter-test: if a broken reader presents an unverifiable result as valid, a faster handoff failed. [Detailed acceptance and responsibilities](../2026-12-21-achievement-and-home.md). This is a **routing replay**, not a new product test, impediment declared against a specific build, or a finding that somebody actually built the wrong thing.
+
+A second trap: a [Dec 22 handoff](../2026-12-12-pm-to-codex-work-handoff.md#landings) separates [#267](https://github.com/efs-project/client-v2/issues/267) on main, a workaround and a planned local fix. Before scheduling another fix, check current issue/PR, main, assigned local line and reviewer evidence separately. An expired Kanban claim is a reason to ask, not a takeover license.
+
+## A smaller handoff
+
+Use an existing issue, PR or authorized handoff. If the source already answers a question, point at it; no second synchronized summary. For consequential changes, make five things recoverable in a few lines:
+
+1. **Outcome and scope** — what a person can do and what is expressly out.
+2. **Owner and writer** — who integrates; who owns the next change; revision, workspace availability and overlap. Private branch details stay on the authorized private channel.
+3. **Evidence** — link exact ruling/comment, candidate, observed pass or failure, including what is still unknown. Distinguish local, pushed, merged, deployed and verified from another machine.
+4. **Next proof** — smallest check that would change what we do, including a failure case.
+5. **Stop** — authority boundary, condition for the next contact or a dated check. If the lead is unavailable, leave a checkpoint; silence isn't consent.
+
+**When capacity changes:** pause overlap first. Record base, head, dirty or untracked work that matters, where the head is reachable, checks run and not run, and the one remaining blocker. A returning lead compares actual refs before resuming, confirms ownership, then coordinates a single writer. A missing local-only head blocks takeover, not unrelated work. No transfer by inference. Any exception to normal implementation ownership is narrow, explicitly authorized and ends at its agreed boundary; the author cannot provide their own independent acceptance.
+
+## Where effort pays
+
+- **Routine, reversible, one repo:** one owner, deterministic checks and normal repo review. Parallelize a genuinely independent question with a clear return. Don't replicate the entire conversation or ask three models for the same summary.
+- **Cross-repo:** agree on one fixture, negative example, version set and person responsible for end-to-end acceptance. Parallelize after these exist. If contracts, SDK and client all pass against different fixtures the journey is still unproven.
+- **Durable formats, trust, funds, recovery, security, public changes:** preserve all existing gates, competent independent review and adversarial examples. When capacity runs out, wait on the sensitive slice. Don't turn a cheaper opinion into a substitute signoff.
+- **Queue pressure:** apply existing [WIP limits](../../Onboarding/conventions.md#wip-limits) first. If a downstream review is full, finish a proof or unblock it rather than opening more features. No status ping for an unchanged state. After two attempts without a new observation, stop the loop, name the missing fact and wait for new evidence. This is a suggested escalation trigger, not a limit on safety work.
+
+## Intake without derailing delivery
+
+The Project Lead handles new links. If related, add only the delta; if unrelated, park in the relevant existing intake path and resume the original checkpoint. If a new instruction conflicts with the original, mark which work paused and why. For urgent replacements say “switch to this.” For ordinary links “inbox” is enough. No magic command or always-on worker is implied.
+
+[Desktop behavior](https://learn.chatgpt.com/docs/prompting#steering-and-queuing): Queue waits for the next run; Steer joins the current one. A separate thread can work independently if capacity allows; give it a bounded read-only question or a disjoint write scope. A queued chat is not a verified handoff. For a long study, checkpoint **last verified source → open question → intended destination → write owner** before switching. Don't promise that a closed app or exhausted account will keep working.
+
+## One trial using existing reviews
+
+**Owner:** Project PM, observation only. **Window:** through Jan 5, 2027, proposed. No new calendar event. Do not interrupt engineering or require anyone to fill out a sheet. Sample the next three material handoffs, at most five, from the existing work on guest verification, SDK reads or Content. Use the previous comparable handoff of the same kind as a baseline if available. If not comparable, say so.
+
+- **Dec 28 engineering evidence → Dec 29 regular PM pass:** read the actual outcome or blocker from the scheduled roadmap check. On one case start from the short path (current instructions → one profile → relevant roadmap row → owning issue/latest decision → candidate and check). Write down the five answers above before opening the longer history. Compare with the full relevant evidence, including superseding decisions. Never skip required reads. Correct missing pointers rather than copying history. Do not declare a pending proof done.
+- **Jan 4 recovery evidence → Jan 5 PM pass:** repeat on a different case. Record one small anonymized comparison in the existing PM notes or this review: case and risk class, number of sources opened, minutes to a trustworthy next step, clarification turns, duplicate starts, missed gates, rework and outcome. Unknown stays unknown. No time tracking of individuals. Use authorized per-task usage only if available privately, by provider and model, including retries, subagents and review. Shared quota, text length and commit counts aren't a token bill.
+- **Decision:** keep the optional short route only if it resolves ownership and the correct next proof with fewer lookups or clarifications in at least two comparable cases, with no missed decision, safety gate, new duplicate effort or quality regression. Stop immediately on a wrong authority or candidate; repair the route and use full review. If evidence is thin, retire the experiment without adopting a rule. Two independent lost handoffs despite clear pointers justify considering the bounded Ops pass, not hiring a permanent agent by default. Remove the temporary PM reminder at close.
+
+This small sample can find an obvious mistake or useful habit. It cannot establish a productivity multiplier. The roadmap dates are opportunities to inspect evidence, never deadlines for passing the experiment.

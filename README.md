@@ -23,7 +23,7 @@ This is the planning vault for [Ethereum File System](https://github.com/efs-pro
 | **See what needs my decision** | [`Open-Decisions.md`](./Open-Decisions.md) — generated; every open decision across all queues, active holds first |
 | Answer a **design** decision | [`Designs/owner-decision-inbox.md`](./Designs/owner-decision-inbox.md) → the folder queue it routes to |
 | See **everything else** needing me | [`Owner-Inbox.md`](./Owner-Inbox.md) — operational forks, deadlines, FYI |
-| See what's **being worked on** | [`Kanban.md`](./Kanban.md) |
+| See what's **being worked on** | [Engineering roadmap](./EFS-v2-roadmap.md) for outcomes, [Kanban](./Kanban.md) for coordination, owning issues and PRs for implementation evidence |
 | Check **which rulings haven't landed in the docs yet** | `./scripts/needs-integration.sh` |
 | Remember **what we decided and why** | [`Decisions.md`](./Decisions.md), plus `Designs/<folder>/owner-rulings.md` for design-set history |
 | Look up a **term** | [`Glossary.md`](./Glossary.md) |
@@ -33,7 +33,9 @@ Answer a decision by replying with its code (`R1A`, `FJ-1a`) — in chat to an a
 
 ## How the agent side works (the short version)
 
-Agents read `AGENTS.md`, work in `Designs/`, and route anything needing your judgment into a decision queue. They never promote a design, edit milestone scope, or rule on your behalf — those are yours. The vault is the only coordination surface: if it isn't written down here, it didn't happen.
+Agents read [the shared rules](./AGENTS.md), work in the relevant design, and route decisions to you. Design promotion, milestone scope and owner rulings remain yours. [Planning keeps the why; the owning repo tracks the work](./AGENTS.md#where-to-track-work). A chat alone isn't a handoff.
+
+[How the teams fit together](./Reviews/2026-12-24-efs-organization/README.md) — December review and proposed handoff experiment, not a change of authority.
 
 The full protocol, conventions, and hard rules live in [`AGENTS.md`](./AGENTS.md) and [`Onboarding/`](./Onboarding/). You don't need to read them to use this vault.
 
@@ -64,7 +66,7 @@ The full protocol, conventions, and hard rules live in [`AGENTS.md`](./AGENTS.md
 | `Brainstorms/` | Agent-generated explorations and research dossiers. Deliberate-only pruning. See [`Brainstorms/README.md`](./Brainstorms/README.md). |
 | `Reviews/` | Dated review passes and research corpora — the reason trail behind decisions. |
 | `scripts/` | Vault audit + generation tools. See [`scripts/README.md`](./scripts/README.md). |
-| `Agents/` | Agent-specific institutional knowledge: launch prompts and SOUL files for each agent role (PM, future design-reviewer, etc.). See [`Agents/README.md`](./Agents/README.md). |
+| `Agents/` | [Stable role directory](./Agents/README.md). Read the one relevant profile; use its optional notes for continuity. |
 | `Grants/` | Operational grant tracking — funder landscape, proposal status table, reusable EFS pitch packet, research log. Owned by @grants; PM keeps it integrated with the board. Not a design. See [`Grants/README.md`](./Grants/README.md). |
 
 **No `Misc/` folder.** Uncategorized notes go in `Daily Notes/`.

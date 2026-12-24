@@ -36,6 +36,14 @@ save a useful idea. Check the owning design and existing issues first.
 
 ## Revisit and route
 
+- Dec 29, 2026 → Jan 5, 2027 · [Handoff trial](../../Reviews/2026-12-24-efs-organization/pilot.md#one-trial-using-existing-reviews)
+  at the regular PM pass. Start with [client #244](https://github.com/efs-project/client-v2/issues/244).
+  Can a fresh reader find the current decision, writer and next guest proof
+  without replaying the entire history? Check against the longer record.
+  Report the result or insufficient evidence and remove this reminder at close.
+  [Organization options](../../Reviews/2026-12-24-efs-organization/README.md) and
+  [v1 preflight](../../Reviews/2026-12-24-efs-organization/cutover.md) remain proposals.
+
 Use the existing Tuesday review. [Stories worth retelling](../../Ideas.md#stories-worth-retelling)
 is a short index for talks, demos and product discussions. Keep the full
 story beside the owning test: who did what, what the next person could
