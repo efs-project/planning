@@ -6,6 +6,27 @@ A lightweight parking lot for future ideas, "we should do X someday" drops, and 
 
 ---
 
+## Stories worth retelling
+
+These are imagined outcomes. Follow each link for the evidence and limits. Start a demo or talk with the person, not the feature list.
+
+- **“Why did you get a different result?”** Two friends compare last night's vote and today's correction by [scanning one screen](Designs/web-client-os/app-runtime-and-direct-launch.md#share-this-place-or-show-what-i-saw). Neither has to give the other their account. Compare [the two feeds](Reviews/2026-12-15-humanode-debrief.md#two-product-trials).
+- **“You can keep the reader, too.”** A teacher takes home a [starter kit](Designs/web-client-os/system-profiles-and-generations.md#share-a-tool-or-a-starter-kit), swaps the software and teaches from the same collection. A student makes a [tiny replacement](Designs/web-client-os/os-app-sdk.md#can-a-newcomer-share-a-useful-tool-in-one-afternoon).
+- **“We lost our host, not our work.”** A club's volunteer moves on. The new caretaker [finds the missing diagram](Brainstorms/2026-12-24-pm-funding-shared-software.md#keep-this-edition-usable) and hands the complete edition to the next club.
+- **“Keep the correction, not my notebook.”** Two groups reuse a [public guide](Brainstorms/2026-12-22-pm-private-work-public-editions.md) and choose different captions. A third curator follows a [selected trail](Reviews/2026-12-20-data-map/memex.md) without seeing either author's private research.
+
+## Questions to revisit
+
+PM working set, 2026-12-24. Each row points to the full idea. Review on the trigger, then link the finding, narrow the question or park it with a reason. These are research leads, not assigned builds or decisions awaiting James.
+
+| When to look · lead for follow-up | What would we learn? |
+|---|---|
+| Dec 29 Tuesday review · project PM with Web Client/OS | Check [link hygiene](https://github.com/efs-project/client-v2/issues/250) and [network choice](https://github.com/efs-project/client-v2/issues/272). What can an ordinary public QR promise today? Keep [historical replay](Designs/web-client-os/app-runtime-and-direct-launch.md#share-this-place-or-show-what-i-saw) separate. |
+| Next independent docs read · project PM with Content | Can a [recovery report](Brainstorms/2026-12-24-pm-funding-shared-software.md#keep-this-edition-usable) catch a missing dependency that an ordinary pin would miss? Compare effort and handoff cost. |
+| Next [independent release comparison](https://github.com/efs-project/client-v2/issues/277) · App Store PM | Can a guest distinguish [which rules passed](Brainstorms/2026-12-24-pm-funding-shared-software.md#review-this-release-under-these-rules) from a matching build? Keep a counterexample and a disagreement. |
+| Before choosing a catalog default · App Store PM and project PM | Does an unsafe, self-funded first result look like an endorsement? Compare [three sponsorship presentations](Brainstorms/2026-12-24-pm-funding-shared-software.md#back-this-app) against the unpaid store. |
+| Next external app author trial · Web Client/OS with SDK | Can a newcomer [share one useful reader](Designs/web-client-os/os-app-sdk.md#can-a-newcomer-share-a-useful-tool-in-one-afternoon) without a server or an edit to the shell? |
+
 ## Open
 
 ### Private work and public editions

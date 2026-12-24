@@ -670,6 +670,31 @@ Curators can publish competing rankings, blocklists, allowlists, categories,
 and moderation policies. Users may compose them locally. No moderation Lens
 deletes raw evidence or governs every independent gateway.
 
+### Paid review and sponsored order are different claims
+
+**Comparison only · 2026-12-24.** Keep the unpaid baseline in
+[One release on many shelves](#one-release-on-many-shelves). Ask a reader
+why an app is first, who reviewed it and which bytes they checked. The
+three answers may name different people.
+
+- **Commission a check.** A possible EFS curator account publishes its
+  versioned rulebook as an EFS file. A report names the exact release,
+  configuration, rules, checker and limits. Show payer relationship and
+  conflicting reports. Buying the work cannot buy the verdict. Match the
+  [rebuild evidence](#who-reproduced-what) to the same subject without
+  conflating a passing check with safe software.
+- **Back an app.** James proposed a selectable ranking by pooled remaining
+  support, possibly the initial order. That would be an explicit exception
+  to no paid placement, **not adopted**. Compare a labeled sponsored tab,
+  a clearly separate featured shelf and the proposed default. No paid
+  effect on organic results, availability of other orders, risk warnings,
+  direct links, package identity, grants or updates. The ranker has no
+  privileged position in EFS. Leave Arcade's own rules intact.
+
+Use the [service and sponsorship comparison](../../Brainstorms/2026-12-24-pm-funding-shared-software.md)
+for a test with a self-funded first result, conflicting reports and a
+reader who declines both services. No public account or fee policy selected.
+
 ### Spam and economics
 
 Permissionless publication permits squatting, typosquatting, dependency

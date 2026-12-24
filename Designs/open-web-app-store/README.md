@@ -55,7 +55,9 @@ attachments belong to the Web Client/OS.
 
 Full model and falsifiers: [[architecture]].
 Later design tests: [one release on many shelves](architecture.md#one-release-on-many-shelves)
-and [who reproduced what?](architecture.md#who-reproduced-what). Neither expands the MVP.
+and [who reproduced what?](architecture.md#who-reproduced-what).
+[Paid review and sponsored order](architecture.md#paid-review-and-sponsored-order-are-different-claims)
+are separate experiments. None expands the MVP or changes the unpaid baseline.
 
 ## Authority map
 

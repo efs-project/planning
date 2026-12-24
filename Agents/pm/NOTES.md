@@ -29,6 +29,29 @@ save a useful idea. Check the owning design and existing issues first.
 - Tell James where it landed. Distinguish a sent handoff from an acknowledged
   one and a local edit from a verified push. Flag any blocker.
 
+## Revisit and route
+
+Use the existing Tuesday review. [Stories worth retelling](../../Ideas.md#stories-worth-retelling)
+is a short index for talks, demos and product discussions. Keep the full
+story beside the owning test: who did what, what the next person could
+reuse, and what would go wrong without it. Label imagined scenes separately
+from observed results. Keep promising counterexamples and PM suggestions,
+not just direct requests. Attribute proposals accurately.
+
+- Check [questions to revisit](../../Ideas.md#questions-to-revisit) and new
+  [brainstorms](../../Brainstorms/INDEX.md) against actual product changes.
+  The index is selective. Include a neglected question when its trigger
+  has arrived or its assumptions have changed.
+- Investigate the most useful open question far enough to change a test,
+  route a specific gap or explain why it should wait. Record the date,
+  evidence and next trigger at its source. Retire resolved rows with a
+  link; don't keep copying them forward. No quota or routine backlog dump.
+- For a potential new product, name the recurring user, the outcome, the
+  simplest alternative and the evidence of demand. Check the [roster](../README.md)
+  and [engineering owners](../../EFS-v2-roadmap.md). Start with an existing
+  PM. Propose a dedicated PM to James only if distinct recurring work and
+  an ownership gap justify one. I cover unassigned comparisons in the meantime.
+
 ## Handoff
 
 - Current travel and accepted-talk state lives in

@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/efsv2/README]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/sdkv2/mvp-interface]], [[Designs/open-web-app-store/README]]
 **Inputs:** [[Designs/clientv2/README]] (historical requirements and mechanism evidence)
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14), @open-web-app-store-pm boundary review (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-24 — public starter kits and independent author test
+**Last touched:** 2026-12-24 — QR sharing, public starter kits and independent author test
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/read-path
 
@@ -20,6 +20,10 @@ Read [[Reviews/2026-12-15-web-client-reconciliation|Humanode evidence, design di
 - Keep file publication and voting separate. The preview reads Files on Testnet 5 and counts on Humanode mainnet. [[Designs/efsv2/living-elections|Ranked write-ins]] and [[Designs/efsv2/community-publishers|publisher authority]] are the next design work. A vote, placement or endorsement conveys no execution grant.
 - The Web Client / OS PM owns the cold and warm guest baseline, a second independent reader using [[Reviews/2026-12-15-efs-docs/README|EFS Docs]] as the proposed case, and playback scope with the v2 PM. Keep the current in-process host private while testing those boundaries.
 - For people and agents authoring queries, modules or translations, see [the content mapper trials](../../Reviews/2026-12-20-typescript-content-mappers.md). They show how a valid query can answer the wrong question and which checks already fit the client.
+
+[QR sharing](app-runtime-and-direct-launch.md#share-this-place-or-show-what-i-saw)
+is a later comparison: a place, a citation or a temporary public perspective.
+Keep the January event QR exact and independent of that work.
 
 ### What to check as the client evolves
 

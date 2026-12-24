@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]]
 **Inputs:** [[Designs/clientv2/fable-third-party-app-model-handoff]], [[Designs/clientv2/sdk-boundaries]]
 **Reviewers:** @direct-app-architecture (2026-08-22), @runtime-security (2026-08-22)
-**Last touched:** 2026-12-21 — first small App inside EFS, with a network-qualified event link
+**Last touched:** 2026-12-24 — distinguish a shared destination from a public replay
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy #topic/wasm #topic/wasi
 
@@ -138,6 +138,71 @@ security certification.
     exact runner profile/realization and its measured residuals. A future
     native Compartment, stronger iframe, Isolated Web App, or native host can
     replace a current adapter without redefining App or resource identity.
+
+## Share this place or show what I saw
+
+**James's QR idea · Dec 24 · design exploration beyond the January cut.**
+Two people at a conference disagree about what won a community vote. Alice
+scans Bob's screen. “Oh, you were looking at last night's result, before
+the correction.” Alice switches to today's result, then back to her own
+feed. She can point to what Bob saw without ever becoming Bob.
+
+**Where the control lives.** An app-only button knows the page but would
+make every app responsible for disclosure. The Shell alone can't know what
+a selected chapter or ballot means. Try one accessible **Share** control
+(QR icon in the top bar, also reachable from the app). The app proposes a
+typed public target through the [OS App SDK](os-app-sdk.md); the Shell
+validates, previews and encodes it. Start in Files. No new route grammar,
+permanent record or assumption that all apps can replay state.
+
+**What the overlay offers.** Put the local QR above the readable destination,
+Copy link and the choices below. Copy and scan must yield the same reviewed
+URL. Invalidate it on navigation, network change or a changed selection.
+In a room full of people, start with the public code. Cover the code while
+someone edits the options; reveal a perspective only after review.
+
+- **Share this place** (default). Rebuild a clean public link for the
+  current app, explicit network and path or object. Follow the existing
+  [link rules](#links-to-copy). A name may resolve differently tomorrow
+  or for a different reader. Omit incidental page queries and personal
+  perspective. Don't silently repurpose an existing suggested-Lens link.
+- **Cite this version** when available. Pin one exact revision. A citation
+  says nothing about the rest of the folder, ranking or renderer.
+- **Show what I saw** (optional, read-only). Preview the public sources
+  and their order, relevant revisions, filter/sort, View and release,
+  verified deployment and block hash for each source, including a separate
+  vote count if needed. State the page boundary and gaps. If used, the
+  sender's public address is a subject or attribution, never the viewer's
+  identity. A bare link is not proof that its purported sender authored it.
+
+**What stays home.** Generate locally without a QR service or shortener.
+Start from permitted public fields, not the browser URL or a session dump.
+Before displaying a sensitive selection, show what a stranger could infer
+about the sender's interests or relationships and let the sender remove it.
+No draft, private Lens list, history, token, wallet session, capability or
+grant. No implicit upload when the payload is too big: offer the ordinary
+link, or separately review publication of a portable public edition.
+
+**Pass condition.** With different defaults on two devices, compare the
+ordered public results and provenance at the same basis, not pixels. Respect
+Alice's exclusions. If a row is filtered, a block is unavailable, a View
+can't run or the input is live only, say **partial**, **unavailable** or
+**suggestion only**; offer today's view separately. Never substitute it as
+a match. Back restores Alice's page. Nothing installs, changes a saved Lens,
+applies a shared theme or prepares a write. Actions require a fresh read
+under Alice's own authority outside replay.
+
+**Evidence, not delivery.** [Files Copy link at caea2f6](https://github.com/efs-project/client-v2/blob/caea2f6fe45afa6bdbbd094b6113e27d13088023/apps/web/src/apps/files/views.ts#L550-L575)
+already qualifies the network and handles suggestions differently for names
+and places. [Listings have limits](https://github.com/efs-project/client-v2/blob/caea2f6fe45afa6bdbbd094b6113e27d13088023/apps/web/src/apps/files/target.ts#L328-L355).
+Test the [earlier cross-over into writes and memory](https://github.com/efs-project/planning/blob/984655b63e1b4a7231741414110119c40aee9b28/Decisions.md#L324-L326)
+against [link hygiene](privacy-and-agents.md#link-hygiene) and
+[read sessions](../../Reviews/2026-12-20-view-read-sessions.md). A local
+snapshot handle is not a portable replay. Related: [Everyone](https://github.com/efs-project/client-v2/issues/159),
+[folder Lens](https://github.com/efs-project/client-v2/issues/160),
+[query leakage](https://github.com/efs-project/client-v2/issues/250),
+[wrong network](https://github.com/efs-project/client-v2/issues/272) and
+[outbound review](https://github.com/efs-project/client-v2/issues/271).
 
 ## Generic App route
 
