@@ -5,7 +5,7 @@
 **Depends on:** [[app-runtime-and-direct-launch]], [[architecture-and-modules]], [[../sdkv2/web-client-os-boundary-pressure]]
 **Owner:** @web-client-os-pm
 **Reviewers:** @sdk-pm (2026-12-21, design review of 7baaf7c)
-**Last touched:** 2026-12-21 — SDK review, historical attribution and attempt lifetime
+**Last touched:** 2026-12-24 — independent author test after the built-in
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/app-model #topic/efsv2
 
@@ -68,6 +68,17 @@ The app receives an observation-only reference to its attempt. Teardown revokes 
 For a second app, extract the operations with identical meaning and test both consumers. For example, app logic could consume `records.read(ref)` through either a direct adapter or an OS adapter. Use the same public EFS value types and evidence fixtures. Only the OS adapter asks the host to resolve the scoped reference. Reject denied or unsupported calls explicitly, with no direct-network fallback. `readReceipt` stays product-specific. Keep shared code private in the client until independent consumers need a versioned package. Consider a separate repo only with a separate release and compatibility obligation.
 
 For the first isolated app, replay the same fixtures through a versioned channel. Bind requests to the host-issued instance and grants, validate inputs and limits, recheck before effects and delivery, and revoke on teardown. Zero grants permit only supplied display data. Never inherit a caller's grants when composing modules. Defer transport machinery, persistent app storage, package installation and a public ABI until a consumer needs each.
+
+## Can a newcomer share a useful tool in one afternoon?
+
+**Later experiment, not a January deliverable.** Give a developer outside
+the team public game records, a local fixture and the SDK guide. Ask them
+to build a read-only list and share an [inspectable preview](system-profiles-and-generations.md#share-a-tool-or-a-starter-kit)
+with a guest. Time how long it takes that guest to open the list, starting
+when the developer creates a blank project.
+Record where they needed our help. If they need a server, their own RPC
+connection, privileged host objects or an edit to the shell, name the
+missing capability before adding another API. This does not expand #244.
 
 ## Open questions
 

@@ -6,7 +6,7 @@
 **Inputs:** [[Designs/efsv2/hierarchical-files-and-folders]] (proposal-only `BindingScope` experiment)
 **Dated evidence:** [SDK v2 Ethereum standards census at `4d3e736`](https://github.com/efs-project/planning/blob/4d3e736524ca04cdadfb26fdd628fcd206fc8084/Designs/sdkv2/ethereum-standards-census.md)
 **Reviewers:** @core-authority-audit (2026-08-14; boundary repair 2026-08-15), @adversarial-architecture (2026-08-14; boundary repair 2026-08-15), @external-landscape (2026-08-14), @web-client-os-pm boundary review (2026-08-15)
-**Last touched:** 2026-09-04
+**Last touched:** 2026-12-24
 
 #status/draft #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/app-model #topic/trust #topic/content
 
@@ -127,6 +127,32 @@ remain separate gates.
    claims. Conflicting catalogs remain visible.
 4. Browse ordering and recommendation do not enter the install authority
    path. Acquisition resolves the same Release as a direct link.
+
+### One release on many shelves
+
+**Design test beyond the single-catalog MVP · 2026-12-24.** One author
+publishes a tiny reader for archived games. A teacher features it in a
+classroom folder, a historian puts the same release on a preservation
+shelf, and a player pins it on their profile. Nobody repackages it.
+Each can say *why* they chose it. The two communities can disagree on
+rank, suitability or which version to recommend.
+
+A Folder and View can present a shelf. Show the exact curator claim
+(`CatalogRelease` over its `CatalogEdition` for a catalog), separate from
+the author of the software and the person sharing the link. A vote may
+change the suggested default, never a reader's own choice. Remove one
+shelf: a direct link should still identify the exact release. Show missing
+bytes honestly. If retained and permitted, keep the manual, screenshots,
+runtime requirements, dependencies, source and rebuild evidence with the
+old edition. Make gaps visible even when the listing survives.
+
+[Palm's independent stores and software CDs](https://www.fastcompany.com/91648185/palmpilot-apps),
+[a user's account of beaming apps](https://news.ycombinator.com/item?id=51032833)
+and [PalmDB's preservation effort](https://palmdb.net/about) suggest three
+different jobs: **help me find it, let me give it to a friend, help us keep
+it working**. Fragmented discovery and unsafe downloads are costs to solve.
+Test paid curation, independent checks or maintaining a team's collection
+as optional services. Payment confers neither placement nor trust.
 
 ### Required journey: install, update, and rollback
 
@@ -686,6 +712,34 @@ Portable export includes source/build/rebuild evidence and exact bytes or
 honest missing-byte state. A “source preserved” claim additionally requires a
 self-contained recovery set; a live forge is not enough.
 
+### Who reproduced what?
+
+**Proposed release card · 2026-12-24.** A reader should be able to ask
+“Who checked the copy I am about to use?” Expand each claim to see its
+author, exact inputs, output, observation basis, date and missing evidence:
+
+1. Who published or signed this release? Which source, dependencies, recipe
+   and toolchain did a second builder use? Did the output match an
+   independently obtained reference, or only its own regenerated checksums?
+2. Was the **configured site** checked too, including RPC and contract
+   choices? If using IPFS, did the same import settings yield the stated CID?
+3. Which bytes did someone actually retrieve, from where and when? Which
+   runtime requests, browser assumptions or external services remain outside
+   that check? A matching bundle does not verify the running session.
+
+Show mismatches alongside matches. Seven bots using one CI operator are
+not seven independent witnesses. Group known shared infrastructure and mark
+unknown independence as `UNKNOWN`. An optional agent could watch selected
+releases, compare evidence and alert its reader to changes. Never run a
+recipe on discovery. Independent rebuilds require a separately approved,
+isolated environment. A match grants no permissions and is no safety verdict.
+
+[Client #277](https://github.com/efs-project/client-v2/issues/277) tracks
+the local rebuild comparison only. [Devnet #7](https://github.com/efs-project/devnet/issues/7)
+documents a historical recipe discrepancy, not an incident. See the
+[external comparisons](../../Grants/thedao-release-evidence.md) for why the
+boundaries matter. Neither issue delivers a public verification service.
+
 ## Availability, retention, export, and reconstruction
 
 Locators are separately authored claims that exact content may be fetched at
@@ -740,6 +794,11 @@ Review includes:
 Capability broadening, unknown capability schemas, executable build/install
 hooks, new dependency sources, publisher succession, and mutable remote-code
 boundaries are blocking diffs by default.
+
+Example update preview: **Same publisher. Different contract. Now requests
+network access. Two matching code builds; nobody checked this configuration.**
+Offer “Keep current version” and “Inspect changes”. Show migration effects
+separately: rolling back the app may not restore its data.
 
 ### Compromise
 

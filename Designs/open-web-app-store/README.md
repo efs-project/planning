@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/efsv2/README]], [[Designs/web-client-os/README]]
 **Inputs:** [[Designs/efsv2/hierarchical-files-and-folders]] (proposal-only `BindingScope` experiment)
 **Reviewers:** @core-authority-audit (2026-08-14; boundary repair 2026-08-15), @adversarial-architecture (2026-08-14; boundary repair 2026-08-15), @external-landscape (2026-08-14), @web-client-os-pm boundary review (2026-08-15), @abi-identity-lane, @catalog-trust-lane, and @scale-evolution-lane disposable-fixture review (2026-08-22)
-**Last touched:** 2026-09-04
+**Last touched:** 2026-12-24
 
 #status/draft #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/app-model #topic/trust #topic/content
 
@@ -54,6 +54,8 @@ installation, activation, grants, `StateBranch` contents, and state
 attachments belong to the Web Client/OS.
 
 Full model and falsifiers: [[architecture]].
+Later design tests: [one release on many shelves](architecture.md#one-release-on-many-shelves)
+and [who reproduced what?](architecture.md#who-reproduced-what). Neither expands the MVP.
 
 ## Authority map
 

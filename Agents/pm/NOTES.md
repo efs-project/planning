@@ -14,6 +14,21 @@
     details stay outside Git. Owner decisions and consequential external
     actions still require current authority.
 
+## Idea intake
+
+James's standing preference (2026-12-24): don't wait for a second request to
+save a useful idea. Check the owning design and existing issues first.
+
+- Add what changes our thinking, the source and a concrete example or next
+  test to the existing note. If another PM owns the work, send that PM the
+  question and the design it affects. Avoid parallel drafts and duplicate
+  tickets. Follow the [shared tracking rule](../../AGENTS.md#where-to-track-work)
+  for actionable implementation work.
+- Keep private context out of public notes. Distinguish evidence, proposals
+  and approved scope. A lead doesn't authorize a build, a release or outreach.
+- Tell James where it landed. Distinguish a sent handoff from an acknowledged
+  one and a local edit from a verified push. Flag any blocker.
+
 ## Handoff
 
 - Current travel and accepted-talk state lives in

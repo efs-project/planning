@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/open-web-app-store/architecture]]
 **Inputs:** [[Designs/clientv2/boot-and-profiles]], [[Designs/clientv2/packages-and-updates]], [[Reviews/2026-07-07-clientv2-corpus/research/closures-generations]] (historical evidence)
 **Reviewers:** @functional-generation-architecture (2026-08-15), @wasm-wit-runtime (2026-08-15), @precedent-product-boundary (2026-08-15), @open-web-app-store-pm boundary review (2026-08-15)
-**Last touched:** 2026-08-22
+**Last touched:** 2026-12-24 — direct sharing and public starter kits
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/wasm #topic/wasi
 
@@ -50,6 +50,42 @@ evaluator with Web-native objects and capability-shaped runners.
 This document does not authorize product implementation, a package/profile
 wire format, a public catalog, a new Core noun, a Nix evaluator in the browser,
 or an exact Wasm/WASI toolchain.
+
+## Share a tool or a starter kit
+
+**Later design test · 2026-12-24.** At a conference someone asks “Can I
+have that reader?” Share the exact app release by link or QR. If they ask
+“Can my class start with your whole archive?”, share a starter kit: a
+public guide, a small game catalog, a suggested reader release and example
+settings. Use the existing release and profile concepts, not a new kind of
+link. No store account or full OS install should stand between a guest and
+the guide.
+
+- **Prepare.** Build from an explicit list of public inputs. Never copy a
+  live workspace and try to scrub it. Before sharing or making any external
+  request, preview exactly what will leave, including nested links, which
+  assets travel and which still need a host. Leave out personal accounts,
+  credentials, grants, history, tracking IDs and subscriptions.
+- **Inspect.** Open a read-only summary and a built-in rendering of the
+  guide without a wallet. Don't fetch embedded third-party resources or
+  run the suggested app. Identify who assembled the kit and who authored
+  each release. [Wiki is a job](../../Reviews/2026-12-20-view-contract-v0.md#wiki-is-a-job-not-a-product):
+  the recipient can keep their own reader, Lens and defaults.
+- **Try, adopt, activate.** Keep these separate choices. A teacher can
+  fork the public selection with credit, preserve the original edition
+  and choose a different reader. Updates from either author are proposals,
+  not subscriptions or permission to migrate data. Compare
+  [release evidence](../open-web-app-store/architecture.md#who-reproduced-what)
+  alongside dependency, configuration and permission changes.
+
+**Recovery test:** remove the publisher, catalog service and original host
+from the fixture. Can a second client read the retained guide, recover
+the public data and substitute a compatible reader without rewriting the
+original edition? Repeat with a missing dependency: name the gap and keep
+the guide readable. See [keeping a working tool with its data](app-runtime-and-direct-launch.md#keep-a-working-tool-with-its-data).
+[Client #203](https://github.com/efs-project/client-v2/issues/203) covers
+inert View selection and [#271](https://github.com/efs-project/client-v2/issues/271)
+outbound review, not a runnable kit.
 
 ## Why this is foundational
 

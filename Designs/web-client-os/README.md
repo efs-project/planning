@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/efsv2/README]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/sdkv2/mvp-interface]], [[Designs/open-web-app-store/README]]
 **Inputs:** [[Designs/clientv2/README]] (historical requirements and mechanism evidence)
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14), @open-web-app-store-pm boundary review (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-22 — link the private draft and public edition review
+**Last touched:** 2026-12-24 — public starter kits and independent author test
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/read-path
 
@@ -16,6 +16,7 @@ Read [[Reviews/2026-12-15-web-client-reconciliation|Humanode evidence, design di
 - Keep the static guest path, thin Shell and lazy first-party Files app. Shared root, Topics and authored entries can form places without an owned Directory. A personal display filter cannot determine what exists there.
 - [January: built-in Achievements](app-runtime-and-direct-launch.md#january-cut-achievements-inside-efs). Reuse the shell for the exact event and receipt. Mount natively like Files. A sealed adapter for external apps is future work. [Client #244](https://github.com/efs-project/client-v2/issues/244).
 - [OS App SDK](os-app-sdk.md) gives hosted apps one interface for scoped EFS access. The host runs the official SDK. Start privately in `client-v2` and test Achievements before extracting shared services.
+- Later tests: can a friend [share one tool or a public starter kit](system-profiles-and-generations.md#share-a-tool-or-a-starter-kit) without sharing authority? Can a new developer [make one in an afternoon](os-app-sdk.md#can-a-newcomer-share-a-useful-tool-in-one-afternoon)?
 - Keep file publication and voting separate. The preview reads Files on Testnet 5 and counts on Humanode mainnet. [[Designs/efsv2/living-elections|Ranked write-ins]] and [[Designs/efsv2/community-publishers|publisher authority]] are the next design work. A vote, placement or endorsement conveys no execution grant.
 - The Web Client / OS PM owns the cold and warm guest baseline, a second independent reader using [[Reviews/2026-12-15-efs-docs/README|EFS Docs]] as the proposed case, and playback scope with the v2 PM. Keep the current in-process host private while testing those boundaries.
 - For people and agents authoring queries, modules or translations, see [the content mapper trials](../../Reviews/2026-12-20-typescript-content-mappers.md). They show how a valid query can answer the wrong question and which checks already fit the client.
