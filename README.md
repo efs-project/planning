@@ -35,7 +35,7 @@ Answer a decision by replying with its code (`R1A`, `FJ-1a`) — in chat to an a
 
 Agents read [the shared rules](./AGENTS.md), work in the relevant design, and route decisions to you. Design promotion, milestone scope and owner rulings remain yours. [Planning keeps the why; the owning repo tracks the work](./AGENTS.md#where-to-track-work). A chat alone isn't a handoff.
 
-[How the teams fit together](./Reviews/2026-12-24-efs-organization/README.md) — December review and proposed handoff experiment, not a change of authority.
+[How the teams fit together](./Reviews/2026-12-24-efs-organization/operating-model.md) — proposed EFS Operating Model 1.0, tested against handoffs and GitHub records; not a change of authority.
 
 The full protocol, conventions, and hard rules live in [`AGENTS.md`](./AGENTS.md) and [`Onboarding/`](./Onboarding/). You don't need to read them to use this vault.
 

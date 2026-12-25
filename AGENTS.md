@@ -34,7 +34,7 @@ For a talk, slide deck, essay, pitch, or product brainstorm, start with James’
 
 Then read **current state** for whatever you're touching: [`Open-Decisions.md`](./Open-Decisions.md) (what needs the owner), [`Kanban.md`](./Kanban.md) (what's in flight), and your task's design-folder `README.md` (the map of current vs. historical vs. blocked — it changes fast).
 
-**Named role?** Find your short profile in [Agents](./Agents/README.md). Read only that profile; use its optional `NOTES.md` for cross-harness IDs and handoffs when needed. No startup script or extra launch guide. Verify assigned source revisions; missing v2 maps aren't permission to substitute v1.
+**Named role?** Use [Agents](./Agents/README.md) for your profile or brief. Read only yours; use optional `NOTES.md` for handoffs when needed. No startup script or extra launch guide. Verify assigned source revisions; missing v2 maps aren't permission to substitute v1.
 
 Load the rest **when it's relevant**:
 
@@ -108,6 +108,6 @@ Adopted EFS v2 rulings live in [`Designs/efsv2/owner-rulings.md`](./Designs/efsv
 
 ## Sibling repos under /efs/
 
-`contracts/` (Solidity, ADRs, specs — also hosts the live nextjs explorer), `sdk/` (JS/TS — **exists and is in flight**, branch `chore/scaffold`), `client/` (v1 Vite/Lit client, **hibernating**), `planning/` (this vault). Details: [`Onboarding/repo-map.md`](./Onboarding/repo-map.md).
+Use `contracts-v2/`, `sdk-v2/` and `client-v2/` for v2. The unsuffixed repos are legacy, including the [merged v1 SDK](https://github.com/efs-project/sdk/pull/1). Check the [repo map](./Onboarding/repo-map.md) before following older paths.
 
 Cross-repo reads via sibling paths — **count `../` from the file you are writing in**: `../contracts/…` from vault root, `../../` from `Designs/`, `../../../` from `Designs/efsv2/`. Getting this wrong is the most common broken link in the vault. Never use absolute `/efs/...` paths in committed files — bakes in a mount point.

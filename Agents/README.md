@@ -33,6 +33,8 @@ Folder names are stable role IDs, independent of harness or model.
 | Integration & Test Lead | [integration-test-lead](./integration-test-lead/SOUL.md) |
 | Security Reviewer | [security-reviewer](./security-reviewer/SOUL.md) |
 
+For the **Content Lead** and project home, use the [product brief](../Brainstorms/2026-12-20-content-efs-eth-front-page.md) and [current checkpoint](../EFS-v2-roadmap.md#checkpoints). A named responsibility need not have a separate profile.
+
 Media Library and Booru are separate; clarify an ambiguous combined title.
 
 ## Profiles and notes

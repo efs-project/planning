@@ -1,5 +1,7 @@
 # EFS as an open source organization
 
+**Start with [EFS Operating Model 1.0](operating-model.md) · proposed, not adopted.** [What new readers recovered](field-tests.md) · [GitHub replay and rename rehearsal](workbench.md). The earlier notes below explain alternatives; they aren't extra startup steps.
+
 **24 December 2026 · Project PM · operating proposal, not policy.** [Evidence and research](evidence.md) · [Try it on January work](pilot.md) · [Retire v1 safely](cutover.md). For live work use the [roadmap](../../EFS-v2-roadmap.md), [tracking and coordination rules](../../AGENTS.md#efs-v2-coordination) and [role directory](../../Agents/README.md).
 
 **The test of our organization is whether someone can go to sleep and someone else can finish the right thing.** A person opening a friend's Achievement on a phone shouldn't have to understand four repos. The person taking over that test shouldn't have to reconstruct four conversations.

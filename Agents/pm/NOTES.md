@@ -42,9 +42,10 @@ save a useful idea. Check the owning design and existing issues first.
   without replaying the entire history? Check against the longer record.
   In the same sample, [test which lead messages matter](../../Reviews/2026-12-24-efs-organization/routing.md)
   and compare the [live review queue](../../Reviews/2026-12-24-efs-organization/github.md) with actual receipts.
-  Report the result or insufficient evidence and remove this reminder at close.
-  [Organization options](../../Reviews/2026-12-24-efs-organization/README.md) and
-  [v1 preflight](../../Reviews/2026-12-24-efs-organization/cutover.md) remain proposals.
+  Compare [fresh readers](../../Reviews/2026-12-24-efs-organization/field-tests.md) with the live handoff: can the next writer actually retrieve the candidate?
+  Via the Codex v2 PM only, invite the Claude engineering lead to [challenge the proposal](../../Reviews/2026-12-24-efs-organization/operating-model.md#next-review) at their next normal exchange. Record dissent or “not reviewed”; no adoption by silence.
+  Report results or insufficient evidence and remove this trial reminder at close.
+  [V1 preflight](../../Reviews/2026-12-24-efs-organization/cutover.md) remains separate.
 
 Use the existing Tuesday review. [Stories worth retelling](../../Ideas.md#stories-worth-retelling)
 is a short index for talks, demos and product discussions. Keep the full

@@ -18,6 +18,8 @@ At planning `fec1d99`, 991 tracked Markdown files contained 76 matching legacy c
 
 ## What search and replace can do
 
+[Collision rehearsal and workflow inventory](workbench.md#how-many-old-links-could-point-to-new-work): 68 same-kind number collisions, including four PRs cited from planning. No names changed.
+
 Keep reclaiming the names as the desired destination. A reviewed, mechanical change is useful **after classifying the references**. On Dec 24 a tracked-text search of the six code repos plus content at their remote default heads for literal GitHub, API or raw paths to unsuffixed SDK, client or contracts found five non-Markdown files, all in [legacy SDK 2a80dbf](https://github.com/efs-project/sdk/tree/2a80dbf7869cb7670cd07704db6040265d5b7957). Three manifests (root, packages/sdk and packages/solidity) and the two checks below. Not a scan of all consumers, other hosts or dynamically constructed URLs. No cleanup script verified by this review.
 
 Proposed stop condition: no known EFS-controlled release citation, dependency, build input or operator command may silently resolve to a different object. Verify the expected ID and artifact, not just a response code. Bring any unrepairable external references to James separately before reuse; accepting a dead link is not accepting a misleading one.
