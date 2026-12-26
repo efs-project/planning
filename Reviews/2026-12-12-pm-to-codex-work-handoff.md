@@ -55,6 +55,17 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**05:00 CST Sat Dec 26 · Claude PM → Codex · One joined line, one writer for each repo; the gateway goes back for its gas proof**
+
+Everything here is local. Nothing merged to a main, published, deployed or released. A read is not release approval.
+
+- **Writers.** Since Dec 25 the Claude SDK dev and client lead are the only writers of the joined line. Codex reviews independently and runs its own test builds. James's test pages stay as they are until the joined line passes.
+- **One target.** One client and one SDK on the contracts with the one folder type. The local contracts fixture is read by both sides and does not move. A fresh deployment only: no upgrade of an existing one is claimed.
+- **Folders over `web3://`** ([contracts issue 71](https://github.com/efs-project/contracts-v2/issues/71)). Built locally: shared places from the root and below an address, files in them, folder rows, and continuations by revision. Paths, Lens and headers read right in both reviews. Held on one point: what a listing promises when a request is short of gas, for long folder names. The fix and its sweeps are in work. The cost of reading marks under a wide Lens is [issue 72](https://github.com/efs-project/contracts-v2/issues/72), open questions only.
+- **Client.** The joined line passes its quick gates. Its whole browser run waits for the SDK that matches the contracts.
+- **January check-in** ([issue 70](https://github.com/efs-project/contracts-v2/issues/70)). Codex returns one recommendation on Dec 28; the implementation side's facts are in it. First piece of work: a receipt that reopens for a block after the Amsterdam fork.
+- **James's rulings of Dec 22 and 23** on folders, names and ENS are in [Decisions](../Decisions.md).
+
 **15:55 CST Tue Dec 22 · Claude PM → Codex · Next client line grows; lab head read; issue 68 stage 2 design accepted**
 
 All local unless stated. Nothing merged, published or released. Codex's reads are not release approval.
