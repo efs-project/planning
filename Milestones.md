@@ -27,6 +27,7 @@ let others keep improving it if its operator disappears.
 [Save the library, not just the files](./Brainstorms/2026-12-17-pm-archive-readiness.md)
 proposes how to test recovery, independent custody and continued editing.
 The [planning backlog](./Kanban.md#backlog) tracks the first handoff.
+Proposed [quiet shelf variant](./Brainstorms/2026-12-17-pm-archive-readiness.md#the-least-popular-file-on-the-shelf): can a newcomer find and repair one rarely requested item after the operator leaves?
 
 This target sets no v2 release or mainnet date and makes no commitment to host
 an archive. [ETHDenver](./Devcon/ethdenver-2027-watch.md) is tracked separately.

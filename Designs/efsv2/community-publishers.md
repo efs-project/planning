@@ -4,7 +4,7 @@
 **Target repos:** planning, contracts, sdk, client
 **Depends on:** [[efs-foundations]], [[lens-spec]], [[posting-keys-and-copied-authorship]]
 **Reviewers:** [[../../Reviews/2026-12-15-community-decisions#Design review|EFS v2 PM, Web Client / OS PM and specialist reviews]]
-**Last touched:** 2026-12-20 — community contract templates and two-group acceptance case
+**Last touched:** 2026-12-25 — directory and ballot example only
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/governance
 
@@ -142,6 +142,12 @@ For an endorsement-only question, declare **Yes / withdraw endorsement** instead
 **A tally is not a tag.** Show the decision and the last published statement separately if they differ. Time passing cannot erase a stored TAG: a later transaction must apply a change or release. Measure the delay and cost, including who pays. A separate list of pending proposals may help the publisher; ordinary readers must not need it to discover a tag.
 
 **Keep placement and endorsement separate.** Today's `featured.poll.json` can move the current File to the top of a folder even after an edit. A TAG endorsing release R must never follow it to R+1. Neither grants execution rights. For a published TAG, test a Lens ordered [A, B] where A denies and B endorses: “Does my Lens endorse it?” is No; “Does anyone on my list endorse it?” is Yes. After A releases, both are Yes. Compare points and pages under the **same** question. [[../../Reviews/2026-12-15-community-decisions#Compatibility checks|Pinned behavior]].
+
+### Listing is not consent or a vote
+
+**Additional example for review, not a change to the templates.** A club discovers a public guide, summarizes it and elects it as the default. The writer never applied for a listing. A second club rejects it. Can the reader distinguish authorship, a request for inclusion (if evidenced), the curator's claim, the ballot outcome, what the group actually published and what their own Lens chose? With permission to link but not republish, stop at a link.
+
+Now replace the description and leave a prior catalog answering. Neither change should move the vote to another edition. An anti-spam payment is not proof of unique participation. A failed eligibility check does not mean someone voted against. Compare [the directory evidence](../../Reviews/2026-12-25-freenet-design-checks.md#a-directory-has-a-byline) with [SDK #66](https://github.com/efs-project/sdk-v2/issues/66) and [contracts #67](https://github.com/efs-project/contracts-v2/issues/67).
 
 ### One substrate, different communities
 

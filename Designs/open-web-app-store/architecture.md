@@ -6,7 +6,7 @@
 **Inputs:** [[Designs/efsv2/hierarchical-files-and-folders]] (proposal-only `BindingScope` experiment)
 **Dated evidence:** [SDK v2 Ethereum standards census at `4d3e736`](https://github.com/efs-project/planning/blob/4d3e736524ca04cdadfb26fdd628fcd206fc8084/Designs/sdkv2/ethereum-standards-census.md)
 **Reviewers:** @core-authority-audit (2026-08-14; boundary repair 2026-08-15), @adversarial-architecture (2026-08-14; boundary repair 2026-08-15), @external-landscape (2026-08-14), @web-client-os-pm boundary review (2026-08-15)
-**Last touched:** 2026-12-24
+**Last touched:** 2026-12-25
 
 #status/draft #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/app-model #topic/trust #topic/content
 
@@ -661,6 +661,12 @@ or object. Network, wallet, secrets, signing, and writes remain separately
 granted and default denied.
 
 ## Catalog discovery, ranking, moderation, and spam
+
+### Who asked to be listed?
+
+**Proposed catalog test.** A club includes an app whose publisher never submitted it. Show the publisher's release, the club's selection and a generated synopsis with separate bylines and dates. Distinguish “publisher requested listing”, “curator found it” and “request unknown”. Record the policy in force and honor applicable exclusions. Discovery alone gives no permission to redistribute, execute or imply endorsement.
+
+Change the catalog address twice while leaving the first one reachable. Let a different publisher reuse the display name. Without evidence binding successors, preserve the old citation and mark freshness unknown. A summary of recent reviews must say how much it covered, even when that limited request succeeded. Test [the same release on two hosts](../../Reviews/2026-12-25-freenet-design-checks.md#the-same-code-can-gain-a-power): a review of the bytes need not cover a new effective permission.
 
 ### Explore from a release
 

@@ -5,7 +5,7 @@
 **Depends on:** [[README]], [[product-charter-and-roadmap]], [[architecture-and-state]], [[views-extensions-and-capabilities]], [[Reviews/2026-08-13-efs2-stage-a-corpus/chapters/bakeoff-spec]]
 **Supersedes:** —
 **Reviewers:** —
-**Last touched:** 2026-08-25
+**Last touched:** 2026-12-25
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/read-path #topic/graph-queries #topic/app-model #topic/privacy
 
@@ -573,6 +573,10 @@ interest leakage, implicit chain/ABI/resolution change, unbounded redirect/
 recursion/size/time, private-network/metadata access or callback-policy bypass
 stops that arm. Do not waive it as an edge case; shrink the supported surface or
 change the result/cache architecture and rerun the whole matrix.
+
+### E4 variant: the missing correction
+
+**Proposed.** Show a clean report over the newest 20 comments, then put a correction just outside that window. Repeat with 20 returned because the next page timed out. Have the user export both. A complete sample and an interrupted traversal may look identical; the Inspector, summary and export should preserve the declared scope, basis, effective limits and unresolved coverage. Fail if either becomes “no corrections” for the entire history. [Source comparison](../../Reviews/2026-12-25-freenet-design-checks.md#the-surviving-reply).
 
 ## E5 — extension isolation and revocation
 

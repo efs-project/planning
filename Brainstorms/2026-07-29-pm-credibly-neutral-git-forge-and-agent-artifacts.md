@@ -338,6 +338,10 @@ The first bounded prototype should:
 
 This is a prototype acceptance suite, not a promise to ship all forge features.
 
+### Addendum, Dec 25: the reviewer returns
+
+**Proposed failure case.** Two mirrors produce the same working tree. Only one retains the annotated tag, target, ancestors and exact commit named by a signed review. Lose a chunk needed only for that history after initial read-back. Can someone with no original forge account tell what still works, restore the missing objects from an authorized clone and verify the old review? A tips-only rescue can miss a parent. A replacement pack can preserve Git identity without preserving the exact published artifact. Keep those claims separate and don't transfer the old review to a new snapshot. [Comparison and format limits](../Reviews/2026-12-25-freenet-design-checks.md#rescue-an-old-review).
+
 ## Threats the dedicated pass must break
 
 - replay, reordering, equivocation, stale-but-valid signed refs;

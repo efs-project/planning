@@ -6,7 +6,7 @@
 **Related research:** [[ethereum-first-efs-and-os]]
 **Supersedes:** —
 **Reviewers:** @cross-platform-mounts, @efs-architecture-audit, @metadata-mapping (2026-07-22 gap audit)
-**Last touched:** 2026-07-22
+**Last touched:** 2026-12-25 — read-only disconnect example only
 
 #status/draft #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client
 
@@ -647,6 +647,8 @@ Writable follow-up tests, if that work is commissioned:
 22. **Key separation:** change Unix UID, Ethereum relayer, RPC endpoint, or storage credentials. EFS authorship does not change.
 23. **Public unlink:** unlink the last visible name. The path disappears, open handles survive, and the mount never claims remote bytes were physically erased.
 24. **Unsupported semantics:** attempt device nodes, setuid, global locks, ACL changes, and atomic cross-author rename. Each is rejected or explicitly local—never silently overstated.
+
+**Proposed combination of tests 2 and 15:** Disconnect halfway through a directory walk. Start a fresh mount generation, then deliver an empty response from the old one. A previously open handle may still serve its verified revision or report an explicit failure. A new lookup must not inherit the earlier negative result. Confirm with a native application that retries once: no false “missing file”, no mixing revisions, no claim of a second durable copy from the mount cache. [Failure evidence](../../Reviews/2026-12-25-freenet-design-checks.md#the-misleading-zero).
 
 ## 13. What this changes in the broader EFS research
 

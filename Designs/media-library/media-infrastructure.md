@@ -4,7 +4,7 @@
 **Target repos:** planning, contracts, sdk, client
 **Depends on:** [[Designs/efsv2/README]], [[query-and-indexing]]
 **Reviewers:** 2026-08-14 — independent authority/architecture pass; no Critical or Important finding after repair
-**Last touched:** 2026-08-22
+**Last touched:** 2026-12-25
 
 #status/draft #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/media-library #topic/content #topic/privacy #topic/read-path
 
@@ -365,6 +365,10 @@ reconstruction. Do not replace it with a prose-only example.
 
 Scale, gas and operational gates are owned by [[query-and-indexing]],
 [[booru-app]] and [[plex-jellyfin-app]].
+
+### Proposed recovery variant: the missing middle
+
+An old lecture's poster and first minute both load. After initial read-back, lose one middle segment of its selected rendition while a different edit still plays from another host. A cold reader must distinguish a working preview from a complete playable edition. Keep the timestamped citation and identify the missing range only as precisely as the evidence allows. No silent splice from the other edit. Repair from an authorized independent copy and check the same range and whole rendition again without the original operator. Record **when** each worked, not an indefinite availability claim. See [the quiet shelf](../../Reviews/2026-12-25-freenet-design-checks.md#the-quiet-shelf).
 
 ## Limitations
 

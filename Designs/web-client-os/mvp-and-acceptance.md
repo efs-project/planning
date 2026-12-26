@@ -4,7 +4,7 @@
 **Target repos:** planning, client, sdk
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/technology-foundation]], [[Designs/web-client-os/web-platform-standards-and-forward-profile]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/efsv2/core-architecture-candidate]]
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14)
-**Last touched:** 2026-10-01
+**Last touched:** 2026-12-25
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/read-path #topic/files #topic/actions #topic/performance
 
@@ -929,6 +929,12 @@ No current packet forces a client-specific Core noun. The sharp shared pressure
 remains bounded complete enumeration with pinned basis/coverage and a
 write/read-back path whose selected Binding leaves are actually visible under
 the named mount-local namespace/content Plans.
+
+### Later Sync comparison: can the copy stand alone?
+
+For [client #201](https://github.com/efs-project/client-v2/issues/201), distinguish a one-time copy from an agreement to follow updates. Queue a guide and diagram, acknowledge both, then drop the diagram before storage. Do not count a subscription, two gateways backed by one node, or the sender's own cached read as independent recovery. Identify the gap. After a capacity failure, resume only the missing work. A guest using another operator can verify both artifacts with the source absent. Keep author, copier and destination acceptance separate.
+
+Correct the guide after the copy. A one-time copy stays exact. A follower can report its last verified edition while disconnected, then catch up without changing the old citation. Record independent read-back separately from any promise about future retention. [Why the extra reader matters](../../Reviews/2026-12-25-freenet-design-checks.md#the-second-reader). Proposed beyond the guest baseline; no added launch gate.
 
 ## Development venue and repository posture
 

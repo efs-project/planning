@@ -4,7 +4,7 @@
 **Target repos:** planning, sdk, contracts, client
 **Depends on:** [[README]], [[ethereum-standards-census]], [[../efsv2/system-constitution]], [[../efsv2/layered-type-system-and-data-abi]], [[../web-client-os/type-data-abi-boundary-pressure]]
 **Reviewers:** @local-authority (2026-08-22)
-**Last touched:** 2026-09-10
+**Last touched:** 2026-12-25
 
 #status/draft #kind/design #repo/planning #repo/sdk #repo/contracts #repo/client #topic/efsv2 #topic/read-path #topic/onchain
 
@@ -239,6 +239,14 @@ expected address, dependency graph, observation block and local fallback.
 Deployment verifies the selected execution profile first and canonical
 read-back verifies runtime and dependencies afterward. No factory or helper is
 assumed present merely because an EIP is Final or an address is conventional.
+
+### A consumer loses contact halfway through a read
+
+**Proposed variant for [SDK #95](https://github.com/efs-project/sdk-v2/issues/95) and [#69](https://github.com/efs-project/sdk-v2/issues/69).** A guide listing starts at block A, times out, then receives page two at B and a delayed empty response at A. A second consumer must be able to explain which result was last verified, what range is missing and how to restart. Never assemble a complete listing from mixed bases or cache a disconnect as absence. Keep a checked empty window distinct from complete coverage of the subject.
+
+For a [repair hint](../../Reviews/2026-12-25-freenet-design-checks.md#the-misleading-zero), permute an explicitly unordered set, then remove one withdrawal. Only the latter should require reconciliation. Never normalize away a difference in ordered output, proof inputs, exact revisions or canonical bytes. An update notice can prompt a new read; it cannot advance a pinned one.
+
+**Try the guide without the team.** Give an independent developer and a fresh coding agent only the public SDK example, the same fixtures and no wallet. Include a bad response and a missing prerequisite. Can both distinguish failed validation from a check that never ran, without internal imports or maintainer hints? Feed the first missing explanation back to the guide. [Why a green exit isn't enough](../../Reviews/2026-12-25-freenet-design-checks.md#teach-the-next-builder).
 
 ## Environment profiles
 

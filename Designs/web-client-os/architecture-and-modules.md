@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]], [[Designs/efsv2/hierarchical-files-and-folders]]
 **Standards profile:** [[Designs/web-client-os/web-platform-standards-and-forward-profile]]
 **Reviewers:** @historical-client-architecture (2026-08-14), @current-v2-read-path (2026-08-14), @web-platform-standards (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-24 — link the reader's choice of individual functions to the existing service slots
+**Last touched:** 2026-12-25 — example of a replaceable change finder
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy
 
@@ -379,6 +379,14 @@ for the proposed JS and Wasm comparison. Keep an explicitly replaceable
 slot separate from an internal dependency. Try ordering already-read rows
 before [loading data](../../Reviews/2026-12-24-web-of-components.md#then-let-the-user-change-how-data-loads).
 The host still checks the bytes and can recover without the chosen loader.
+
+**Later example: find what changed.** A school and a museum annotate
+the same guide offline. Let a swappable function compare two public
+inventories and suggest which records to request. Give it no network or
+publication authority. [Replay notices out of order](../../Reviews/2026-12-25-freenet-design-checks.md#let-two-clubs-meet-offline),
+omit a withdrawal and compare with a full read. A host unable to check
+coverage must fall back or say “partial”. Agreement on the evidence
+need not mean choosing the same front page.
 
 Illustrative slots include:
 

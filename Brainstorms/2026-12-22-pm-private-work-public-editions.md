@@ -29,6 +29,10 @@ A player taps **Why this version?** She sees *Written by Alice · corrected by B
 
 The first site disappears. A developer who never met Alice can still verify the surviving copies and make an accessible audio guide from the permitted material. If the diagram is missing, the app says so. The developer inherits the community's work, not its correspondence.
 
+### The handoff is the product
+
+**Proposed goal, Dec 25.** A person arriving after the original team leaves can do *one more useful thing*. A teacher repairs a missing audio description. A new club can keep an old game guide and explain why it chose a different edition. A developer can rebuild the release a reviewer actually tested. In every case the newcomer gets the public work and a way to check it, not the author's private workspace, powers or audience. [Test the handoff](../Reviews/2026-12-25-freenet-design-checks.md) with a fresh reader; the original author's green check is only the beginning.
+
 ## What connects the products
 
 | In the client | Useful promise | Boundary |

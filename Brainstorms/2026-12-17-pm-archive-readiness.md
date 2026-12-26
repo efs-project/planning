@@ -38,6 +38,10 @@ Start with [EFS's own SDK and Views guides](./2026-12-15-pm-efs-docs.md), includ
 4. **Keep editing.** Two curators publish conflicting corrections. A second client can recover both, their authors and the earlier edition, then select a different default. Like the [Humanode demo](../Reviews/2026-12-15-humanode-debrief.md), a vote can choose what appears first. It cannot erase alternatives, establish truth or impersonate a previous publisher.
 5. **Hand off again.** Have a new steward take over a shelf and repeat the cold read. Record time to first verified read, coverage against the known inventory, lost links, unattributed changes, manual steps, costs, and who will pay for storage and check it again. If the simpler export works just as well, use it. A small success does not prove archive-scale economics.
 
+### The least popular file on the shelf
+
+**Dec 25 variant, same exercise.** Leave the busy guide and thumbnail online but quietly drop an older accessible audio description from one copy. A volunteer with only a public inventory and the right to help should be able to identify exactly what is missing, supply that one item and let a stranger verify it without the operator. Try again with no surviving copy: preserve the citation, report the gap, never quietly substitute the popular edition. Watch both **missing items a newcomer can identify** and **items independently restored**. Do not collect people's reading histories. [Freenet comparison](../Reviews/2026-12-25-freenet-design-checks.md#the-quiet-shelf).
+
 ## Adopt a Shelf
 
 > I have 500 GB. Help me keep a collection I care about alive.

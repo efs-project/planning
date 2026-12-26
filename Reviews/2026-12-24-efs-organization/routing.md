@@ -34,6 +34,12 @@ Starting choices to test **where available**, not a claim about account entitlem
 
 [Codex model guide](https://learn.chatgpt.com/docs/models) and [delegation](https://learn.chatgpt.com/docs/agent-configuration/subagents): Ultra can proactively involve subagents; it isn't merely longer individual reasoning. [Claude Code model configuration](https://code.claude.com/docs/en/model-config) differentiates Opus for general engineering, Sonnet for lighter work and Fable for especially hard or long tasks. These are vendor descriptions, not EFS performance results. Pick for the *consequence of being wrong*, not title, file extension or diff size. A small model can add an escalation; it can't waive one.
 
+## An example from Freenet
+
+**Dec 25 comparison for the existing trial.** [Review guidance](https://github.com/freenet/freenet-agent-skills/blob/227258d6e55254e684c3ca124a88fcada20496f7/skills/pr-review/SKILL.md#L75-L98) routes by the actual diff, escalating uncertainty and changes to authority or data. [Debugging guidance](https://github.com/freenet/freenet-agent-skills/blob/227258d6e55254e684c3ca124a88fcada20496f7/skills/systematic-debugging/SKILL.md#L15-L30) asks for the smallest reproduction that still shows the failure. These documents describe a process, not measured savings. Don't copy their skip list: even a version or metadata edit can change an EFS release identity or trust decision.
+
+In the same PM sample, try removing the PR title. Can the reviewer still name the risk, the smallest evidence needed and who can resolve it? Treat [zero meaningful checks](../2026-12-25-freenet-design-checks.md#teach-the-next-builder) as inconclusive even on a successful exit. No added reviewer, new tool, review waiver or second trial.
+
 ## A paper replay, not a live change
 
 Three examples from the public record:

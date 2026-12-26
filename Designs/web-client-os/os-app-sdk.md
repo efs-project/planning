@@ -5,7 +5,7 @@
 **Depends on:** [[app-runtime-and-direct-launch]], [[architecture-and-modules]], [[../sdkv2/web-client-os-boundary-pressure]]
 **Owner:** @web-client-os-pm
 **Reviewers:** @sdk-pm (2026-12-21, design review of 7baaf7c)
-**Last touched:** 2026-12-24 — independent author test after the built-in
+**Last touched:** 2026-12-25 — host upgrades and interrupted recovery
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/app-model #topic/efsv2
 
@@ -68,6 +68,12 @@ The app receives an observation-only reference to its attempt. Teardown revokes 
 For a second app, extract the operations with identical meaning and test both consumers. For example, app logic could consume `records.read(ref)` through either a direct adapter or an OS adapter. Use the same public EFS value types and evidence fixtures. Only the OS adapter asks the host to resolve the scoped reference. Reject denied or unsupported calls explicitly, with no direct-network fallback. `readReceipt` stays product-specific. Keep shared code private in the client until independent consumers need a versioned package. Consider a separate repo only with a separate release and compatibility obligation.
 
 For the first isolated app, replay the same fixtures through a versioned channel. Bind requests to the host-issued instance and grants, validate inputs and limits, recheck before effects and delivery, and revoke on teardown. Zero grants permit only supplied display data. Never inherit a caller's grants when composing modules. Defer transport machinery, persistent app storage, package installation and a public ABI until a consumer needs each.
+
+### Upgrade the host without upgrading the app
+
+**Proposed compatibility exercise.** Keep the exact app and helper bytes. Upgrade the host so it now understands a previously ignored background request. Compare what could actually run before and after. A new power waits for informed approval, including when an existing broad grant looks sufficient. Revoke before dispatch: no external effect. Give a guest no recovery or key-export route through the app.
+
+Resolve request A in a second tab, start B under another account and deliver the old list with A but not B. Neither reopen A nor lose B. An answer belongs only to the original caller, account, exact action and live session. Repeat with [a skipped state migration](../../Reviews/2026-12-25-freenet-design-checks.md#upgrade-twice). A returning author can recover notes without inheriting old grants. These are later host tests, not a request to add background execution.
 
 ## Can a newcomer share a useful tool in one afternoon?
 
