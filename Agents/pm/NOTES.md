@@ -43,7 +43,7 @@ save a useful idea. Check the owning design and existing issues first.
   In the same sample, [test which lead messages matter](../../Reviews/2026-12-24-efs-organization/routing.md)
   and compare the [live review queue](../../Reviews/2026-12-24-efs-organization/github.md) with actual receipts.
   Compare [fresh readers](../../Reviews/2026-12-24-efs-organization/field-tests.md) with the live handoff: can the next writer actually retrieve the candidate?
-  Via the Codex v2 PM only, invite the Claude engineering lead to [challenge the proposal](../../Reviews/2026-12-24-efs-organization/operating-model.md#next-review) at their next normal exchange. Record dissent or “not reviewed”; no adoption by silence.
+  [Engineering feedback received Dec 25](../../Reviews/2026-12-24-efs-organization/operating-model.md#engineering-feedback). No repeat request. At turnover [check the joined build](../handoff-template.md#restarting-shared-work): one implementation owner, distinct contributors, exact tested inputs vs pending work. Can a fresh reader tell when **not** to take over? Check private evidence only where authorized. Stop the shortcut on a wrong candidate or authority, even if caught in time.
   Report results or insufficient evidence and remove this trial reminder at close.
   [V1 preflight](../../Reviews/2026-12-24-efs-organization/cutover.md) remains separate.
 

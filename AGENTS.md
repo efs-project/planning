@@ -26,6 +26,8 @@ James's Dec 15 direction supersedes the temporary Dec 12 staffing split. **Codex
 
 Use issues, PRs and Git for routine work, including direct technical comments. **Only the Codex EFS v2 PM and Claude EFS v2 PM message across teams directly.** Bring design conflicts, dependencies and decisions to your own PM; the two PMs reconcile them and surface consequential tradeoffs to James. No need to relay ordinary tickets or wake idle agents. This routing grants no release, spending or deployment authority.
 
+At a restart or transfer, check [who is assembling the build and which version was tested](./Agents/handoff-template.md#restarting-shared-work) before starting overlapping work. No new form.
+
 ## Start here
 
 For a talk, slide deck, essay, pitch, or product brainstorm, start with James’s [founder manifesto](./MANIFESTO.md). Choose a [line and scene](./STORIES.md) for the audience. Keep founder quotes distinct from drafts. Show whose work the next person can build on. The Web OS is the ambition; check what works today separately before making a demo or availability claim.

@@ -10,7 +10,7 @@ A friend gets a link, opens it on a phone and sees the same Achievement they fin
 
 - **James** chooses the destination, funding, consequential tradeoffs and public commitments. The **Project PM** takes incoming ideas, keeps one portfolio, and brings back a recommendation, evidence and the smallest decision needed. You can keep sending links. Capture a useful example in [Ideas](../../Ideas.md), attach it to existing work or let it go. Preserve the current handoff before switching tasks. A chat isn't a guaranteed background worker.
 - **Codex v2 PM** integrates the outcome and coordinates independent design review. **Claude v2 PM** coordinates implementation and confirms who's writing where. Only these two v2 PMs may chat directly across teams. Use issues, PRs and Git for routine technical work. Contracts retain joint design and pre-build review. Keep [role IDs](../../Agents/README.md); try “Systems & Integration” and “Engineering” as spoken labels, not new agents.
-- **Continuing specialists** remember the guarantees at the seams. For this case: contracts and Achievements own what counts, SDK owns evidence at one chain state, protected send and reconciliation, client owns the walletless experience and transaction review. The client and SDK leads check the claim boundary together. Content owns the explanation. Ask each for the affected guarantee and a counterexample, not a second report. Reuse the existing integrator; one writer per working branch. The temporary team ends when the proof or named blocker is recorded.
+- **Continuing specialists** remember the guarantees at the seams. For this case: contracts and Achievements own what counts, SDK owns evidence at one chain state, protected send and reconciliation, client owns the walletless experience and transaction review. The client and SDK leads check the claim boundary together. Content owns the explanation. Ask each for the affected guarantee and a counterexample, not a second report. Name one writer for the combined build, with one writer per contributing branch. Keep independent acceptance separate. The temporary team ends when the proof or named blocker is recorded.
 
 ## How a change travels
 
@@ -36,8 +36,16 @@ Use deterministic lookups for status, one capable specialist for a bounded chang
 | Funding | Grants specialist checks eligibility, dates and evidence; PM connects a fundable outcome to the roadmap. | Reuse the existing review cadence. James decides asks, submissions and promises. |
 | Quality and operations | Existing test/security roles reproduce high-risk claims. Infrastructure operator handles approved operational tasks, not product decisions. | Repeated failed handoffs justify a short read-only workflow audit. No new permanent dispatcher or unattended actions. |
 
+## Engineering feedback
+
+**Dec 25 feedback via the v2 leads · incorporated Dec 26.** A branch list tells us where code exists, not who is assembling the version a person will try. Two teams can respect every branch boundary and still build the same thing twice. A passing preview can use a different base from the intended build.
+
+Project PM will use the [restart guidance](../../Agents/handoff-template.md#restarting-shared-work) at real transfers: **one writer responsible for the combined result**, named contributors for separate parts, and an independent reviewer. When some evidence cannot travel on the issue, keep a short private checkpoint pointing to the original evidence. Confirm the next writer can actually retrieve it. If not, the handoff is incomplete.
+
+The useful saving is skipping an unchanged relay, not the second read. Engineering identified cases where an independent reviewer found problems after a first pass. Keep that review for sends and recovery. This feedback is not adoption of the wider model.
+
 ## Next review
 
 Use [the proposed Dec 29–Jan 5 observation](pilot.md#one-trial-using-existing-reviews). No extra meeting. PM compares three to five real handoffs against comparable predecessors, including misses and unknowns. Keep a shorter route only with improvements in two independent, observed comparisons and no lost authority, quality or recovery. A wrong candidate or authority stops the shortcut even if caught before action. Simulations cannot qualify it. If the evidence is thin, let the trial end. This is not a trial of lower review standards.
 
-**At the next normal exchange**, the Codex v2 PM can ask the Claude engineering lead: Which fact would you still need before resuming #244? Which message could vanish without losing a decision? Show one change this model would mishandle. Compare private usage evidence only where available. Project PM reconciles objections and brings actual policy choices to James. **No response is not agreement.**
+Compare private usage evidence only where available. Project PM reconciles objections and brings actual policy choices to James. **No response is not agreement.**
