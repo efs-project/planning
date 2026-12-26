@@ -5,7 +5,7 @@
 **Depends on:** [[app-runtime-and-direct-launch]], [[architecture-and-modules]], [[../sdkv2/web-client-os-boundary-pressure]]
 **Owner:** @web-client-os-pm
 **Reviewers:** @sdk-pm (2026-12-21, design review of 7baaf7c)
-**Last touched:** 2026-12-25 — host upgrades and interrupted recovery
+**Last touched:** 2026-12-25 — scoped point queries and bounded collections
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/app-model #topic/efsv2
 
@@ -45,7 +45,7 @@ Reuse public SDK value types and pure helpers behind the interface where they fi
 
 ### Trace a read and a write
 
-**Read.** Open `#sep/~efs/app/achievements/event/<D>/award/<A>`. Both IDs are 32-byte Record IDs. Retain both even while loading or unavailable. A product call such as `readReceipt({definition: D, award: A}, signal)` illustrates the shape. The host checks the bound target before I/O, limits the evidence it will follow and uses one verified read basis for related facts. The product verifier checks the exact Award under D, its admission and historical claimant. Show an address only with evidence for that association. Never infer it from A or the current wallet.
+**Read.** Open `#sep/~efs/app/achievements/event/<D>/award/<A>`. Both IDs are 32-byte Record IDs. Retain both even while loading or unavailable. A product call such as `readReceipt({event: D, award: A}, signal)` illustrates the shape. The host checks the bound target before I/O, limits the evidence it will follow and uses one verified read basis for related facts. The product verifier checks the exact Award under D, its admission and historical claimant. Show an address only with evidence for that association. Never infer it from A or the current wallet.
 
 For a receipt use a [verified finalized session](../../Reviews/2026-12-21-achievement-and-home.md#minimum-sdk-contract-for-review). Retry another endpoint only at that hash. Keep [selection, named publication and other live occurrences](https://github.com/efs-project/sdk-v2/issues/69#issuecomment-7905324220) separate. A second publisher or later reuse cannot repair a missing admission. If the event rule cannot establish the claimant uniquely, return `UNKNOWN` with the missing fact. Do not scan the person's entire history.
 
@@ -56,6 +56,34 @@ Return only permitted bytes and facts. Preserve chain, Realm, ledger and deploym
 **Check in.** The app asks for review of an exact event. Bind the source, Definition, Principal, effect, costs and deadline to that review. The host owns account selection, confirmation and one SDK `planActions → review → send → reconcile` path. Follow the [joint claim gate](../../Reviews/2026-12-21-app-delivery.md#3-claim-gate--client-and-sdk-leads-together) for durable ownership across tabs and plans and a final synchronous permission check immediately before calling the wallet.
 
 The app receives an observation-only reference to its attempt. Teardown revokes observation. The host retains recovery responsibility. Keep local refusal, wallet rejection, uncertain submission, transaction outcome and independently verified Award distinct. No app-supplied calldata, signer or retry authority. Expiry alone never invites another paid attempt.
+
+### How an app asks for data
+
+**One question per operation.** An app asks “Did this address check in at this event?” A View can display the same answer beside an empty home. Neither needs a File, wallet, server, indexer or a copy of the rules. A general query language would make callers choose the evidence and account for every gap themselves. Handing out the SDK session would also let them pick unrelated targets. Instead start with private, typed operations. Share the execution rules, not a universal `query(string)` or one product's verdicts.
+
+| Request | What the trusted host may read | What a negative means |
+| --- | --- | --- |
+| `readReceipt({event, award}, signal)` | The two IDs in this exact link and their bounded evidence. | Only this receipt was checked. No permission to search by address. |
+| `readEventAtAddress({event, address}, signal)` | This displayed event and explicitly selected public address. Resolve the two possible Principals for this self-check-in profile, then their exact Awards. | Both proved absent here, at this block. Says nothing about any other event. |
+| Later: page a collection | A named, pinned inventory or a known typed relation, in a declared order and within the host's budget. | A page with no hits is not a negative for the collection. |
+
+**Execute one check.** Bind the host grant to the visit, network, reviewed edition and selection generation. Check it before I/O, after waits and before delivery, including cache hits. Changing X → Y → X ends the first X. A miss, timeout, cancelled request or unsupported operation cannot grant a broader read or authorize a send. The host supplies public facts to the controller; the View only renders. Keep the source and qualification attached to each answer.
+
+1. Use the [same verified history](../../Reviews/2026-12-24-receipt-continuity.md) throughout: deployment, announcement, Realm, ledger and a finalized block hash H. A local rehearsal checkpoint must say so. A second read of `latest` is not a consistency check. New head? Continue at H, or stop and refresh the whole answer.
+2. Authenticate the Definition once. Only for a profile with deterministic Award IDs and a single qualifying admission can the trusted verifier derive both targets and use first admission as a **locator**. Check the named publication, historical author, acceptance, event window, order and withdrawals. Use the same rules for a receipt link. Do not scan participants, infer a claim from a Binding or count a reuse as the original. No such shortcut for arbitrary third-party awards.
+3. Return separate key and Realm-contract outcomes with exact IDs, source and block, plus coverage. A verified match survives an unreadable sibling as **partial**. Keep organizer closure separate from claimant withdrawal. A withdrawn Award stays visible; if we cannot locate the closure in relation to it, coverage stays partial. Two absences have no Awards to order. A conflict in the shared history invalidates the whole answer; a lost basis leaves no current answer. Neither may surface a winner. Only two proven absences produce “no check-in for this event.” Don't merge Principals or interpret this as unique people, attendance or an endorsement.
+
+**Profile limit:** the check-in lab verifier 0.8.1 (draft 9) can check absence for the contract candidate, but authenticates only a direct key publication. A present contract candidate stays unsupported. The contract-only and two-positive cases in [client #244](https://github.com/efs-project/client-v2/issues/244#issuecomment-8080444942) exercise a *future* capable verifier; passing synthetic cases doesn't add that capability.
+
+**Evidence and next check (Dec 25).** Local client candidate `9ee24f03` on `2f99dfd2` tests the grant and projection. A separate offline replay through the lab verifier on [retained evidence](../../Reviews/2026-12-24-receipt-continuity.md#what-i-checked-offline) matched the exact receipt, rejected the other history and made the same bounded record and admission reads with 1,000 unrelated admissions. These are verifier calls, not a network benchmark. No adapter is installed in the app. [SDK #95](https://github.com/efs-project/sdk-v2/issues/95) → [#69](https://github.com/efs-project/sdk-v2/issues/69): supply both targets and the historical admission by ordinal within one finalized read. Then compare both routes cold with Files disabled and no wallet calls. Never silently update an old event announcement to fit a new verifier.
+
+#### From one event to a page
+
+Scope → bounded candidates → checked facts → product decision → projection. Keep scope, evidence and progress distinct. Example: for “my check-ins at these twelve events,” pin the ordered event set and address. Check only a budgeted prefix. Say **“1 found; 4 of 12 events visited; 1 check incomplete”** with a continuation, not “1 total.” Exhausting the event set cannot heal a gap within an event. A participant roster, a featured list and all-time holder history are different questions.
+
+For [Governance](https://github.com/efs-project/sdk-v2/issues/94) the source might be a known Type, field and Topic. Page the relation, deduplicate by election identity, apply the specified Lens and lifecycle predicate, then project titles and separately qualified tallies. A sparse filter may spend its scan budget before finding an open poll. Record **where scanning stopped**, not just the last hit. A continuation belongs to the approved source, H, query version, inputs, order and effective Lens. Reject mismatches. New grants and host limits still apply on resume. Never trust an app's cursor as authority.
+
+Bound scanned candidates, fan-out, calls, bytes and time independently of page size. Share reads within a compatible [host session](../../Reviews/2026-12-20-view-read-sessions.md); no app-selected callbacks. An optional index may find candidates, not certify completeness on its own. Require a second consumer before extracting a shared executor or freezing a request syntax. No new onchain storage follows from this design.
 
 ### Prove the boundary before expanding it
 

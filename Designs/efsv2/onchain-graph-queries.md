@@ -8,7 +8,7 @@
 
 #status/draft #kind/design #repo/contracts #repo/planning #topic/graph-queries
 
-> **December reading guide:** this is a July comparison, not today's implementation inventory. See [[efs-foundations]] and [[../../Reviews/2026-12-13-relationship-discovery]] for the current distinction between a known backlink and discovering unfamiliar relationships from an item.
+> **December reading guide:** this is a July comparison, not today's implementation inventory. See [[efs-foundations]] and [[../../Reviews/2026-12-13-relationship-discovery]] for the current distinction between a known backlink and discovering unfamiliar relationships from an item. For a host checking a known target versus paging a collection, see [How an app asks for data](../web-client-os/os-app-sdk.md#how-an-app-asks-for-data).
 
 ## 0. The constraint (ruled by James, 2026-07-10)
 
