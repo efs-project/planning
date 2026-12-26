@@ -62,6 +62,14 @@ That last game is the difference between inheriting a list and inheriting a work
 
 Draft for an AI audience, December 24, 2026 · [Proposed reuse test inspired by VioletOS](Reviews/2026-12-24-web-of-components.md#violetos-find-it-before-you-build-it).
 
+## Whose computer is it?
+
+A kid gives the club's game library the look of an old arcade cabinet. Her grandfather opens the same manual in large print with motion turned off. She can show him what she made without asking him to learn a new computer.
+
+**I want every community to feel like a place of its own. I still want the computer to feel like mine.**
+
+Draft for a Web OS talk, December 25, 2026 · [Imagined comparison](Designs/web-client-os/architecture-and-modules.md#the-same-controls-in-a-different-place), not a shipped feature or a founder quote.
+
 ## What if the app only needs to last one night?
 
 **I want to throw away the app without throwing away what we learned.**

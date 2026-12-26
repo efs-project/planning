@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]], [[Designs/efsv2/hierarchical-files-and-folders]]
 **Standards profile:** [[Designs/web-client-os/web-platform-standards-and-forward-profile]]
 **Reviewers:** @historical-client-architecture (2026-08-14), @current-v2-read-path (2026-08-14), @web-platform-standards (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-25 — example of a replaceable change finder
+**Last touched:** 2026-12-25 — reader controls across Views and an example of a replaceable change finder
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy
 
@@ -318,6 +318,37 @@ Session Shell policy can be replaceable. It does not own raw compositor access
 to security ceremonies or acquire capabilities merely because it arranges
 their surfaces. A small first-party Rescue/Recovery surface remains available
 if the selected Session Shell fails.
+
+#### The same controls in a different place
+
+**Proposed design comparison · Dec 25.** A community gives a place character.
+A reader brings their controls with them. A View can suggest useful actions
+without drawing the window frame. For example, a classroom reader asks for
+“Contents” and an archive reader for “Compare editions”. Try a host-drawn
+space for these actions. On a narrow screen, move them into a clearly
+labelled menu before displacing reader choices. An app suggestion cannot
+replace Back, the real location, Plain view or an approval surface.
+
+Borrow [Tokamak's distinction between content, temporary surfaces, controls
+and focus](https://nicco.love/tokamak/design/), not a requirement for glass.
+Try these roles on custom-drawn rows as well as standard widgets. Keep the
+selected file legible when its menu opens. Motion can tell the reader where
+to return; closing the menu must return focus even with no animation. If a
+live update removes the target, don't quietly act on its neighbour.
+
+**Compare before adopting.** Use the [existing screenshot setup](https://github.com/efs-project/client-v2/blob/caea2f6fe45afa6bdbbd094b6113e27d13088023/tests/e2e/theme-shots.spec.ts#L1-L8)
+as a starting point for a [side-by-side gallery](https://nicco.love/plasma-mockups/?style=tokamak).
+Hold one guide revision still while changing one thing at a time: reader,
+community look, then personal Shell. Compare a quiet library and a bright
+arcade at 320 px and desktop, with keyboard, touch, zoom and motion off.
+Include a custom list, menu, focused link and host review, not just buttons.
+Then test interaction: delay the place theme until pointer-down, switch
+readers, try Plain view and Back. Check what actually opened and where
+focus returned. A screenshot can't tell us which file a press activated.
+
+See [the existing View boundary](../../Reviews/2026-12-20-view-contract-v0.md#visual-themes-and-interactive-views)
+and [source discussion](../../Ideas.md#retro-os-and-playful-shell-themes).
+No new theme powers, executable styles, public interface or release gate.
 
 ### Layer 3 — Apps and Presentation modules
 
