@@ -16,6 +16,8 @@ A library should be able to retire its reader without retiring its citations.
 
 ## Let the community bring the test
 
+**Dec 25 variation:** [leave an obsolete catalog running](2026-12-25-freenet.md#the-failure-worth-keeping). A link to an older edition and a request for today's edition should not silently return the same stale result just because both reads verify.
+
 Ask a librarian, **“What is the one thing an update must never break for you?”** Let the community keep its answer beside the collection, in a form the next maintainer can check. The librarian supplies the example. A maintainer or independent reviewer reports what passed. The person running the software chooses what to install.
 
 Borrow two ideas: [Freexian](https://www.freexian.com/lts/debian/) invites Debian LTS sponsors to supply functional tests before updates. [Pact](https://docs.pact.io/pact_broker/can_i_deploy) keeps results for specific versions of consumers and providers. EFS could let two libraries bring different expectations to the same software and take those expectations to a different provider.

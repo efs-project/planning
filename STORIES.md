@@ -36,6 +36,14 @@ That’s the promise behind **“I want to give humanity a better save system.�
 
 For a future forum, put two phones side by side. The club wants the liveliest discussion first. You want the newest. Open the same reply on both. **Nobody has to fork the discussion to disagree with its ordering.** [Debrief line and proposed test](Reviews/2026-12-15-humanode-debrief.md#two-product-trials).
 
+## Who keeps the least popular file in the library?
+
+**For ten years, nobody asked for that recording. Then somebody wanted to hear her dad’s voice.**
+
+A neighborhood library kept a radio interview with permission. The title is still in the catalog. The link still opens. Now press Play. Did anyone keep the audio?
+
+Draft for archivists, December 25, 2026 · Imagined scene, not a claim about a real family or EFS availability. [Why discovery, authenticity and keeping a copy are separate jobs](Reviews/2026-12-25-freenet.md#same-ambition-different-promises).
+
 ## What if “Open with…” worked for a single thing an app does?
 
 An archivist puts each recording beside its transcript. An arcade curator borrows the trick to pair games with manuals. A teacher adapts it for exercises and hints. Three people who would never choose the same app have a reason to improve the same little tool.
