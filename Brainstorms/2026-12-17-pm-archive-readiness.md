@@ -46,6 +46,8 @@ Start with [EFS's own SDK and Views guides](./2026-12-15-pm-efs-docs.md), includ
 
 > I have 500 GB. Help me keep a collection I care about alive.
 
+**Dec 27 · Another way to help:** [pay to retain a specific file or edition](../Reviews/2026-12-27-keep-this-file-alive.md) even if you cannot run a node. Compare a second Filecoin-backed IPFS pin, independent Swarm postage and an Arweave copy. Keep the file, funder and curator distinct.
+
 A volunteer chooses an eligible collection, a fixed snapshot, a storage limit and a term. Show what is missing, what has only one recently verified independent copy and what is unknown. Offer the least protected items first. Recheck actual bytes, renew or hand off before expiry, and allow exit. Two gateways to one copy are not two custodians. Never silently enroll a volunteer in future additions.
 
 **Keeping a copy is different from [adopting someone's revision](../Reviews/2026-12-15-humanode-debrief.md#botkiller-readback).** It implies neither endorsement nor editorial authority. Keep private inventories, reader activity and volunteer identities out of public records by default. Require permission for redistribution. A library or foundation could sponsor storage; optional recognition could reward verified repairs, not promises. Funding, incentives and public hosting are separate decisions.

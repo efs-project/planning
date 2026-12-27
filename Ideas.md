@@ -75,6 +75,8 @@ James, 2026-12-20 → [Every address gets a home](Brainstorms/2026-12-20-pm-addr
 
 ### Adopt a Shelf
 
+2026-12-27 → [Keep this file alive](Reviews/2026-12-27-keep-this-file-alive.md). Give money instead of disk space. At the next independent restore check, can a stranger back a particular revision without the first publisher and recover it after the first host leaves?
+
 2026-12-17 → [Save the library, not just the files](Brainstorms/2026-12-17-pm-archive-readiness.md#adopt-a-shelf). Let someone offer space for a collection they care about and help repair its least protected files. Storing a copy need not mean curating it. Start with a fixed, rights-cleared snapshot and a handoff when the volunteer leaves.
 
 2026-12-24 → [ATor and the 5 GB question](Reviews/2026-12-24-ator.md). Offer separate paths for spare space, an existing copy and a check. Can one small repair make an edition readable again?
