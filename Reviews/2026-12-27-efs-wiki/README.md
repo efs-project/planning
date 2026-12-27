@@ -2,6 +2,20 @@
 
 27 December 2026 · @pm · Product brief and research, not an approved build or change to the [January goal](../../EFS-v2-roadmap.md).
 
+## Who keeps this moving?
+
+**Project PM owns Wiki as a community product and the follow-through.** James clarified Dec 27: Markdown is a document format. A wiki is how a community finds, corrects, reviews, organizes, argues about and preserves knowledge. Git can manage history. File bytes may live elsewhere. None of the three is the whole product.
+
+| When | Who and what to check |
+|---|---|
+| Dec 29, existing Tuesday review | @pm checks [#281](https://github.com/efs-project/client-v2/issues/281), editor and Git input, and whether any *lasting* File decision is coming up. Record the next evidence or a reason to defer. Escalate a concrete incompatibility to Architecture, not a wishlist. |
+| Before a lasting File commitment | Architecture Lead with SDK / contracts owns [freeze register A6](../../Designs/efsv2/freeze-register.md) and [SDK #73](https://github.com/efs-project/sdk-v2/issues/73) on authenticated partial reads. Use the [two-edition recovery case](corrections.md#what-should-live-offchain) to distinguish an actual missing primitive from a better client or storage service. No new Core requirement established. |
+| After [same-folder links #253](https://github.com/efs-project/client-v2/issues/253), at Wiki review | Web Client / OS PM acknowledged the visual editor comparison for #281. Git / Forge PM completed a read-only comparison and recommends optional Git. @pm will bring the same correction to both. A [Topic's reader recommendation](../../Designs/web-client-os/browser-views.md#a-topic-can-name-its-wiki-reader) is presentation, not editorial approval. |
+| Before asking a community to move | @pm owns a small opt-in trial alongside their site, not a replacement promise. Two maintainers must recover history, credits and media, compare concurrent fixes, moderate abuse, redirect old names, hand off editorial control, restore elsewhere and explain recurring cost. Test the value of a shared file, discussion and community choice against a normal wiki with backups. |
+| When a real publication cost or funding need is known | @pm retains the [sponsor question](sponsorship.md). Architecture was notified, not assigned a build. James retains decisions on money, operator and launch. |
+
+**January boundary:** follow the [engineering roadmap](../../EFS-v2-roadmap.md) and [#244](https://github.com/efs-project/client-v2/issues/244): verify the check-in and guest address path. Exercise the guide correction and old citation in the Content trial where possible. A full wiki, Git host, storage subscription, permanent URI format or paymaster is not a prerequisite for that local exercise. This does not clear any public activation or permanent-data gate.
+
 [Game wiki evidence, alternatives and edit counts](evidence.md) · [What survives a dead host?](links.md) · [Client design check #281](https://github.com/efs-project/client-v2/issues/281)
 
 **How would an edit get there?** [Guest delivery, Git vs native edits and the visual editor test](corrections.md) · [Community gas sponsorship](sponsorship.md). The inbox is optional. Paying to publish doesn't settle what other people choose to read.
