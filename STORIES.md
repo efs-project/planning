@@ -78,6 +78,16 @@ On Saturday a club makes a little checklist to test which games two people can p
 
 Draft for builders, December 24, 2026 · [Imagined playtest and handoff](Reviews/2026-12-24-web-of-components.md#the-app-we-only-needed-for-one-night). Pair with the previous scene: sometimes the tool is the gift. Sometimes it’s the answer.
 
+## Who still recognizes that voice?
+
+**A thousand people could build another radio player. One of them remembers whose voice that is.**
+
+Imagine a cassette marked “Summer 1993.” A woman hears a familiar voice advertising a gig. “That’s my brother. I still have the flyer.” It says 1994.
+
+She heard it on a fan’s map. The person who saved the tape uses a different catalog. Can the two compare notes? And if the map disappears, does the archivist still have the clue?
+
+Draft for archivists and builders, December 27, 2026 · [Inspired by UK Pirate Radio](Reviews/2026-12-24-web-of-components.md#can-the-correction-travel-home). Imagined scene, not a founder quote or a live feature.
+
 ---
 
 [Founder manifesto](MANIFESTO.md) · [More scenes to explore](Ideas.md#stories-worth-retelling) · [Denver talk sketches](Devcon/ethdenver-2027-talk.md). Drafts are suggested language, not quotations from James or the projects that inspired them.

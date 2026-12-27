@@ -127,3 +127,21 @@ On Monday someone who never joined the event opens a different reader. Can they 
 - Compare the same job with documented JSON, Git and a static page. If they work just as well, use them. Look for EFS value where unrelated people can discover, credit and reuse each other's updates **without agreeing on one maintainer**. If a fact only makes sense inside the old app, fix the example or documentation before asking for a new protocol feature.
 
 [One prototype divided among three teams](https://news.ycombinator.com/item?id=51036028) is a useful warning for our own PMs. Keep one person responsible for walking the whole story from Saturday's result to Monday's reader. [January's existing guest journey](../EFS-v2-roadmap.md) stays first.
+
+## Can the correction travel home?
+
+**27 December 2026 · Project PM · an example for the existing trials, not a new app.** [One HN reader](https://news.ycombinator.com/item?id=51063483) suggests sharing curated data across all the little apps people are making. [Another](https://news.ycombinator.com/item?id=51065010) was already considering two versions of a writing tool for one household. Neither is evidence of demand for EFS. [Who pays to keep the data available?](https://news.ycombinator.com/item?id=51065371) is still open.
+
+[UK Pirate Radio](https://ukpirateradio.co.uk/) offers a lovely test. [One day in 1967](https://ukpirateradio.co.uk/listen/14-august-1967.html), three stations, two farewells. The guide credits each uploader and distinguishes uploaders' labels from its own research. [The tape index](https://ukpirateradio.co.uk/tapes.html) links to Mixcloud and invites a clue from a listener without an account, including playback time when available. [Submissions](https://ukpirateradio.co.uk/memories.html) are reviewed. Credit can be pseudonymous or omitted; removal requests are private. These are page observations, not a playback or submission test.
+
+A second reason to care: the project [lists 706 old forum topics but reports readable messages for only 244](https://ukpirateradio.co.uk/y2kpirates/index.html). A missing conversation can still have a name and a place to look. It isn't proof nobody replied or no other copy exists.
+
+[Readers disagreed about credit](https://news.ycombinator.com/item?id=51067630). The [credits page](https://ukpirateradio.co.uk/links.html) names both The Pirate Archive and AM/FM. The concern worth testing is what happens **one reuse later**. Can somebody improve a catalog through an independent app and give the original archivist something back?
+
+**Try one clue, two readers and a return trip.** Use a fictional, locally held example in the [spring comparison](../Brainstorms/2026-12-17-pm-archive-readiness.md#proposed-spring-rehearsal). No archive imports, real submissions or personal data.
+
+1. A curator flags a doubtful date. A listener opens somebody else's map, recognizes a gig advert at 12:40 and offers a dated flyer as evidence. Show the question where someone could answer it. Keep the tape label, clue, source, chosen credit and each curator's verdict distinct.
+2. Retire the map. Can the first curator find the approved public clue in their own catalog without retyping it, running the map or accepting its conclusion? Can they cite it back to a second curator who disagrees? Don't expose the contributor's private contact or listening history.
+3. Replace the recording with a shorter cut. Keep the discussion, but never move 12:40 automatically. If only an external link remains, label the observation as such. A URL doesn't verify a recording. See [time notes](../Designs/media-library/booru-app.md#collections-and-annotations) and [changed cuts](../Designs/media-library/video-and-watch-links.md#a-rescue-step-by-step).
+
+Compare with a shared JSON catalog, source links and a corrections inbox. If they work as well, use them. A successful exercise shows portability. For adoption, look for a second person voluntarily using the correction for another task, not another interface we built ourselves. [One builder’s family chronicle](https://news.ycombinator.com/item?id=51065253) reportedly spread to other branches of the family even as many of their other projects went unused. Ask who came back and why.
