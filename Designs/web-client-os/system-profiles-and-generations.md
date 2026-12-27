@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/open-web-app-store/architecture]]
 **Inputs:** [[Designs/clientv2/boot-and-profiles]], [[Designs/clientv2/packages-and-updates]], [[Reviews/2026-07-07-clientv2-corpus/research/closures-generations]] (historical evidence)
 **Reviewers:** @functional-generation-architecture (2026-08-15), @wasm-wit-runtime (2026-08-15), @precedent-product-boundary (2026-08-15), @open-web-app-store-pm boundary review (2026-08-15)
-**Last touched:** 2026-12-24 — direct sharing and public starter kits
+**Last touched:** 2026-12-27 — read-only public perspectives at folder scale
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/wasm #topic/wasi
 
@@ -50,6 +50,30 @@ evaluator with Web-native objects and capability-shaped runners.
 This document does not authorize product implementation, a package/profile
 wire format, a public catalog, a new Core noun, a Nix evaluator in the browser,
 or an exact Wasm/WASI toolchain.
+
+## One folder as a public profile
+
+James's Dec 27 use case is [open this folder as James sees it](browser-views.md#open-this-folder-as-james-sees-it).
+Apply the smallest useful part of the profile model. A publisher can share
+a public recipe or one immutable edition. A Topic can point to either.
+The visitor gets an isolated read-only visit with a visible exit into their
+own view. Existing built-ins can display it without starting the OS profile
+manager. The recipe can name a public reading policy, never the publisher's
+identity session or permission to inspect the visitor's state.
+
+Keep the data edition separate from the software lock. The same locked reader
+can display yesterday's chapters and today's correction. Conversely, two
+different readers can verify the same edition. An exact share binds both
+references and the selected page, with provenance and coverage for each.
+Keep historical reading evidence separate from the mutable availability of
+copies. Do not put changing query results into `SystemProfileLockId`.
+
+Resolve a moving publisher channel once on entry. Keep its resolved generation
+for navigation and Back. **Copy this edition** uses that frozen selection.
+Support comparing a later correction and forking the public recipe without
+moving the original link. Adoption, execution and private state attachment
+remain separate decisions. Test the Browser case first with two chapters and
+a retained asset. It needs no OS-wide dependency solver or installation step.
 
 ## Share a tool or a starter kit
 
