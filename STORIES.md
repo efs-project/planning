@@ -88,6 +88,14 @@ She heard it on a fan’s map. The person who saved the tape uses a different ca
 
 Draft for archivists and builders, December 27, 2026 · [Inspired by UK Pirate Radio](Reviews/2026-12-24-web-of-components.md#can-the-correction-travel-home). Imagined scene, not a founder quote or a live feature.
 
+## Which map did you mean?
+
+**A wiki should be easy to correct and hard to take away.**
+
+Show a player asking how to cross a river. A stranger fixes one number. Two guides get better. Then change the map. The speedrunner who cited last year's route still needs last year's map.
+
+PM draft, not a quotation or shipped demo. [The Glasswater story](./Reviews/2026-12-27-efs-wiki/README.md#the-two-minute-story) · [why a permanent link can show a different picture](./Reviews/2026-12-27-efs-wiki/evidence.md).
+
 ---
 
 [Founder manifesto](MANIFESTO.md) · [More scenes to explore](Ideas.md#stories-worth-retelling) · [Denver talk sketches](Devcon/ethdenver-2027-talk.md). Drafts are suggested language, not quotations from James or the projects that inspired them.

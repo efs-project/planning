@@ -4,6 +4,10 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ## Contents
 
+### EFS Wiki (2026-12-27)
+
+- [Read the answer, fix a fact, take the work with you](./2026-12-27-efs-wiki/README.md) · [six migrations and workarounds, alternatives and a week of edits](./2026-12-27-efs-wiki/evidence.md) · [what survives losing the host?](./2026-12-27-efs-wiki/links.md) · [client #281](https://github.com/efs-project/client-v2/issues/281).
+
 ### Browsing and publishing data maps (2026-12-20)
 
 - [EFS Memex](./2026-12-20-data-map/memex.md): can somebody build on another person's research without repeating it? [Four stops to read and remix](./2026-12-20-data-map/memex-reading.md) · [client #238](https://github.com/efs-project/client-v2/issues/238).
