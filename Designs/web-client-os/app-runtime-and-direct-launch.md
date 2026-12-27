@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]]
 **Inputs:** [[Designs/clientv2/fable-third-party-app-model-handoff]], [[Designs/clientv2/sdk-boundaries]]
 **Reviewers:** @direct-app-architecture (2026-08-22), @runtime-security (2026-08-22)
-**Last touched:** 2026-12-27 — personal choices and Topic recommendations for named jobs
+**Last touched:** 2026-12-27 — keep Topic parameters scoped to an accepted recommendation
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy #topic/wasm #topic/wasi
 
@@ -221,7 +221,7 @@ These are illustrative names. Keep them out of URL syntax, package identity and 
 2. Prefer the reader's explicit choice for this opening, then their profile's choice for the job, then an eligible [Topic recommendation](browser-views.md#a-topic-can-name-its-wiki-reader), then the built-in. A disabled or unavailable personal preference falls back to the safe built-in, never to someone else's choice. Resolve directly to a publisher-qualified product and its enabled, compatible exact release in the [active generation](system-profiles-and-generations.md). No alias chains, automatic upgrades, remote lookups or module execution during selection.
 3. Return the selected descriptor and why, or an unavailable reason. Explain a missing preference and offer a safe built-in. If an explicit choice fails, ask before substituting. Keep plain Files and inspection reachable independently.
 
-**Eligibility.** For a replaceable job the host explicitly offers in that context, a Topic may supply a scoped product suggestion and typed public parameters. Only use it automatically when the reader already permits that exact implementation for this job, scope and behavior. Installation alone is insufficient. Ignore absent, invalid or late suggestions for the current mount. The first proof uses inert descriptions and local built-ins only.
+**Eligibility.** For a replaceable job the host explicitly offers in that context, a Topic may supply a scoped product suggestion and typed public parameters [inside that View's entry](browser-views.md#one-entry-per-view). Only use it automatically when the reader already permits that exact implementation for this job, scope and behavior. If a personal choice selects the same product while Topic suggestions are off, withhold the Topic's parameters. Installation alone is insufficient. Ignore absent, invalid or late suggestions for the current mount. The first proof uses inert descriptions and local built-ins only.
 
 An exact **article** still allows a choice of reader. An exact **App**, a publisher-specific channel or the trusted check-in bypasses job choice. If a [shared edition](browser-views.md#open-this-folder-as-james-sees-it) pins a renderer we cannot use, offer “Same content, different presentation”. Never run new code just because the sender named it.
 
