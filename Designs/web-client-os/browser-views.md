@@ -4,7 +4,7 @@
 **Target repos:** planning, client
 **Depends on:** [[Reviews/2026-12-20-view-contract-v0]], [[Reviews/2026-12-20-view-read-sessions]], [[Designs/web-client-os/os-app-sdk]]
 **Owner:** @web-client-os-pm · Browser composition, commands, focus, read boundaries and design review. @v2-pm coordinates with the client lead and owns the Docs reading design.
-**Last touched:** 2026-12-27 — James's Browser sketch, screenshot and loader/visualizer whiteboard
+**Last touched:** 2026-12-27 — James's expanded Preview and review of Docs navigation with @v2-pm
 
 #status/draft #kind/design #repo/planning #repo/client #topic/efsv2 #topic/app-model
 
@@ -38,6 +38,24 @@ Humanode Testnet › cypherpunk                    Copy   Topic settings   Lens 
 On a phone use one row — Topics, a switcher for which open View is in front, and **Views · N** to change the open set. No switcher for a single pane. One reading surface. A tap on an open name in the switcher brings it forward. Only the checklist closes it. Respect right-to-left text, keyboard focus on rotation, reduced motion, safe areas and large text. Collapse sticky controls before they obscure the content or focused command. Test at 320 and 390 CSS px and with the on-screen keyboard.
 
 **Alternative tried** — a primary chooser plus **Open beside**. It saves space when many jobs are installed, but makes a second pane a special case and hides which unrelated Views can coexist. Prefer toggles while the common set fits. Retain Open beside as a possible shortcut in the long list.
+
+### One expand control and two reading orders
+
+James asked for v1 file navigation and a single upper-right control. Keep **Expand** at the end of the View header. In the expanded header the same control becomes **Restore**, with inward arrows, a changed accessible name and the same keyboard focus. Reserve its slot even in overflow. It stays at the View's corner when the View resizes. Do not move Restore to the path row. Keep **Close Preview** a distinct action immediately before it. Restore keeps the new selection. Close returns to its row in the originating View if available.
+
+| Opened from | What Previous and Next mean | At the boundary |
+| --- | --- | --- |
+| Files row or tile | The actual visible file sequence in this list, including its filters, featured placement and sort | Wrap a known complete sequence like v1. At an unproven edge offer Load more or Retry. Never invent a total. |
+| Docs chapter | Previous or next named chapter in the displayed contents, independent of Files order | Stop at the ends. Keep missing slots. A missing chapter still has a path forward. |
+| Bare object, exact citation or unrelated link | No implied file list | No arrows unless the user enters an actual sequence. Never borrow the last open folder. |
+
+**Preview interaction.** Show labelled Previous file and Next file buttons and position in both the pane and expanded reader, with icons in compact layouts. Omit stepping for a proven singleton. Use “3 of 8” only for complete coverage. Otherwise show the current filename and “8 loaded” where known. Announce the new selection. Do not fetch neighboring bytes just to show controls, autoplay a file or run embedded code. On explicit step, use the existing verified open path for the selected file. Leave the reader expanded. A failed file stays selected with its failure and a way to continue.
+
+Handle unmodified Left and Right only in the active expanded Preview when it owns focus. Let typing, IME, text selection, menus, dialogs, review surfaces, dividers, media controls, PDF and embedded readers keep their keys. Respect handled events. No global listener that guesses what the user meant. Escape unwinds the innermost surface, then restores, then closes. Keep pointer and keyboard targets usable as names, media and result status change.
+
+**Implementation proposal.** The source View supplies Browser a read-only ordered list of eligible entry references from its existing projection. Bind it to source instance, place, effective Lens, query, order and read basis. Keep distinct occurrences even if they share bytes. Exclude folders, drafts, placeholders and filtered entries. Never reconstruct order from rendered DOM, sort twice or keep Files mounted for keyboard access. Retain the sequence while Files is parked. If its source closes, scope is revoked or the order can no longer be reconciled, keep the independently allowed selection and drop stale stepping. On explicit resort, re-anchor by entry identity. A refresh cannot silently substitute another revision. Cancel late displays on rapid A → B → C. Proposed history behavior is one Preview visit with selection replaced on each step. Back returns to the source. Copy and reload must still address the currently shown item.
+
+Evidence from v1 `contracts@c6b4075`, `packages/nextjs/components/explorer/FileBrowser.tsx` lines 1445–1459, 1838–1856, 2016–2034 and 2209–2228. At `client-v2@4b52af3d`, follow `apps/web/src/apps/files/listing.ts` around 1120 and 2024 through final ordering, and reserve the control in `shell/pane-card.ts`. Extend the gallery, row-focus, player-guard and pdf-preview tests with a partial last page, sorted list → grid, key ownership, wrap, rapid navigation and Restore after rotation.
 
 ### From the whiteboard to a working boundary
 
@@ -110,6 +128,29 @@ Preserve supported `;governance`, `;media` and `;tagged` and literal fallback fo
 
 Follow @v2-pm's **A guide in Browser**, planning `c627319`, and [#253](https://github.com/efs-project/client-v2/issues/253) for same-folder links first. The displayed Wiki's local Markdown links determine eligibility and reading order. Open on contents or the requested chapter. Chapters alongside text on wide screens, one labelled picker on phones, Previous and Next below. Keep broken slots, show the resolved author and fetch chapters on demand. Never divert a missing chapter to a same-named folder. Files still exposes the ordinary folder. Treat `;docs` as that design's proposed route. Review parsing, copy, refresh, Back, compatibility and [permanence](../efsv2/freeze-register.md) before assigning lasting meaning. A layout hint cannot make an ineligible Docs product take over a place.
 
+### How far the Docs reader needs to go
+
+**First guide.** Keep the approved Browser placement and @v2-pm's small reading path. The study illustrates a few later features too. The launch order confirmed with @v2-pm is test check-in → same-folder links → Files-independent Browser → Docs → Views bar and Expand/Restore. None of these steps needs a standalone site or a new package format.
+
+1. **Make the guide discoverable.** At `client-v2@4b52af3d`, `tools/seed/content/efs-home/files/docs/wiki.md` contains six italic filenames and zero Markdown links. Its `SOURCES.md` names Content `323b09a`. Under the proposed eligibility rule it opens no Docs View. The newer local Content candidate `e65840b` already supplies the six links and links inside Places. Regenerate the seed from the agreed source and verify its provenance. Do not special-case filenames. Check all six in written order at two different homes, with no wallet.
+2. **Browse a book.** The left outline names chapters, visibly marks the current one and keeps it in reach. Use ordinary addressable links for chapter rows, contents and named Previous/Next destinations, usable with keyboard, copying and open-in-new-tab. Use a labelled **Chapters** picker on a phone. Keep the Browser path for the actual place. **Show files** reveals the same folder and current item without discarding the reading position. Files sort/filter never defines chapter order.
+3. **Return to the same place.** Test Back, Forward, reload, new tabs and a cold pasted chapter URL. Show broken or inaccessible chapters in place. The agreed neighbor link form carries `?as=file`. A Docs chapter uses `;docs` alone to express file intent. Exercise both against a hidden file beside a populated same-named folder. Avoid falling back to the last place or changing the reader's Lens.
+
+**Next reader work, before claiming a practical GitBook alternative.** Prioritize these on real EFS material. Keep each independently useful.
+
+| Job | Reader behavior and test |
+| --- | --- |
+| Find a page | Support authored groups and nested chapters as books grow, with breadcrumbs inside the guide. Keep groups separate from physical folder ancestry. Preserve the outline when following cross-links. A search result opens in that chapter's original context. No fabricated order from filenames. |
+| Find a step | **On this page** lists headings within the article. Use an optional right outline where space permits and a separate compact control on phones. Jump, update the active heading on scroll, avoid obscured headings and support copyable section links. Deliberate jumps can enter history. Scrolling never floods it. |
+| Share the correct instructions | Open **How to check my receipt → Check it** separately from **Worked example (proposed)**. Preserve the qualifier. Test duplicate headings, punctuation, renames, RTL and a missing anchor. Integrate with the SDK link parser before freezing any section syntax. No second URL hash. Explain a missing section rather than landing on a plausible substitute. |
+| Search privately | Start with titles from the outline and headings already available. Show the actual scope. Let the reader explicitly search a larger verified edition with local indexing or an optional edition-bound index. No silent whole-book reads or query telemetry. Distinguish incomplete coverage from no hits. Preserve code symbols. Test a late API heading. |
+| Follow a technical guide | Preserve code exactly on copy, verified local screenshots and diagrams with alt text, tables, warnings and clearly distinct network or platform tabs. Keep external embeds inert until requested. At the reviewed pin the Markdown subset omits tables and displays image alt text. Preview truncates text at 200,000 JS string units, while SDK `fc0d943c`'s `docs/design/api-0.1.md` has 489,410. Use bounded sections or show incomplete coverage and an exact source escape. Do not silently clip a manual. |
+| Identify a version | Show edition or version, language, source and author where known. Offer selectors only when real alternatives exist. A moving path and an exact citation serve different jobs. Preserve edition, language, page, section and relevant example revisions in an exact reference. Never silently send an old citation to latest. |
+
+**Before migration claims.** Walk old URLs and heading links, including moves across sections. Prove a reviewed edit, diff, rollback and portable export with assets, redirects and an offline copy. Compare the same content with the publisher's current hosting and discoverability needs. A static Browser with fragment routes alone does not demonstrate legacy redirects, crawler-visible pages or previews. The [Humanode feasibility inventory](../../Reviews/2026-12-15-humanode-docs/README.md) counted 92 public routes across five sections and 139 image uses. Test network tabs and screenshot-heavy configuration pages. This is a workload, not a migration commitment. Keep collaborative editing, AI answers and analytics out of the first reader.
+
+**Comparison used.** [GitBook's information architecture guide](https://gitbook.com/docs/guides/docs-best-practices/documentation-structure-tips) separates site navigation, search and page outlines. [GitBook variants](https://gitbook.com/docs/manage-your-site/site-structure/variants) cover languages and versions. Docusaurus connects [sidebar order and breadcrumbs](https://docusaurus.io/docs/sidebar) with [heading IDs](https://docusaurus.io/docs/markdown-features/toc). [Mintlify navigation](https://www.mintlify.com/docs/organize/navigation) provides useful examples of groups and parallel sections. Read these with the [EFS Docs audit](../../Reviews/2026-12-15-efs-docs/README.md), [international cases](../../Reviews/2026-12-15-efs-docs/international.md) and [24 selected migration and maintenance cases](../../Reviews/2026-12-18-docs-scout/cases.md). The cases identify failure modes, not their prevalence.
+
 ## Implementation notes
 
 **Start by moving ownership, leaving the screen unchanged.** Reviewed local client candidates `40b26e94` and App tabs `0b64fb3e`, then checked the relevant changes through `633b06d0` and `854bc1a9` respectively. Paths below are under `apps/web/src/`. Recheck the chosen integration head and packed SDK before coding. These are source observations and proposed checks. The new layout has only been mocked up.
@@ -121,7 +162,7 @@ Use the [Nov 24 UI ruling](../../Decisions.md) and client ADR 0002 over old libr
 3. **Add selection, expansion and responsive controls.** Distinguish open jobs, front job, fitted panes, selected subject and temporary expansion. A parked pane retains recoverable state, pauses optional work and cannot steal focus. Close releases its subscription and resources. Abort shared work only after the last interested consumer leaves. A → B → A invalidates the first A even if the string matches. Keep approvals and pending saves in the host.
 4. **Prove defaults against fixtures.** Add local arrangements, then qualify the authored source with SDK and PM review. Keep app-store experiments independent. Ship none of the later public surface by accident.
 
-**Review impact.** The existing Shell and route code is shared. Keep Achievements deep links and guest boot independent. Capture before/after physical read counts and compare direct file, poll and Topic links, reload, pasted links and Back. Keep explicit file intent on generated neighbour links (`?as=file` in the current SDK proposal) and chapter links (`;docs`). Test hidden `Notes` alongside a populated `notes/` folder. Never redirect the former to the latter. Roll back the layout change without undoing someone's data or a pending action.
+**Review impact.** The existing Shell and route code is shared. Keep Achievements deep links and guest boot independent. Capture before/after physical read counts and compare direct file, poll and Topic links, reload, pasted links and Back. Roll back the layout change without undoing someone's data or a pending action.
 
 ### Review checks
 
