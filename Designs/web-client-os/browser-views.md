@@ -4,7 +4,7 @@
 **Target repos:** planning, client
 **Depends on:** [[Reviews/2026-12-20-view-contract-v0]], [[Reviews/2026-12-20-view-read-sessions]], [[Designs/web-client-os/os-app-sdk]]
 **Owner:** @web-client-os-pm · Browser composition, commands, focus, read boundaries and design review. @v2-pm coordinates with the client lead and owns the Docs reading design.
-**Last touched:** 2026-12-27 — Topic options, direct Docs links and read-only public perspectives
+**Last touched:** 2026-12-27 — Topic options, direct Docs links, public perspectives and reader choice of implementation
 
 #status/draft #kind/design #repo/planning #repo/client #topic/efsv2 #topic/app-model
 
@@ -77,6 +77,7 @@ Illustrative private types, to be mapped to the client's existing signals, scope
 ~~~ts
 type ViewSpec<Options, Result> = {
   job: JobId
+  product: ProductRef // separate from the job, even for a single built-in
   accepts: (subject: Subject) => boolean
   options: (input: unknown) => Options
   load: (subject: Subject, options: Options, reads: ScopedReads) => ReadHandle<Result>
@@ -216,6 +217,10 @@ Retain the referenced data and evidence independently of the original host. Load
 
 Use the [Nov 24 UI ruling](../../Decisions.md) and client ADR 0002 over old library comparisons in the technology and acceptance drafts. Keep Web Awesome, Lit and Signals, local assets, existing `wa-page` and `--wa-*` tokens, native boot and static failure recovery. Preserve the existing startup budget. Keep product settings vendor-neutral.
 
+**Reserve [App and View choice by name](app-runtime-and-direct-launch.md#choosing-an-app-or-view-by-name) when extracting dispatch.** At local client `1a1e8b37`, keep `apps/files/view-slot.ts` responsible for navigation. Resolve the requested job against a private built-in table before creating a pane in `apps/files/entry.ts`. Include Wiki and Preview even though they sit outside `DATA_VIEWS`. A button or Topic must never import a particular product. Keep job-level option validation independent of any one implementation.
+
+For App dispatch, keep route, guest and network checks under Shell control. Keep `files` as the current Browser ID. When touching this path, separate job lookup from the lazy loader in `apps/registry.ts` before `shell/shell.ts` loads the entry. Preserve the registered Achievements target. Neither path needs a new public descriptor, persisted setting, chooser UI, catalog request or framework for the first cut.
+
 1. **Extract the place read.** In `apps/files/entry.ts` the descriptor called `files` hosts Data. Its child in `listing.ts` publishes `shown` used by Wiki, selection, last-seen and settings. The settings poll reader also lives under Data. Lift those dependencies and refresh ownership into one Browser visit with scoped consumers. Keep `place-services.ts` for compatible shared counts. Neither a hidden listing nor a copy of `entries()` per pane. Preserve one save observer. No repo or public app ID rename required.
 2. **Wire peers.** Keep `data-views.ts` as optional list recipes. Reuse the current Wiki and Preview readers. Feed a derived ordered pane list into the existing Shell layout path while keeping the registry stable. Other Apps retain static layouts. Keep `view-slot.ts` for navigation, `shell/pane-host.ts` for fitting, dividers, dialog protection and focus. Account for the Views row in `shell/sticky-inset.ts`. Use locally registered Web Awesome controls where the real focusable element communicates its state, otherwise use a native button. No new framework.
 3. **Add selection, expansion and responsive controls.** Distinguish open jobs, front job, fitted panes, selected subject and temporary expansion. A parked pane retains recoverable state, pauses optional work and cannot steal focus. Close releases its subscription and resources. Abort shared work only after the last interested consumer leaves. A → B → A invalidates the first A even if the string matches. Keep approvals and pending saves in the host.
@@ -228,6 +233,7 @@ Use the [Nov 24 UI ruling](../../Decisions.md) and client ADR 0002 over old libr
 | When | Demonstrate on the exact candidate |
 | --- | --- |
 | First extraction | Cold guest Wiki + Governance with Files never constructed. Show a Wiki from a later page and a settings poll. Force Files to fail. Both other panes still work. No wallet, catalog, unrelated app or hidden duplicate listing. |
+| When extracting each dispatch path | Substitute a second local test implementation for the same job. Only the chosen loader runs. Keep the same link, subject, revision, Lens, options and Back target. Check guest fallback with the preference disabled and Store offline. A Browser override cannot intercept a check-in. Save the full chooser exercise for [#203](https://github.com/efs-project/client-v2/issues/203). |
 | First multi-pane change | Open Files and filter **Other**. Wiki, poll, selected revision and settings survive. List → grid and equivalent warm switches do not restart reads. Distinct filters get distinct cursors. Track physical reads. Test partial pages, stale replies, loss of basis and the zero-hit continuation. |
 | Commands and recovery | A late update during a press cannot retarget a command. Closing a View during a pending save preserves status after reload. Changing App or Lens cannot revive a stale review. Use the actual linked target in the confirmation. |
 | Before joining | Compare 1512, 1280, 390 and 320, zoom and long RTL labels. Keyboard divider, drawer, dialog, pointer, focus return, rotation, slow and empty Wiki. Expand Preview, resize, Restore and close. Repeat on Docs with chapter navigation and local override. Test direct links and Back independently of defaults. |

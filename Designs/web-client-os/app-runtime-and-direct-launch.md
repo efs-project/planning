@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/web-client-os/README]], [[Designs/web-client-os/architecture-and-modules]], [[Designs/web-client-os/system-profiles-and-generations]], [[Designs/web-client-os/ethereum-standards-and-interop]], [[Designs/open-web-app-store/architecture]]
 **Inputs:** [[Designs/clientv2/fable-third-party-app-model-handoff]], [[Designs/clientv2/sdk-boundaries]]
 **Reviewers:** @direct-app-architecture (2026-08-22), @runtime-security (2026-08-22)
-**Last touched:** 2026-12-24 — distinguish a shared destination from a public replay
+**Last touched:** 2026-12-27 — user choice of Apps and Views by job
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/cypherpunk-os #topic/app-model #topic/read-path #topic/privacy #topic/wasm #topic/wasi
 
@@ -203,6 +203,29 @@ snapshot handle is not a portable replay. Related: [Everyone](https://github.com
 [query leakage](https://github.com/efs-project/client-v2/issues/250),
 [wrong network](https://github.com/efs-project/client-v2/issues/272) and
 [outbound review](https://github.com/efs-project/client-v2/issues/271).
+
+## Choosing an App or View by name
+
+**James's direction, Dec 27.** A caller can name a job and let the reader choose which product does it. Keep this seam even while every job has just one built-in. Shell resolves App jobs. Browser resolves its View jobs using the same rule. They have different interfaces.
+
+| Caller asks for | Default | One reader's choice |
+| --- | --- | --- |
+| `browser.views.wiki` | `efs.wikiView` | `chads.wikicool` |
+| `os.apps.browser` | `efs.browser` | A compatible alternative Browser |
+
+These are illustrative names. Keep them out of URL syntax, package identity and authority checks. The proposed Topic option `wiki` maps to the Wiki job. An alternative Browser should honor the same View choices for jobs it supports. A publisher can ship several Wiki readers. Changing a display name cannot break a preference.
+
+**Proposed private lookup.** Before lazy import, resolve once from local data.
+
+1. Match the host-defined job, versioned interface, subject, required options and entry mode. For a public link require a safe guest entry.
+2. Prefer the reader's explicit choice for this opening, then their profile's choice for the job, then the built-in. Resolve directly to a publisher-qualified product and its enabled, compatible exact release in the [active generation](system-profiles-and-generations.md). No alias chains, automatic upgrades, remote lookups or module execution during selection.
+3. Return the selected descriptor and why, or an unavailable reason. Explain a missing preference and offer a safe built-in. If an explicit choice fails, ask before substituting. Keep plain Files and inspection reachable independently.
+
+An exact **article** still allows a choice of reader. An exact **App**, a publisher-specific channel or the trusted check-in bypasses job choice. If a [shared edition](browser-views.md#open-this-folder-as-james-sees-it) pins a renderer we cannot use, offer “Same content, different presentation”. Never run new code just because the sender named it.
+
+**Later UI.** Offer **Open with…**, **Use once**, **Make default** and **Reset**. Filter Store results by interface. Show publisher, release and requested access. Discovery, enabling a release and choosing a default are separate. A Topic, vote or catalog cannot set personal bindings. Choosing changes no Lens, content, layout or grants. Keep product-private settings separate. Apply preference changes on next open. Switching now requires a fresh mount, revoking the old instance and ignoring late commands. Recheck authority at use.
+
+See [Browser extraction](browser-views.md#implementation-notes), [Wiki choice tests](https://github.com/efs-project/client-v2/issues/203) and [replaceable functions inside Apps](architecture-and-modules.md#service-slots).
 
 ## Generic App route
 
