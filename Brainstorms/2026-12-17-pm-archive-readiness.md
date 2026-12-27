@@ -15,6 +15,19 @@ anchors:
 
 **The test:** After the original operator disappears, can a stranger find the right edition, verify it, correct a mistake and share the improved collection without asking the old operator for anything?
 
+## Who gets to keep it alive?
+
+**Founder direction · Dec 27, 2026.** A credibly neutral, decentralized Internet Archive is a foundational use case for EFS, whether or not it becomes a separate product. The ambition is a shared archive for humanity that can survive successive generations of caretakers. Make it easy to publish a file, rank viable upload choices by effort for that person, and let others help pay. This is a goal, not a guarantee that any file will last forever.
+
+Work alongside libraries and archives. Even an exceptional institution should not have to be the only place a work can survive. For talks, [Hachette v. Internet Archive](https://www.copyright.gov/fair-use/summaries/Hachette%20Book%20Grp.%20Inc%20v.%20Internet%20Archive%2C%20115%20F.%204th%20163%20%282d%20Cir.%202024%29.pdf) concerned digitizing and lending copyrighted books. It illustrates a limit on access through one institution, not evidence that preservation copies were destroyed. Separate permission to preserve from permission to redistribute.
+
+**PM proposal for the spring rehearsal · [Files design check #282](https://github.com/efs-project/client-v2/issues/282).** Use a public note and a rights-cleared recording. Ask two people:
+
+1. **“How easy is this to put online?”** Show the fewest steps that actually work with this file, wallet and available funding. A small note might go straight on chain and cost more. A community might already cover the recording's first upload. Show why, the remaining total including fees, what becomes public, and who has to pay again. Let the uploader choose differently. Don't rank by who pays EFS.
+2. **“How easy is this to keep online?”** A listener without a server should be able to [fund an independent copy](../Reviews/2026-12-27-keep-this-file-alive.md) of this exact edition and its dependencies. Show what the payment covers, what remains at risk and when to recheck. Money buys storage, not a byline, placement, veto or control of the next edition.
+
+**Neutrality test:** The largest sponsor walks away. The default catalog drops the item. The original host is gone. Give a new reader the old citation and one surviving independent copy to find. Can they verify it, help keep it, and let the next reader press Play without the old publisher, sponsor or EFS staff? No catalog has to feature it. Check the result from a second client. Repeat with no reachable copy: ask for matching bytes, not a payment. A receipt is not a successful read.
+
 ## What the outage teaches us
 
 In its [public notice](https://annas-archive.gl/) ([contemporaneous copy](https://news.ycombinator.com/item?id=50924648), checked Dec 17), Anna’s Archive reports losing access to servers and most donations. The team says volunteers and companies backed up most data. The cause, extent of recovery and authenticity of any successor are not established here.

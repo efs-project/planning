@@ -6,6 +6,8 @@
 
 — James Carnley, founder of Ethereum File System · [Read the EFS manifesto](./MANIFESTO.md)
 
+**One reason to build EFS is a [decentralized archive for humanity](./Brainstorms/2026-12-17-pm-archive-readiness.md#who-gets-to-keep-it-alive).** Someone who discovers a recording decades from now should be able to help keep it available, even if the person who put it online is long gone.
+
 **This README is for humans. Agents start at [`AGENTS.md`](./AGENTS.md).**
 
 **What are we building next?** [EFS v2 engineering roadmap](./EFS-v2-roadmap.md) · [evidence and research](./Reviews/2026-12-21-engineering-research.md) · [milestones](./Milestones.md)

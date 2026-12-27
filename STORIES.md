@@ -42,7 +42,11 @@ For a future forum, put two phones side by side. The club wants the liveliest di
 
 A neighborhood library kept a radio interview with permission. The title is still in the catalog. The link still opens. Now press Play. Did anyone keep the audio?
 
-Draft for archivists, December 25, 2026 · Imagined scene, not a claim about a real family or EFS availability. [Why discovery, authenticity and keeping a copy are separate jobs](Reviews/2026-12-25-freenet.md#same-ambition-different-promises).
+This time, it plays. She listens twice. Then she asks, **“How do I make sure my daughter gets to hear this?”** She has no server. She can help pay for a copy.
+
+> The person who cares most about saving a recording might not have been born when it was made.
+
+Draft for archivists, December 25–27, 2026 · Imagined scene and suggested closing line, not a personal account or a claim about EFS availability. [What has to survive](Reviews/2026-12-25-freenet.md#same-ambition-different-promises) · [Can a listener become the next caretaker?](Brainstorms/2026-12-17-pm-archive-readiness.md#who-gets-to-keep-it-alive)
 
 ## What if “Open with…” worked for a single thing an app does?
 
