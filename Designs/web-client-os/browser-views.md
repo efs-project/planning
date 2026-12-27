@@ -4,7 +4,7 @@
 **Target repos:** planning, client
 **Depends on:** [[Reviews/2026-12-20-view-contract-v0]], [[Reviews/2026-12-20-view-read-sessions]], [[Designs/web-client-os/os-app-sdk]]
 **Owner:** @web-client-os-pm · Browser composition, commands, focus, read boundaries and design review. @v2-pm coordinates with the client lead and owns the Docs reading design.
-**Last touched:** 2026-12-27 — Topic options, direct Docs links, public perspectives and reader choice of implementation
+**Last touched:** 2026-12-27 — Topic defaults can name a reader and its public parameters
 
 #status/draft #kind/design #repo/planning #repo/client #topic/efsv2 #topic/app-model
 
@@ -113,7 +113,7 @@ Keep third-party modules outside the trusted DOM. Start with data in, inert outp
 | `/efs/docs/` | Docs expanded if eligible | Restore, add Files, return to the same chapter |
 | A selected file, revision or poll | Honor the target and its supported foreground job first | Expand, restore or return to the containing place |
 
-**Reader flow.** Toggling applies to this visit. **Remember here** explicitly saves a personal arrangement keyed by local profile, deployment/Realm and exact place identity. Revalidate availability and Lens on return. **Use Topic defaults** clears that override. Place settings show the source, scope and what will open. **Suggest this layout** previews the ordered jobs and optional expanded job before a separate reviewed publication. Explain who may see it. Never include a selection, personal Lens, credentials, product, grant, endpoint, device sizes or draft. Keep Topic defaults reversible from the first release.
+**Reader flow.** Toggling applies to this visit. **Remember here** explicitly saves a personal arrangement keyed by local profile, deployment/Realm and exact place identity. Revalidate availability and Lens on return. **Use Topic defaults** clears that layout override and preserves personal product choices. Place settings show the source, scope and what will open. **Suggest this layout** previews the ordered jobs, optional expanded job and any explicitly suggested products before a separate reviewed publication. Explain who may see it. Never copy installed defaults, selections, personal Lens, credentials, grants, endpoints, device sizes or drafts into a suggestion.
 
 **Arrival rule.** Honor explicit item, editor and supported job links. Restore compatible history on Back/Forward. On a fresh bare Topic use personal arrangement, then eligible suggestion, then built-ins. Validate and deduplicate job IDs, require expansion to name an available open job, cap work and keep a way to Files. If part is unsupported, show what applies and name omissions. If none apply offer Files. A failed read is not evidence that no suggestion exists.
 
@@ -126,6 +126,31 @@ Do not repurpose `view.poll.json` (theme), `wiki.poll.json` (front page), or `fe
 **How options fit.** In Topic settings, arrange Views, open each one's options and preview as a guest before sharing. For example, show Wiki beside Files with Files in a grid sorted by name. An illustrative input for the private resolver is `{open: ["wiki","files"], options: {files: {display: "grid", sort: "name"}}}`. Each job declares which typed fields can be shared, their bounds and defaults. Check the job, option version and values before use. Ignore unsupported decoration with an explanation. Never drop a required filter or scope and show a broader result. The reader's local product choice stays separate. Do not merge a new author's options into someone else's layout.
 
 **Whose data?** Start with the reader's own place Lens to find eligible settings. A Topic may separately point to a [published reading](#open-this-folder-as-james-sees-it) for that same place. It cannot bootstrap its own eligibility by naming its author in a Lens. The SDK's separate `applyViewSources` operation can append bounded sources from an already explicit author's resolved View after explicit authors and before Everyone. It cannot chain, write settings or reproduce a sender's ordering over a different reader's Lens. Keep ordinary layout independent of it. The public reading has its own scoped inputs.
+
+#### A Topic can name its Wiki reader
+
+**James's direction, Dec 27.** Put optional product choices and their public parameters in the same Topic configuration as the layout. This extends the earlier job-only suggestion. In Topic settings choose **Wiki → Recommend a reader**, select a product, set its options and preview both the intended result and the built-in fallback. Leaving the reader unspecified still works.
+
+Illustrative local fixture. File name, serialization and permanent identifiers remain open.
+
+~~~json
+{
+  "open": ["wiki", "governance"],
+  "options": { "wiki": { "showContents": true } },
+  "handlers": {
+    "wiki": {
+      "product": { "publisher": "chad", "id": "my-wiki-code" },
+      "release": "r7",
+      "paramsVersion": 1,
+      "params": { "infobox": "compact" }
+    }
+  }
+}
+~~~
+
+- **Resolve once.** The short key `wiki` names `browser.views.wiki`. Use the [same local lookup as Apps](app-runtime-and-direct-launch.md#choosing-an-app-or-view-by-name). The example stands for a verified publisher, stable product and exact release. A bare name, executable URL or mutable “latest” cannot select code. A handler entry cannot open another pane, redirect the enclosing Browser or set the system default.
+- **Pass only matching fields.** Job options like **Show contents** travel with Wiki. Only the selected matching release gets **Compact infobox**, after validation against its versioned public parameter schema. Reject undeclared fields, bound size and work, and keep private preferences separate. Never forward these parameters to a replacement or use them to widen a read. Preserve required scope or show why the View cannot open.
+- **Explain the result.** A visitor who already permits this reader here can see the intended page immediately. Someone who chose another reader keeps it. A clean guest gets built-in Wiki, with **Topic suggests my-wiki-code** available under **Open with…**. No download, prompt or Store lookup on arrival. A later **Use once** leaves the profile untouched. A [fixed public edition](#open-this-folder-as-james-sees-it) reports a presentation mismatch separately from content verification.
 
 ### Links and the Docs handoff
 
@@ -237,6 +262,7 @@ For App dispatch, keep route, guest and network checks under Shell control. Keep
 | First multi-pane change | Open Files and filter **Other**. Wiki, poll, selected revision and settings survive. List → grid and equivalent warm switches do not restart reads. Distinct filters get distinct cursors. Track physical reads. Test partial pages, stale replies, loss of basis and the zero-hit continuation. |
 | Commands and recovery | A late update during a press cannot retarget a command. Closing a View during a pending save preserves status after reload. Changing App or Lens cannot revive a stale review. Use the actual linked target in the confirmation. |
 | Before joining | Compare 1512, 1280, 390 and 320, zoom and long RTL labels. Keyboard divider, drawer, dialog, pointer, focus return, rotation, slow and empty Wiki. Expand Preview, resize, Restore and close. Repeat on Docs with chapter navigation and local override. Test direct links and Back independently of defaults. |
+| Topic defaults trial | Use the [Wiki fixture](#a-topic-can-name-its-wiki-reader) with local adapters only. Compare guest, permitted reader and personal override. Only the matching adapter gets `infobox`. Change the suggested release or parameter schema while keeping the same label and payload. No inherited permission, wrong parameters or live swap. Keep the article, Lens, credits and Back destination. |
 | Before publishing defaults or accepting external modules | Verify authority, source, masks, unsupported jobs, no reader override, no implicit content fetch beyond the approved read and no new execution grant. Disable Store and remote products. Files and exact links remain usable. |
 
 Extend the existing `tests/e2e/` cases in `data-views`, `app-layout`, `layout`, `lens-labels` and `wiki-cache-248`. Related client issues cover [settling columns #260](https://github.com/efs-project/client-v2/issues/260), [empty Wiki resizing #274](https://github.com/efs-project/client-v2/issues/274), [phone focus #251](https://github.com/efs-project/client-v2/issues/251), [rotation #255](https://github.com/efs-project/client-v2/issues/255) and [Plain view #178](https://github.com/efs-project/client-v2/issues/178). None alone tracks the whole change.

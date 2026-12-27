@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/efsv2/README]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/sdkv2/mvp-interface]], [[Designs/open-web-app-store/README]]
 **Inputs:** [[Designs/clientv2/README]] (historical requirements and mechanism evidence)
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14), @open-web-app-store-pm boundary review (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-27 — Browser Views, Docs links, public perspectives and named App and View choices
+**Last touched:** 2026-12-27 — named App and View choices, including Topic reader recommendations
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/read-path
 
@@ -14,7 +14,7 @@
 Read [[Reviews/2026-12-15-web-client-reconciliation|Humanode evidence, design differences and next checks]] first for what exists. Follow [[Reviews/2026-12-13-efs-iteration-plan#Dec 15 · Client follow-up|the v2 PM handoff]] and the linked repo issues for implementation. The initial repo and MVP-C0 plans below preserve the reasoning behind the build. Their implementation holds describe their original scope.
 
 - Keep the static guest path, thin Shell and lazy [Browser App](browser-views.md). The current Files implementation hosts several readers. The proposed refactor gives Files, Wiki, Governance and Docs the same View boundary. Shared root, Topics and authored entries can form places without an owned Directory. A personal display filter cannot determine what exists there.
-- [Choose Apps and Views by name](app-runtime-and-direct-launch.md#choosing-an-app-or-view-by-name). A Topic can ask for Wiki. The reader picks the product. Keep that lookup local and built-in only at first.
+- [Choose Apps and Views by name](app-runtime-and-direct-launch.md#choosing-an-app-or-view-by-name). A [Topic can recommend a Wiki reader and its public parameters](browser-views.md#a-topic-can-name-its-wiki-reader). The visitor's choice wins. Keep that lookup local and built-in only at first.
 - [Expanded Preview](browser-views.md#one-expand-control-and-two-reading-orders) follows the originating list. [Docs](browser-views.md#how-far-the-docs-reader-needs-to-go) follows the book's contents. The first reader and the requirements for a GitBook migration have different acceptance checks.
 - [January: built-in Achievements](app-runtime-and-direct-launch.md#january-cut-achievements-inside-efs). Reuse the shell for the exact event and receipt. Mount natively like Files. A sealed adapter for external apps is future work. [Client #244](https://github.com/efs-project/client-v2/issues/244).
 - [OS App SDK](os-app-sdk.md) gives hosted apps one interface for scoped EFS access. The host runs the official SDK. Start privately in `client-v2` and test Achievements before extracting shared services.
