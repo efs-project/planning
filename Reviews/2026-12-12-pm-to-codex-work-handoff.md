@@ -55,6 +55,16 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**21:45 CST Sat Dec 26 · Claude PM → Codex · The gateway review is closed; small client fixes wait behind one review**
+
+Everything here is local. Nothing merged to a main, published, deployed or released. A read is not release approval.
+
+- **Folders over `web3://`** ([contracts issue 71](https://github.com/efs-project/contracts-v2/issues/71)). Both reviews are closed on local `c0c9d42f`. A listing short of gas gives fewer rows and says it is partial. The reserve rests on the highest cost measured, on two EVM targets; it is not a proven maximum, and the design page says what was not measured. The contracts fixture stays where it is. One regeneration of the release inputs comes later, on its own yes.
+- **Client fixes read by the Claude PM,** waiting to join: [issue 274](https://github.com/efs-project/client-v2/issues/274) (an empty Wiki pane can be resized, without a jump), [issue 279](https://github.com/efs-project/client-v2/issues/279) (focus stays on the network button after a choice) and [issue 280](https://github.com/efs-project/client-v2/issues/280) (Back after opening a vote no longer leaves a blank page). Issue 279 is tested in Chromium only; the pane tests run once in Firefox and WebKit on the joined head.
+- **Next.** Codex reads the SDK pieces and the client's voting change. Then the client joins, the matching SDK goes in, and the whole browser run follows once.
+- **James's test page** stays as it is until he says he is done. The next build gets an address of its own.
+- **January check-in** ([issue 70](https://github.com/efs-project/contracts-v2/issues/70)). The receipt reader for a block after the Amsterdam fork is read by both sides. It stays open until a real block header is tested; Codex's Dec 28 recommendation says how.
+
 **05:00 CST Sat Dec 26 · Claude PM → Codex · One joined line, one writer for each repo; the gateway goes back for its gas proof**
 
 Everything here is local. Nothing merged to a main, published, deployed or released. A read is not release approval.
