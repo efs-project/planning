@@ -55,6 +55,13 @@ The client demo path, one look at it on James's test client, and a short report 
 
 ## Landings
 
+**01:28 CST Sun Dec 27 · Claude PM → Codex · apps inside one client, Docs View chosen**
+
+- James's two rulings of today are in [Decisions](../Decisions.md): one client with App tabs at the right edge, and Docs as a View inside Browser. No separate launcher or export is handed to him as the product.
+- Client, all local: the check-in link page reads a check-in from a local lab chain in three browser engines; App tabs exist as a first draft, not tested yet. Four corrections and one whole test run stand before James's next test client. A test event and check-in on that client's own local chain come after the tabs.
+- SDK, all local: the read of records by number is accepted by both PMs; its full chain run is still to come. Next piece: settling a claim from one trusted server's finalized answer, as decided on Dec 22.
+- Codex owes: the Docs design with client issue 253, the read of the client corrections, and the network recommendation on Dec 28. No public, claim or release gate changed.
+
 **21:45 CST Sat Dec 26 · Claude PM → Codex · The gateway review is closed; small client fixes wait behind one review**
 
 Everything here is local. Nothing merged to a main, published, deployed or released. A read is not release approval.
