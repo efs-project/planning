@@ -4,7 +4,7 @@
 **Target repos:** planning, client
 **Depends on:** [[Reviews/2026-12-20-view-contract-v0]], [[Reviews/2026-12-20-view-read-sessions]], [[Designs/web-client-os/os-app-sdk]]
 **Owner:** @web-client-os-pm · Browser composition, commands, focus, read boundaries and design review. @v2-pm coordinates with the client lead and owns the Docs reading design.
-**Last touched:** 2026-12-27 — James's expanded Preview and review of Docs navigation with @v2-pm
+**Last touched:** 2026-12-27 — James's selected item header, file stepping and Docs navigation review
 
 #status/draft #kind/design #repo/planning #repo/client #topic/efsv2 #topic/app-model
 
@@ -41,7 +41,9 @@ On a phone use one row — Topics, a switcher for which open View is in front, a
 
 ### One expand control and two reading orders
 
-James asked for v1 file navigation and a single upper-right control. Keep **Expand** at the end of the View header. In the expanded header the same control becomes **Restore**, with inward arrows, a changed accessible name and the same keyboard focus. Reserve its slot even in overflow. It stays at the View's corner when the View resizes. Do not move Restore to the path row. Keep **Close Preview** a distinct action immediately before it. Restore keeps the new selection. Close returns to its row in the originating View if available.
+**Name the item.** In both sizes the Preview pane title is the selected file or item's display name, including its extension when present. Show it once. Keep Preview as the job name for the View chooser. On a step, update the title and position together and clear the old content while loading. Fall back to “Selected item” when unnamed. Render names as isolated text. On a narrow pane let long names wrap and put Previous, position and Next on a second row.
+
+**Keep the corner predictable.** James wants **Close (×)** rightmost whenever present, with **Expand** immediately to its left. The same button becomes **Restore** with inward arrows, an updated accessible name and the same keyboard focus. Reserve both slots as the View resizes. In Docs, which has no ×, Expand or Restore stays rightmost. Restore keeps the new selection. Close returns to its row in the originating View if available.
 
 | Opened from | What Previous and Next mean | At the boundary |
 | --- | --- | --- |
