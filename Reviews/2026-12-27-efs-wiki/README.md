@@ -4,6 +4,8 @@
 
 [Game wiki evidence, alternatives and edit counts](evidence.md) · [What survives a dead host?](links.md) · [Client design check #281](https://github.com/efs-project/client-v2/issues/281)
 
+**How would an edit get there?** [Guest delivery, Git vs native edits and the visual editor test](corrections.md) · [Community gas sponsorship](sponsorship.md). The inbox is optional. Paying to publish doesn't settle what other people choose to read.
+
 **James's direction:** treat Wiki as a community product. Ordinary people should be able to write illustrated, linked pages with tables about whatever their community cares about. Readers should see the article without ads. An EFS link should work between data, Views and networks without making a particular website indispensable. The current URL work wins over old examples.
 
 **PM recommendation:** make it possible for two communities to share a correction without either having to move, give up editorial control or maintain the other community's site.
