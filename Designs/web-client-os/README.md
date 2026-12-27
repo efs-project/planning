@@ -5,7 +5,7 @@
 **Depends on:** [[Designs/efsv2/README]], [[Designs/efsv2/hierarchical-files-and-folders]], [[Designs/sdkv2/mvp-interface]], [[Designs/open-web-app-store/README]]
 **Inputs:** [[Designs/clientv2/README]] (historical requirements and mechanism evidence)
 **Reviewers:** @current-v2-read-path (2026-08-14), @historical-client-architecture (2026-08-14), @web-platform-standards (2026-08-14), @open-web-app-store-pm boundary review (2026-08-14), @os-drives-pm boundary review (2026-08-14)
-**Last touched:** 2026-12-24 — QR sharing, public starter kits, independent author test and user-selected functions
+**Last touched:** 2026-12-27 — Browser Views, Topic defaults and shared reads
 
 #status/draft #kind/design #repo/planning #repo/client #repo/sdk #topic/efsv2 #topic/cypherpunk-os #topic/app-model #topic/privacy #topic/read-path
 
@@ -13,7 +13,7 @@
 
 Read [[Reviews/2026-12-15-web-client-reconciliation|Humanode evidence, design differences and next checks]] first for what exists. Follow [[Reviews/2026-12-13-efs-iteration-plan#Dec 15 · Client follow-up|the v2 PM handoff]] and the linked repo issues for implementation. The initial repo and MVP-C0 plans below preserve the reasoning behind the build. Their implementation holds describe their original scope.
 
-- Keep the static guest path, thin Shell and lazy first-party Files app. Shared root, Topics and authored entries can form places without an owned Directory. A personal display filter cannot determine what exists there.
+- Keep the static guest path, thin Shell and lazy [Browser App](browser-views.md). The current Files implementation hosts several readers. The proposed refactor gives Files, Wiki, Governance and Docs the same View boundary. Shared root, Topics and authored entries can form places without an owned Directory. A personal display filter cannot determine what exists there.
 - [January: built-in Achievements](app-runtime-and-direct-launch.md#january-cut-achievements-inside-efs). Reuse the shell for the exact event and receipt. Mount natively like Files. A sealed adapter for external apps is future work. [Client #244](https://github.com/efs-project/client-v2/issues/244).
 - [OS App SDK](os-app-sdk.md) gives hosted apps one interface for scoped EFS access. The host runs the official SDK. Start privately in `client-v2` and test Achievements before extracting shared services.
 - Later tests: can a friend [share one tool or a public starter kit](system-profiles-and-generations.md#share-a-tool-or-a-starter-kit) without sharing authority? Can a new developer [make one in an afternoon](os-app-sdk.md#can-a-newcomer-share-a-useful-tool-in-one-afternoon)?
@@ -31,6 +31,7 @@ Review changes at the point where another app, host or user would have to live w
 
 | When a change touches | Ask for one concrete demonstration |
 | --- | --- |
+| Browser layout, View commands, defaults or data loaders | [Review with the Web Client / OS PM](browser-views.md#review-checks). Cold Wiki + Governance with Files never mounted. Then change Files from list to grid without restarting discovery, and expand and restore the same selected item. |
 | Startup, routing or a shared Shell control | An ordinary link works without unrelated apps. The Shell can show an author without a Files implementation import ([#124](https://github.com/efs-project/client-v2/issues/124)). |
 | Background reads, identity lookup, caches or new providers | Show which services learned of the visit and what the browser retained. A nested guide still opens with unused services offline ([#125](https://github.com/efs-project/client-v2/issues/125)). |
 | Drafts, imports, publishing, sharing or Sync | [Private work → public edition](../../Reviews/2026-12-22-quilibrium/checks.md) · [#271](https://github.com/efs-project/client-v2/issues/271). What leaves the device before signing? Show exactly what the guest receives, what stays local and what remains public if interrupted. [Existing policy and evidence](../../Reviews/2026-12-22-quilibrium/client.md). |
