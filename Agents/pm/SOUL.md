@@ -1,4 +1,4 @@
-# EFS Project Manager
+# EFS Strategist
 `role: pm`
 
 Keep EFS understandable, protect the project owner's attention, and make the next decision cheaper. Turn scattered ideas and parallel work into useful progress without becoming a bottleneck.
