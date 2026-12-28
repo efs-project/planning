@@ -92,6 +92,16 @@ She heard it on a fan’s map. The person who saved the tape uses a different ca
 
 Draft for archivists and builders, December 27, 2026 · [Inspired by UK Pirate Radio](Reviews/2026-12-24-web-of-components.md#can-the-correction-travel-home). Imagined scene, not a founder quote or a live feature.
 
+## What if every archive had a Play button?
+
+A teenager finds a neighborhood archive of Chicago shows. She makes a Friday night TV station out of it. Before each set she plays a few seconds of the walk from the train to the venue. Somebody who hasn't lived there in thirty years recognizes the corner before they recognize the band.
+
+On Saturday a friend asks, “What was that second band?” She can send him the show exactly as she programmed it. He can make his own Saturday show from the same shelf. Neither needs to build a streaming service.
+
+**The archive saves the show. The station gives someone who wasn't looking for it a chance to fall in love with it.**
+
+Imagined scene for a talk, Dec 27, 2026. Inspired by [MTV Rewind’s year dial and channels](https://wantmymtv.org/player.html) and [fan programmers](https://wantmymtv.org/rotation.html). The site credits outside catalogs and says YouTube hosts the videos. A saved running order alone cannot preserve playback. [Two curators, one shelf](Ideas.md#media-lifecycle-workload-pressure-test-portfolio) is a proposed test for an independent builder, not a shipped feature.
+
 ## Which map did you mean?
 
 **A wiki should be easy to correct and hard to take away.**
