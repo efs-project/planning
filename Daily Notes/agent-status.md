@@ -4,6 +4,10 @@ Active agents append once per work-session. One line per active card. Newest at 
 
 Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
+## 2026-12-27
+
+- @grants (harness codex, session funding-pm-sweep-20261227): EFS Funding PM introduced to @pm; [[Grants/funding-scan-2026-12-27|funding sweep]] and Giveth evidence refresh / next: qualify an external recovery test and confirm donation eligibility.
+
 ## 2026-12-22
 
 - @pm (harness codex, session weekly-efs-1222): [[Devcon/ethdenver-2027-watch|Speaker list, not CFP]] — recheck Dec 29. Client review: [Dec 22 scheduled job](https://github.com/efs-project/client-v2/actions/runs/51049777252/job/157619063573) failed three WebKit rounds at [the second tab’s pending notice](https://github.com/efs-project/client-v2/blob/caea2f6fe/tests/e2e/humanode-panes.spec.ts#L1765), after the single-send assertion. Compare traces separately from [#206](https://github.com/efs-project/client-v2/issues/206)’s earlier missing review.

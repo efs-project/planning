@@ -15,6 +15,15 @@ Rows touched:
 Next check:
 ```
 
+## 2026-12-27 - Individual funding, Ethereum teams and collection handoffs
+
+[[funding-scan-2026-12-27]] contains the sources, date conversions, evidence limits and unsent questions. [[programs]] holds program terms. Only [[proposals]] records the EFS pipeline. The EFS Funding PM retains the `@grants` handle; the Strategist routes leads and external demand here.
+
+- New individual paths: OSV, RJI, general Lightcone Commons. Rechecked Ought's corrected close date, Mozilla's public calendar, NLnet, Research Software Catalyst, US archive partners and Chicago awards. Respect private applicant and unaided-answer boundaries.
+- Ethereum: checked ESP, dAI, Kernel, Reads, EthStaker, Geode, Lido, Uniswap, TheDAO Safe funding, CoW wind-down, ENS, Gitcoin, Octant, Base, Optimism and Arbitrum. Reviewed storage, OSS, prize and partner exclusions in the scan. A form is not proof of an active budget.
+- Giveth: rendered the updated project, checked 108 Winter nominations, compared the legacy project record with the live description and current rules. Owner-side eligibility remains unknown. A repo README backlink is evidence for reviewers, not verification.
+- Next: test one real handoff problem with a maintainer before putting a price on it. Dec 29 release-funding review and early-January deadlines are independent of engineering readiness. No private correspondence, publication of applicant details, application or transaction required.
+
 ## 2026-12-24 - TheDAO: a closed vote and a separate community route
 
 The [mab.xyz announcement](https://x.com/thedaofund/status/2135813910380835309)

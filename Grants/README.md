@@ -2,6 +2,8 @@
 
 Operational tracker for Ethereum File System grant research, proposal status, reusable application material, and grant-specific funder intel.
 
+EFS Funding PM (`@grants`) owns this folder. Send funding leads and evidence of outside demand here. The EFS Strategist (`@pm`) coordinates project-wide priorities. Research and prepared copy do not authorize outreach, submissions, spending or signatures.
+
 This folder is not a design, ADR, or parallel status board. It is the operational home for active funding work; top-level vault files should carry only pointers or durable decisions.
 
 ## Source of truth
@@ -28,6 +30,8 @@ Row graduation rule: a lead becomes a [[proposals]] row only when it has a plaus
 | [[proposals]] | Submitted, drafting, and watchlist proposals. Single source of truth for status. |
 | [[efs-grant-packet]] | Reusable EFS pitch, links, milestones, and budget snippets. |
 | [[research-log]] | Dated grant-specific research notes, rejected leads, and community/funder intel. |
+| [[funding-scan-2026-12-27]] | December decisions, qualification checks, Giveth steps and a sponsor inquiry. |
+| [[thedao-release-evidence]] | Independent website rebuild proposal and conditions for community funding. |
 | [[funding-scan-2026-11-24]] | November decision brief: urgent individual grants, Ethereum precedents, Chicago partners and deadlines. |
 | [[funding-income]] | Personal development support, paid-work leads, service hypotheses and sponsorship mechanics; no duplicate status table. |
 | [[nouns-dao-funding]] | Point-in-time Nouns DAO funding research, purchase analysis, pilot hypothesis, and deep-dive prompt; not an application decision. |
@@ -37,6 +41,7 @@ Row graduation rule: a lead becomes a [[proposals]] row only when it has a plaus
 
 ## External anchors
 
+- [Support Ethereum File System on Giveth](https://www.giveth.io/project/the-ethereum-file-system). This is the EFS project page for direct donations. A donation does not imply round matching.
 - [EFS KarmaHQ page](https://www.karmahq.xyz/project/ethereum-file-system/about)
 - [EFS website](https://efs.eth.limo)
 - Pitch deck: available from the KarmaHQ quick link; add exact URL here if we want it mirrored.
@@ -104,7 +109,9 @@ Post-decision pass, within 48 hours:
 
 ## Open grant-ops tasks
 
-- [ ] Use [[funding-scan-2026-11-24]] for the November opportunity comparison and [[proposals]] for application status. Confirm the Ought deadline first; treat authorship policies as funder-specific.
+- [ ] Use [[funding-scan-2026-12-27]] for current priorities and [[proposals]] for status. Check funder-specific authorship rules before drafting.
+- [ ] Check Giveth's owner view for listing visibility, payout networks and GIVbacks. Use this README as the project-side link; confirm it is accepted before relying on it.
+- [ ] Find one outside maintainer with a real collection to recover and someone willing to check the result. Ask about budget only after confirming the need.
 - [ ] Update the KarmaHQ page team section; it currently lists no team members.
 - [ ] Decide whether the KarmaHQ "Total Funds Raised" value should remain `0` until funds are received or include prior in-kind/self-funded work.
 - [ ] Replace the bare KarmaHQ "Path to Success" wording with a sharper sustainability path.

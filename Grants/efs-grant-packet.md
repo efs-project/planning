@@ -8,6 +8,8 @@ Ethereum File System (EFS) is building open Ethereum-native infrastructure for p
 
 ## Short description
 
+For a general audience: a community can keep every file and still lose the library. Who made the collection? Which edition was corrected? Can someone else take over when the original site disappears? EFS is building open tools to carry those answers with the files.
+
 Ethereum File System (EFS) is an open-source public-good project exploring a shared Ethereum-native namespace and index that developers, agents, and communities can extend without relying on a single app or server.
 
 EFS v1 produced public code, a Sepolia implementation, and a working demo. EFS v2 is a clean redesign, not a production implementation. Its current architecture explores paths, data, mirrors, tags, lists, redirects, and lens-scoped views above storage systems such as IPFS, Filecoin, Arweave, HTTP, and onchain bytes.
@@ -41,6 +43,8 @@ EFS v1 produced public code, a Sepolia implementation, and a working demo. EFS v
 
 ## External links
 
+- [EFS on Giveth](https://www.giveth.io/project/the-ethereum-file-system): library story, demonstrations and direct support. Do not imply eligibility, matching or a grant.
+- [Humanode's account of EFS](https://blog.humanode.io/efs-on-humanode-onchain-file-system/) and [HumanodeCon demonstration](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=388s): compare the default at 6:28 and the alternate page at 7:56. File system on Humanode Testnet 5, voting on Humanode mainnet. Not a production Ethereum deployment or proof of a paying adopter.
 - [Devcon public talk and recording](https://archive.devcon.org/devcon8/who-can-turn-off-your-ethereum-app-a-full-stack-walk-away-test/): a speaking/public-explanation sample, not a user count.
 - [Pinned v1 reproducibility record](https://github.com/efs-project/contracts/blob/e86e6e77fcb5cda31374e07c5f582b502455ba80/packages/walk-away-proof/EVIDENCE.md): exact bytes, signer, carriers, transactions and limits. See [[funding-scan-2026-11-24]] for the dated gateway recheck before promising a live demo.
 - [EFS KarmaHQ page](https://www.karmahq.xyz/project/ethereum-file-system/about)
