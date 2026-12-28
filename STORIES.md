@@ -82,6 +82,14 @@ On Saturday a club makes a little checklist to test which games two people can p
 
 Draft for builders, December 24, 2026 · [Imagined playtest and handoff](Reviews/2026-12-24-web-of-components.md#the-app-we-only-needed-for-one-night). Pair with the previous scene: sometimes the tool is the gift. Sometimes it’s the answer.
 
+## Who remembers the workshop?
+
+A Chicago baker brings a problem to an AI workshop: custom cake inquiries never include the pickup date. Someone attending online helps make a reusable order form. A florist down the street adapts it for wedding flowers. A month later the baker meets the remote contributor at the florist’s workshop. “Wait, you’re the one who fixed my form!”
+
+**A neighborhood should be able to remember what people made together without keeping a record of everyone who walked through the door.**
+
+Imagined scene, Dec 27, 2026. [Hybrid workshop idea and source](Ideas.md#what-goes-home-from-a-hybrid-workshop). Share a blank template and credits people choose, never customer orders or a guest list.
+
 ## Who still recognizes that voice?
 
 **A thousand people could build another radio player. One of them remembers whose voice that is.**

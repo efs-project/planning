@@ -97,6 +97,12 @@ The **Business Directory** is the reusable presentation, not the database owner.
 - [Humanode hosting and Biomapper eligibility for a community-folder poll](Brainstorms/2026-07-24-codex-folder-voting-use-case.md#humanode-and-biomapper-one-opt-in-community-folder-poll) — James, 2026-12-01. Two separately testable candidates; the existing folder-voting note owns the experiment.
 - [Two-week Humanode pilot and Arcade handoff](Brainstorms/2026-12-05-humanode-two-week-pilot.md) — pilot checkpoints for a disposable rehearsal, one independently readable community card, a reusable correction, and optional game mirroring or folder voting.
 
+### What goes home from a hybrid workshop?
+
+Dec 27, 2026 · [Matt’s post](https://x.com/imnotMatt_eth/status/2136267147206627691) describes plans for simultaneous [Dance](https://www.startdancing.ai/) workshops in Chicago and a virtual venue in [Spawn](https://www.spawn.co/@spawn/earth-modded). Dance also publishes [Cabal](https://github.com/dance-hq/cabal-city), a messenger for local builders. Inspiration, not a confirmed opening, integration, partner or request.
+
+At the next [neighborhood guide](Reviews/2026-12-20-city-wikis-and-efs.md#6-a-small-experiment-attached-to-existing-efs-work) review, try [two rooms, one handout](STORIES.md#who-remembers-the-workshop). A printed QR and a link in the online event open the same reviewed public edition without a wallet. A second shop adapts it with credit. Change venues and retire the first event site. Can a newcomer still verify the original, find the adaptation and distinguish the old host from the new tenant? Keep [place, business](#persistent-shared-subjects--plural-geospatial-claims) and event distinct. Compare an ordinary shared page with two independent copies. If that handoff already works, stop there. No 3D client or public attendance trail required.
+
 ### Web3Privacy Now Library: reading and demo candidate
 *(James, 2026-11-28)*
 
