@@ -82,6 +82,18 @@ On Saturday a club makes a little checklist to test which games two people can p
 
 Draft for builders, December 24, 2026 · [Imagined playtest and handoff](Reviews/2026-12-24-web-of-components.md#the-app-we-only-needed-for-one-night). Pair with the previous scene: sometimes the tool is the gift. Sometimes it’s the answer.
 
+## What if you could walk into a folder?
+
+“I thought you were sending me a folder.”
+
+“I did. You opened it as a museum.”
+
+A class builds a museum out of an archivist’s game collection. A student who plays with one hand makes a tour of the games she can play. The next time the archivist visits, he sees a new way through a collection he’s known for twenty years.
+
+**The most interesting door in that museum is the one the original curator didn’t build.**
+
+Imagined scene and draft lines, Dec 27, 2026 · [What other tours stop here?](Reviews/2026-12-27-a-web-of-places.md) A reader can choose another guide without changing the first. No automatic placement or endorsement.
+
 ## Who remembers the workshop?
 
 A Chicago baker brings a problem to an AI workshop: custom cake inquiries never include the pickup date. Someone attending online helps make a reusable order form. A florist down the street adapts it for wedding flowers. A month later the baker meets the remote contributor at the florist’s workshop. “Wait, you’re the one who fixed my form!”
