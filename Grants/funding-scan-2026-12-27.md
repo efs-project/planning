@@ -12,7 +12,7 @@ Chicago time. Research, not authority to apply, publish a pitch, spend, sign or 
 - [ ] Ask one editor about a real correction or withdrawal using the question below. Request a public example, never internal source material. No newsroom is committed.
 - [ ] Reserve Jan 6 at 11 a.m. Central for the [RJI Q&A](https://umsystem.zoom.us/webinar/register/WN_YDUo5cIyTeixZnu1fTlvnQ). Check capacity for eight months beginning in June before writing. Aim to finish Jan 7.
 - [ ] Decide by Jan 4 whether an independent, smaller experiment can be costed for [Lightcone](https://www.lightconecommons.com/apply). Target Jan 6 because the Jan 7 cutoff hour is unpublished. If it would duplicate the fellowship or funded work, skip this round.
-- [ ] Open Giveth's **My Projects** once. Check the three labels below before sharing a claim about matching or rewards.
+- [x] Check the listing and GIVbacks review in the owner view. See [[proposals]] for the later check. Do not infer approval or a match.
 - [ ] Ask the Humanode team whether a handoff exercise would be useful and who could pay for it. No protocol change required.
 
 ## Best fit for the whole project: O'Shaughnessy

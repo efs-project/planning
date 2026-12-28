@@ -15,6 +15,12 @@ Rows touched:
 Next check:
 ```
 
+## 2026-12-27 - Application forms and a reproducible reviewer check
+
+The owner view supersedes the earlier Giveth uncertainty; see [[proposals]]. Verified the Geode form, Lightcone public sections and RJI Submittable access boundary. The detailed RJI prompts require sign-in. Private working materials are separate from this public vault.
+
+[[guide-recovery]] replaces a file with a real earlier edition. The old and new files are both authentic. All paths resolve but the known Git reference detects two mismatches. Keep the limits with the numbers: this is an offline test of the selected guide, not evidence of an external maintainer, an outage or an EFS advantage.
+
 ## 2026-12-27 - Individual funding, Ethereum teams and collection handoffs
 
 [[funding-scan-2026-12-27]] contains the sources, date conversions, evidence limits and unsent questions. [[programs]] holds program terms. Only [[proposals]] records the EFS pipeline. The EFS Funding PM retains the `@grants` handle; the Strategist routes leads and external demand here.

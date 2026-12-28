@@ -43,6 +43,7 @@ EFS v1 produced public code, a Sepolia implementation, and a working demo. EFS v
 
 ## External links
 
+- [Guide handoff check](./guide-recovery.md): 16 working paths, two reaching an older edition in a deliberately mixed copy. A Git baseline, not an independent EFS deployment or reader test.
 - [EFS on Giveth](https://www.giveth.io/project/the-ethereum-file-system): library story, demonstrations and direct support. Do not imply eligibility, matching or a grant.
 - [Humanode's account of EFS](https://blog.humanode.io/efs-on-humanode-onchain-file-system/) and [HumanodeCon demonstration](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=388s): compare the default at 6:28 and the alternate page at 7:56. File system on Humanode Testnet 5, voting on Humanode mainnet. Not a production Ethereum deployment or proof of a paying adopter.
 - [Devcon public talk and recording](https://archive.devcon.org/devcon8/who-can-turn-off-your-ethereum-app-a-full-stack-walk-away-test/): a speaking/public-explanation sample, not a user count.

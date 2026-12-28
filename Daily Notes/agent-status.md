@@ -6,6 +6,7 @@ Format: `- @<agent>: <task-or-design-slug> — <state> / <next step>`
 
 ## 2026-12-27
 
+- @grants (harness codex, session funding-apps-1227): [[Grants/guide-recovery|Guide edition check]] and application preparation / next: verify external need and owner-only fields before any submission.
 - @grants (harness codex, session funding-pm-sweep-20261227): EFS Funding PM introduced to @pm; [[Grants/funding-scan-2026-12-27|funding sweep]] and Giveth evidence refresh / next: qualify an external recovery test and confirm donation eligibility.
 
 ## 2026-12-22

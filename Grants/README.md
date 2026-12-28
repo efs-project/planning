@@ -29,6 +29,7 @@ Row graduation rule: a lead becomes a [[proposals]] row only when it has a plaus
 | [[programs]] | Funder landscape and current fit read. |
 | [[proposals]] | Submitted, drafting, and watchlist proposals. Single source of truth for status. |
 | [[efs-grant-packet]] | Reusable EFS pitch, links, milestones, and budget snippets. |
+| [[guide-recovery]] | Reproducible public reviewer exercise: every path resolves but two reach a stale edition. |
 | [[research-log]] | Dated grant-specific research notes, rejected leads, and community/funder intel. |
 | [[funding-scan-2026-12-27]] | December decisions, qualification checks, Giveth steps and a sponsor inquiry. |
 | [[thedao-release-evidence]] | Independent website rebuild proposal and conditions for community funding. |
@@ -110,7 +111,8 @@ Post-decision pass, within 48 hours:
 ## Open grant-ops tasks
 
 - [ ] Use [[funding-scan-2026-12-27]] for current priorities and [[proposals]] for status. Check funder-specific authorship rules before drafting.
-- [ ] Check Giveth's owner view for listing visibility, payout networks and GIVbacks. Use this README as the project-side link; confirm it is accepted before relying on it.
+- [x] Check the owner view for the directory listing and GIVbacks application. See [[proposals]] for status.
+- [ ] Confirm network-specific payout details privately before promoting any future donation round.
 - [ ] Find one outside maintainer with a real collection to recover and someone willing to check the result. Ask about budget only after confirming the need.
 - [ ] Update the KarmaHQ page team section; it currently lists no team members.
 - [ ] Decide whether the KarmaHQ "Total Funds Raised" value should remain `0` until funds are received or include prior in-kind/self-funded work.
