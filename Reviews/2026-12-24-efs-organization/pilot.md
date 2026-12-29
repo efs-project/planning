@@ -50,3 +50,11 @@ The Project Lead handles new links. If related, add only the delta; if unrelated
 **Count independent handoffs, not tickets.** One missing admission proof spanning SDK #69 and client #244 is one case. A separate guide-correction handoff could be another. Match risk, scope and available inputs; if the earlier counts are missing, [replay only as a simulation](routing.md#a-paper-replay-not-a-live-change). It cannot count toward adoption. A wrong candidate or authority in the short answer stops the shortcut immediately, even when the full check catches it. Continue normal review, not the shortcut.
 
 This small sample can find an obvious mistake or useful habit. It cannot establish a productivity multiplier. The roadmap dates are opportunities to inspect evidence, never deadlines for passing the experiment.
+
+### Dec 29: one reader, two ways to find an Award
+
+**Cross-repo verification, high consequence.** A fresh reader followed the [roadmap](../../EFS-v2-roadmap.md), [#244 and its latest evidence](https://github.com/efs-project/client-v2/issues/244#issuecomment-8081285748) and this review. Those three entry points identified the native App, the roles involved and the next proof. They did not identify a current writer or a matched build. The reader correctly stopped before takeover. A review queue alone would not have answered either question.
+
+**What the longer check adds:** a guest test can pass on one revision while a different revision is being offered for testing. At the next real handover, point privately to the lead-confirmed writer and the receipt for the exact client, SDK, fixture and build under review. Compare the same Award by receipt and address at one finalized hash. Reject a mismatched release rather than falling back. Keep [home navigation](https://github.com/efs-project/client-v2/issues/199) separate.
+
+No clarification or duplicate start in this exercise. Total lookups, elapsed time, rework and comparable baseline unknown. No efficiency or release conclusion. On Jan 5 compare a different handoff against the Jan 4 recovery evidence; keep the [independent check](operating-model.md#engineering-feedback).

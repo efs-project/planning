@@ -76,9 +76,7 @@ not just direct requests. Attribute proposals accurately.
   [[Devcon/attendance-checklist|Devcon/attendance-checklist]]. Keep
   sensitive identity, visa, ticket and itinerary data out of Git.
 - Current funding state lives in [[Grants/proposals|Grants/proposals]].
-  For the Dec 29 weekly pass, check the TheDAO row with the grants lead:
-  [[Grants/thedao-release-evidence|which outside team would use the check?]]
-  Keep the release proof useful even if the funding route closes.
+  Dec 29 · [Safe UI](https://initiatives.thedao.fund/initiative/production-ready-local-first-safe-ui.md) still open at $30k of $120k, not a funded bid. The [independent rebuild check](../../Grants/thedao-release-evidence.md) is separate. Revisit with Funding when an external team wants the check and there is a funding path, or the RFP fills. No outside adopter identified in the tracker. Keep [client #277](https://github.com/efs-project/client-v2/issues/277) useful regardless.
   James authorized one FUTO status follow-up, which was sent and verified in the
   original Gmail thread on 2026-09-11; await a response without repeating or
   reframing it. The grants agent's same-day refresh is published on `main`.

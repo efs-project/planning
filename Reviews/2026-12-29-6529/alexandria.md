@@ -67,6 +67,12 @@ The list digest matched the input to the shared OpenTimestamps proof. Its path t
 
 No shared release changes, public pins, externally visible writes of the test data, spend, real credentials or outreach. No partnership implied. This is an early rehearsal of the [spring handoff](../../EFS-v2-roadmap.md#next-using-the-same-work), not a January gate. Leave [preservation funding #282](https://github.com/efs-project/client-v2/issues/282) design-only.
 
+### Dec 29 PM check: distinguish discovery from delivery
+
+For [#294](https://github.com/efs-project/client-v2/issues/294), hold the links, guest and keeper constant. Compare a keeper outside the reader's configured gateways, a gateway added manually, and an already configured gateway that can retrieve the copy. Record the first successful step for **each** file. A substitute gateway tests the client, not public availability. Keep the original links-only test scored separately.
+
+Can a reader tell “another location is recorded but I couldn't reach it” from “no other location was found” and “the bytes didn't match”? Don't imply that an unreachable copy is gone, or send the reader to an untrusted server automatically. Look for the reproducible result on the issue before treating the exercise as complete.
+
 ### After the first proof
 
 - **Possible Alexandria View:** let a visitor pick a file locally, without uploading it. Show whether its exact fingerprint occurs on this particular list, its source and date evidence, with raw list and receipt available. Distinguish “not on this list” from “not authentic” and “list not checked.” No checker build in #294.
