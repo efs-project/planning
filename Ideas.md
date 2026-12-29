@@ -80,6 +80,8 @@ James, 2026-12-20 → [Every address gets a home](Brainstorms/2026-12-20-pm-addr
 
 ### Adopt a Shelf
 
+2026-12-29 → [Lost Landscapes: can a stranger save the evidence?](Reviews/2026-12-29-6529/alexandria.md#lost-landscapes-can-a-stranger-save-the-evidence) · [client #294](https://github.com/efs-project/client-v2/issues/294). Local rehearsal requested through Architect. At the next PM review, check for a clean guest recovery of the list and receipt or the first blocker. File matching in a View and attesting to replacement scans are later questions.
+
 2026-12-29 → [A Bitcoin timestamp for Alexandria's 78,240-entry book list](Reviews/2026-12-29-6529/alexandria.md). The list and proof travel together. Can another reader recover the right book when an archive replaces a file under the same name?
 
 2026-12-29 → [A real museum decision checked against Ethereum](Reviews/2026-12-29-6529/receipt.md). At the spring handoff, can a second curator recover an exact record, add a translation and let a stranger discover it without changing the museum's own account?

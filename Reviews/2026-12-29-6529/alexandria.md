@@ -39,3 +39,36 @@ Use the [existing existence research](../2026-07-02-substrate-corpus/research-co
 - **Offer help only after a useful result.** The project explicitly wants more homes for the lists. A small receipt reader and a restore report for one permitted list are better opening gifts than asking Alexandria to switch chains. Check current needs, rights and keeper commitment before any public copy. No partnership, outreach, hosting or publication of their data authorized by this review.
 
 **A timestamp can tell you the catalogue was there. A library needs someone who can still hand you the book.**
+
+## Lost Landscapes: can a stranger save the evidence?
+
+**Local trial requested 29 December 2026 · [client #294](https://github.com/efs-project/client-v2/issues/294) owns status, tested revisions and results.** Architect coordinates with Engineering Lead and Files. One person records a reference. Another keeps the bytes. A third opens the *original* link after the first source disappears. Can the third person recover the evidence without knowing who kept it?
+
+[Alexandria asks for additional homes for lists and receipts](https://alexandria-progress.netlify.app/). [Lost Landscapes](https://lost-landscapes-test.netlify.app/) is a better first exercise than Gutenberg: a small, current-format inventory of 1,104 distinct files across 12 films and a detached receipt. No need to copy the films. This does **not** rescue the reported 272 GB of source material or demonstrate long-term custody.
+
+### Exact inputs checked on 29 December
+
+| Object | Bytes | SHA-256 of the entire unmodified file |
+|---|---:|---|
+| [List](https://ardrive.net/B48326QQj2zTLFfsCmG5jhTRIiiMHM0Wj39RDXbROYo) | 117,094 | `b7a7a731321c9b3406e26d24f470353d89371593bea23d9f360dbf276c64c575` |
+| [Use this receipt](https://ardrive.net/0nkggBAY9hTwgUka0cEx2NCQGK5YYaph1cCax5KY8QY) (worked example, separate post and bundle) | 6,865 | `4d4ee891227b7ddfa4a8037edb609ddad69d34654359558b3f6bebac352adf33` |
+| [Comparison receipt](https://ardrive.net/4bXZYPBqHZn_Vr7IHgM_QckoQlM4yTNE9jH64dZvyxo) (combined field) | 6,848 | `d39e1244d7522e30e04dce31109e22cccf9c44ccfa7ded63a11d41d577b12e67` |
+
+The Arweave list matched the [example download](https://lost-landscapes-test.netlify.app/lost-landscapes-2026-12-18.txt). Both receipts name the same list digest and root and contain identical signature and Bitcoin proof fields. The combined `Arweave-Proof` carries the same IDs as `Arweave-Post` and `Arweave-Bundle`. The [checker we read](https://alexandria-progress.netlify.app/check.py) looks for the separate fields. Retain original bytes; don't silently rewrite one receipt into the other or infer missing storage from an unrecognized field.
+
+The list digest matched the input to the shared OpenTimestamps proof. Its path to Bitcoin block 981,022 matched the [Merkle root reported for that block](https://mempool.space/api/block/000000000000000000010ebf66037341a08da8e8e6b4d7a7f0e7cc8ef299d3f1) (21 December 2026). That's a separate read-only check using the library above, not an EFS restore, a signature audit, independent chain validation or a check of each film. A later EFS reference must not replace the earlier evidence.
+
+### What would make a useful demonstration?
+
+1. **Before:** on a disposable local chain, test publisher A records the two exact external files via their Arweave IDs. Capture exact EFS revision links. A is a test publisher, not Alexandria. Keep the original links unchanged. [Existing link behaviour](https://github.com/efs-project/client-v2/blob/3b7b04e4a36d5009d8eb8fe7a6f20ff41d48886e/apps/web/src/apps/files/link-model.ts#L1-L14).
+2. **Handoff:** unrelated B holds an isolated IPFS copy and adds locations for the same bytes, without changing A's records. [Other locations](https://github.com/efs-project/client-v2/blob/3b7b04e4a36d5009d8eb8fe7a6f20ff41d48886e/docs/design/reads.md#L86-L89) is why this is worth trying now. The [existing test](https://github.com/efs-project/client-v2/blob/3b7b04e4a36d5009d8eb8fe7a6f20ff41d48886e/tests/e2e/locations.spec.ts#L1-L7) checks listing; we need retrieval.
+3. **Show the difference:** deny the originating and fallback public sources in the test. A fresh guest C, without a wallet, saved Lens for B, warm cache or manually supplied mirror address, follows the same two EFS links. Identify the actual source and compare both complete downloads with the fingerprints above. Confirm the receipt names that list. Record extra steps, partial discovery or mismatches as observed. A fixture server is not an independent IPFS keeper.
+4. **Make it fail honestly:** change a byte in a test copy, then remove the last reachable copy. Repeat cold each time. Don't accept wrong bytes or confuse a retained fingerprint with a recoverable file. Save a brief, reproducible before/after and first blocker on #294; a short local recording is useful if the path works.
+
+No shared release changes, public pins, externally visible writes of the test data, spend, real credentials or outreach. No partnership implied. This is an early rehearsal of the [spring handoff](../../EFS-v2-roadmap.md#next-using-the-same-work), not a January gate. Leave [preservation funding #282](https://github.com/efs-project/client-v2/issues/282) design-only.
+
+### After the first proof
+
+- **Possible Alexandria View:** let a visitor pick a file locally, without uploading it. Show whether its exact fingerprint occurs on this particular list, its source and date evidence, with raw list and receipt available. Distinguish “not on this list” from “not authentic” and “list not checked.” No checker build in #294.
+- **New scans under one identifier:** preserve both observations. An archive could separately attest that a new scan supersedes an older one. A volunteer can report what they saw, not speak for the archive. Neither claim edits the original list. Can a future reader starting with one version discover the other? See [late additions](../2026-12-29-file-metadata.md#ten-years-later-start-with-just-the-cut). Separate this from finding another location for identical bytes.
+- **If useful:** test the larger Gutenberg pair, attributed metadata, independent keeper support and requests to rescue missing material. A working local restore is a reason to compare notes, not permission to promise hosting or contact anyone.
