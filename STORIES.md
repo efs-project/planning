@@ -1,5 +1,15 @@
 # EFS in a few good stories
 
+## What does the second museum inherit?
+
+*Draft for a talk, imagined continuation of a real [collection decision](Reviews/2026-12-29-6529/receipt.md).*
+
+A museum accepts a gift. A teacher translates the label. A student finds a mistake and adds the missing source. A second museum wants to use the student's correction. The first one disagrees.
+
+Can the next visitor see both labels, check the evidence and still tell who said what?
+
+> A community should be able to inherit the work without inheriting the government.
+
 ## Who gets the head start?
 
 > The next time I have an idea, I get to start with the interesting part.

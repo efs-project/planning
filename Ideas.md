@@ -24,6 +24,7 @@ PM working set, 2026-12-29. Each row points to the full idea. Review on the trig
 
 | When to look · lead for follow-up | What would we learn? |
 |---|---|
+| First Tuesday of the month from Jan 5, 2027 · Strategist | [6529 strategic watch](Reviews/2026-12-29-6529/mission.md#watch-for-changes): independent museum copies or renders, portable curation, new participant costs and actual changes to founder influence. Recheck [the home FAQ draft](Brainstorms/2026-12-29-pm-efs-faq.md) at the next Content preview. |
 | Dec 29 PM review, then on [File freeze](Designs/efsv2/freeze-register.md) or [Wiki #281](https://github.com/efs-project/client-v2/issues/281) activity · project PM | [Wiki ownership and next checks](Reviews/2026-12-27-efs-wiki/README.md#who-keeps-this-moving): can a stranger fix one word cheaply and can a new editor recover last year's page, media and credits after losing the publisher? Keep only concrete format blockers on the January path. |
 | Dec 29 Tuesday review · project PM with Web Client/OS | Check [link hygiene](https://github.com/efs-project/client-v2/issues/250) and [network choice](https://github.com/efs-project/client-v2/issues/272). What can an ordinary public QR promise today? Keep [historical replay](Designs/web-client-os/app-runtime-and-direct-launch.md#share-this-place-or-show-what-i-saw) separate. |
 | Next community problem shared with PM | [Community research](Reviews/2026-12-24-efs-organization/knowledge.md#community-research-before-social-media): can we verify useful help or improve an acceptance test without turning the discussion into an ad? Dec 29: [two institutional leads for a film](#public-domain-day-what-is-still-missing), still no verified English-subtitled viewing link. Research only, no outreach. |
@@ -71,11 +72,17 @@ James, 2026-12-20 → [The Web of Contracts](Brainstorms/2026-12-20-pm-web-of-co
 
 ### Address homes and community tools
 
+2026-12-29 → [6529: a contribution you can follow](Reviews/2026-12-29-6529/README.md). [Guest profile and fee language](Reviews/2026-12-29-6529/client.md) for the existing home review. Let a reader find the work behind a badge, then see where someone used it.
+
 James, 2026-12-20 → [Every address gets a home](Brainstorms/2026-12-20-pm-address-homes.md). A byline opens a public introduction, structured Soul and shelves chosen by that address. A visitor sees the author's choices without adding them to a saved Lens. Follow a comment back to the contributor.
 
 → [Governance in a box](Brainstorms/2026-12-20-pm-governance-in-a-box.md). Give a club or documentation team a place to gather, discuss a contribution, decide what to feature and explain the outcome. Let the next group use the same work and choose differently.
 
 ### Adopt a Shelf
+
+2026-12-29 → [A Bitcoin timestamp for Alexandria's 78,240-entry book list](Reviews/2026-12-29-6529/alexandria.md). The list and proof travel together. Can another reader recover the right book when an archive replaces a file under the same name?
+
+2026-12-29 → [A real museum decision checked against Ethereum](Reviews/2026-12-29-6529/receipt.md). At the spring handoff, can a second curator recover an exact record, add a translation and let a stranger discover it without changing the museum's own account?
 
 2026-12-27 → [Keep this file alive](Reviews/2026-12-27-keep-this-file-alive.md). Give money instead of disk space. At the next independent restore check, can a stranger back a particular revision without the first publisher and recover it after the first host leaves?
 
