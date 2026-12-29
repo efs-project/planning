@@ -46,6 +46,14 @@ That’s the promise behind **“I want to give humanity a better save system.�
 
 For a future forum, put two phones side by side. The club wants the liveliest discussion first. You want the newest. Open the same reply on both. **Nobody has to fork the discussion to disagree with its ordering.** [Debrief line and proposed test](Reviews/2026-12-15-humanode-debrief.md#two-product-trials).
 
+## Who did the community introduce you to?
+
+I found Alice because my game club voted her guide onto the front page. I liked the way she explained things, so I clicked her name and followed her. Next month the club picked a different guide. I still read Alice. In fact, she’s how I found my next club.
+
+**The community introduced me to Alice. It doesn’t get to decide when I stop reading her.**
+
+Imagined scene and PM draft, Dec 29, 2026. [The club endorses a specific edition](Designs/efsv2/community-publishers.md#governance-in-a-box). [I choose to follow the writer](Brainstorms/2026-12-20-pm-address-homes.md). Show the difference: her next guide reaches me without inheriting the club’s endorsement.
+
 ## Who keeps the least popular file in the library?
 
 **For ten years, nobody asked for that recording. Then somebody wanted to hear her dad’s voice.**
