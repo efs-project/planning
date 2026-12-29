@@ -4,7 +4,7 @@
 **Target repos:** planning, contracts, sdk, client
 **Depends on:** [[efs-foundations]], [[lens-spec]], [[posting-keys-and-copied-authorship]]
 **Reviewers:** [[../../Reviews/2026-12-15-community-decisions#Design review|EFS v2 PM, Web Client / OS PM and specialist reviews]]
-**Last touched:** 2026-12-25 — directory and ballot example only
+**Last touched:** 2026-12-29 — adoption first; [[../../Reviews/2026-12-29-community-adoption|implementation sequence and evidence]]
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/governance
 
@@ -41,6 +41,30 @@ Listings may differ. Losing a vote is not losing a record; knowing its ID is not
 | Show everyone's proposals alongside the decision. | **Both.** Read proposals through a discovery policy and resolve the official field separately. | Discovery never adds decision makers. |
 
 The publisher need not vote. The voter need not publish. No group owns a name or prevents outsiders publishing their own positions. A restricted group on a public ledger is not confidential.
+
+### People publish their work. Groups publish their choices.
+
+**First workflow, December 29.** James publishes a Wiki revision as JamesCarnley.eth. Humanode can choose it, not acquire it. James can edit again without moving the community's front page. Another group can choose a different edition. No one needs to copy the article or send it through the group's account. This is the priority James asked us to pursue; the mechanism below is under review.
+
+1. **Publish as me.** Create File F and revision R1 or edit from a named parent. A second contributor can publish a different child of R1 under their own Principal. Both can be “edition 2”: keep the exact IDs. Save a durable reference to the personal publication even if the next step fails.
+2. **Propose this edition.** A permitted proposer names the existing revision, destination, group and intended effect. They need not be the contributor. Show the old and proposed editions and who published each. Never imply the writer applied, gave permission or joined the group merely because someone nominated a public work. A proposal gives neither side the other's powers.
+3. **Choose and apply.** An editor can adopt a working edition within their grant. A protected recommendation takes its own decision. A vote, even a winning one, is not a publication. After the authorized write, independently read what the group actually selected. Resume an interrupted proposal from the personal revision; do not save a second copy or silently retry an outdated choice.
+4. **Read and leave.** “Published by Alice · Selected by Humanode” links to both pieces of evidence. Add “by vote” only with a matching applied decision. Keep nomination, approvers, and payer separate. Ledger publication credit is not proof of creative authorship, a legal license, or a claim that every linked asset is fixed. If credit is uncertain, say so. Don't give it to the group by default.
+
+| Intended effect | Statement by the group | What changes later? |
+|---|---|---|
+| Place a working file | FOLDER(place, name) → F and HEAD(F) → R | Every name resolved through this same group's HEAD for F follows a new group edition. No personal HEAD moves. |
+| Select one edition for a slot | PROPERTY(subject, key) → exact R | A new edition or a rename doesn't change it. Another slot can choose another edition. Check the revision Type and intended File, not just a nonzero record. |
+| Endorse one release among many | Ordinary TAG on that exact release | Each publisher can change its own statement. No ownership of the Topic, install permission or endorsement of successors. |
+| Issue the group's own statement | A narrowly authorized group publication, e.g. the ballot generated from an approved action | Credit the group for that statement and disclose the responsible role. No general “save as group” or arbitrary forwarding. |
+
+**One working name per File per group in the first template.** This is a template guard, not an EFS naming restriction. The same group's HEAD is shared even across folders. Refuse a second ordinary placement anywhere in that group, not just in this directory. Track the active placement both ways. Compare the expected **revisions** of name and HEAD even if the values went A → B → A. Update placement, HEAD and tracking atomically. A removal releases only the matching working positions; a replacement must also check the displaced and incoming Files, or refuse it. A move must be explicit. Preserve revision history and all independent pins. If aliases are useful later, advancing one shared HEAD must be an explicit File-wide choice.
+
+**The official answer isn't the visitor's composite.** A reader-first Lens can show Alice's R3 through the group's name while the group still selects R1. Read the group's positions under its verified Principal alone, on one checked Realm and block, and label the personal result separately. A released source may expose the next Lens author; a mask stops fallback. Neither result is a substitute group answer. A missing block or conflicting observation is unknown. If only the historical reason is missing, keep the verified selection and leave its reason unknown. If the group selects A, B and A again, match the resulting binding revision and publication, not merely the chosen edition. The first vote for A is not evidence for the second.
+
+**Humanode pilot.** The proposed name locates an address home; it doesn't grant authority, replace the open Topic or change a saved Lens. The proof uses a fixed revision in the home's `featured` Property. That's not a new Wiki routing rule, a list promotion, or a change to the deployed `wiki.poll.json`. Preserve old links, counts and ordinary views. A protected selection remains an exact reference even when its bytes are unavailable. Do not substitute the latest article.
+
+**Beyond Files.** Start with exact work and a separate, scoped group statement. A club can recommend a game map, a community can recognize an App release, a journal can select a dataset. Each needs a checked target and its own consequence. Don't wrap every record in a File, or let a recommendation execute software. [[../../Reviews/2026-12-29-community-adoption|Implementation checks and limits]].
 
 ### Four independent questions
 

@@ -16,6 +16,8 @@ without passing the greenfield requirements and product traces.
 
 **Contracts · December 15:** [[../../Reviews/2026-12-15-contracts-reconciliation|What is built, what standard deployments enable, and what still needs proof]]. Start there for the contracts issues and the [[../../Reviews/2026-12-15-web-client-reconciliation|Web Client comparison]]. A dated implementation check is not a change to the protocol.
 
+**Adoption first · December 29:** [[community-publishers#People publish their work. Groups publish their choices.|People publish their work. Groups publish their choices.]] · [[../../Reviews/2026-12-29-community-adoption|Who builds what, what we tested and what remains]].
+
 **Collective authorship · December 20:** [[community-publishers#Governance in a box|Governance in a box: community contract templates and DAO tooling]] · [[community-publishers#One guide, two governments|One guide, two governments]] · [[living-elections|Voting and liquid delegation]]. See [[living-elections#Let the community name a place|a community-elected name]], [[community-publishers#Vote on a relationship|a featured release]], [[living-elections#Delivery checks|delivery checks]] and [[../../Reviews/2026-12-15-community-decisions|ranking, delays, generation changes and quadratic voting]]. The fixed polls don't implement living elections.
 
 **What actually works · December 13:** [[../../Reviews/2026-12-13-humanode-release-handoff|Tuesday's release board]] for the specific preview; [[../../Reviews/2026-12-13-efs-iteration-plan|keep what people made]] for testing changes against populated data. The September prototype queue below is historical, not the production repo checklist.

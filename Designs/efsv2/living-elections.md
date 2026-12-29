@@ -4,7 +4,7 @@
 **Target repos:** planning, contracts, sdk, client
 **Depends on:** [[efs-foundations]], [[system-constitution]], [[lens-spec]]
 **Reviewers:** [[../../Reviews/2026-12-14-living-elections#Review record|original review]] · [[../../Reviews/2026-12-15-community-decisions#Design review|PMs, specialists and builder review]]
-**Last touched:** 2026-12-15
+**Last touched:** 2026-12-29 — working edition versus voted selection
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/governance
 
@@ -171,6 +171,8 @@ Show **top five**, **all values** in descending score, **recent**, **yours** and
 **Reference widely; apply narrowly.** Pick an immutable value of an allowed Type, including an exact revision of a File, image, guide, theme or game map. A moving File ID means “follow later edits” and must be a different explicit question. A game may pin the effective map when the match opens. A community vote can direct a contract to add or release its own ordinary TAG. Nobody acquires the Topic or controls another author's statements. See [[community-publishers#Vote on a relationship|Yes, No and withdrawing a group endorsement]].
 
 Pin an election's community, immutable policy, target Realm, subject kind and ID, property key or tag edge, allowed Type IDs and validation, count deployment, electorate, round and effect. Derive a candidate from that election and the exact typed result. Same bytes under different Types need not mean the same thing. Resolve an exact Type, not whatever a family accepts tomorrow. Keep nomination credit independent of authorship. For text, verify and retain bounded canonical bytes and their record ID. For a larger work, verify the exact reference and required dependencies; don't upload the image to the counter. A valid vote cannot make unavailable bytes available, grant code execution or prove the work safe.
+
+**A voted Wiki is not a vote to follow an editor.** The editor may advance the working File to R2 while the community's protected choice stays R1. Bind the ballot to the exact typed effect, including the intended File, revision, destination, group, policy and expected position revision. Record who proposed, who qualified the change under that policy and what was actually applied. A later tally, a new link to the File, a rename or a withdrawn nomination cannot silently retarget a published selection. [[community-publishers#People publish their work. Groups publish their choices.|Adoption and authorship]] · [[../../Reviews/2026-12-29-community-adoption|proof sequence]]. No change to fixed /1 or /2 counting or display.
 
 ### When a decision takes effect
 
