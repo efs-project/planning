@@ -122,6 +122,16 @@ On Saturday a friend asks, “What was that second band?” She can send him the
 
 Imagined scene for a talk, Dec 27, 2026. Inspired by [MTV Rewind’s year dial and channels](https://wantmymtv.org/player.html) and [fan programmers](https://wantmymtv.org/rotation.html). The site credits outside catalogs and says YouTube hosts the videos. A saved running order alone cannot preserve playback. [Two curators, one shelf](Ideas.md#media-lifecycle-workload-pressure-test-portfolio) is a proposed test for an independent builder, not a shipped feature.
 
+## What would you add to a book from 1921?
+
+Put [Game 14 of Capablanca’s *Chess Fundamentals*](https://www.gutenberg.org/cache/epub/33870/pg33870-images.html#page238) on screen. Ask who can follow the old notation. Now open [the same game on Chessage](https://www.chessage.com/books/chess-fundamentals/game-14-marshall-vs-capablanca). Stop at diagram 145. White to move. What would you play?
+
+**The author gave us a book. A reader gave us a chessboard.**
+
+Now imagine a chess teacher adds a hint there. Someone translates it. The club switches readers next year. Can a student still find the hint at exactly that position, see who wrote it and try a different move? Can the next teacher pick up where they left off?
+
+Talk draft, Dec 29, 2026. The book and Chessage’s interactive treatment exist; the cross-reader handoff is an EFS proposal. Chessage marks its own notes separately. This is an [older example of reuse](https://news.ycombinator.com/item?id=51095756), not a new 2027 entrant or permission to copy the site. [A Public Domain Day shelf](Ideas.md#public-domain-day-what-is-still-missing).
+
 ## Which map did you mean?
 
 **A wiki should be easy to correct and hard to take away.**
