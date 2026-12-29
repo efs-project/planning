@@ -87,6 +87,20 @@ If a funder-specific draft cannot answer "what would make this funder proud to h
 
 ## Review cadence
 
+**Monday · Funding PM.** Look for new grants and one concrete way to earn
+income outside a grant cycle. Advance the strongest credible option in each
+category when the evidence warrants it. For [paid work](funding-income.md),
+identify who needs the result, who can pay, what would count as delivery
+and what to ask next. If any of those are unknown, say so. Compare effort,
+time to first payment and overlap with existing commitments. Keep personal
+income separate from EFS revenue. An application, proposed price or sponsor
+conversation is not money received.
+
+**Daily and Tuesday · Strategist.** Watch deadlines and replies daily.
+Use Tuesday's project review to resolve competing priorities and catch missed
+actions. Keep buyer details, correspondence and financial records private.
+Check each funder's authorship rules before preparing any materials.
+
 Weekly grant-ops pass:
 
 - Refresh [[proposals]] rows with active deadlines, `follow-up`,
@@ -96,7 +110,7 @@ Weekly grant-ops pass:
 - Move stale `researching` rows to `watching` or `archived`.
 - Surface only real James choices/deadlines to [[Owner-Inbox]].
 
-Monthly landscape pass:
+Monthly landscape pass (first Monday):
 
 - Refresh [[programs]] from official sources before aggregators.
 - Add dated source notes to [[research-log]].
