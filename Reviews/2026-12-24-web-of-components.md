@@ -145,3 +145,17 @@ A second reason to care: the project [lists 706 old forum topics but reports rea
 3. Replace the recording with a shorter cut. Keep the discussion, but never move 12:40 automatically. If only an external link remains, label the observation as such. A URL doesn't verify a recording. See [time notes](../Designs/media-library/booru-app.md#collections-and-annotations) and [changed cuts](../Designs/media-library/video-and-watch-links.md#a-rescue-step-by-step).
 
 Compare with a shared JSON catalog, source links and a corrections inbox. If they work as well, use them. A successful exercise shows portability. For adoption, look for a second person voluntarily using the correction for another task, not another interface we built ourselves. [One builder’s family chronicle](https://news.ycombinator.com/item?id=51065253) reportedly spread to other branches of the family even as many of their other projects went unused. Ask who came back and why.
+
+## Which layers can a second reader leave behind?
+
+**Dec 29, 2026 · Research, not a runtime decision.** [Sergey Tselovalnikov](https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers) argues that agents change the economics of building tailored software. In [his follow-up](https://lobste.rs/c/5bmyk3), he frames it as rebuilding layers. [Bazel's proposed incremental port](https://github.com/bazelbuild/bazel/issues/32824) is instructive: keep the observable rules, compare the new implementation with the old one and allow rollback.
+
+Two ideas from [HN](https://news.ycombinator.com/item?id=51105149) belong together. [Keep small, remixable primitives](https://news.ycombinator.com/item?id=51113293) rather than making one framework handle every variation. If people really do make [a flood of tiny apps](https://news.ycombinator.com/item?id=51112162), giving each one a narrow job and a way to run without inheriting the reader’s powers becomes more valuable. A module being available by hash doesn't entitle it to read a wallet, the whole library or the network.
+
+**Proposed test, next external reader trial:** give a second developer the [community adoption fixture](2026-12-29-community-adoption.md) and the public read interface, but no EFS shell, bespoke group backend, hard-coded Lens or original agent conversation. Let them make a one-page reading list, not a second voting client. Compare with the full reader at the same snapshot:
+
+- Alice publishes two editions. Two groups pick differently. Both readers can show who wrote each edition, which one each group selected and which one the reader chose. The displays needn't look alike.
+- Change the working name; neither pick follows it. Return a vote to an earlier choice; its earlier decision is not evidence for the new one. Omit a source; don't silently promote the newest edition.
+- Note what the developer had to reimplement. Shared interpretation belongs behind a small, tested SDK interface. A reader should be replaceable without replacing the rules or requiring the official SDK to be the sole judge. Try [removing the query server](2026-12-29-6529/alexandria.md#can-a-browser-read-just-one-entry) separately.
+
+**Talk draft:** If I can build my own app in an afternoon, why should I spend the next ten years rebuilding the community’s library?

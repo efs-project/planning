@@ -73,6 +73,18 @@ For [#294](https://github.com/efs-project/client-v2/issues/294), hold the links,
 
 Can a reader tell “another location is recorded but I couldn't reach it” from “no other location was found” and “the bytes didn't match”? Don't imply that an unreachable copy is gone, or send the reader to an untrusted server automatically. Look for the reproducible result on the issue before treating the exercise as complete.
 
+### Can a browser read just one entry?
+
+**Dec 29, 2026 · transport check only.** [A reader on HN](https://news.ycombinator.com/item?id=51111497) suggests replacing a query backend with static data and local queries. [DuckDB-Wasm](https://duckdb.org/docs/2.0/clients/wasm/data_ingestion) can read Parquet in a browser; [DuckDB documents selective reads](https://duckdb.org/docs/lts/core_extensions/httpfs/https). [PMTiles](https://docs.protomaps.com/pmtiles/) applies the idea to read-only maps. The original host can stop running the database, but somebody must still supply the bytes.
+
+I checked the **original list**, not the receipt, a film, a converted index or the EFS client. Its complete SHA-256 matched the [reference above](#exact-inputs-checked-on-29-december). This edition has a 70-byte prefix and 1,104 sorted, distinct 106-byte rows including LF. Row 553 starts at 70 + 552 × 106 = 58,582. Offsets describe one encoding, never a durable row identity.
+
+- Request `Range: bytes=58582-58687` from the [example host](https://lost-landscapes-test.netlify.app/lost-landscapes-2026-12-18.txt) and [ArDrive](https://ardrive.net/B48326QQj2zTLFfsCmG5jhTRIiiMHM0Wj39RDXbROYo), following redirects. Both returned HTTP 206 and the same 106 bytes as the local slice. My initial, misaligned request makes a useful negative control: 58570–58675 also returned 206 and 106 bytes but crossed two records.
+- Repeat from an empty localhost page in Chromium 153 with ordinary [cross-origin fetch](https://fetch.spec.whatwg.org/#http-cors-protocol), no credentials or referrer. The example host lacked `Access-Control-Allow-Origin`; the browser blocked access. ArDrive exposed the expected range and the bytes matched. This is one observation from that origin, not a permanent property of either provider. It does not test the client's redirect policy.
+- The comparison depended on a checked **whole list**. A fresh reader with only its digest cannot authenticate a row from HTTP headers. Prefer the small complete list here. For larger data compare verified shards or [authenticated range reads, SDK #73](https://github.com/efs-project/sdk-v2/issues/73). Don't give a viewer arbitrary network access to work around a failed fetch.
+
+**Spring catalog exercise:** keep the unmodified list and evidence; rebuild a disposable search index from it. Lose the server, then the index. Can two readers find the same entry, distinguish a missing shard from a negative result, and check a citation using an authorized copy? A ranged lookup can reveal what someone is looking for; include an offline option. No format change or extra acceptance gate for #294.
+
 ### After the first proof
 
 - **Possible Alexandria View:** let a visitor pick a file locally, without uploading it. Show whether its exact fingerprint occurs on this particular list, its source and date evidence, with raw list and receipt available. Distinguish “not on this list” from “not authentic” and “list not checked.” No checker build in #294.
