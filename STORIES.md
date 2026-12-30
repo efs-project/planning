@@ -140,6 +140,16 @@ On Saturday a friend asks, “What was that second band?” She can send him the
 
 Imagined scene for a talk, Dec 27, 2026. Inspired by [MTV Rewind’s year dial and channels](https://wantmymtv.org/player.html) and [fan programmers](https://wantmymtv.org/rotation.html). The site credits outside catalogs and says YouTube hosts the videos. A saved running order alone cannot preserve playback. [Two curators, one shelf](Ideas.md#media-lifecycle-workload-pressure-test-portfolio) is a proposed test for an independent builder, not a shipped feature.
 
+## The other room
+
+Two strangers spent the same Saturday night in the same warehouse in 1994. They never met. One kept the tapes from the jungle room. The other kept the tapes from next door.
+
+Thirty years later, one of them opens the page for that night and finds a new link.
+
+**For the first time, she can go back to a party she was at and hear the room she never went into.**
+
+Imagined talk opening, Dec 29, 2026. [A real collector invited help with the other rooms](./Reviews/2026-12-29-file-metadata.md#what-was-playing-in-the-other-room). The reunion is the test we want to run, not something EFS has done.
+
 ## What would you add to a book from 1921?
 
 Put [Game 14 of Capablanca’s *Chess Fundamentals*](https://www.gutenberg.org/cache/epub/33870/pg33870-images.html#page238) on screen. Ask who can follow the old notation. Now open [the same game on Chessage](https://www.chessage.com/books/chess-fundamentals/game-14-marshall-vs-capablanca). Stop at diagram 145. White to move. What would you play?
