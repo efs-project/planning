@@ -20,7 +20,7 @@ These are imagined outcomes. Follow each link for the evidence and limits. Start
 
 ## Questions to revisit
 
-PM working set, 2026-12-29. Each row points to the full idea. Review on the trigger, then link the finding, narrow the question or park it with a reason. These are research leads, not assigned builds or decisions awaiting James.
+PM working set, 2026-12-30. Each row points to the full idea. Review on the trigger, then link the finding, narrow the question or park it with a reason. These are research leads, not assigned builds or decisions awaiting James.
 
 | When to look · lead for follow-up | What would we learn? |
 |---|---|
@@ -33,6 +33,7 @@ PM working set, 2026-12-29. Each row points to the full idea. Review on the trig
 | Next [independent release comparison](https://github.com/efs-project/client-v2/issues/277) · App Store PM | Can a guest distinguish [which rules passed](Brainstorms/2026-12-24-pm-funding-shared-software.md#review-this-release-under-these-rules) from a matching build? Keep a counterexample and a disagreement. |
 | Before choosing a catalog default · App Store PM and project PM | Does an unsafe, self-funded first result look like an endorsement? Compare [three sponsorship presentations](Brainstorms/2026-12-24-pm-funding-shared-software.md#back-this-app) against the unpaid store. |
 | Next ordered-playlist or independent player review · Strategist with Media Library | [Can a fan program a station?](STORIES.md#what-if-every-archive-had-a-play-button) Try the fan-programmed channel [below](#media-lifecycle-workload-pressure-test-portfolio). Does a second player keep the curator’s running order, even when one source disappears? [Two rooms, one night](Reviews/2026-12-29-file-metadata.md#what-was-playing-in-the-other-room): can a stranger extend the collection without changing that order or needing an introduction? |
+| Next discussion or community adoption review · Strategist | [What should outlive a thread?](Brainstorms/2026-12-20-pm-governance-in-a-box.md#what-should-outlive-a-thread) A player tests 50 games. Can two guides share one credited report, discover a correction and make different choices without asking the player to enter it again? Compare with linked sheets and exports. |
 | Next playable archive review · Strategist with Web Client/OS and Arcade | [A one-click library](Reviews/2026-12-24-web-of-components.md#a-one-click-library): can a Wiki and a collection open two different activities in the same tool? Keep [the public starting point](STORIES.md#here-you-try) separate from a reader’s private work. |
 | Next save-capable player review · Strategist with Arcade | [Can I finish my campaign?](Reviews/2026-12-24-web-of-components.md#can-i-finish-my-campaign) Recover turn 100 after the host and recommended engine change. Share the working setup, keep the player's copy and saves private. |
 | Next [Memex comparison](https://github.com/efs-project/client-v2/issues/238) · Strategist with Communities and Web Client/OS | [What other tours stop here?](Reviews/2026-12-27-a-web-of-places.md#the-next-comparison) Try four stops across three works. Can a stranger find another curator’s route, switch at the right image and get back after the room closes? |
