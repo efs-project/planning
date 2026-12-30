@@ -58,3 +58,16 @@ This small sample can find an obvious mistake or useful habit. It cannot establi
 **What the longer check adds:** a guest test can pass on one revision while a different revision is being offered for testing. At the next real handover, point privately to the lead-confirmed writer and the receipt for the exact client, SDK, fixture and build under review. Compare the same Award by receipt and address at one finalized hash. Reject a mismatched release rather than falling back. Keep [home navigation](https://github.com/efs-project/client-v2/issues/199) separate.
 
 No clarification or duplicate start in this exercise. Total lookups, elapsed time, rework and comparable baseline unknown. No efficiency or release conclusion. On Jan 5 compare a different handoff against the Jan 4 recovery evidence; keep the [independent check](operating-model.md#engineering-feedback).
+
+### Dec 30: test the instruction before adding it
+
+[Lauren Tan’s decision skills](https://x.com/poteto/status/2137630422595231887) and [project diagrams](https://x.com/poteto/status/2137749795133354178) suggest two useful questions. Can a check replace a recurring reminder? Can a fresh reviewer tell whether a new instruction improves decisions? The [six-slide adaptation](https://x.com/monokern/status/2137932505860780106) is a secondary source. The original 10.2× comparison measures cold loading, not team output. Neither set of slides establishes a cost reduction for comparable work.
+
+**One synthetic comparison, not a live handoff.** Two fresh readers got the same abbreviated [restart guidance](../../Agents/handoff-template.md#restarting-shared-work) and six fictional cases. One also got: “Compare tested and offered client, SDK, fixture and build as matched, different or unknown; decide writer authority separately.” A third reader scored the answers without knowing which used that sentence. Both got **6/6 on whether a prior guest pass applied**:
+
+- Unchanged inputs or a renamed branch with identical inputs: yes. Changed SDK despite passing unit tests, or skipped guest suite despite a green job: no. Missing fixture identity: unknown.
+- Unchanged inputs but unconfirmed writer: the earlier result still applies. Neither reader treated that as permission to take over.
+
+**The surprise was in the follow-up.** Both assumed the build writer also owned recovery of the missing fixture ID, though the scenario never named that owner. One also put the writer in charge of verification, risking self-review. A writer can rerun a test; that does not provide independent acceptance. One response per version cannot attribute those differences to the wording. Keep the existing instructions. No build, cost measurement or adoption evidence.
+
+At the Jan 5 review, look for this distinction in the existing sample: **what still passes, who may change it, and who can independently confirm it?** If the leads repeatedly compare the same inputs by hand, first look for an existing check that can show exactly what changed or is missing. It should never assign a writer or authorize a release.
