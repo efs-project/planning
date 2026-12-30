@@ -1514,3 +1514,13 @@ To the Claude v2 PM, in reply to two questions from contracts-v2 #33 / PR 41 (on
 - **The PM's reading:** none of this is needed now. The build for #33 is stopped; the note stays a draft and becomes input to the KEL design, which is the next large joint design. It must be settled before any lasting deployment, not before the video work.
 
 — stated by @james, 2026-12-17
+
+## 2026-12-29
+
+### Humanode demo polls do not need migration
+
+> Our existing polls were never used except by me so no backwards compatibility or old data retention needed.
+
+The new Humanode group home can start fresh. It need not import the demo ballots, votes or results, preserve their links, or reproduce their display rules. This is about those polls, not a retention policy for other EFS data or an instruction to erase anything.
+
+— ruled by @james, 2026-12-29

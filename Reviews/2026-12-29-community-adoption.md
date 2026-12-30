@@ -60,3 +60,10 @@
 - [ ] Product guard across subfolders, real organizer setup, both policy variants, production common-block reader, production browser and public-network suitability are still unproven. No live vote, public name, transfer of authority or migration follows.
 
 **Review checkpoint:** Voting PM compares the revised contract proposal and first test against this matrix with the Architect. After that, reconcile the same fixture with SDK and client evidence. Only reopen Core if existing primitives cannot represent or verify a required statement.
+
+## December 29 follow-up: start fresh on Humanode
+
+**Supersedes the old-poll parts of Global constraints and step 3.** [[../Designs/efsv2/owner-rulings#Humanode demo polls do not need migration|James waived compatibility and retention for the Humanode demo polls]]. Drop the old Wiki ballot requirement. The pilot must work with none of the old ballots, counts, links, vote history or readers present. Do not consult a demo poll to fill an unset or unreadable choice. The open Topic, personal work and non-poll links are unaffected. No deletion or blanket retirement of EFS poll formats.
+
+- [x] Voting PM accepted the disposable [contracts #67](https://github.com/efs-project/contracts-v2/issues/67) adoption and `featured` proof only. Local `882d72e9` → `db556550`: unchanged 15-test fixture, all failing then passing, focused Amsterdam check also passed. This covers the same-group name reuse and left → right → left checks. Not a public build or network choice.
+- [ ] **Recommended next proof, not an owner ruling:** two independent decisions for Theme and Wiki. Start with no previous polls; use a reader default and no community-selected page until the respective choice is applied. Change each without invalidating the other's standing selection. Editing a source file must not move either. Verify theme assets as well as the theme revision before claiming the whole appearance is pinned. Retain evidence for the new decisions; no inherited mandates.
