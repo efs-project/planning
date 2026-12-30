@@ -160,6 +160,16 @@ Now imagine a chess teacher adds a hint there. Someone translates it. The club s
 
 Talk draft, Dec 29, 2026. The book and Chessage’s interactive treatment exist; the cross-reader handoff is an EFS proposal. Chessage marks its own notes separately. This is an [older example of reuse](https://news.ycombinator.com/item?id=51095756), not a new 2027 entrant or permission to copy the site. [A Public Domain Day shelf](Ideas.md#public-domain-day-what-is-still-missing).
 
+## Here, you try
+
+When you show a kid how to draw a spaceship on a computer, there's a moment when you stop explaining, slide the keyboard across the desk and say, “Here, you try.”
+
+**What if you could slide the keyboard across thirty years?**
+
+Imagine a page about making pixel art. Halfway through the article there's a half-finished spaceship. Click it. The editor opens with the pencil selected and the left wing still missing. Draw it. The next reader gets the same invitation, not your drawing. Unless you decide to show them.
+
+Talk draft, Dec 29, 2026. [A one-click library](Reviews/2026-12-24-web-of-components.md#a-one-click-library). Imagined exhibit, not a shipped experience.
+
 ## Which map did you mean?
 
 **A wiki should be easy to correct and hard to take away.**
