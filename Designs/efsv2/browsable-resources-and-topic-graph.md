@@ -5,7 +5,7 @@
 **Depends on:** [[system-constitution]], [[owner-rulings]]; existing typed publications, bindings and qualified readers
 **Supersedes:** —; reconciles earlier Files assumptions without replacing their entire design
 **Reviewers:** Codex graph-architecture, platform-use-case, security/cost and independent builder-check agents (2026-12-10); corrections recorded in the linked review
-**Last touched:** 2026-12-10
+**Last touched:** 2026-12-30 — cross-app discussion review case
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/app-model #topic/content #topic/read-path
 
@@ -226,6 +226,14 @@ Expressivity tests and opportunities—not commitments to ship every app:
 | Personal collections | Membership and annotations | Gallery, player, playlist, homepage, folder | Reuse across apps; removal is not source deletion |
 | Media annotation | Media references and comments | Time range, image region, embedded component | Select exact version; edits need explicit re-anchoring |
 | Future-chain archive | Copies, original evidence and importer | Same exact resource in a future app | Portable identity is not source admission/currentness proof |
+
+#### From a reply to a shared tool
+
+**Dec 30 · Product test for review.** A community can add a specialist tool to its discussion without migrating the group or making anyone re-enter the work. Try the [two clubs](../../Brainstorms/2026-12-20-pm-governance-in-a-box.md#what-should-outlive-a-thread) with invented data. One reply describes a controller fix and a graphics fix. The helper chooses to publish two separately citable findings about the same exact game setup. Preserve the link to the authored reply, author credit, setup edition, device and observations. Do not require structured fields to post a reply. Someone else interpreting a reply speaks for themselves.
+
+A Wiki cites the controller finding. An Arcade guide cites the graphics finding. A second player corrects **only the graphics result**. Keep their credit and the earlier evidence. A popular reply, a reproduced result and a club's adopted edition are separate claims. No automatic change to either club’s choice.
+
+**Test both directions.** Follow an exact citation back to the original evidence. Then give a fresh reader only the game, not the report IDs or the first app. Can they discover the reports, later correction and both known uses, identify which recommendation needs review and open the conversation? Keep the historical read distinct from a search for later links. Show scope and gaps, including hidden or unavailable sources. A partial search cannot certify that nothing changed. This is a case for [existing discovery work, A7](freeze-register.md) and [contracts #31](https://github.com/efs-project/contracts-v2/issues/31), not evidence of a missing Core type. See the [guest check](../web-client-os/browser-views.md#review-checks).
 
 ### 14. Bounded validation plan
 

@@ -4,7 +4,7 @@
 **Target repos:** planning, client
 **Depends on:** [[Reviews/2026-12-20-view-contract-v0]], [[Reviews/2026-12-20-view-read-sessions]], [[Designs/web-client-os/os-app-sdk]]
 **Owner:** @web-client-os-pm · Browser composition, commands, focus, read boundaries and design review. @v2-pm coordinates with the client lead and owns the Docs reading design.
-**Last touched:** 2026-12-27 — one ordered entry per View in Topic defaults
+**Last touched:** 2026-12-30 — proposed guest check for reusing a finding across Views
 
 #status/draft #kind/design #repo/planning #repo/client #topic/efsv2 #topic/app-model
 
@@ -301,6 +301,7 @@ For App dispatch, keep route, guest and network checks under Shell control. Keep
 | Before joining | Compare 1512, 1280, 390 and 320, zoom and long RTL labels. Keyboard divider, drawer, dialog, pointer, focus return, rotation, slow and empty Wiki. Expand Preview, resize, Restore and close. Repeat on Docs with chapter navigation and local override. Test direct links and Back independently of defaults. |
 | Topic defaults trial | Use the [Wiki fixture](#a-topic-can-name-its-wiki-reader) with local adapters only. Compare guest, permitted reader and personal override, including the same product with suggestions disabled. Change the release or parameter schema. No inherited permission, wrong parameters or live swap. Keep the article, Lens, credits and Back destination. Repeat the [40-entry check](../../Reviews/2026-12-27-topic-configuration.md#forty-entry-check) with real import and read counters. |
 | Before publishing defaults or accepting external modules | Verify authority, source, masks, unsupported jobs, no reader override, no implicit content fetch beyond the approved read and no new execution grant. Disable Store and remote products. Files and exact links remain usable. |
+| Later community tool review | [One reply, two findings](../efsv2/browsable-resources-and-topic-graph.md#from-a-reply-to-a-shared-tool). A guest follows a reply → credited finding → Wiki or Arcade guide → original reply. Switch ranking, then disable the specialist View. Keep the same subject, exact citation, byline, reader’s Lens and Back destination. Offer a plain reader or explain what is missing. No wallet, forced install or code execution to inspect evidence. The correction affects only the graphics finding. Test separately from [ranking #126](https://github.com/efs-project/client-v2/issues/126) and [thread entry #200](https://github.com/efs-project/client-v2/issues/200). |
 
 Extend the existing `tests/e2e/` cases in `data-views`, `app-layout`, `layout`, `lens-labels` and `wiki-cache-248`. Related client issues cover [settling columns #260](https://github.com/efs-project/client-v2/issues/260), [empty Wiki resizing #274](https://github.com/efs-project/client-v2/issues/274), [phone focus #251](https://github.com/efs-project/client-v2/issues/251), [rotation #255](https://github.com/efs-project/client-v2/issues/255) and [Plain view #178](https://github.com/efs-project/client-v2/issues/178). None alone tracks the whole change.
 

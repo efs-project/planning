@@ -50,6 +50,18 @@ The [Chicago example](../Ideas.md#what-goes-home-from-a-hybrid-workshop) suggest
 
 **Who might pay?** A recurring organizer might pay for someone to turn a rights-cleared program into an accessible guide, check links and copies, then prove another host can reopen it. Offer the exit package as part of the service. A second booking or a request to restage the show is a better signal than visitors admiring a room. No buyer or budget established.
 
+## The Museum of Us
+
+**Dec 30 · Showcase idea, not a build or launch decision.** A tiny magpie in a bow tie takes its job as museum curator far too seriously. Someone sends you a postcard: *An entirely accurate account of our camping trip*. Under museum lighting: a tent peg, one flip-flop and a marshmallow. The label reads, “The only survivor of breakfast.”
+
+Your invitation: **“That’s not how it happened.”** Pick one exhibit. Give the magpie your version in one sentence. It makes a rival tour and a postcard you can edit before sending back. The first storyteller can borrow a better joke with credit. The original tour remains. A third friend arriving at the marshmallow can discover two stories and add a third. The best moment is getting your own link back with a door you didn't put there.
+
+- **Smallest experiment:** a phone link to a prepared fictional story, three original props, one visible guide, a plain caption list and a second telling. No blank canvas, account, wallet, download or model call to visit. A few hand-written labels can test the joke. If nobody sends an answer back, more elaborate 3D won't fix it.
+- **Give the character one real job.** In the agent variant it chooses the order, titles and captions from selected material and explains the connection. Preview, edit or reject before sharing. No crawling a folder, reading private history, uploading a friend's photo, publishing on its own or moving money. A static tour is not a running agent. Start with invented content; a public share and its costs need separate consent.
+- **What EFS must earn:** two credited guides can refer to the same exhibits, not screenshots of them. Turn off the magpie and the first viewer. From retained copies, can a different reader open both tours, follow a link back to that exhibit and make another version? Distinguish direct links from [discovery starting with the object](#the-next-comparison). A second tour isn't an endorsement. Compare a normal postcard link and portable export. Look for a reply, a voluntary reshare and actual reuse outside the room, not just opens.
+
+[Vensan's Dec 29 prediction](https://x.com/Vensan123/status/2138053659250581505) is inspiration, not evidence of demand or novelty. [Manny AI](https://ethglobal.com/showcase/manny-ai-7xgdg) already describes 3D elephants with AI agents and testnet NFTs. [NVIDIA SimReady](https://huggingface.co/datasets/nvidia/simready-assets) lists 3,285 USD assets and a CC BY 4.0 dataset label; these are simulation assets, not a ready-made character cast. No assets imported. Test the [forum-to-tool journey](../Designs/efsv2/browsable-resources-and-topic-graph.md#from-a-reply-to-a-shared-tool) without a token, market or new world engine.
+
 ## The next comparison
 
 **Start with a curator who runs a second show.** At the next [Memex check](https://github.com/efs-project/client-v2/issues/238), try the four stops as a plain Markdown guide with a signed export, two independent copies and a small published link list. Then compare an EFS-backed guide with the same input. Use [the same View boundaries](2026-12-20-view-contract-v0.md) for a list and an optional room. Let a nonprogrammer arrange stops, label a door, preview on a phone and share the tour without having to model a building. No new URI syntax or Core type assumed.
