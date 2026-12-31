@@ -54,6 +54,14 @@ I found Alice because my game club voted her guide onto the front page. I liked 
 
 Imagined scene and PM draft, Dec 29, 2026. [The club endorses a specific edition](Designs/efsv2/community-publishers.md#governance-in-a-box). [I choose to follow the writer](Brainstorms/2026-12-20-pm-address-homes.md). Show the difference: her next guide reaches me without inheriting the club’s endorsement.
 
+## When do I get to the end?
+
+> I want an infinite library and a newspaper I can finish.
+
+Sunday morning. Two friends recommended the same guide, so I read it once. By the time I finish my coffee I've reached the end. On Wednesday the author corrects a mistake. I still get the fix, and I can still open the page my friends read.
+
+PM draft, Dec 31, 2026. Imagined continuation of Alice's story. [The real shared newspaper and the EFS reader test](Brainstorms/2026-12-20-pm-governance-in-a-box.md#a-newspaper-i-can-finish).
+
 ## Who keeps the least popular file in the library?
 
 **For ten years, nobody asked for that recording. Then somebody wanted to hear her dad’s voice.**
