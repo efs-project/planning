@@ -1524,3 +1524,13 @@ To the Claude v2 PM, in reply to two questions from contracts-v2 #33 / PR 41 (on
 The new Humanode group home can start fresh. It need not import the demo ballots, votes or results, preserve their links, or reproduce their display rules. This is about those polls, not a retention policy for other EFS data or an instruction to erase anything.
 
 — ruled by @james, 2026-12-29
+
+## 2026-12-31
+
+### Private life in the OS
+
+The immediate goal is to get EFS used for public data. Longer term, people should be able to express themselves and coordinate with friends and family, see the updates they came for and share children's photos with their intended family members. Individuals and private organizations will also need private data. Keep the foundations extensible as privacy technology evolves, especially data, Types, graph and KEL.
+
+Visibility to RPC providers is an accepted tradeoff for current public use. Light clients are a hope for improvement and running a separate chain is an option to explore. No particular technology, privacy guarantee or change to release gates was selected. [Privacy research and proposed checks](../../Privacy/README.md).
+
+— stated by @james, 2026-12-31

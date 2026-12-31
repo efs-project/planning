@@ -26,6 +26,7 @@ This is the planning vault for [Ethereum File System](https://github.com/efs-pro
 | Answer a **design** decision | [`Designs/owner-decision-inbox.md`](./Designs/owner-decision-inbox.md) → the folder queue it routes to |
 | See **everything else** needing me | [`Owner-Inbox.md`](./Owner-Inbox.md) — operational forks, deadlines, FYI |
 | See what's **being worked on** | [Engineering roadmap](./EFS-v2-roadmap.md) for outcomes, [Kanban](./Kanban.md) for coordination, owning issues and PRs for implementation evidence |
+| Protect **private family and organization data** | [Privacy research, community map and checks](./Privacy/README.md) |
 | Check **which rulings haven't landed in the docs yet** | `./scripts/needs-integration.sh` |
 | Remember **what we decided and why** | [`Decisions.md`](./Decisions.md), plus `Designs/<folder>/owner-rulings.md` for design-set history |
 | Look up a **term** | [`Glossary.md`](./Glossary.md) |
