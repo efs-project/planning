@@ -1,5 +1,7 @@
 # Privacy field notes
 
+**31 Dec 2026 · [First results and replay](../../Reviews/2026-12-31-family-edition/README.md).** An unchanged chunk linked two public files to the earlier address and public name after withdrawal of that occurrence. Seven local controls on each target. Follow [client #271](https://github.com/efs-project/client-v2/issues/271) for what a guest or a partly authorized heir can learn and [contracts #29](https://github.com/efs-project/contracts-v2/issues/29) for two bylines on one device. Architect has the separate E10 and reader work. No private recovery proved.
+
 **Starting question · 31 Dec 2026.** Can EFS protect the privacy of someone born today throughout their lifetime?
 
 Begin with [the family interview in 2077](../../Reviews/2026-12-31-before-the-first-promise.md#can-we-change-our-minds-about-privacy-in-2077). In a century, an independent reader can still check the approved paragraph. Can the family also recover the interview privately, after all our software and operators are gone? What must we decide before the first durable record, and what can wait?
