@@ -36,6 +36,8 @@ save a useful idea. Check the owning design and existing issues first.
 
 ## Revisit and route
 
+- **Can someone else's work save us work?** Starting Jan 5, 2027, revisit [one guide, one correction and the return trip](../../Reviews/2026-12-31-before-the-first-promise.md#what-we-will-check) during Tuesday priorities. Check the Jan 4 recovery evidence first, then the Jan 12 guest path, then the next real correction and spring handoff. Ask for the exact candidate or the first missing fact. Change the evidence at its source; carry blockers to Architect with the owning issue. Distinguish a scripted demo from independent reuse and repeat payment. Stop checking a resolved or superseded question. Only surface a material change, missed checkpoint or owner decision; no new release gate.
+
 - **Funding:** On Tuesday, check the latest [Funding PM review](../../Grants/README.md#review-cadence). What moved closer to payment? Compare the best grant and paid opportunity with delivery capacity. If Monday was missed, cover urgent deadlines first. Check the actual run before inferring a miss from a quiet tracker. Keep the daily watch for changes, timely reminders and decisions that need the 48-hour follow-up. Combine alerts. Don't reopen declined work or duplicate the [application tracker](../../Grants/proposals.md).
 
 - First Tuesday of each month from Jan 5, 2027 · Strategist: check the [6529 watch](../../Reviews/2026-12-29-6529/mission.md#watch-for-changes) in the usual review. Prefer a new receipt or changed assumption over a general news recap. [Questions to revisit](../../Ideas.md#questions-to-revisit) links the related home and FAQ trials.
