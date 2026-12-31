@@ -36,7 +36,7 @@ save a useful idea. Check the owning design and existing issues first.
 
 ## Revisit and route
 
-- **Tuesday priorities · [Privacy Protector](../privacy/SOUL.md) and [Archivist](../archivist/SOUL.md):** what could someone learn that they shouldn't, and what could the next custodian lose? Check material findings, opportunities, owner and next decision. Bring unresolved tradeoffs to Architect or James without duplicating the reviews.
+- **Tuesday priorities · [Keymaster](../keymaster/SOUL.md), [Privacy Protector](../privacy/SOUL.md) and [Archivist](../archivist/SOUL.md):** who could act then and now, what could someone learn that they shouldn't, and what could the next custodian lose? Check material findings, opportunities, owner and next decision. Bring unresolved tradeoffs to Architect or James without duplicating the reviews.
 
 - **Can someone else's work save us work?** Starting Jan 5, 2027, revisit [one guide, one correction and the return trip](../../Reviews/2026-12-31-before-the-first-promise.md#what-we-will-check) during Tuesday priorities. Check the Jan 4 recovery evidence first, then the Jan 12 guest path, then the next real correction and spring handoff. Ask for the exact candidate or the first missing fact. Change the evidence at its source; carry blockers to Architect with the owning issue. Distinguish a scripted demo from independent reuse and repeat payment. Stop checking a resolved or superseded question. Only surface a material change, missed checkpoint or owner decision; no new release gate.
 
