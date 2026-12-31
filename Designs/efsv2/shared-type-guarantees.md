@@ -1,21 +1,23 @@
 # What can two independent apps trust EFS to enforce?
 
-**Status:** draft
+**Status:** review
 **Target repos:** planning, contracts, sdk
 **Depends on:** [[type-versions-and-families]], [[programmable-type-acceptance]], [[freeze-register]]
 **Supersedes:** —
 **Reviewers:** —
 **Last touched:** 2026-12-31 — @archivist
 
-#status/draft #kind/design #repo/planning #repo/contracts #repo/sdk #topic/efsv2 #topic/types
+#status/review #kind/design #repo/planning #repo/contracts #repo/sdk #topic/efsv2 #topic/types
 
 ## Problem
 
 One developer builds a game review app. Another builds a catalogue that recommends games. They want to share the same public data without trusting each other's code, running a joint server or giving either developer power over the other. What validation can the catalogue safely leave to EFS?
 
-**A six-star review failed. A five-star review of Go filed under Chess succeeded.** The existing reader excluded it, but the writer had already replaced their valid Chess selection. Even requiring the exact Review Type allowed that replacement. In the same test environment, Files refused an analogous attempt to point one file at another file's revision. The previous selection survived. [Five new contract tests and reproduction](../../Reviews/2026-12-31-type-guarantees/README.md)
+**A six-star review failed. A five-star review of Go filed under Chess succeeded.** The existing reader excluded it, but the writer had already replaced their valid Chess selection. Even requiring the exact Review Type allowed that replacement. In the same test environment, Files refused an analogous attempt to point one file at another file's revision. The previous selection survived. [Ten new contract tests and reproduction](../../Reviews/2026-12-31-type-guarantees/README.md)
 
 ## Proposal
+
+**Review on December 31.** Architect and SDK PM reviewed the [first draft](https://github.com/efs-project/planning/blob/b42b2cc5dd4b694e96cd65cd94b317fc6b7fa677/Designs/efsv2/shared-type-guarantees.md). Start with a reader that explains each result. Compare a protected position where preventing a bad replacement matters. This revision adds tests of which publication a person can be credited with and what to return when only part of the evidence is available. The permanent format is open.
 
 **Scope for the comparison.** Current testnet data and URLs impose no backward-compatibility requirement. Choose a clean native format if it earns its place. No reset or migration is part of this work. From the first lasting edition onward, a citation must retain its original interpretation. Version future changes explicitly.
 
@@ -65,12 +67,12 @@ Some rules concern earlier actions. Others can rely on the publication's final s
 
 **Today.** A [review rule](https://github.com/efs-project/contracts-v2/blob/92adebed/examples/Reviews.sol#L56-L71) enforces its body. [BIND has a separate path](https://github.com/efs-project/contracts-v2/blob/92adebed/src/core/LedgerCore.sol#L392-L410). A configured role can constrain the target Type. The [Files HEAD check](https://github.com/efs-project/contracts-v2/blob/92adebed/src/profiles/FilesFinalValidator.sol#L298-L319) also compares a value in the target to the subject. This stronger protection depends on the active profile. Registering a Type does not give its creator general control over bindings.
 
-**First candidate.** Let anyone describe a small, immutable rule for a new kind of statement. Bind its identity to the purpose, allowed role, subject kind, target kind, exact Type or finite set, field checks, timing, revision and allowed transitions. For CurrentReview, the writer derives the subject from the target. The contract checks equality even if the caller supplies the subject directly. Use a distinct, versioned position for this rule, or derive the position directly from a typed statement in a clean design. A plain BIND that can overwrite the same slot would invalidate the guarantee. A compatible implementation could reuse the existing statement machinery if it can unambiguously dispatch and enforce the rule on every route. The exact encoding and cost are open.
+**First candidate.** Let anyone describe a small, immutable rule for a new kind of statement. Bind its identity to the purpose, allowed role, subject kind, target kind, exact Type or finite set, field checks, timing, revision and allowed transitions. For CurrentReview, the writer derives the subject from the target. The contract checks equality even if the caller supplies the subject directly. Derive a distinct position from the exact immutable statement rule. A changed rule gets a different position. A plain BIND that can overwrite the same slot would invalidate the guarantee. A compatible implementation could reuse the existing statement machinery if it can unambiguously dispatch and enforce the rule on every route. The exact encoding and cost are open.
 
 - Bind, rebind and restore must check the target. Mask and release may carry no target. Define their authority, revision and effect explicitly. Check each governed effect even if a later effect replaces it, or limit the promise explicitly to terminal state.
 - Keep the writer's expected revision and complete rule basis bound to the submitted action. Do not let an intervening change quietly strengthen, weaken or substitute its obligations.
 - Where policy allows a person to change their own choice, they can still choose a different valid review or release it. A different principal cannot overwrite that choice merely by publishing the same Record. Duplicate publications do not establish distinct people or current support.
-- Keep a way to make open statements where no shared guarantee is desired. A raw claim about Chess must never be able to occupy the protected position. Do not relabel historical open links as protected.
+- Keep a way to make open statements where no shared guarantee is desired. A raw claim about Chess must never be able to occupy the protected position. After a standalone release, a refused restoration must preserve RELEASED and its revision. Resurrecting the previous review would undo a deliberate choice. Do not relabel historical open links as protected.
 - Test first with a bounded equality check against a declared field. A general hook that can read or alter arbitrary state raises harder questions about work, ordering and replay. It should earn its place against concrete applications.
 
 | Option | Strength | Cost or failure mode |
@@ -120,13 +122,28 @@ The [current descriptor](https://github.com/efs-project/contracts-v2/blob/92adeb
 - `Bytes32` is data. `Id<T>` cites a target that might be missing. `Ref<T>` requires an earlier admitted Record meeting the exact rule. Keep a reference to a Type definition distinct from a reference to its instances.
 - Reconstruct each occurrence with its field, role, variant, ordinal, target kind and key. Preserve duplicates, absence and empty lists. Separate a discovered dependency from evidence it was checked and from whether an index covers it.
 - For recursion use Self and finite alternatives. A path can start with Word, then refer to Word or an earlier Path. A mandatory Self alone cannot start an empty ledger. Compare explicit member numbers in a shared group for mutually recursive definitions before widening the grammar. Never silently substitute ANY.
-- Drop eight leading references as a language limit. Measure per-write and per-publication budgets across codec, ledger, index and replay. Require the same identity and logical order with nine references, repeated targets and different local page sizes. Separate semantic limits from venue capacity. Page large collections. Let Type creators specify bounded indexes, enforce the admitted obligations for every writer and report later indexes' actual coverage.
+- Drop eight leading references as a language limit. Check count, occurrence ordinal and byte offset together. Widening just the count can leave a late occurrence unreachable. Measure per-write and per-publication budgets across codec, ledger, index and replay. Require the same identity and logical order with nine references, repeated targets and different local page sizes. Separate semantic limits from venue capacity. Page large collections. Let Type creators specify bounded indexes, enforce the admitted obligations for every writer and report later indexes' actual coverage.
 
 ### Keep versions useful without changing the meaning of old data
 
 Each revision gets its own exact Type. A family groups attributed claims through chosen sources. A reader can search Note/1, Note/2 with optional class and Note/3 with required tags together. A contract requiring Note/2 keeps refusing the others. A new revision can explicitly allow a fixed list of predecessors and Self. Never use live family membership to expand what a contract accepts.
 
 **Tighten T7–T8.** Copying intact, extracting a field, interpreting it, editing it and acting on it need different checks. In [the bulletin trial](../../Reviews/2026-12-31-type-guarantees/card.md), a historical search found “Bridge open” twice. One headline must say “Bridge closed”. Require an exact consumer-approved mapping for the operation, including all fields that change its meaning, evidence of the source, defaults and losses. Refuse an unsupported edit. Keeping an unfamiliar translation unchanged can contradict new text. Preserve the original Record and represent a correction or translation independently where it does not change the definition.
+
+### Alice chose it. Did she also publish it?
+
+[The contract trials](../../Reviews/2026-12-31-type-guarantees/README.md#three-ways-to-end-with-the-same-selection) let Alice select Bob's five-star review without ever publishing the Record herself. That selection counted for Alice. Then both published identical bytes. Withdrawing only Alice's issuance left her selection in place and Bob's issuance active. The existing reader still counted Alice's choice in all three tested orders.
+
+Offer two distinct statements to a developer. “Alice recommends this” can require a matching current choice alone. “Alice currently stands behind her own published edition” can additionally require an identified, still active publication of those exact bytes by Alice. Define the scope of “own” here as an issuance by this principal. Neither statement establishes original creation.
+
+| Promise a developer wants | Exact check |
+|---|---|
+| She selected it | Check the named principal, position, target kind, exact Type and subject. Keep the BIND admission. |
+| Her issuance was active when she selected it | Require a named earlier PUBLISH or REUSE by this principal of this Record. Verify its status immediately before BIND in ordered history. |
+| Her issuance survived that publication | Check the same occurrence at the end of the publication. Refuse the whole change if this was a required condition. |
+| She still has that choice and active issuance | Check the current head and that same occurrence at the requested checkpoint. To maintain this on every write, also govern later withdrawals. Otherwise check it at use. |
+
+Keep `headAdmission` separate from optional `issuanceAdmission`, including when both occur in one transaction. Retain publication, ordered action, principal and exact target for each. Never substitute Bob's surviving issuance, another copy by Alice, or a total count. A current withdrawn flag alone cannot date a withdrawal. Preserve the actual earlier selection as history even if the current answer changes. Keep these extra conditions out of the universal Review grammar. A stricter write promise belongs to the exact statement rule. A catalogue may ask a stricter question locally.
 
 ### What an app should actually receive
 
@@ -142,15 +159,22 @@ Start with a bounded list of named reviewers and an exact question at one authen
 
 | Alice at the checkpoint | FIRST | ANY |
 |---|---|---|
-| No statement ever, or explicitly released | Continue to Bob, keeping the reason | Bob qualifies |
+| No head response | Unknown. Alice might have spoken. | Yes via Bob, with partial coverage. |
+| Proven UNSET, or explicitly released | Continue to Bob, keeping the reason | Bob qualifies |
 | Explicit mask | Stop with the mask | Bob qualifies on his own |
 | Points at Go under Chess | Show the mismatch. Stop without reviving Alice's old four or selecting Bob. | Bob qualifies on his own |
 | Bound, target unreadable | Keep the known selection. Qualification unknown. | Bob can establish a positive answer under a policy allowing an independent witness. Report the gap. |
 | Qualifying Chess review below threshold | Alice decides. Threshold fails. | Bob qualifies on his own |
 
+**Return the decision separately from coverage.** Include the question, policy, ordered principals, decisive or blocking principal, evidence for each row and unresolved rows. Measure coverage over the requested list. With Alice BOUND and her target missing, FIRST returns UNKNOWN and identifies Alice as the blocker. ANY can return YES via Bob with PARTIAL coverage. The same decisions with a missing head require a different explanation. If Bob also fails to qualify, ANY remains UNKNOWN in both cases. The [executable policy examples](../../Reviews/2026-12-31-type-guarantees/selection.py) use synthetic observations.
+
+Collect heads first. Keep each known row through later failures. Isolate point reads if one failed batch would hide a different reviewer's answer. Require the same Realm, branch and checkpoint throughout, verifying the position, principal, exact target and Type on the join. Reject another checkpoint or a substituted key. An unknown row cannot become UNSET by omission.
+
 These are proposed evidence-rich results. The existing [ReviewGate](https://github.com/efs-project/contracts-v2/blob/92adebed/examples/Reviews.sol#L100-L143) returns booleans and can revert on an unreadable answer before seeing another witness. Do not claim it already implements the proposed unknown-handling policy.
 
-[SDK #69](https://github.com/efs-project/sdk-v2/issues/69) is the evidence comparison. [SDK #94](https://github.com/efs-project/sdk-v2/issues/94) concerns discovery. A list of Records referring to Chess can retain a displaced four and omit a Go review selected under Chess. It cannot enumerate the current opinions of reviewers. Start with known authors before attempting global discovery.
+**Integration gap.** At [SDK 59327827](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/records/index.ts#L13-L36) the public Records API lacks this shared session and head read. [readRecords](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/records/read.ts#L199-L225) pins latest separately on each call. For the comparison, [EfsRead.own](https://github.com/efs-project/contracts-v2/blob/92adebed/src/lib/EfsRead.sol#L683-L693) returns state, revision and target. Use [head](https://github.com/efs-project/contracts-v2/blob/92adebed/src/interfaces/ILedgerHot.sol#L77-L92) for the admission and kind and the [read facets](https://github.com/efs-project/contracts-v2/blob/92adebed/src/interfaces/ILedgerReads.sol#L60-L76) for named actions and evidence at the same point. Label direct contract reads separately. Keep a public SDK pass open against [SDK #69](https://github.com/efs-project/sdk-v2/issues/69).
+
+[SDK #94](https://github.com/efs-project/sdk-v2/issues/94) concerns discovery. A list of Records referring to Chess can retain a displaced four and omit a Go review selected under Chess. It cannot enumerate the current opinions of reviewers. Start with known authors before attempting global discovery.
 
 ### Prior art and limits
 
@@ -186,7 +210,7 @@ Prefer a reusable statement check over a new core mechanism only where it enforc
 
 | Target | Evidence to bring back |
 |---|---|
-| Jan 4 | Compare two consumers on the same public Reviews fixture. A named author's raw replacement must preserve the prior target and revision wherever write protection is claimed. Keep the open-position control. |
+| Jan 4 | Compare two independently written consumers on the same public Reviews fixture at a fixed checkpoint. Use direct contract reads as a control. Report the public SDK result separately. A named author's raw replacement must preserve the prior target and revision wherever write protection is claimed. Keep the open-position control. |
 | Jan 5 | Independent reading of an unfamiliar definition, comparing exact keys, reference occurrences, missing evidence and current vs historical scope. Check a same-name lookalike and an incompatible edition. |
 | Jan 6 | Compare the smallest enforceable statement with a shared reader and scoped writer. Check direct actions, raw binding to an existing Record, replacement, restore, re-admission, stale revision, bulk rollback and an activation change. Name untested paths and costs. |
 | Jan 7 | Bring Architect a recommendation for the smallest mergeable change, the parts requiring a new format and any unresolved blockers. Use the old approach as a control. Prefer a clean start over carrying an accidental constraint into permanent data. |

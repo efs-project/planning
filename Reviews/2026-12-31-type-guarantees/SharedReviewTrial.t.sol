@@ -7,7 +7,9 @@ import {ReviewsTest} from "./Reviews.t.sol";
 import {ReviewGate, Reviews} from "../../examples/Reviews.sol";
 import {Keys} from "../../src/lib/Keys.sol";
 import {E_FILES_FINAL} from "../../src/profiles/FilesProfile.sol";
-import {Action, Coordinate, Purpose} from "../../src/interfaces/Actions.sol";
+import {Status} from "../../src/interfaces/Results.sol";
+import {AdmissionRow, Evidence} from "../../src/interfaces/Views.sol";
+import {Action, ActionKind, Coordinate, Purpose} from "../../src/interfaces/Actions.sol";
 import {E_REJECTED, E_INDEX_CALL, E_TARGET_TYPE} from "../../src/interfaces/Errors.sol";
 import {EfsFiles} from "../../src/lib/EfsFiles.sol";
 import {EfsRead} from "../../src/lib/EfsRead.sol";
@@ -171,5 +173,151 @@ contract SharedReviewTrial is ReviewsTest {
         assertEq(rev, 2);
         assertFalse(gate.anyAtLeast(chess, 1));
         assertTrue(gate.anyAtLeast(go, 5));
+    }
+
+    function _checkOccurrence(uint64 n, uint8 kind, bytes32 target, address who)
+        internal
+        view
+        returns (uint64)
+    {
+        (Status status, AdmissionRow memory row) = reads.admission(address(r.ledger), n);
+        assertTrue(status == Status.PRESENT);
+        assertEq(row.kind, kind);
+        assertEq(row.a, target);
+        Evidence memory evidence;
+        (status, evidence) = reads.evidence(address(r.ledger), row.publication);
+        assertTrue(status == Status.PRESENT);
+        assertEq(evidence.principalId, _pid(who));
+        return row.publication;
+    }
+
+    // One selected Record, two BINDs, one issuance. Read everything in the same ledger state.
+    function test_shared_selection_does_not_imply_issuance() public {
+        bytes32 id = _review(bob, chess, 5);
+        Action[] memory a = new Action[](1);
+        a[0] = EfsFiles.bind(Reviews.CURRENT, chess, Reviews.ROLE, id, 0);
+        _execAs(alice, a, new bytes[](1));
+
+        assertTrue(_only(alice).firstAtLeast(chess, 5));
+        bytes32 pos = Keys.position(Reviews.CURRENT, chess, Reviews.ROLE);
+        (, uint64 issued,, uint64 count,) = r.hot.recordHeader(id);
+        assertEq(count, 1);
+        uint64 publication = _checkOccurrence(issued, ActionKind.PUBLISH, id, bob);
+        (,, uint64 bobBind,,,,,) = r.hot.head(Keys.binding(_pid(bob), pos));
+        assertGt(bobBind, issued);
+        assertEq(_checkOccurrence(bobBind, ActionKind.BIND, id, bob), publication);
+        (uint8 state, uint64 rev, uint64 aliceBind, uint8 kind,,, bytes32 selected,) =
+            r.hot.head(Keys.binding(_pid(alice), pos));
+        assertEq(state, 1);
+        assertEq(rev, 1);
+        assertEq(kind, 1);
+        assertEq(selected, id);
+        assertGt(aliceBind, bobBind);
+        assertGt(_checkOccurrence(aliceBind, ActionKind.BIND, id, alice), publication);
+        assertEq(r.hot.bodyWord(selected, 0), chess);
+        assertEq(uint256(r.hot.bodyWord(selected, 1)), 5);
+    }
+
+    function _firstAdmission(uint64 publication) internal view returns (uint64) {
+        (Status s, Evidence memory e) = reads.evidence(address(r.ledger), publication);
+        assertTrue(s == Status.PRESENT);
+        return e.firstAdmission;
+    }
+
+    function _active(uint64 issuance) internal view returns (bool) {
+        (Status s, AdmissionRow memory row) = reads.admission(address(r.ledger), issuance);
+        assertTrue(s == Status.PRESENT && row.kind == ActionKind.PUBLISH);
+        return !row.withdrawn;
+    }
+
+    function _creditTrial(bool reverse, bool separate) internal {
+        // Alice issues without binding. Bob issues the exact same bytes and binds them.
+        Action[] memory one = new Action[](1);
+        bytes[] memory data = new bytes[](1);
+        data[0] = Reviews.body(chess, 5);
+        bytes32 id = _idOf(reviewType, data[0]);
+        one[0] = EfsNative.publishAction(reviewType, data[0]);
+        uint64 aliceIssue = _firstAdmission(_execAs(alice, one, data));
+        (Action[] memory b, bytes[] memory bodies,) = Reviews.review(reviewType, chess, 5, 0);
+        uint64 bobIssue = _firstAdmission(_execAs(bob, b, bodies));
+        _checkOccurrence(aliceIssue, ActionKind.PUBLISH, id, alice);
+        _checkOccurrence(bobIssue, ActionKind.PUBLISH, id, bob);
+        assertTrue(_active(aliceIssue) && _active(bobIssue));
+        assertEq(_revision(alice, chess), 0);
+
+        Action memory bind = EfsFiles.bind(Reviews.CURRENT, chess, Reviews.ROLE, id, 0);
+        Action memory retract = EfsNative.withdrawAction(aliceIssue);
+        uint64 bindAt;
+        uint64 withdrawnAt;
+        if (separate) {
+            one[0] = bind;
+            bindAt = _firstAdmission(_execAs(alice, one, new bytes[](1)));
+            assertTrue(_active(aliceIssue));
+            assertTrue(_only(alice).firstAtLeast(chess, 5));
+            one[0] = retract;
+            withdrawnAt = _firstAdmission(_execAs(alice, one, new bytes[](1)));
+        } else {
+            Action[] memory two = new Action[](2);
+            two[reverse ? 1 : 0] = bind;
+            two[reverse ? 0 : 1] = retract;
+            uint64 first = _firstAdmission(_execAs(alice, two, new bytes[](2)));
+            bindAt = first + (reverse ? 1 : 0);
+            withdrawnAt = first + (reverse ? 0 : 1);
+        }
+        uint64 bp = _checkOccurrence(bindAt, ActionKind.BIND, id, alice);
+        uint64 wp =
+            _checkOccurrence(withdrawnAt, ActionKind.WITHDRAW, bytes32(uint256(aliceIssue)), alice);
+        if (separate) assertGt(wp, bp);
+        else assertEq(wp, bp);
+        assertEq(bindAt > withdrawnAt, reverse);
+        assertFalse(_active(aliceIssue));
+        assertTrue(_active(bobIssue));
+        (,,, uint64 count,) = r.hot.recordHeader(id);
+        assertEq(count, 1);
+        bytes32 pos = Keys.position(Reviews.CURRENT, chess, Reviews.ROLE);
+        (uint8 state, uint64 rev, uint64 current,,,, bytes32 selected,) =
+            r.hot.head(Keys.binding(_pid(alice), pos));
+        assertEq(state, 1);
+        assertEq(rev, 1);
+        assertEq(current, bindAt);
+        assertEq(selected, id);
+        assertTrue(_only(alice).firstAtLeast(chess, 5));
+    }
+
+    function test_shared_bind_then_withdraw_in_one_publication() public {
+        _creditTrial(false, false);
+    }
+
+    function test_shared_withdraw_then_bind_in_one_publication() public {
+        _creditTrial(true, false);
+    }
+
+    function test_shared_withdraw_in_later_publication() public {
+        _creditTrial(false, true);
+    }
+
+    function test_shared_refused_restore_preserves_release() public {
+        uint16 row = r.registry.declareRoleExpectation(Reviews.CURRENT, Reviews.ROLE, reviewType);
+        _review(alice, chess, 4);
+        _takeBack(alice, chess);
+        bytes32 key = Keys.binding(_pid(alice), Keys.position(Reviews.CURRENT, chess, Reviews.ROLE));
+        (uint8 state, uint64 rev, uint64 releaseAt,,,,,) = r.hot.head(key);
+        assertEq(state, 3);
+        assertEq(rev, 2);
+        Action[] memory a = new Action[](1);
+        a[0] = EfsFiles.bind(Reviews.CURRENT, chess, Reviews.ROLE, go, rev);
+        (bytes32 wrongType,,,,) = r.hot.recordHeader(go);
+        _refusedWith(
+            alice,
+            a,
+            new bytes[](1),
+            abi.encodeWithSelector(E_TARGET_TYPE.selector, uint8(0), reviewType, wrongType, row)
+        );
+        (uint8 afterState, uint64 afterRev, uint64 afterAt,,,, bytes32 target,) = r.hot.head(key);
+        assertEq(afterState, state);
+        assertEq(afterRev, rev);
+        assertEq(afterAt, releaseAt);
+        assertEq(target, bytes32(0));
+        assertFalse(_only(alice).firstAtLeast(chess, 1));
     }
 }

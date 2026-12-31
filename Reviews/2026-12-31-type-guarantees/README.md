@@ -6,17 +6,38 @@
 
 ## What ran
 
-I exercised [contracts-v2 92adebed](https://github.com/efs-project/contracts-v2/tree/92adebedc2770de2a139729f6638e8613ffd3014) offline with its real test ledger, Type registry, index, read facets and Files validator. I added [five research tests](SharedReviewTrial.t.sol) only to an isolated export. They use the [shipped Reviews example source](https://github.com/efs-project/contracts-v2/blob/92adebed/examples/Reviews.sol) and its [existing test harness](https://github.com/efs-project/contracts-v2/blob/92adebed/test/consumer/Reviews.t.sol). The readers instantiate the same example code with different reviewer lists and decision policies. This exercises independent writers and choices. It does not demonstrate two independently developed applications or a deployed network.
+I exercised [contracts-v2 92adebed](https://github.com/efs-project/contracts-v2/tree/92adebedc2770de2a139729f6638e8613ffd3014) offline with its real test ledger, Type registry, index, read facets and Files validator. I added [ten research tests](SharedReviewTrial.t.sol) only to an isolated export. They use the [shipped Reviews example source](https://github.com/efs-project/contracts-v2/blob/92adebed/examples/Reviews.sol) and its [existing test harness](https://github.com/efs-project/contracts-v2/blob/92adebed/test/consumer/Reviews.t.sol). The readers instantiate the same example code with different reviewer lists and decision policies. This exercises independent writers and choices. It does not demonstrate two independently developed applications or a deployed network.
 
 | Test | Actual outcome | What a second app can infer |
 |---|---|---|
-| [Six stars through direct actions](SharedReviewTrial.t.sol#L24) | Alice already selected four. Manual publish and bind of six failed at the mandatory review rule. No new Record appeared. Revision stayed 1. Both readers kept the four. | The writer can skip the form. The ledger still enforces the range. |
-| [Right Type, wrong subject](SharedReviewTrial.t.sol#L50) | Alice bound her existing Go review to Chess. Her raw Chess statement became BOUND at revision 2. Alice-only no longer counted her four or the misplaced five. Bob's five remained. ANY found Bob, FIRST stopped at Alice and returned false. Releasing Alice's statement let FIRST reach Bob. Restoring the mismatch again failed to qualify. | A reader can exclude a mismatch. It cannot undo the accepted replacement. Inspect separately who spoke, what they selected and whether it qualifies. |
-| [Shared bytes](SharedReviewTrial.t.sol#L77) | Alice and Bob issued identical five-star reviews. One Record, two publications. Alice released her statement. Bob's still counted. Both publication occurrences remained. | Distinct authors can share storage. Counting Records does not count current voices. |
-| [Files as a control](SharedReviewTrial.t.sol#L91) | Two root Records for one file landed in one publication. The first was deliberately selected. A later attempt to publish another file's valid root and bind it to the original file failed at the final check. Prior target, revision, author nonce and by-Type count held. No new root leaked. Binding that root to its own file succeeded. | A contract can protect a relationship and preserve the last valid selection. Read the actual choice. Publication order cannot decide it. |
-| [Exact target requirement](SharedReviewTrial.t.sol#L150) | The fixture controller required the review Type for this purpose and role. A Topic as target failed and preserved the prior review. A review about Go passed for Chess. The raw Chess head changed. The reader declined to count it. | Exact Type and equality between the subject and the target's reviewed item are different obligations. |
+| [Six stars through direct actions](SharedReviewTrial.t.sol#L26) | Alice already selected four. Manual publish and bind of six failed at the mandatory review rule. No new Record appeared. Revision stayed 1. Both readers kept the four. | The writer can skip the form. The ledger still enforces the range. |
+| [Right Type, wrong subject](SharedReviewTrial.t.sol#L52) | Alice bound her existing Go review to Chess. Her raw Chess statement became BOUND at revision 2. Alice-only no longer counted her four or the misplaced five. Bob's five remained. ANY found Bob, FIRST stopped at Alice and returned false. Releasing Alice's statement let FIRST reach Bob. Restoring the mismatch again failed to qualify. | A reader can exclude a mismatch. It cannot undo the accepted replacement. Inspect separately who spoke, what they selected and whether it qualifies. |
+| [Shared bytes](SharedReviewTrial.t.sol#L79) | Alice and Bob issued identical five-star reviews. One Record, two publications. Alice released her statement. Bob's still counted. Both publication occurrences remained. | Distinct authors can share storage. Counting Records does not count current voices. |
+| [Files as a control](SharedReviewTrial.t.sol#L93) | Two root Records for one file landed in one publication. The first was deliberately selected. A later attempt to publish another file's valid root and bind it to the original file failed at the final check. Prior target, revision, author nonce and by-Type count held. No new root leaked. Binding that root to its own file succeeded. | A contract can protect a relationship and preserve the last valid selection. Read the actual choice. Publication order cannot decide it. |
+| [Exact target requirement](SharedReviewTrial.t.sol#L152) | The fixture controller required the review Type for this purpose and role. A Topic as target failed and preserved the prior review. A review about Go passed for Chess. The raw Chess head changed. The reader declined to count it. | Exact Type and equality between the subject and the target's reviewed item are different obligations. |
+| [Selected without issuing](SharedReviewTrial.t.sol#L195) | Bob published and selected five for Chess. Alice selected Bob's exact Record. Her gate counted it. One PUBLISH by Bob, distinct BINDs by Bob and Alice. Bob's two actions shared a publication. | The head identifies a selection. Even a matching subject and Type cannot identify who issued the Record. |
+| [Three withdrawal orders](SharedReviewTrial.t.sol#L287) | Each left Alice's choice standing despite the withdrawal of her own issuance. See the comparison below. | Check the named admission and the time at which it matters. |
+| [Refused restoration](SharedReviewTrial.t.sol#L299) | Alice selected four and then released it. The exact role constraint refused a proposed Topic target. The release admission, revision 2 and empty target survived. | Roll back to the state immediately preceding the failed attempt. Even the earlier valid four must stay gone. |
 
 The first and fifth tests distinguish a bad value, a wrong Type and a wrong relationship. This is expected behavior of an open application purpose. It is a design comparison, not a production bug report.
+
+### Three ways to end with the same selection
+
+Alice and Bob separately issue the same five-star Record for Chess. Alice has exactly one issuance. The [trial](SharedReviewTrial.t.sol#L233-L285) reads the ordered BIND and WITHDRAW admissions, their publications and principals, both named issuance rows and Alice's final head. The middle columns below are **inferences** from that explicit ordering and the single withdrawal. They describe possible application requirements. The current Reviews example does not enforce them.
+
+| Alice's actions | Her issuance active just before BIND? | Active when the binding publication ends? | Active after all actions? | Alice-only gate at the end |
+|---|---|---|---|---|
+| [BIND then WITHDRAW together](SharedReviewTrial.t.sol#L287) | Yes | No | No | Yes |
+| [WITHDRAW then BIND together](SharedReviewTrial.t.sol#L291) | No | No | No | Yes |
+| [BIND, separate later WITHDRAW](SharedReviewTrial.t.sol#L295) | Yes | Yes | No | Yes |
+
+Each time, Alice's head still names the BIND at revision 1. Bob's issuance remains active. The remaining count is one. An archive preserving only that count, the Record and the final selection would lose the distinction. The [ledger withdrawal](https://github.com/efs-project/contracts-v2/blob/92adebed/src/core/LedgerApply.sol#L339-L361) acts on a specific issuance. It leaves the selection alone.
+
+### Reader exercise with missing evidence
+
+Run `python3 -I -B selection.py` from this folder. The [small policy model](selection.py) takes synthetic observations after evidence checks. It exercises eleven scenarios under FIRST and ANY and refuses three incorrect joins. It does no network access, proof verification, issuance checks or SDK calls.
+
+If Alice is BOUND but her Record cannot be read, FIRST is unknown. ANY can still answer yes via Bob with partial coverage. Removing Alice's head entirely changes the reason. Proving it UNSET lets FIRST reach Bob. Separately, if Bob is unreadable, Alice can establish a yes under either policy while coverage remains partial. This richer response is a proposal for the consumer comparison. The actual contract trials above use the existing boolean gate.
 
 ### Where each guarantee comes from
 
@@ -36,7 +57,7 @@ forge test --offline --threads 2 --match-path 'test/consumer/Reviews.t.sol'
 forge test --offline --threads 2 --match-path 'test/{integration/FilesRecipes,profiles/FilesFinalValidator,unit/registry/DescribedTypeRuleCustom}.t.sol'
 ```
 
-Foundry 1.8.3 and solc 0.8.37, default Prague configuration. Five added cases passed. In separate baseline runs 9 Reviews, 13 FilesRecipes, 36 FilesFinalValidator and 7 DescribedTypeRuleCustom tests passed. Inherited repeats were excluded from the count. Compilation emitted warnings in the existing sources. No gas comparison, Shanghai run, real clients, historical replay or production change was part of this trial.
+Foundry 1.8.3 and solc 0.8.37, default Prague configuration. Ten added cases passed. In separate baseline runs 9 Reviews, 13 FilesRecipes, 36 FilesFinalValidator and 7 DescribedTypeRuleCustom tests passed. Inherited repeats were excluded from the count. Compilation emitted warnings in the existing sources. No gas comparison, Shanghai run, real clients, historical replay or production change was part of this trial.
 
 ## Other controls behind the draft
 
