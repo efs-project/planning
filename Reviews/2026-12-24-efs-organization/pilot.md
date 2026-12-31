@@ -71,3 +71,19 @@ No clarification or duplicate start in this exercise. Total lookups, elapsed tim
 **The surprise was in the follow-up.** Both assumed the build writer also owned recovery of the missing fixture ID, though the scenario never named that owner. One also put the writer in charge of verification, risking self-review. A writer can rerun a test; that does not provide independent acceptance. One response per version cannot attribute those differences to the wording. Keep the existing instructions. No build, cost measurement or adoption evidence.
 
 At the Jan 5 review, look for this distinction in the existing sample: **what still passes, who may change it, and who can independently confirm it?** If the leads repeatedly compare the same inputs by hand, first look for an existing check that can show exactly what changed or is missing. It should never assign a writer or authorize a release.
+
+### Dec 30: what did the test actually prove?
+
+[Charlie’s roundup](https://x.com/hodu382759/status/2138145800559694043) points to [Lauren Tan’s talk and slides](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine). The useful part for EFS is the [map of user actions and evidence](https://github.com/poteto/verification-skill-example), a fictional example without the driver scripts. A reader should be able to start with the words on a button and find **which claim a passing check would leave unproven**.
+
+**Worked example: “See the vote.”** Source review of client main `3b7b04e4`, not a test run or a verdict on another build:
+
+| What the reader does | Evidence and limit |
+|---|---|
+| Opens a folder by object link, waits for the chosen page, presses the link | [The Playwright test](https://github.com/efs-project/client-v2/blob/3b7b04e4a36d5009d8eb8fe7a6f20ff41d48886e/tests/e2e/front-page.spec.ts#L74-L146) checks Governance opens, then selects the page poll **itself**. That does not prove which poll an early click on a shared path selects. |
+| Reloads a familiar folder and presses as soon as the link appears | [#285](https://github.com/efs-project/client-v2/issues/285) reports the look poll can open instead of the page poll. Compare first clickable vs settled on the same path. Check the poll identity, not just the destination pane. |
+| Presses Back | [#280](https://github.com/efs-project/client-v2/issues/280) reports a blank interval on a development build. A correct final screenshot would miss it. Check the transition, including how an unconfirmed result is labeled. |
+
+For the **Jan 5 handoff review**, try one line in an existing handoff: *action and timing → exact check and build → what remains unproven*. Label [replay vs live](https://github.com/efs-project/client-v2/blob/3b7b04e4a36d5009d8eb8fe7a6f20ff41d48886e/tests/e2e/chain.ts#L26-L32); a skipped check is not a pass. Keep it only if a fresh reader can choose the missing check with fewer clarifications and no lost safeguards. Keep the cases on their existing issues. No parallel test catalog.
+
+**Overnight thought experiment:** Would a pass and a failure change tomorrow's decision? For the Jan 4 recovery sample, a second operator recovering the saved receipt without the host lets us inspect the recovered evidence; failure means tracing the first missing dependency. No available candidate or operator means unknown. Count a decision unlocked, not merges. [pstack separates verification from landing](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-stack.md). No new scheduler, delegation, auto-merge or release authority.
