@@ -48,6 +48,7 @@ save a useful idea. Check the owning design and existing issues first.
   and compare the [live review queue](../../Reviews/2026-12-24-efs-organization/github.md) with actual receipts.
   Compare [fresh readers](../../Reviews/2026-12-24-efs-organization/field-tests.md) with the live handoff: can the next writer actually retrieve the candidate?
   [Engineering feedback received Dec 25](../../Reviews/2026-12-24-efs-organization/operating-model.md#engineering-feedback). No repeat request. At turnover [check the joined build](../handoff-template.md#restarting-shared-work): one implementation owner, distinct contributors, exact tested inputs vs pending work. Can a fresh reader tell when **not** to take over? Check private evidence only where authorized. Stop the shortcut on a wrong candidate or authority, even if caught in time.
+  In that same sample [check for a changed target](../../Reviews/2026-12-24-efs-organization/evidence.md#dec-30-when-an-open-issue-changes). Was stale evidence caught before repeating work? Did the remaining allowance survive the restart? If not observable, say unknown. No new reporting cycle.
   Report results or insufficient evidence and remove this trial reminder at close.
   [V1 preflight](../../Reviews/2026-12-24-efs-organization/cutover.md) remains separate.
 
