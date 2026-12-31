@@ -1,5 +1,17 @@
 # EFS in a few good stories
 
+## Did we get all 411 back?
+
+*Draft for a talk, based on [a real Wiki read](Reviews/2026-12-31-nostr/receipts.md), Dec 31, 2026.*
+
+In July we wrote down 411 exact references. Five months later we asked for those same records. We got 409. So we asked a slightly different question about the two that were missing: same author, same subject, what do you have?
+
+Two more answers. Both signed by the right authors. Neither was the edition we asked for.
+
+> A library can have the right number of books and still be missing the edition you cited.
+
+The test cuts both ways. Nostr also has signed snapshots. We owe our readers the same demonstration, right down to the missing picture on page three. That picture is the proposed test, not something we checked in the Wiki read.
+
 ## What does the second museum inherit?
 
 *Draft for a talk, imagined continuation of a real [collection decision](Reviews/2026-12-29-6529/receipt.md).*
