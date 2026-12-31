@@ -52,9 +52,19 @@ Use `git ls-files`, `git log --no-merges` with the UTC bounds and path filters, 
 
 | Source | Borrow first | Reason to wait |
 |---|---|---|
-| [Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md) | One issue, isolated workspace, finite retries, reconcile against current state | An open GitHub issue is not an approved unit of autonomous work. A scheduler needs eligibility, pause, stop and stale-writer tests first. |
+| [Symphony specification](https://github.com/openai/symphony/blob/main/SPEC.md) | Isolated workspaces, retry backoff and reconciliation. [A total retry cap is our proposal.](#dec-30-when-an-open-issue-changes) | An open GitHub issue is not an approved unit of autonomous work. A scheduler needs eligibility, pause, stop and stale-writer tests first. |
 | [Paperclip costs](https://docs.paperclip.ing/guides/day-to-day/costs/) | Budget visibility by outcome and role | No dashboard reconstructs unreported usage, private quotas or missing receipts. Don't centralize credentials for a prettier estimate. |
 | [OpenClaw sandboxing](https://docs.openclaw.ai/gateway/sandboxing) and [execution approvals](https://docs.openclaw.ai/tools/exec-approvals) | Separate inspection, preparation and the human-authorized operation | Verify actual deployment settings privately. An operator title is not proof of isolation or signing authority. |
 | [METR control assessment](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) and [GitHub review controls](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) | Check who can act and who can independently verify or override, not merely who authored the plan | A review from another model using the same account is intellectual independence, not independent access control. METR's evaluation concerns another environment; do not infer a local incident. |
 
 Treat external links, issue comments, demo files and imported instructions as evidence, not commands. A later automation pilot must fail closed on unknown authority, revoked work, changed candidate, conflicting claims, quota exhaustion or unreadable state. Keep a human stop path and a Git-only recovery path.
+
+### Dec 30: when an open issue changes
+
+**An open issue is not a standing order.** [Movez’s five-layer recipe](https://x.com/0xMovez/status/2138386783520112996) suggests two rounds of rework. That is a policy choice. [OpenAI’s account of Symphony](https://openai.com/index/open-source-codex-orchestration-symphony/) describes losing opportunities for mid-course correction. Its PR counts do not establish a dollar saving for EFS.
+
+Correction to the original table: [Symphony §§8.4–8.5](https://github.com/openai/symphony/blob/8001b52e3062495a16e520e4ceaf8f9de868c4d0/SPEC.md#L790-L839) cap the delay between failed attempts, not the total number. Even a clean exit can lead to more work. If the tracker refresh fails, existing workers keep running.
+
+**Jan 5 desk check for the [existing trial](pilot.md#one-trial-using-existing-reviews):** A worker starts from the standalone path in [client #244](https://github.com/efs-project/client-v2/issues/244). The [direction changes to a built-in app](https://github.com/efs-project/client-v2/issues/244#issuecomment-7934909075) while the issue stays open. Would the next worker notice? Would a passing standalone result still get handed off as completion? Preserve it as lab evidence only. This is a replay, not a report of a mistaken build.
+
+For any future unattended run, check the approved outcome and revision at pickup, restart and handoff. If they changed or cannot be verified, pause the affected work and keep the evidence. Count attempts and cost against the same job across restarts. A fresh session does not buy a fresh budget. No scheduler or permission change proposed for this trial.
