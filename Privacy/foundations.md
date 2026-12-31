@@ -32,7 +32,7 @@ Before the **first lasting use**, trace what each observer learns, exactly what 
 
 ## A repeatable family exercise
 
-This is a proposed acceptance exercise. Only the [two component controls](checks/README.md) and the earlier public-history trial have run here. Use generated pictures, fake people and isolated stores.
+This is a proposed acceptance exercise. Evidence so far covers [two SDK controls](checks/README.md), a [synthetic handoff](checks/heir.md) and the earlier public-history trial. Use generated pictures, fake people and isolated stores.
 
 1. **Hold the public story fixed.** Start two clean copies of one synthetic history with an identical boat File, one public comment, public clocks and inputs. In B only, share the newborn photo within Family, react to the boat there and pin the Family reply. Publish nothing else. In a third positive control deliberately add a second public comment so the observer must detect a change.
 2. **Compare what each observer receives.** Use the table below. Save the differences and the reason a recipient needed each one. An unavailable private channel must stop the send. No public fallback, unsolicited invitation, public count or new discovery request identifying a family member.
@@ -49,6 +49,8 @@ This is a proposed acceptance exercise. Only the [two component controls](checks
 | Family custodian and designated heir | Inspect the actual exported bytes, manifest, keys and references with a second reader. The heir's package should be sufficient for the selected item alone. A full custodian backup is a separate authority. |
 
 ## The lifetime test
+
+[First offline result](checks/heir.md) · The same ZIP came with two different kinds of evidence. Both identified the right take under an assumed trust input. One disclosed an unselected letter. Private delivery and authority remain untested.
 
 **2076.** Mara can move her archive after two providers disappear. She can stop future delivery, keep a recording for herself and contribute an agreed edition under a chosen byline. Have her compare the disclosures with and without a retained old export. Ask whether a public wallet controller, old file part or preview connects the byline to a family she chose to keep separate. Never infer that the people are identical from a match.
 

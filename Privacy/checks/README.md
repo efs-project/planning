@@ -1,6 +1,6 @@
 # One public thread and one reading list
 
-31 Dec 2026 · Offline controls · Node 24.11.0 · [Family exercise](../foundations.md)
+31 Dec 2026 · Offline controls · Node 24.11.0 · [Family exercise](../foundations.md) · [Heir and catalog comparison](heir.md)
 
 ## Where a public comment goes
 

@@ -13,7 +13,7 @@ Public data is the present use. An OS for families, individuals and private orga
 | Data, Types, graph, KEL or the last Core upgrade | [Which choices matter before freeze?](foundations.md#what-has-to-survive-a-freeze) |
 | Files, comments, private feeds or group membership | [One picture, two circles](foundations.md) · [Product comparisons](family.md) |
 | What actually went on the wire or into a topic | [Two offline checks](checks/README.md) |
-| Archiving and a person's later choices | [First publication and withdrawal](../Reviews/2026-12-31-family-edition/README.md) · [2076 and 2126](foundations.md#the-lifetime-test) |
+| Archiving and a person's later choices | [First publication and withdrawal](../Reviews/2026-12-31-family-edition/README.md) · [2076 and 2126](foundations.md#the-lifetime-test) · [One-recording export test](checks/heir.md) |
 | Research, core developers, X and practitioner discussions | [Community map and first evidence trail](community.md) |
 
 ## 31 December 2026 baseline
@@ -31,7 +31,7 @@ Weekday checks start with changed designs and code, then [the daily sources](com
 | Week of 2027 | Question | Evidence to bring back |
 |---|---|---|
 | Jan 4 | Could wallet migration link two roles or revive a stale invitation? | Check the Jan 5 PQ execution discussion after it happens. Compare a replaced device with a new recipient and revisit the lifetime test on Jan 6. |
-| Jan 11 | What can a family keep after leaving a provider or group? | Trace a Fileverse recovery and compare a limited reader with a RAILGUN viewing capability. Pair the one-recording exercise with Archivist. List missing inputs, unintended access and retained copies. |
+| Jan 11 | What can a family keep after leaving a provider or group? | Trace a Fileverse recovery and compare a limited reader with a RAILGUN viewing capability. Build on the [one-recording control](checks/heir.md) with Archivist. List missing inputs, unintended access and retained copies. |
 | Jan 18 | Could another app change the private system once Core is fixed? | Walk the same story through the current Type, index, Files and authority proposals. Change representation and provider. Report the first required public fact or privileged operation, or the bounded case that worked. |
 
 Continue weekly research and monthly lifetime checks. Get material evidence to Architect ahead of Thursday's review. Use [owning issues](../AGENTS.md#where-to-track-work) for implementation and the owning security policy privately for sensitive reports. Keep examples synthetic. Keep proposals, reproduced results and decisions distinct.
