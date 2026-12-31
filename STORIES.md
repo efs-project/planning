@@ -1,5 +1,15 @@
 # EFS in a few good stories
 
+## How many times did the warning change?
+
+*Talk draft, Dec 31, 2026. [One real SDK example](Reviews/2026-12-31-before-the-first-promise.md#one-warning-in-our-own-manual), followed by an imagined reader.*
+
+I sent you a link to line 47. By the time you needed it, the warning was on line 127. The file had changed 51 times. The warning had changed once.
+
+**I want to know when something I relied on was corrected. I don't want the person who corrected it to be able to rewrite my work.**
+
+Show the old warning and the correction side by side. Let the translator take the fix and the historian keep the quote.
+
 ## Did we get all 411 back?
 
 *Draft for a talk, based on [a real Wiki read](Reviews/2026-12-31-nostr/receipts.md), Dec 31, 2026.*
