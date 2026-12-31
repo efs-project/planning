@@ -53,6 +53,8 @@ Can a successor adopt the exact authorized revision, while a guest can verify th
 
 ### What survives an upgrade?
 
+[Can we change our minds about privacy in 2077?](../Reviews/2026-12-31-before-the-first-promise.md#can-we-change-our-minds-about-privacy-in-2077) The PQAI follow-up compares a separate private collection with a new format for ordinary Files. One working path would not prove the other.
+
 **Dec 31 · design question for [A10 and A3](../Designs/efsv2/freeze-register.md).** Ask separately: *Who should be able to read this? Who should keep a copy, and for how long?* A public board can forget last night's chatter. A private archive can keep a family letter for decades. Encryption does not set a lifetime.
 
 For a [temporary board](2026-12-20-pm-governance-in-a-box.md#can-we-find-each-other-again), the Web OS could open the room while EFS remembers only the public meeting place, if wanted. Use a separate service or peer session with a stated retention policy for the conversation. No permanent message bodies, ciphertext, hashes, invitations or attendance records by default. A participant can still save a copy. A public guide is a new publication.
