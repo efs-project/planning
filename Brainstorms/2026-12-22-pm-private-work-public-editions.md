@@ -51,6 +51,18 @@ Give the helper three different choices: **keep it here**, **pin for members**, 
 
 Can a successor adopt the exact authorized revision, while a guest can verify the credited result without joining the room? Post a correction: the old citation still resolves if retained, the club's choice stays put until changed, and the reader can tell the two apart. Compare with sending a plain file and updating a static page. [Wiki #281](https://github.com/efs-project/client-v2/issues/281) covers suggestions; [group selection](../Reviews/2026-12-29-community-adoption.md#two-decisions-at-one-address) has local evidence only. No new dependency, January work or adoption of Concord.
 
+### What survives an upgrade?
+
+**Dec 31 · design question for [A10 and A3](../Designs/efsv2/freeze-register.md).** Ask separately: *Who should be able to read this? Who should keep a copy, and for how long?* A public board can forget last night's chatter. A private archive can keep a family letter for decades. Encryption does not set a lifetime.
+
+For a [temporary board](2026-12-20-pm-governance-in-a-box.md#can-we-find-each-other-again), the Web OS could open the room while EFS remembers only the public meeting place, if wanted. Use a separate service or peer session with a stated retention policy for the conversation. No permanent message bodies, ciphertext, hashes, invitations or attendance records by default. A participant can still save a copy. A public guide is a new publication.
+
+**Today, source only.** [Tab drafts](https://github.com/efs-project/client-v2/blob/3b7b04e4a36d5009d8eb8fe7a6f20ff41d48886e/apps/web/src/shell/drafts.ts#L1-L8) are not a vault. Treat ordinary publication as public. The [contract format](https://github.com/efs-project/contracts-v2/blob/92adebedc2770de2a139729f6638e8613ffd3014/docs/LARGE-FILES.md#L167-L179) makes room for encrypted content; the [SDK reader](https://github.com/efs-project/sdk-v2/blob/59327827ee87ad5988325b47e70116d113fa2c1c/packages/sdk/src/files/bytes.ts#L582-L597) declines it. The [July proposal](../Designs/efsv2/privacy.md) aims for hybrid post-quantum protection of content, **not** equivalent protection for recipient relationships. [H-P1 and H-P2](../Designs/efsv2/assumptions-and-requirements.md) still call for review and evidence.
+
+**Add a saved copy to the [#271](https://github.com/efs-project/client-v2/issues/271) exercise.** In a local simulation, mark an invented chat, attachment name and roster. Decline publication, then publish only the approved answer. Inspect outgoing requests, ledger, indexes, logs, exports and restored backups for those markers and unintended links. If no private mode is supported, a private publish must stop before upload.
+
+For a future private archive, retain a pre-upgrade snapshot, including the protected file key and recovery material. After migration, demonstrate authorized recovery and list what the old snapshot still reveals. Never assume upgrading the live copy withdraws the old one ([NIST](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography)). Renewing public authorship evidence ([#71](https://github.com/efs-project/sdk-v2/issues/71)) solves a different problem. No new release requirement.
+
 ## What connects the products
 
 | In the client | Useful promise | Boundary |
