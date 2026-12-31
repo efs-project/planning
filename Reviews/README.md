@@ -4,6 +4,10 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ## Contents
 
+### Identity and wallet policy (2026-12-31)
+
+- [One byline after the phone is gone](./2026-12-31-chosen-byline/README.md) · January identity plan, [ten offline cases including Safe](./2026-12-31-chosen-byline/evidence.md) and [wallet and recovery research](./2026-12-31-chosen-byline/sources.md). Which facts must survive the wallet?
+
 ### Shared Type guarantees (2026-12-31)
 
 - [Notes that outlive their first editor](./2026-12-31-note-evolution/README.md) · Seven definitions and eleven Records from an offline writer through two EVM targets. Forks, merge, partial discovery, checked edits and an independent reader.
