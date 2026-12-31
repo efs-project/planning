@@ -4,6 +4,10 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ## Contents
 
+### Shared Type guarantees (2026-12-31)
+
+- [Five stars for Go, filed under Chess](./2026-12-31-type-guarantees/README.md) · Five contract controls for the [shared Type draft](../Designs/efsv2/shared-type-guarantees.md). A reader can decline to count the wrong review after a write has already displaced a valid one.
+
 ### The forever library (2026-12-31)
 
 - [What can a stranger verify in 2127?](./2026-12-31-forever-library/README.md) · Prior art for native IDs, Types, graph queries and identity through key changes. [Four archive handoffs](./2026-12-31-forever-library/preservation.md) test what a correct checksum leaves unresolved.

@@ -1,0 +1,12 @@
+Recomputed IDs and projected refs: 13 native: 13
+No field rows: 8
+declarationKey changed keys with original outer rule: 13/13
+validationGas changed keys with original outer rule: 13/13
+emitsBody changed keys with original outer rule: 13/13
+ruleCodehash changed keys with original outer rule: 13/13
+ruleInitcodeHash changed keys with original outer rule: 13/13
+Same last 32 bytes, one-byte discriminant change. Prefix refs: 1 each. Meaningful dependencies: parent vs parent,content
+Wrong file, wrong target Type and missing evidence distinguished.
+Text-only display: Bridge open / Bridge open
+With the correction rule: Bridge open / Bridge closed
+Blindly preserving an unknown translation after edit: Bridge closed / Pont ouvert
