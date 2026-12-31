@@ -6,7 +6,7 @@
 
 ## What ran
 
-Two local EVM targets, Prague and Shanghai. Solidity 0.8.37, Forge 1.8.3, Node 26.12.1. Ten tests passed on each, five in the existing environment with a new rule and five in the separate clean-slate comparison. One independent reader received the written [byte rules](wire.md) before seeing any produced values. It used no SDK or writer code. Each build supplied its own ordered sample and separate answer key. All 13 Record IDs per target matched, with checks for field meanings, missing and empty values, units and references. Twelve altered or incomplete samples per target failed without emitting a valid prefix. The samples are selected inputs. Their order and provenance are assumptions. They contain no complete chain history or proof of deployment.
+Two local EVM targets, Prague and Shanghai. Solidity 0.8.37, Forge 1.8.3, Node 26.12.1. Eleven tests passed on each, five in the existing environment with a new rule, five in the separate clean-slate comparison and one focused test of alternative order. One independent reader received the written [byte rules](wire.md) before seeing any produced values. It used no SDK or writer code. Each build supplied its own ordered sample and separate answer key. All 13 Record IDs per target matched, with checks for field meanings, missing and empty values, units and references. Twelve altered or incomplete samples per target failed without emitting a valid prefix. The samples are selected inputs. Their order and provenance are assumptions. They contain no complete chain history or proof of deployment.
 
 | Comparison across builds | Type IDs equal | Record IDs equal | Why this matters |
 |---|---:|---:|---|
@@ -43,6 +43,14 @@ The ten logical links were checked by a mandatory contract reading prior headers
 
 The first three-Record sample compares recompiled exports. The eleven-Record sample starts with a new offline writer. The same Solidity interpreter was used on both targets. The native JavaScript reader was developed separately. We have no general equivalence proof or second independent onchain implementation.
 
+### When order should change a key
+
+Architect spotted an avoidable difference in the original [wire rules](wire.md). The operation checks whether the target belongs to a set. The definition encodes alternatives in declared order. [Reversing just the first two allowed Types](alternative-check.mjs) in the merged Type, then updating the two Record headers to use that Type, leaves all eleven decoded field lists unchanged. Both affected Record keys change. Existing citations keep their exact interpretation.
+
+A separate **single-field** trial uses a fresh prefix `4e02`, slot 3, the ASCII meaning `previous edition` and operation 4. Lengths and key derivation otherwise follow the law-only experiment. The allowed set is encoded as the count followed by distinct 32-byte keys in strictly increasing unsigned byte order. The reserved all-zero Self marker, if present, therefore comes first. The production encoding still needs an unambiguous representation of Self distinct from every legal key.
+
+The [Node producer](option-set.mjs) and [Solidity producer and admission check](SetsTrial.t.sol) received the three keys in opposite input orders. Both produced the same bytes and the same ID, `0xfd87da14a07e9b8919d331bebc0a358747fa87b4f8887130ad761095d4298ea3`. All six source orders converged in Node. Both EVM targets refused the permuted wire bytes, a duplicate and a repeated Self. This check covers one declaration shape. It does not upgrade the original reader or prove a new general codec. The [ordered-tag test](NativeTrial.t.sol#L331) makes the opposite choice for actual user data.
+
 ### What search could say
 
 [The query model](search.mjs) uses the first trial's decoded Records. Its directories, claims, source identities, checkpoint and missing pages are **simulated**. It assumes pre-verified rows. The model computes the complete candidate set in memory and exercises continuation **from consumed offsets**. It is neither a scalable index nor an SDK or RPC test.
@@ -73,16 +81,18 @@ node search.mjs
 node search.mjs shanghai
 node compare.mjs
 node writer.mjs --check
+node alternative-check.mjs
 node writer.mjs --rows | node cold.mjs
 ```
 
-For fresh inputs, use a disposable checkout of the pinned contracts commit with [its dependencies](https://github.com/efs-project/contracts-v2/blob/92adebed/README.md#L120-L136) installed. Copy both Solidity files next to `test/consumer/Reviews.t.sol`. Keep their filenames unchanged. From this trial directory, run `node writer.mjs` and redirect its output to `test/vectors/archive-note-lab.json` in that disposable checkout. In that checkout, use the repository's watchdog to run each command with a finite timeout. For the Shanghai run prefix each command with `FOUNDRY_PROFILE=shanghai`.
+For fresh inputs, use a disposable checkout of the pinned contracts commit with [its dependencies](https://github.com/efs-project/contracts-v2/blob/92adebed/README.md#L120-L136) installed. Copy all three Solidity files next to `test/consumer/Reviews.t.sol`. Keep their filenames unchanged. From this trial directory, run `node writer.mjs` and redirect its output to `test/vectors/archive-note-lab.json` in that disposable checkout. Likewise redirect `node alternative-check.mjs --fixture` to its `test/vectors/reference-set.json`. In that checkout, use the repository's watchdog to run each command with a finite timeout. For the Shanghai run prefix each command with `FOUNDRY_PROFILE=shanghai`.
 
 ```sh
 forge test --offline --threads 2 --match-path test/consumer/NoteTrial.t.sol --match-test '^test_note_' -vv > run.log
 forge test --offline --threads 2 --match-path test/consumer/NativeTrial.t.sol --match-test '^test_native_' -vv > native.log
+forge test --offline --threads 2 --match-path test/consumer/SetsTrial.t.sol
 ```
 
-Only after both suites pass, use [capture.sh](capture.sh) in a scratch copy of this folder with `sh capture.sh run /path/to/run.log` and `sh capture.sh native /path/to/native.log`. Repeat inside its shanghai subfolder with the second pair of logs and `../capture.sh`. Compare your regenerated inputs with the retained samples, then repeat the reader checks. Native build changes can alter the descriptor keys. Do not accept regenerated answers as independent evidence about the original sample.
+After the suites pass, use [capture.sh](capture.sh) in a scratch copy of this folder with `sh capture.sh run /path/to/run.log` and `sh capture.sh native /path/to/native.log`. Repeat inside its shanghai subfolder with the second pair of logs and `../capture.sh`. Compare your regenerated inputs with the retained samples, then repeat the reader checks. Native build changes can alter the descriptor keys. Do not accept regenerated answers as independent evidence about the original sample.
 
 The independent reader was written from the supplied rules by a separate Codex agent before it had the producer's inputs. This is a separation of tasks, not independent human or vendor review. All work was local. No gas conclusions, product edits or mainnet readiness claim.
