@@ -33,6 +33,24 @@ The first site disappears. A developer who never met Alice can still verify the 
 
 **Proposed goal, Dec 25.** A person arriving after the original team leaves can do *one more useful thing*. A teacher repairs a missing audio description. A new club can keep an old game guide and explain why it chose a different edition. A developer can rebuild the release a reviewer actually tested. In every case the newcomer gets the public work and a way to check it, not the author's private workspace, powers or audience. [Test the handoff](../Reviews/2026-12-25-freenet-design-checks.md) with a fresh reader; the original author's green check is only the beginning.
 
+### Can I put that in the wiki?
+
+**Dec 31 · imagined conversation, proposed test.** A player spends Saturday helping a stranger get an old game running. Four hundred messages, a screen share and one checkbox. On Sunday the next player needs the checkbox.
+
+> I want a forever library. I don't want a forever group chat.
+
+Give the helper three different choices: **keep it here**, **pin for members**, or **prepare a public answer**. Show who can read a pin later. The third opens a clean draft with a version, a setting, evidence the author is willing to share and an optional public credit. Ask about the exact text and credit, not a blanket right to archive replies. A moderator can recommend an answer; they cannot consent on the writer’s behalf. A club can adopt a published edition without owning the conversation or changing anyone's personal Lens.
+
+**What [Concord](https://concordprotocol.org/) adds to the [forum example](2026-12-20-pm-governance-in-a-box.md#what-should-outlive-a-thread).** The [discussion](https://news.ycombinator.com/item?id=51119817) points to the [overview](https://concordprotocol.org/learn/what-is-concord/); these are specification observations, not an audit or client test.
+
+- [CORD-02](https://github.com/concord-protocol/concord/blob/fd5756a50d5dd97e7156fac7c50c63bf4f15854a/02.md#5-planes) separates rules that clients must know, conversations they can page through and a guestbook that can arrive later. A chat roster is no substitute for an EFS electorate. The [founder's key has no successor](https://github.com/concord-protocol/concord/blob/fd5756a50d5dd97e7156fac7c50c63bf4f15854a/02.md#L27). Switching clients and replacing a steward are distinct tests.
+- [CORD-04 §7](https://github.com/concord-protocol/concord/blob/fd5756a50d5dd97e7156fac7c50c63bf4f15854a/04.md#L254-L276) lets new members verify selected pins without replaying old chat. A channel opening to the wider community must not automatically expose old private pins. Even “public” here means **inside the community**, not the open web. An unreadable pin list must not be overwritten as empty. [Edits and deletions](https://github.com/concord-protocol/concord/blob/fd5756a50d5dd97e7156fac7c50c63bf4f15854a/04.md#L309-L340) need explicit handling; [chat expiry](https://concordprotocol.org/spec/cord-08/) cannot recall copies. EFS should publish a separately approved edition, not export a message proof.
+- A [bot is a reader](https://concordprotocol.org/build/bots/). Don't give an assistant the whole room just to format one answer. Start with a hand-carried Markdown correction, no chat integration. Never include the room identifier, private message link or digest, participants, invitation, original screenshot or agent context in the public record.
+
+**Try this at the next [#271 review](../Reviews/2026-12-22-quilibrium/checks.md#a-can-the-author-keep-a-private-desk).** Use invented data in the existing receipt guide. First, pin the answer but decline public credit and publication. Nothing leaves the room. Then the author approves and publishes one clean revision. Before the club adopts it, remove its editor from the room, then separately revoke their EFS selection authority. Neither action substitutes for the other. A stale approval must not authorize a fresh selection. Leave a second recommendation unreadable: show the gap and refuse whole-list replacement.
+
+Can a successor adopt the exact authorized revision, while a guest can verify the credited result without joining the room? Post a correction: the old citation still resolves if retained, the club's choice stays put until changed, and the reader can tell the two apart. Compare with sending a plain file and updating a static page. [Wiki #281](https://github.com/efs-project/client-v2/issues/281) covers suggestions; [group selection](../Reviews/2026-12-29-community-adoption.md#two-decisions-at-one-address) has local evidence only. No new dependency, January work or adoption of Concord.
+
 ## What connects the products
 
 | In the client | Useful promise | Boundary |

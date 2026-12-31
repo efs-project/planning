@@ -48,6 +48,8 @@ PM working set, 2026-12-31. Each row points to the full idea. Review on the trig
 
 ### Private work and public editions
 
+[Can I put that in the wiki?](Brainstorms/2026-12-22-pm-private-work-public-editions.md#can-i-put-that-in-the-wiki) Dec 31 · Concord comparison for the next Docs privacy review. A newcomer needs the fix, not the chat. Can we change editors between publication and adoption without leaking the room or passing along the old editor’s powers?
+
 James, 2026-12-22 → [A private desk and a shared library](Brainstorms/2026-12-22-pm-private-work-public-editions.md). A guide can outlive its host without preserving every draft, search or private conversation. [Quilibrium, Fileverse and EFS](Reviews/2026-12-22-quilibrium/README.md) · [client #271](https://github.com/efs-project/client-v2/issues/271). Compare a deliberately selected edition and two independent readers before choosing a storage or editing provider.
 
 ### Data Map and branching history
