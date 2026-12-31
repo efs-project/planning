@@ -87,3 +87,20 @@ At the Jan 5 review, look for this distinction in the existing sample: **what st
 For the **Jan 5 handoff review**, try one line in an existing handoff: *action and timing → exact check and build → what remains unproven*. Label [replay vs live](https://github.com/efs-project/client-v2/blob/3b7b04e4a36d5009d8eb8fe7a6f20ff41d48886e/tests/e2e/chain.ts#L26-L32); a skipped check is not a pass. Keep it only if a fresh reader can choose the missing check with fewer clarifications and no lost safeguards. Keep the cases on their existing issues. No parallel test catalog.
 
 **Overnight thought experiment:** Would a pass and a failure change tomorrow's decision? For the Jan 4 recovery sample, a second operator recovering the saved receipt without the host lets us inspect the recovered evidence; failure means tracing the first missing dependency. No available candidate or operator means unknown. Count a decision unlocked, not merges. [pstack separates verification from landing](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-stack.md). No new scheduler, delegation, auto-merge or release authority.
+
+### Dec 30: can the next reviewer spot a false pass?
+
+[Codez](https://x.com/0xCodez/status/2138366337223414102) links to [Movez’s overnight workflow](https://x.com/0xMovez/status/2133566261262995619). Compare Tan’s [Dec 29 project](https://x.com/poteto/status/2137749795133354178) and [Dec 30 org chart](https://x.com/poteto/status/2138126085673914706). The two seven-day windows overlap; agent launches, merged commits and October PRs are different counts. The rerun chart is for unchanged code. No EFS cost or quality estimate follows.
+
+Borrow the **formalizer** as a task for the PM who knows the feature, not another permanent seat. Before seeing a proposed fix, state one plausible wrong result that would still look successful. For the vote link above: *a guest sees the right question only because the test selected it for them.*
+
+**Paper check, one fresh reviewer.** Given only four hypothetical observations and the user requirement, without the author's verdict:
+
+| Observation | First click / Back on this candidate |
+|---|---|
+| Settled object link, then manual poll selection | Unknown / unknown |
+| First click after reloading a shared path opens the theme poll; final screenshot after Back looks fine | Fail / unknown |
+| Correct transition trace, wrong build | Unknown / unknown |
+| Correct transition trace on the candidate, using a recorded fixture | Pass / pass for that fixture only |
+
+The reviewer kept the conflicting first click open and did not infer live behavior. No app run, real conflict or comparison of reviewer quality. For a future **authorized** unattended check, set a time and attempt limit outside the worker, isolate shared state as well as files, and stop on conflicting evidence. Bring back the smallest unresolved difference first: **same build, different result — what differed between the first click and the replay?** Don't let a later green rerun erase a failure. Use the existing issue and independent review, not parallel implementations or a new queue.
