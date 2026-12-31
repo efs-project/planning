@@ -20,6 +20,7 @@ Folder names are stable role IDs, independent of harness or model.
 | EFS Funding PM | [grants](../Grants/README.md) · [applications](../Grants/proposals.md) · [paid work](../Grants/funding-income.md) |
 | EFS Architect (formerly v2 PM) | [v2-pm](./v2-pm/SOUL.md) · [notes](./v2-pm/NOTES.md) |
 | EFS Privacy Protector (Privacy) | [privacy](./privacy/SOUL.md) · [field notes](./privacy/NOTES.md) |
+| EFS Archivist (preservation) | [archivist](./archivist/SOUL.md) · [field notes](./archivist/NOTES.md) |
 | Web Client / OS PM | [web-client-os-pm](./web-client-os-pm/SOUL.md) |
 | SDK PM | [sdk-pm](./sdk-pm/SOUL.md) |
 | Git / Forge PM | [git-forge-pm](./git-forge-pm/SOUL.md) |
@@ -46,6 +47,7 @@ flowchart TD
     J[James] --- S[Strategist]
     S --- A[Architect]
     S --- P[Privacy Protector]
+    S --- K[Archivist]
     S --- F[Funding PM]
     A --- T[Product and design teams]
     A <-->|Cross-team chat| E[Engineering Lead]
@@ -53,9 +55,17 @@ flowchart TD
     P --- A
     P --- T
     P --- R[Security Reviewer]
+    K --- A
+    K --- T
+    K --- P
 ```
 
-This is a collaboration map, not an approval chain. **Run it by Privacy** when an idea changes what someone reveals, who can connect the dots, or what a later generation can recover. [Privacy Protector](./privacy/SOUL.md) follows that question across products. Architect integrates technical decisions, Strategist tracks priorities, and James makes the consequential calls. Use [GitHub and the existing lead channel](../AGENTS.md#efs-v2-coordination) across teams.
+This is a collaboration map, not an approval chain.
+
+- **Run it by [Privacy](./privacy/SOUL.md)** when an idea changes what someone reveals, who can connect the dots, or what a later generation can recover about them.
+- **Run it by [Archivist](./archivist/SOUL.md)** when a future reader could lose a name, an edition, its meaning or the evidence behind it. Bring both in when keeping something for one person might expose someone else.
+
+Architect integrates technical decisions, Strategist tracks priorities, and James makes the consequential calls. Use [GitHub and the existing lead channel](../AGENTS.md#efs-v2-coordination) across teams.
 
 ## Profiles and notes
 
