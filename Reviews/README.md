@@ -6,6 +6,7 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ### Shared Type guarantees (2026-12-31)
 
+- [Notes that outlive their first editor](./2026-12-31-note-evolution/README.md) · Seven definitions and eleven Records from an offline writer through two EVM targets. Forks, merge, partial discovery, checked edits and an independent reader.
 - [Five stars for Go, filed under Chess](./2026-12-31-type-guarantees/README.md) · Ten contract cases and a reader exercise for the [shared Type proposal](../Designs/efsv2/shared-type-guarantees.md). A reader can decline to count the wrong review after a write has already displaced a valid one.
 
 ### The forever library (2026-12-31)

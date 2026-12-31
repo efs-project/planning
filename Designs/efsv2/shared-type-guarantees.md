@@ -17,13 +17,29 @@ One developer builds a game review app. Another builds a catalogue that recommen
 
 ## Proposal
 
-**Review on December 31.** Architect and SDK PM reviewed the [first draft](https://github.com/efs-project/planning/blob/b42b2cc5dd4b694e96cd65cd94b317fc6b7fa677/Designs/efsv2/shared-type-guarantees.md). Start with a reader that explains each result. Compare a protected position where preventing a bad replacement matters. This revision adds tests of which publication a person can be credited with and what to return when only part of the evidence is available. The permanent format is open.
+**Keep immutable typed Records. Replace the definition format. Make shared write rules a first-class part of the design.** A developer should be able to give a second app a portable definition, the exact rules enforced by the Realm and a small list of operations the app can safely perform. Both can publish without a joint server. Either can extend the format without changing what existing consumers must accept.
 
-**Scope for the comparison.** Current testnet data and URLs impose no backward-compatibility requirement. Choose a clean native format if it earns its place. No reset or migration is part of this work. From the first lasting edition onward, a citation must retain its original interpretation. Version future changes explicitly.
+| Need | Recommended unit | Where to start |
+|---|---|---|
+| Add a field in a future version | New exact Type, immutable old citations, explicit predecessor set | [Notes and two independent forks](#how-an-app-adds-a-field) |
+| Find all the Notes, or only one edition | Attributed family, chosen sources, exact member inventory, separate search coverage | [Discovery](#finding-notes-from-a-word-an-edition-or-an-exact-id) |
+| Rely on data from another writer | Mandatory contract checks on values, references and protected changes | [Write guarantees](#put-each-check-at-the-point-where-it-can-hold) |
+| Let an older app use part of a newer edition | A checked operation with a specific result and an explicit source | [Edits and projections](#what-the-evm-should-guarantee-for-an-edit) |
+| Recover the system after its original tools disappear | Retained rules, canonical bytes, exact evidence of enforcement and independent readers | [Portable identity](#keep-the-definition-portable-and-enforcement-local-to-the-evidence) |
 
-**Let developers share the checks as well as the data.** A developer should be able to choose an exact Type and a rule for how its values are used together. EFS enforces the selected rules on every write that can affect the protected data. An unrelated app can consume that data through a small, independently readable interface. It can choose different reviewers, thresholds and presentation.
+**Evidence so far.** An offline writer, a separately written reader and two EVM builds agreed on seven law-based Type keys and eleven Record keys, including both branches of a merge. In a separate query model, a reader found all eight Records in a selected Note family yet could search only three. [Reproducible trials, results and limits](../../Reviews/2026-12-31-note-evolution/README.md)
 
-**My recommendation is a refinement of the data model and a replacement of the identity-bearing descriptor format for new Types.** Add a way to protect relationships where an application needs it. Use current test data and readers as experimental controls. Start fresh if that yields a better permanent design. The comparison below is a proposal for the existing A3–A8 and E8 work. No permanent format, deployment, new approval step or implementation assignment follows from this draft.
+**Review scope.** Architect and SDK PM reviewed the [initial proposal](https://github.com/efs-project/planning/blob/b42b2cc5dd4b694e96cd65cd94b317fc6b7fa677/Designs/efsv2/shared-type-guarantees.md) and supplied cases for the [next comparison](https://github.com/efs-project/planning/blob/73640cb2ec7aa281f495dfb374eddfbe280f1d25/Designs/efsv2/shared-type-guarantees.md). This revision proposes changes to the [December family design](type-versions-and-families.md) and the existing A3–A8 and E8 comparisons. Current testnet formats, data and URLs impose no compatibility requirement. No reset, migration, deployment, assignment or freeze follows. Once the first lasting edition exists, citations must retain their original interpretation.
+
+### Which promises must work on day one?
+
+| Before permanent data | Can improve later without reinterpreting those bytes |
+|---|---|
+| Exact portable definition and Record keys, reproducible body encoding, operator-independent installation rules, field and occurrence identities | Better authoring syntax, code generation, linting and display names |
+| Contract enforcement across all direct and composed paths, explicit subject and position rules, historical activation and authority evidence | More useful protected operations under new, explicit laws |
+| Durable membership claims, ordering, replayable edits and withdrawals, mandatory index obligations, a way to reconstruct both directions of a claim | Ranking, faster reverse indexes with explicit coverage, suggested mappings and broader catalogues |
+
+Before first use, demonstrate the minimum complete path for the chosen product. A later index is only a safe option when the earlier evidence suffices to rebuild it and meet the product's current needs. The [freeze register](freeze-register.md) owns the actual gates.
 
 ### The first ten minutes for a developer
 
@@ -101,6 +117,30 @@ I would retain the [December draft](type-versions-and-families.md)'s single exac
 
 **Developers need a rule they can verify and nobody can quietly change on their behalf.** Publish the rule, every required dependency and the independent verification procedure. No first registrar should be able to choose a permissive executor, seize the namespace or add mandatory cost to everyone else's writes. Allow the same definitions before and after a simulated surrender of upgrades. Retain the authority actually able to change local behavior, how it can do so and when changes took effect. A reader can decline an unfamiliar activation without losing the ability to identify the Record. Never upgrade an earlier receipt to a stronger promise after the fact.
 
+#### A common contract for ordinary Types
+
+**First choice for the next prototype.** Provide a shared deterministic interpreter for a small, versioned language. Two developers declaring ordinary Types should not each need to write, deploy and maintain a Solidity validator. Accept an unfamiliar definition only through an interpreter whose semantics are already supported at that venue. Anyone can supply the exact bytes. Nobody gets to choose the rule implementation for a shared key by arriving first.
+
+| Stage | Required outcome in the proposed system |
+|---|---|
+| Define offline | A versioned, self-delimiting canonical definition. Specify text, byte order, integer and length rules, field identities, values, presence, iteration order, choices, references, constraints and any external inputs. Domain-separate Type and Record keys. Hash the complete normative bytes. Use exact raw keys throughout the graph. |
+| Admit a definition | Validate its grammar, reference forms, dependency declarations, closure and work requirements. Reject unknown mandatory features and ambiguous encodings. Retain the complete definition and all required dependencies. A commitment alone cannot recover missing bytes. Installation must be idempotent. Reject a different implementation or cost profile smuggled in under an existing activation. |
+| Check a publication | Derive the keys inside the contract. Decode once under the exact law. Produce the ordered occurrences consumed by validation and by the required indexes. Run intrinsic constraints, prior-dependency checks, per-action policy and protected transitions at their declared points. Validate terminal conditions before commit. Every entry point, including reuse of existing bytes, must satisfy the applicable rules. |
+| Commit | Store the same native keys. Make the checked action, ordered effects, applicable implementation and configuration recoverable. Preserve all state on refusal, including nonce, revision and list entries. A positive inclusion and proof of a complete inventory are different results. |
+| Extend | Anyone may add a definition using existing operations after upgrades are surrendered. A new primitive requires an explicitly supported new language version or an exact program under an already supported execution profile. An old Realm can decline unsupported writes while readers retain the bytes and exact citation. |
+
+For simple constraints prefer canonical parsing, ranges, closed alternatives, presence, exact references, equality, preserving selected fields and declared ordered state transitions. No hidden effectful calls while deriving immutable meaning. A reusable operation that depends on state lists its reads, writes, authorization, ordering, revert conditions, work bound and replay inputs. For example, a booking must atomically check and reserve capacity. A read-only predicate that observes a free seat cannot do that alone. Compare with [programmable acceptance](programmable-type-acceptance.md). Keep a program-defined Type available when this small language would force a developer to weaken a guarantee.
+
+**What a second app should be able to verify.** A contract can pin one immutable shared reader or call the enforcing venue directly. Its checks should amount to the operation, exact Type or transition law, permitted deployment and activation, required subject and current authority. It must reject unknown mandatory dependencies or an unsupported activation. If the application relies on a current selection, the same transaction checks that selection. A generated client can explain each rejection in advance, but its prediction confers no privilege. If code is replaced, replay old admissions with the old inputs and retain when the new one became effective. A registration event emitted by an arbitrary contract cannot establish any of this.
+
+**Who chooses the extra work?** Keep the [creator's choice of index fields and modes](owner-rulings.md) in a separately identified, bounded profile. The proposed unit of local admission is an exact definition with its declared profile and rule activation. All writers using that admission pay for the same mandatory lists. A signed action commits the active profile. No generic call or alternate route can publish under that admission while skipping its indexes. Every admission still contributes to the baseline exact lists. A later sponsored index must report its actual coverage.
+
+Two creators can independently derive the same Type and choose different lists. The Type key cannot decide between their proposals. For the first comparison use one admitted write profile per Type at a time in a Realm. The installer supplies proof of the profile selected under the Realm's published rules. Registration alone grants no power to pick it. A later proposal cannot silently change the obligations on existing writers. Compare a deterministic baseline for conflicting declarations with explicit admission by a precommitted policy. If neither works without a privileged first registrant, the design needs revision. This choice is open.
+
+Keep institutional endorsement distinct. Prefer a separate attributed endorsement to a stamp in every definition. If the issuer genuinely changes a value's meaning, require a stable principal or signed statement in the appropriate law and preserve its authority history. Never make the current signing key the permanent concept.
+
+**Why test a new carrier.** After recompilation across Prague and Shanghai, the [existing carrier experiment](../../Reviews/2026-12-31-note-evolution/README.md) changed all seven Type IDs. Runtime and construction hashes changed. That changed keys inside later definitions and Record bodies. Fixing only the outermost hash leaves that dependency in place. The law-only trials kept exact native keys through the entire graph. Both targets used the same Solidity source. The independent reader supports the tested grammar. Safety still depends on establishing that each concrete interpreter, including its configuration, implements the law. A matching key is insufficient.
+
 ### Make the Type sufficient to recover the graph
 
 Begin with integers of fixed width and signedness, booleans, fixed and variable bytes, specified UTF-8 profiles, enumerations, records, tagged choices, explicit optionals, ordered lists, references and bounded constraints. Generate a canonical encoder, decoder, reference extractor, validation plan, refusal examples and explanation from one definition. Keep field identifiers stable when the meaning stays stable. A new concept with the same representation can carry a distinct concept declaration, like two different kinds of account number. Simply renaming an alias need not change the Type.
@@ -129,6 +169,100 @@ The [current descriptor](https://github.com/efs-project/contracts-v2/blob/92adeb
 Each revision gets its own exact Type. A family groups attributed claims through chosen sources. A reader can search Note/1, Note/2 with optional class and Note/3 with required tags together. A contract requiring Note/2 keeps refusing the others. A new revision can explicitly allow a fixed list of predecessors and Self. Never use live family membership to expand what a contract accepts.
 
 **Tighten T7–T8.** Copying intact, extracting a field, interpreting it, editing it and acting on it need different checks. In [the bulletin trial](../../Reviews/2026-12-31-type-guarantees/card.md), a historical search found “Bridge open” twice. One headline must say “Bridge closed”. Require an exact consumer-approved mapping for the operation, including all fields that change its meaning, evidence of the source, defaults and losses. Refuse an unsupported edit. Keeping an unfamiliar translation unchanged can contradict new text. Preserve the original Record and represent a correction or translation independently where it does not change the definition.
+
+### How an app adds a field
+
+Imagine three apps sharing Notes. A plain editor writes text. A field guide adds a class and tags. A reading list collects excerpts. Anyone can add an edition. The plain editor can keep reading its old editions. The field guide can enforce a stronger promise about its edits. The reading list can verify an excerpt without trusting the guide.
+
+| What the developer wants | What to create | Effect on existing data |
+|---|---|---|
+| Better name, documentation, translation of a label or search alias | Attributed catalogue entry | Same exact Type and Records |
+| Add a comment, rating, independent translation or other separately authored fact | Its own Type with a checked reference to the existing Record | Original remains readable and separately attributable |
+| Class and tags must travel with this exact edition and validate atomically | New exact Note Type | No rewrite. The two editions can coexist. |
+| Constrain how the shared selection changes | A statement law and an explicit position using it | Free-standing valid Records cannot overwrite a protected choice |
+| Let an earlier app use a narrow result from a new edition | An operation-specific checked projection from the exact source | Preserve both the source citation and the evidence of what was selected or left out |
+
+**Use composition by default for independent facts.** A tag applied by a reader can change without changing the Note. Tags that are part of what an author signed into a particular edition belong in that edition. This distinction prevents both endless forks for every optional annotation and accidental detachment of essential information.
+
+Here is the proposed developer experience. These are illustrative definitions. The [lab grammar](../../Reviews/2026-12-31-note-evolution/wire.md) is much smaller than a production language.
+
+```text
+Note/1       text: Text
+Note/2a      text: Text, class: Optional<Text>
+Note/2b      text: Text, delay: Seconds(0..60)
+Note/3       text: Text, class: Optional<Text>,
+             previous: Optional<Ref<Note/1 | Note/2a | Self>>,
+             tags: List<Ref<Tag>>
+Note/merge   text: Text, class: Optional<Text>,
+             previous: Optional<Ref<Note/2a | Note/2b | Note/3 | Self>>,
+             tags: List<Ref<Tag>>, delay: Seconds(0..60)
+```
+
+Each symbol resolves to exact retained bytes before use. Both forks can call themselves “Note/2”. The merger can declare two schema parents but a particular example above has at most one previous **Record**. A true multi-parent Record requires a different field. Reading an old edition, writing a new one, citing history and choosing the current edition are four independent operations.
+
+1. **Define.** Author the new fields and law. Compile to one canonical definition, verify it without a registrar and derive its native Type key. Generate encoders, the required-reference plan, EVM checks, query metadata and examples from that definition. Editing a display alias cannot change the key. An optional field changes the exact Type even on a Record that omits it.
+2. **Compare.** The authoring tool should show obligations added, removed or narrowed, by operation. For 2a → 3, text and class can still be extracted under an approved mapping. A writer must now supply the tags field. An explicit empty list is a choice. Preserve whether it came from the user, a conversion or a declared default.
+3. **Publish.** The contract checks every value and occurrence, including direct calls. A user who needs guaranteed referential integrity writes a `Ref` with exact allowed targets. The optional parent can be explicitly absent. A present wrong parent fails. One new Tag followed by a Note in a single atomic publication works. Reversing those actions fails. The check cannot infer a parent from the most recent or most popular Note.
+4. **Announce.** Publish an attributed membership claim, branch history and any proposed mappings. Others can endorse the same exact ID or publish alternatives. The definition remains usable without an announcement. There is no name reservation or first registrant privilege.
+5. **Adopt.** A writer, user or contract selects an exact permitted destination and operation. No catalogue update can opt it into a different write law. Where an old version should no longer be written in one Realm, explicitly change admission policy there. Keep historical bytes, rules, status and citations readable.
+
+#### Field continuity and migration
+
+Give each field a stable identity and a precise meaning including units, cardinality, presence, encoding and treatment of unknown values. Distinguish field identity from wire order. A compact ordinal belongs to one definition. A practical default is to carry forward the original field identity when extending a known definition and introduce a fresh identity for a new concept. Avoid referring to the enclosing Type's future hash. Use a local declaration in the defining edition, and cite that completed definition and slot from subsequent ones. A later revision must never silently recycle a retired identity.
+
+The contract can check declarations and exact references. A shared field name still cannot settle semantics. Two independent additions at slot 2 can mean class and delay. The merge places delay at slot 5. A fork that reuses the delay encoding for minutes has a different meaning even at zero. Reject an unsupported union, or require an explicit conversion with rounding, overflow and loss rules. The [trial](../../Reviews/2026-12-31-note-evolution/README.md) deliberately gives omitted class, zero seconds and zero minutes identical bodies. Their keys differ.
+
+**Test each source directly.** Suppose 1 lacks language, 2 adds it with a read default of `und` and 3 requires it without a default. A reader for 2 can display 1. A reader for 3 can read a 2 that stored language. Neither fact supplies the missing value for 1. Do not turn a default into testimony from the author. Record source, destination, exact transform, operation, chosen inputs, inferred values and losses. A transformed Record has its own ID. Require an explicit act to adopt it. Re-running the conversion never changes an old citation.
+
+### Finding Notes from a word, an edition or an exact ID
+
+**Offer three entry points.** Searching “Notes” shows candidate families and their sources. Opening a family offers **All versions** and an exact edition filter. An exact citation bypasses the catalogue. Opening an unfamiliar Record offers other families that explicitly include its exact Type, with the coverage of that search. Users may include more catalogues or inspect unendorsed claims separately. A copied name, the largest version label and a long list of claims confer no standing.
+
+Proposed minimum, revising [T2–T6](type-versions-and-families.md#5-versions-and-families):
+
+- **Name → candidates.** Resolve labels and aliases in chosen, named directories at a checkpoint. Begin with exact label matches under a declared language and matching policy. Search ranking and fuzzy matching are replaceable aids. Show the root, scope and source before grouping. Two communities can call themselves Notes and use the exact same root. An unavailable directory leaves name discovery incomplete. Users can always supply a direct anchor.
+- **Anchor → editions.** Allow the exact root Type as a simple shared family. If independent lineages need distinct addresses, use a small immutable family Record naming the root Type and an explicit public scope identifier. Its Record key is the anchor. Keep names and endorsements outside it. The anchor explicitly includes its root. Neither an anchor nor its creator grants write authority. Changing who endorses a member never changes a Type ID.
+- **Each member is a direct claim.** At a purpose reserved for family claims, use anchor as subject, exact member Type key as role and a typed detail Record as target. Compare the detail's anchor and member to the position on every protected bind and restore. Require evidence of the named definitions. Keep branch parents, version label, direction of compatibility claims and lifecycle separate from membership. Do not follow parent links automatically to import members or permissions. On open positions verify the join at read time and disclose mismatches. A current, verifiable mismatch excludes the claim. Missing evidence makes the claim unresolved.
+- **Member → candidates.** Query a reverse listing of those same checked claims, or reconstruct it from retained evidence for the specified sources. Storing an ID as a role creates no generic backlink. With just a member ID and no covered reverse route, return “other families unknown”. Scanning only catalogues named Notes missed a third family named Journal in the trial. Do not build an independent assertion in each direction that can drift.
+- **Combine sources explicitly.** Default comparison uses the union of positive, checked memberships across the chosen sources. Retain every claimant. A mask denies that source's contribution. A release withdraws it. Neither cancels another source. Keep both distinguishable from UNSET, a missing response and historical membership. An ordered FIRST policy, where selected, stops at the first mask or binding. Never silently switch to union. A detail mismatch cannot turn a positive answer into authority. A missing detail leaves an unresolved row.
+- **Historical scope.** All versions at H means all directly included editions under this policy at H, including those marked retired. Retirement can stop recommendations for new writes while preserving discoverability. Offer a separately labelled historical search through H for previously claimed members, even after release. This requires claim history, not just today's heads. Historical extraction, present support and new-write eligibility are separate.
+
+A Type family identifies definitions. **It cannot identify which community a Record was meant for.** Two families sharing a Type will both find its Records in a Type search. “Field guide contributions” needs separate evidence of inclusion or adoption by that guide. Similarly, a keyword match inside text does not establish that a Note belongs to the family.
+
+#### How a complete page is established
+
+For one Realm and authenticated checkpoint H, begin with distinct immutable Records, newest first by first admission. Keep exact Type, Record key, admission location and all membership reasons. A second author issuing the same bytes adds a publication. The inventory row stays unique. A separate query can ask for issuances, active support or adopted Notes grouped by explicit subject and choice. Equal text never collapses editions.
+
+1. Pin the source, branch, H, directory versions, family anchor, selected principals, rule for combining them, membership evidence including head revisions and admissions, exact member set, index generations, query, mappings and ordering. Finish every required membership page from its origin. If the user started with an exact ID, skip the membership step.
+2. Check installation, slot semantics, indexing recipe and coverage for each distinct Type before treating an empty list as evidence. Keep installed-empty, known uninstalled, unreadable, unsupported and behind H distinct. Fetch one sorted stream per exact member. Verify each returned Record and its joins. A list without gap-free evidence can supply candidates. It cannot establish absence.
+3. Merge the leading eligible row from every stream in order. A continuation saves consumed positions or unused lookahead in each stream. Tying only the downstream next-page tokens together can skip rows. Keep continuations local or protect and revalidate them. If an unseen row could outrank the next, withhold the ordered page or label it provisional with a retry point. Refreshing to another checkpoint starts another walk.
+4. Return coverage separately for **catalogues and members**, **exact inventories**, **field or predicate evaluation**, and, only if asked, **current choices or issuance evidence**. Include unresolved scopes and a continuation. An exhaustive negative requires complete coverage for every applicable dimension. Missing fast indexes can be replaced by a verified scan within budget. An unsupported meaning cannot.
+5. Never confuse exhaustion of a page with exhaustion of a query. A bounded first implementation can accept an explicit, small source list. Broader, unrostered discovery remains a separate test for [#31](https://github.com/efs-project/contracts-v2/issues/31). Use verified exact reads at the same checkpoint until a public SDK session covers every list and join. The pinned [list reader](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/records/lists.ts#L306-L318) repins latest. Its [cursor](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/records/lists.ts#L541-L551) alone cannot carry this proof. Compare [#94](https://github.com/efs-project/sdk-v2/issues/94) with [#95](https://github.com/efs-project/sdk-v2/issues/95).
+
+**What the user sees in the example.** “Field Notes · all versions · 8 Records in 5 editions from A and B.” Selecting the class-bearing Note/2 returns two. An older text mapping reports “3 matches for Chicago · 5 Records could not be searched”. All five mappings find four matches. An unfamiliar edition still appears in browse with its exact citation. An ordinary editor must never silently save an older, lossy version over it.
+
+### What the EVM should guarantee for an edit
+
+**A valid new value is only half of a valid change.** Reserve an immutable statement rule for a named operation when data must be preserved. A text-correction policy can require the following checks. Other actions such as reclassification or changing tags need their own explicit permission and constraints.
+
+| Operation in the trial | Required transition |
+|---|---|
+| Start | The caller selects the exact starting Note/2 at revision zero. |
+| First move to Note/3 | Check the expected revision, exact previous Record and its complete class field. Require the new tags vector. |
+| Correct text | Check that the previous selection is the exact parent. Preserve class, presence, ordered tag targets and repetitions. |
+| Release, then restore | Make the released state inactive. Retain its revision and last predecessor for the next check. A failed restore leaves it released. |
+| Concurrent or lossy submission | Refuse a stale revision. Also refuse a fresh downgrade, a stale parent, a class dropped on conversion and a tag permutation. Roll back all effects of the refused publication. |
+
+The [clean-slate EVM trial](../../Reviews/2026-12-31-note-evolution/NativeTrial.t.sol#L74) uses the caller and starting Record as a small subject model. The [existing ledger control](../../Reviews/2026-12-31-note-evolution/NoteTrial.t.sol#L368) exercises an open position and an exact-Type role. A permanent version should use the existing principal model and a stable document subject where two documents might start from identical bytes. A new statement law gives a different position. To change the law governing a continuing document, require an explicit authorized handoff naming the old position and revision, new law, starting selection and effective order. A reader pins the selected law or verifies the handoff chain. An older position can still have history but must not silently regain precedence. This handoff remains untested.
+
+**The most useful interoperation feature may be a checked operation with a small result.** An old app that accepts only Note/2 continues refusing Note/3. A separate [excerpt contract](../../Reviews/2026-12-31-note-evolution/NativeTrial.t.sol#L153) can require an exact Note/2 value and prove its text and class match an exact Note/3 source. An unfamiliar edition with a retraction flag fails despite an identical prefix. Preserve the source, mapping and result. The excerpt is usable for that operation only. Where many apps need the same check, compare reusable immutable verification with storing its result once under a checked relationship. Never let a family curator grant this capability by adding a member.
+
+#### Two app tests to keep in the suite
+
+The Explorer and Web Client PMs supplied these cases. The [reader exercise](../../Reviews/2026-12-31-note-evolution/search.mjs) models the decisions. Real editors and directory services have yet to run them.
+
+- **Find an earlier correction.** “Valve 17” appears in a repair fork’s old correction. Its current version omits the field. An accounting fork uses the same field name for a different concept. Before the repair mapping is available, show the gaps. Afterward, return the matching field, exact edition, Type and historical source in the inspector. Show current selection only with separate evidence. The link must reopen the older matching Record. The accounting field must never count as a repair correction.
+- **Reconnect an older editor.** A writer saves a Markdown draft offline. An editor publishes an edition with the same original text, attribution and license, and someone approves that exact Record. On reconnect preserve the local draft and show the conflicting edition. Even if the user refreshes the revision, an editor that cannot enforce the new obligations can offer copy or export only. Never carry approval over to changed bytes. The contract accepting approved work checks the exact approved target, principal, scope and applicable status.
 
 ### Alice chose it. Did she also publish it?
 
@@ -178,6 +312,10 @@ These are proposed evidence-rich results. The existing [ReviewGate](https://gith
 
 ### Prior art and limits
 
+- [Ethereum Attestation Service schema registration](https://github.com/ethereum-attestation-service/eas-contracts/blob/e6e970286ff18bbdfc5d8eff2742c5ece46040e4/contracts/SchemaRegistry.sol#L49-L54) commits a resolver address and revocability alongside the schema. The [attestation contract](https://github.com/ethereum-attestation-service/eas-contracts/blob/e6e970286ff18bbdfc5d8eff2742c5ece46040e4/contracts/EAS.sol#L599-L606) can refuse a write on the resolver’s verdict. Reuse the enforcement idea. Avoid requiring the same deployment address to recover a portable concept. [EIP-712](https://eips.ethereum.org/EIPS/eip-712#definition-of-encodetype) also separates typed data from its signing domain. A signed action still needs explicit venue and replay context.
+- [Kubernetes transition rules](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#transition-rules) compare a proposed object to the prior one. EFS needs this ability for a mutable choice over immutable Records. Checking only the proposed value loses that relationship.
+- [Iceberg evolution](https://iceberg.apache.org/docs/latest/evolution/) tracks fields independently of presentation. Its [initial and write defaults](https://iceberg.apache.org/spec/#default-values) answer different questions. For a decentralized fork, scope slots to the definition and preserve who supplied a value. [Avro resolution](https://avro.apache.org/docs/1.12.0/specification/#schema-resolution) and [Confluent compatibility checks](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html#transitive-property) motivate checking each old source directly.
+- [Elasticsearch field capabilities](https://www.elastic.co/docs/api/elasticsearch/operation/operation-field-caps) expose fields that cannot be searched in some indexes. Show that gap for each edition even when the family inventory is complete.
 - [PostgreSQL constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) distinguish row checks from constraints between rows. Place the subject comparison on the relationship whose write can change it. [SHACL](https://www.w3.org/TR/shacl/#validation) demonstrates how to report the focus, shape and result of graph validation. A report alone leaves open whether every writer was constrained.
 - [Bailis and colleagues](https://www.vldb.org/pvldb/vol8/p185-bailis.pdf#page=6) show how independently valid updates can conflict on merge. Two Realms can have valid, different choices. Global uniqueness of a reservation requires a shared ordering authority or an explicit allocation rule. Matching IDs do not provide that authority.
 - [Avro](https://avro.apache.org/docs/1.12.0/specification/#parsing-canonical-form-for-schemas) shows why parsing compatibility can omit units. [PNG](https://www.w3.org/TR/png-3/) and [FHIR](https://hl7.org/fhir/R5/extensibility.html) show why editing and interpreting unfamiliar fields require separate policies. [Unison](https://www.unison-lang.org/docs/language-reference/unique-types/) retains deliberate distinctions between similar structures. The [standards review](../../Reviews/2026-12-31-forever-library/README.md) covers preservation beyond the original platform.
@@ -191,6 +329,9 @@ Prefer a reusable statement check over a new core mechanism only where it enforc
 
 ## Open questions
 
+- [ ] Can a bare Type ID lead to every relevant checked claim in a declared scope, with independent evidence of omitted catalogue pages and a historical walk through a release? Compare scoped replay with a derived reverse listing. The trial had named directories.
+- [ ] Can the issuer of a new Type specify its required lists while another party can install the same exact law without power to choose mandatory costs for others? Compare the original X3 profile to an ownerless baseline under the existing creator-index ruling.
+- [ ] Can a principal move a document to another immutable statement rule, preserve its selected state and prevent an old writer from silently retaking precedence? Check copied starting bytes under two document subjects.
 - [ ] Can a third party introduce a protected relationship after simulated upgrade surrender without a privileged installer, while every route into its position is covered? Compare the existing reader and a scoped contract writer first.
 - [ ] Can two independently implemented readers recover an unfamiliar Type and its required edges, reject a unit change and reproduce both native keys without a privileged dictionary? Include a missing dependency, prior same-publication reference, reversed order, repeated reference and late refusal.
 - [ ] What is the smallest retained evidence that proves which rules actually applied to each accepted operation, including after an activation changes and later changes back? Remove one input at a time.
@@ -205,6 +346,8 @@ Prefer a reusable statement check over a new core mechanism only where it enforc
 - [ ] At least one round of `#status/review` with another agent or human comment
 
 ## Implementation notes
+
+**Smallest useful integration.** First build the read comparison over exact lists and verified claims. In parallel compare a common interpreter plus one protected transition against the dedicated contracts in the experiment. Keep the public SDK result, authenticated discovery, resource costs, independent implementation, surrender and history replay open. The experiments establish no generic production hook. Keep protocol changes in the existing design and issue process.
 
 **Proposed integration comparison for 4–7 January 2027.** Architect owns the engineering decision. This is a target for a reviewable recommendation. The [roadmap](../../EFS-v2-roadmap.md), [freeze register](freeze-register.md) and James's walkthrough remain authoritative.
 

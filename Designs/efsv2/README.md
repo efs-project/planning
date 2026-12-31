@@ -10,7 +10,7 @@ without passing the greenfield requirements and product traces.
 
 ## Read this on a phone
 
-**Shared Types · December 31** · [What two independent apps can trust EFS to enforce](shared-type-guarantees.md) · [A six-star review, a wrong subject and the Files control](../../Reviews/2026-12-31-type-guarantees/README.md). Under review for the existing Type and discovery comparisons.
+**Shared Types · December 31** · [What two independent apps can trust EFS to enforce](shared-type-guarantees.md) · [A six-star review, a wrong subject and the Files control](../../Reviews/2026-12-31-type-guarantees/README.md). [Notes across versions, checked edits and portable IDs](../../Reviews/2026-12-31-note-evolution/README.md). Under review.
 
 **What we build next:** [Living engineering roadmap](../../EFS-v2-roadmap.md) · [Achievement and guest address home](../../Reviews/2026-12-21-achievement-and-home.md) · [research decisions](../../Reviews/2026-12-21-engineering-research.md).
 
