@@ -1,0 +1,7 @@
+Eight possible sequences, target distinguishes 3
+Eight possible sequences, multiplicity distinguishes 4
+Eight possible sequences, position distinguishes 8
+declaresMember target hits 0 memberships 1
+opaque target hits 0 memberships 0
+request G / stop G / grant H final grant H, request in scope True
+stop G / request G / grant H final grant H, request in scope False

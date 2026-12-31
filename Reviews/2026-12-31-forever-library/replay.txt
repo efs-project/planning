@@ -1,0 +1,12 @@
+File 524288 bytes, SHA-256 84d15472ea9532053932370d7bf79ef2eff65d6899aac398f23a1adb09d31cb7
+git version 2.56.0
+SWHID v1 content formula and Git agree: swh:1:cnt:c9d73f8ff40bd960e6ab2de4d7c46f7feba568fd
+index tree e8ad710f618f62d3e961ae3360aab667cc4b574e
+renamed tree aa4252b00c14ed91c98445fac274af4cd5651a28
+ipfs version 0.43.1
+chunk 262144 bafybeiekiuwrswfaci6utow7nqp3chdiujaspba52sj4rhi273unyt23rm
+chunk 1048576 bafkreiee2fkhf2uvgictsmrxbv57phxs573f22ezvlbzr4r2dlnqtuy4w4
+chunk 262144 bafybeiekiuwrswfaci6utow7nqp3chdiujaspba52sj4rhi273unyt23rm
+UCD, category, input, casefold: 13.0.0 Cn e1b289 e1b289
+UCD, category, input, casefold: 17.0.0 Lu e1b289 e1b28a
+Avro long d0 0f: 1000 as timestamp-millis 1.0 s, as timestamp-micros 0.001 s

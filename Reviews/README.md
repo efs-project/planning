@@ -4,6 +4,10 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ## Contents
 
+### The forever library (2026-12-31)
+
+- [What can a stranger verify in 2127?](./2026-12-31-forever-library/README.md) · Prior art for native IDs, Types, graph queries and identity through key changes. [Four archive handoffs](./2026-12-31-forever-library/preservation.md) test what a correct checksum leaves unresolved.
+
 ### EFS Wiki (2026-12-27)
 
 - [Read the answer, fix a fact, take the work with you](./2026-12-27-efs-wiki/README.md) · [six migrations and workarounds, alternatives and a week of edits](./2026-12-27-efs-wiki/evidence.md) · [what survives losing the host?](./2026-12-27-efs-wiki/links.md) · [client #281](https://github.com/efs-project/client-v2/issues/281).

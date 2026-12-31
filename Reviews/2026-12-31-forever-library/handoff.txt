@@ -1,0 +1,6 @@
+Trusted edition SHA-256 07067409c889b825f42a06c452b890fde03647c395cc90abe9f5d6935fc0df47
+intact manifest OK, edition OK, body and rule match
+omitted manifest OK, edition OK, missing rule
+substituted manifest OK, edition OK, wrong rule
+reselected manifest OK, different edition
+All four post-packaging body changes refused at the manifest.
