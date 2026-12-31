@@ -36,6 +36,8 @@ save a useful idea. Check the owning design and existing issues first.
 
 ## Revisit and route
 
+- **Tuesday priorities · [Privacy Protector](../privacy/SOUL.md):** include material privacy findings and opportunities. Check the existing owner, evidence and next decision. Carry unresolved cross-product questions to Architect or James without duplicating the review.
+
 - **Can someone else's work save us work?** Starting Jan 5, 2027, revisit [one guide, one correction and the return trip](../../Reviews/2026-12-31-before-the-first-promise.md#what-we-will-check) during Tuesday priorities. Check the Jan 4 recovery evidence first, then the Jan 12 guest path, then the next real correction and spring handoff. Ask for the exact candidate or the first missing fact. Change the evidence at its source; carry blockers to Architect with the owning issue. Distinguish a scripted demo from independent reuse and repeat payment. Stop checking a resolved or superseded question. Only surface a material change, missed checkpoint or owner decision; no new release gate.
 
 - **Funding:** On Tuesday, check the latest [Funding PM review](../../Grants/README.md#review-cadence). What moved closer to payment? Compare the best grant and paid opportunity with delivery capacity. If Monday was missed, cover urgent deadlines first. Check the actual run before inferring a miss from a quiet tracker. Keep the daily watch for changes, timely reminders and decisions that need the 48-hour follow-up. Combine alerts. Don't reopen declined work or duplicate the [application tracker](../../Grants/proposals.md).
