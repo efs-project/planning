@@ -15,6 +15,18 @@ Rows touched:
 Next check:
 ```
 
+## 2026-12-31 - Filecoin docs edition recovery
+
+[RFP 7](https://www.filpgf.io/rnd/#rfp-7) wants an operator for the repo, deployment, release updates, contribution review and documentation quality for coding agents. It calls for separate pricing of optional work, not necessarily standalone bids for it. The [form](https://app.filpgf.io/programs/1505/apply) says reviews for submissions after Dec 15 start Jan 7. A response is not payment.
+
+The [public intake](https://app.filpgf.io/browse-applications?programId=1505) returned 11 titles for `doc`, not 11 confirmed RFP 7 teams. [PROPAGANDA](https://app.filpgf.io/applications/APP-95ICL6KI-WNZ0MS) proposes stewardship and monthly checks. [Release verification](https://app.filpgf.io/applications/APP-GBDVY7ZN-U117CE) already proposes two snapshots and stale example tests for 12,000 USDC. [Upsurge Labs](https://app.filpgf.io/applications/APP-D0CUXMUT-8JEAE7) requests 27,000 USDC for release mapping and agent tasks. These are requests, not awards or evidence of interest in EFS.
+
+On [Dec 13](https://github.com/filecoin-project/agents/blob/908c3cda747b2bd69e09989da443c6282e38f562/docs/filecoin/filecoin-docs-agent-support.md), Filecoin recorded [index.md](https://docs.filecoin.io/index.md) redirecting to an encryption guide. On Dec 31 the redirect returned the writing guide (307 then 200). The [published directory](https://docs.filecoin.io/llms.txt) lists the welcome and writing pages separately. A working link does not establish which edition someone cited. This is not evidence of a broken task.
+
+**Test for a steward:** After a release, can a second maintainer recover the cited guide and assets without the site, identify the later correction and choose the right instructions? Compare a Git export plus redirect history with a dated copy of the served Markdown and assets tied to the source commit. Filecoin could store a copy. EFS could link a publisher-endorsed edition to its correction, without treating a redirect as endorsement.
+
+Measure wrong answers and time spent reconstructing the published page. [[guide-recovery]] shows why Git may suffice. Drop the idea if it does, or if the steward already tests this.
+
 ## 2026-12-27 - Application forms and a reproducible reviewer check
 
 The owner view supersedes the earlier Giveth uncertainty; see [[proposals]]. Verified the Geode form, Lightcone public sections and RJI Submittable access boundary. The detailed RJI prompts require sign-in. Private working materials are separate from this public vault.
