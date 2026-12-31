@@ -68,6 +68,10 @@ That’s the promise behind **“I want to give humanity a better save system.�
 
 For a future forum, put two phones side by side. The club wants the liveliest discussion first. You want the newest. Open the same reply on both. **Nobody has to fork the discussion to disagree with its ordering.** [Debrief line and proposed test](Reviews/2026-12-15-humanode-debrief.md#two-product-trials).
 
+**I want the community to outlive the website. I don't need every conversation to outlive the people who had it.**
+
+Forum talk draft, Dec 31, 2026. A club bans talk about game mods. A year later a player reopens a saved guide and finds two places to discuss it. [Can we do that without taking attendance?](Brainstorms/2026-12-20-pm-governance-in-a-box.md#can-we-find-each-other-again) Imagined, not a shipped feature.
+
 ## Who did the community introduce you to?
 
 I found Alice because my game club voted her guide onto the front page. I liked the way she explained things, so I clicked her name and followed her. Next month the club picked a different guide. I still read Alice. In fact, she’s how I found my next club.

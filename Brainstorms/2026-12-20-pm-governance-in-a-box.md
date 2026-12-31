@@ -66,6 +66,20 @@ A game archivist warns that a download is broken. A second archivist replies wit
 
 Let a second club show the whole exchange. Neither club's filter changes a ballot, the thread's identity or the reader's saved choice. An automated note based on recent replies must disclose that window, even if every request succeeded. [What prompted this test](../Reviews/2026-12-25-freenet-design-checks.md#the-surviving-reply) · [reader control #126](https://github.com/efs-project/client-v2/issues/126).
 
+### Can we find each other again?
+
+**Dec 31, 2026 · Forum research, not a release change.** [4chan's Global Rule 5](https://4chan.org/rules) now bars specified explicit depictions of identifiable people sitewide, including generated likenesses. The [notice quoted on HN](https://news.ycombinator.com/item?id=51131916) describes broader removal of real explicit material while distinguishing illustrations. The [Reddit discussion](https://www.reddit.com/r/technology/comments/1yy7wfa/4chan_has_now_banned_real_pornography_sitewide/) links back to HN. [California AB 1705](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1705) is real. Neither the rule nor the notice establishes that a law or payment company caused the change. No shutdown announced there.
+
+[The FAQ](https://4chan.org/faq) describes short-lived threads. One [reader's observation](https://news.ycombinator.com/item?id=51132844) raises a preservation question: do the things people choose to save misrepresent everyday life there? Label a curated selection as such. Public at the time is not consent to permanent indexing. Adults choosing to share their own work and someone distributing another person's intimate material without consent are different cases. Preserve reporting, local removal and appeals. [No scraped corpus](../Reviews/2026-07-29-target-communities/adult-media-displacement-and-safety-boundaries.md).
+
+**At the next discussion review, leave the first host running.** A game club stops allowing mod discussions. No redirect. Members start a mod board elsewhere.
+
+1. Give a returning guest only a portable reference to a deliberately retained guide. In another client, ask “Where else are people discussing this?” Try an invitation, an impersonator claiming an official move, and a withdrawn invitation. Show the issuer, authority and sources checked. Discovery is not automatic promotion. Missing coverage is not “nobody left.”
+2. Let the visitor read either board, refuse both or contribute a fresh correction. Keep personal mutes. No automatic follows, inherited audience, roster export or required link to a public wallet. A [temporary conversation](2026-12-22-pm-private-work-public-editions.md#can-i-put-that-in-the-wiki) can be public too. Keep it out of permanent storage and indexes by default. Copies may persist; a pseudonym is no anonymity guarantee.
+3. Repeat with **only the old host URL**, no independent mapping. Record where the trail ends. Then remove our preferred directory and gateway. Compare a signed guide and independent feeds. If the only route needs an old moderator, EFS operator or personal introduction, rediscovery remains unsolved.
+
+Use the existing [discussion](https://github.com/efs-project/client-v2/issues/200), [reader choice](https://github.com/efs-project/client-v2/issues/126) and [incoming links](https://github.com/efs-project/contracts-v2/issues/31) reviews. No new format assumed.
+
 ## The setup a steward should be able to explain
 
 1. **Gather.** Pick a shared place, publish a charter and give guests one link with a clear invitation to contribute. Who can submit, edit a recommendation, vote, publish the result or replace the rules? Joining, having an address and being an eligible human are different.
