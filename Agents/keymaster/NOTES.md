@@ -14,7 +14,7 @@ Compare a stable smart account, scoped device grants and a retained event histor
 
 - [Owner direction](../../Designs/efsv2/owner-rulings.md#an-address-is-the-name-a-key-retirement-should-travel-identity-belongs-in-the-kel-design) · [Keys and accounts](../../Designs/efsv2/keys-and-accounts.md) · [First-author controls](../../Reviews/2026-12-31-first-author.md#the-same-person-in-order) · [A1/A2](../../Designs/efsv2/freeze-register.md). Keymaster takes wallet interoperability, KEL alternatives and the cross-app promise. Architect integrates native identity, admission, activation and recovery evidence.
 - [July research](../../Reviews/2026-07-11-kel-research-corpus/README.md) · [KEL candidate](../../Designs/efsv2/kel.md) · [Posting and copied authorship](../../Designs/efsv2/posting-keys-and-copied-authorship.md). Reuse the hard cases. Reconsider the machinery.
-- Work with [Privacy](../privacy/SOUL.md) on what the first grant reveals, [Archivist](../archivist/SOUL.md) on historical verification, SDK and Client on the guest experience. Follow [existing issue and review paths](../../AGENTS.md#where-to-track-work).
+- Work with [Privacy](../privacy/SOUL.md) on what the first grant reveals, [Librarian](../librarian/SOUL.md) on historical verification, SDK and Client on the guest experience. Follow [existing issue and review paths](../../AGENTS.md#where-to-track-work).
 
 ## Ethereum reading desk
 

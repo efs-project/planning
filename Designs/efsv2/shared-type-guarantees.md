@@ -5,7 +5,7 @@
 **Depends on:** [[type-versions-and-families]], [[programmable-type-acceptance]], [[freeze-register]]
 **Supersedes:** —
 **Reviewers:** —
-**Last touched:** 2026-12-31 — @archivist
+**Last touched:** 2026-12-31 — @librarian
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #topic/efsv2 #topic/types
 

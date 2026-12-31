@@ -31,7 +31,7 @@ Weekday checks start with changed designs and code, then [the daily sources](com
 | Week of 2027 | Question | Evidence to bring back |
 |---|---|---|
 | Jan 4 | Could wallet migration link two roles or revive a stale invitation? | Check the Jan 5 PQ execution discussion after it happens. Compare a replaced device with a new recipient and revisit the lifetime test on Jan 6. |
-| Jan 11 | What can a family keep after leaving a provider or group? | Trace a Fileverse recovery and compare a limited reader with a RAILGUN viewing capability. Build on the [one-recording control](checks/heir.md) with Archivist. List missing inputs, unintended access and retained copies. |
+| Jan 11 | What can a family keep after leaving a provider or group? | Trace a Fileverse recovery and compare a limited reader with a RAILGUN viewing capability. Build on the [one-recording control](checks/heir.md) with Librarian. List missing inputs, unintended access and retained copies. |
 | Jan 18 | Could another app change the private system once Core is fixed? | Walk the same story through the current Type, index, Files and authority proposals. Change representation and provider. Report the first required public fact or privileged operation, or the bounded case that worked. |
 
 Continue weekly research and monthly lifetime checks. Get material evidence to Architect ahead of Thursday's review. Use [owning issues](../AGENTS.md#where-to-track-work) for implementation and the owning security policy privately for sensitive reports. Keep examples synthetic. Keep proposals, reproduced results and decisions distinct.
