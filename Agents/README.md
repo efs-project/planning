@@ -71,8 +71,9 @@ This is a collaboration map, not an approval chain.
 - **Run it by [Privacy](./privacy/SOUL.md)** when an idea changes what someone reveals, who can connect the dots, or what a later generation can recover about them.
 - **Run it by [Librarian](./librarian/SOUL.md)** when a future reader could lose a name, an edition, its meaning or the evidence behind it. Bring both in when keeping something for one person might expose someone else.
 - **Run it by [Keymaster](./keymaster/SOUL.md)** when a change affects who may act, whose name appears, or how that survives a change of keys, wallet or chain. Keymaster leads identity and KEL design with Architect.
+- **Run it by EFS Onchain Querying** for [discovery, index coverage and query costs](../Reviews/2026-12-31-type-discovery-and-relationships/README.md#what-complete-discovery-means). Librarian defines which occurrences count; Querying checks what readers can actually find and at what cost.
 
-Architect integrates technical decisions, Strategist tracks priorities, and James makes the consequential calls. Use [GitHub and the existing lead channel](../AGENTS.md#efs-v2-coordination) across teams.
+Architect runs the [engineering roadmap](../EFS-v2-roadmap.md#start-here), Strategist helps James explore ideas and product direction, and James makes the consequential calls. Use [GitHub and the existing lead channel](../AGENTS.md#efs-v2-coordination) across teams.
 
 ## Profiles and notes
 
