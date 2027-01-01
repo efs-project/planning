@@ -10,7 +10,7 @@ without passing the greenfield requirements and product traces.
 
 ## Read this on a phone
 
-**Identity · December 31** · [Alice changes wallets and keeps her byline](byline-and-controller.md) · [A lost response, an old grant and an offline reader](../../Reviews/2026-12-31-controller-handoff/README.md). For joint integration review. A1 and A2 stay open.
+**Identity · December 31** · [Alice changes wallets and keeps her byline](byline-and-controller.md) · [A lost response, an old grant and an offline reader](../../Reviews/2026-12-31-controller-handoff/README.md). [Implementation handoff and runnable checks](../../Reviews/2026-12-31-identity-build/README.md). A1 and A2 stay open.
 
 **[Type system implementation specification](type-system.md)** · [Byte vectors and executable comparisons](../../Reviews/2026-12-31-types-spec/README.md) · A fresh build covering native IDs, admission, protected relationships, indexing and SDK behavior. Under review.
 
