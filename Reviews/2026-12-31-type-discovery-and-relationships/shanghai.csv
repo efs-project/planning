@@ -1,0 +1,9 @@
+fork,case,relation,status,bytes,n,min,median,max,estimate,diagnosticHookGas,postChecks
+shanghai,unrelated,off,1,740,5,587251,587251,587251,769953,0,8
+shanghai,unrelated,on,1,740,5,599425,599425,599425,769953,1765,8
+shanghai,replace,off,1,676,5,485456,485456,485456,648830,0,5
+shanghai,replace,on,1,676,5,526014,526014,526014,648830,30153,5
+shanghai,twice,off,1,1028,5,640188,640188,640188,858223,0,6
+shanghai,twice,on,1,1028,5,699946,699946,699946,858140,46724,6
+shanghai,four,off,1,1732,5,929899,929899,929899,1280100,0,8
+shanghai,four,on,1,1732,5,1020063,1020063,1020063,1279981,71871,8
