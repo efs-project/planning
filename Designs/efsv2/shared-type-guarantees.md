@@ -243,6 +243,16 @@ Proposed minimum, revising [T2–T6](type-versions-and-families.md#5-versions-an
 
 A Type family identifies definitions. **It cannot identify which community a Record was meant for.** Two families sharing a Type will both find its Records in a Type search. “Field guide contributions” needs separate evidence of inclusion or adoption by that guide. Similarly, a keyword match inside text does not establish that a Note belongs to the family.
 
+#### What must be enumerated
+
+**Known members.** With a supplied list of exact Type IDs, the SDK can compare inventories for those IDs. Even perfect point reads of every named head leave open the possibility of another member. Label this result “selected editions” unless the member set itself has completeness evidence.
+
+**Known claimants and family anchors.** To offer “all versions from these sources”, give each selected claimant and anchor a bounded walk of its entire membership scope at H. Verify coverage from origin through H, follow every ordinal to its position and current head, and qualify the exact detail of each bound target. Keep masked and released rows distinguishable. Join all pages at H. A missing page leaves membership incomplete even with complete lists for every known Type. Test a restoration of the identical target at a later revision, then withhold the last page of its history. The old target alone cannot establish the new revision.
+
+The [contract comparison](../../Reviews/2026-12-31-type-integration/DiscoveryTrial.t.sol#L40-L81) uses this scope walk. The public [Records API](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/records/index.ts#L13-L36) still needs a generic session-bound operation for it. Adapt the bounded checks used by [removed Files](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/files/removed.ts#L310-L335) and [tag synonyms](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/tags/synonyms.ts#L244-L309). Keep this requirement separate from pinning exact lists and bodies.
+
+**Reverse lookup within a known edition.** A complete Note/3 inventory can coexist with zero declared slots for ten contract-checked links. A reader can answer “which Note/3 Records reference this Tag?” by enumerating every exact Note/3 Record at H, verifying all bodies and applying the exact reference extractor with its required inputs. A missing body or unsupported definition leaves this query incomplete. The [full-scan control](../../Reviews/2026-12-31-type-integration/references.mjs) can detect a missing source where rechecking only the index results cannot. This proves nothing about other Types, purposes or Realms.
+
 #### How a complete page is established
 
 For one Realm and authenticated checkpoint H, begin with distinct immutable Records, newest first by first admission. Keep exact Type, Record key, admission location and all membership reasons. A second author issuing the same bytes adds a publication. The inventory row stays unique. A separate query can ask for issuances, active support or adopted Notes grouped by explicit subject and choice. Equal text never collapses editions.
