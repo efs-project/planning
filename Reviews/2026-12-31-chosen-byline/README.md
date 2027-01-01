@@ -80,3 +80,5 @@ These are proposed comparisons under existing work, subject to the [roadmap](../
 [Evidence and reproduction](evidence.md) · [Wallet standards, practice and research](sources.md) · [Keys and accounts](../../Designs/efsv2/keys-and-accounts.md)
 
 **31 Dec follow-up · [Which permission produced the post?](disclosure.md)** Two successful Safe batches produced identical recorded logs but assigned the posting step differently. An observer could detect reuse of a known standby credential before either account posted. A numbered receipt could distinguish the re-enrolled caller where the smaller result kept both callers possible. Six additional cases bring the total to sixteen per target. Keep account credit, permission and the identity of a credential separate.
+
+**31 Dec follow-up · [Does James have anything here?](../2026-12-31-lens-presence/README.md)** A shared publishing account let 100 simulated callers appear in one Lens slot. The [reader trials](../2026-12-31-lens-presence/experiments.md) separate that identity choice from how to skip empty work and preserve hides across pages.
