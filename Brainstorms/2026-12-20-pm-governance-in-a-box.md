@@ -80,6 +80,8 @@ Let a second club show the whole exchange. Neither club's filter changes a ballo
 
 Use the existing [discussion](https://github.com/efs-project/client-v2/issues/200), [reader choice](https://github.com/efs-project/client-v2/issues/126) and [incoming links](https://github.com/efs-project/contracts-v2/issues/31) reviews. No new format assumed.
 
+**Jan 1 · [5chan comparison](../Reviews/2027-01-01-bitsocial/network.md#the-moving-front-door).** I follow A, the group elects B, only C loads. Where will the draft I started in A go? Can I still find a [correction I chose to share](../Reviews/2027-01-01-bitsocial/trial.md) from the guide it fixes, without keeping the whole thread?
+
 ## The setup a steward should be able to explain
 
 1. **Gather.** Pick a shared place, publish a charter and give guests one link with a clear invitation to contribute. Who can submit, edit a recommendation, vote, publish the result or replace the rules? Joining, having an address and being an eligible human are different.

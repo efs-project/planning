@@ -216,6 +216,14 @@ Imagine a page about making pixel art. Halfway through the article there's a hal
 
 Talk draft, Dec 29, 2026. [A one-click library](Reviews/2026-12-24-web-of-components.md#a-one-click-library). Imagined exhibit, not a shipped experience.
 
+## The answer on page seven
+
+**What if the most useful thing you ever wrote was a reply on page seven of a thread nobody reads anymore?**
+
+Someone asks which edition of *Frankenstein* has Mary Shelley's introduction. You answer and choose to share the correction with the library. Three years later a student opens the wrong edition. There's your answer. She's never heard of the forum.
+
+PM talk draft. The student is imagined. The [cross-app experiment](Reviews/2027-01-01-bitsocial/library.md) that inspired it was scripted by the People’s Archive team, not an EFS demo.
+
 ## Which map did you mean?
 
 **A wiki should be easy to correct and hard to take away.**
