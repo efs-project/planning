@@ -6,6 +6,7 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ### Identity and wallet policy (2026-12-31)
 
+- [Two wallets, the same text and a lost response](./2026-12-31-controller-handoff/README.md) · [Integration proposal](../Designs/efsv2/byline-and-controller.md), 15 tests per target and an independent offline reader. What happens to a posting grant when its holder becomes manager?
 - [One byline after the phone is gone](./2026-12-31-chosen-byline/README.md) · January identity plan, [ten offline cases including Safe](./2026-12-31-chosen-byline/evidence.md) and [wallet and recovery research](./2026-12-31-chosen-byline/sources.md). Which facts must survive the wallet?
 - [Does James have anything here?](./2026-12-31-lens-presence/README.md) · One chosen byline, 100 callers and a Lens with 64 members. Where existing counts, ordered reads and a local filter help.
 
