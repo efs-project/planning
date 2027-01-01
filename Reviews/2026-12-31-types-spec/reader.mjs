@@ -91,7 +91,7 @@ function readNode(c, self, deps, depth = 0) {
       return { op, min, end, item: op < 6 ? null : child() }
     }
     case 7: case 0x20: case 0x21: {
-      const n = c.count(), fields = new Map(), lineages = new Set()
+      const n = c.count(), fields = new Map(), lineages = new Set(), declarations = new Map()
       let last = 0n
       for (let i = 0; i < n; i++) {
         const id = c.positive()
@@ -101,13 +101,14 @@ function readNode(c, self, deps, depth = 0) {
           const lineage = c.text()
           check(!lineages.has(lineage))
           lineages.add(lineage)
-          c.text()
+          const meaning = c.text()
           const q = [decode(c.bytes()), decode(c.bytes()), decode(c.bytes())]
           check(q.every(s => (s === '') === (q[0] === '')))
-        } else c.text()
+          declarations.set(id, {lineage, meaning, q})
+        } else declarations.set(id, {meaning:c.text()})
         fields.set(id, op === 7 ? null : child())
       }
-      return { op, fields }
+      return { op, fields, declarations }
     }
     case 9: {
       const n = c.count(), types = new Set()
@@ -230,7 +231,7 @@ function readRecord(type, bytes, prior) {
 }
 // Check the published coordinate example only. The two flags here are zero.
 // This checks the subject predicate over known values, without claiming admission.
-function coordinates(row, prior, values) {
+function coordinates(row, prior, values, expected) {
   const bytes = raw(row.c), c = new Cursor(bytes)
   check(c.byte() === 1, 'UNSUPPORTED')
   c.text()
@@ -242,7 +243,7 @@ function coordinates(row, prior, values) {
     check(targetType > last)
     last = targetType
     const ref = prior.types.get(targetType)?.fields.get(field)
-    check(ref?.op === 9 && ref.types.size === 1 && ref.types.has(subjectType))
+    check(ref?.op === 9 && ref.types.has(subjectType))
     selectors.set(targetType, field)
   }
   check(c.flag() === 0 && c.flag() === 0)
@@ -263,7 +264,7 @@ function coordinates(row, prior, values) {
     if (subject === row.subject) same++
     else different++
   }
-  assert.ok(same >= 2 && different >= 1, 'need two matching targets and a same-Type nonmatch')
+  assert.deepEqual([same,different],expected)
   console.log('Verified checked coordinates and subject test:', same, 'matching,', different, 'other.')
 }
 function compare(vectors) {
@@ -305,7 +306,24 @@ function compare(vectors) {
     values.set(record, value)
     occurrences += edges.length
   }
-  coordinates(vectors.coordinates, prior, values)
+  coordinates(vectors.coordinates, prior, values, [2,1])
+  coordinates(vectors.union, prior, values, [1,2])
+  // Deliberately selected View. Only one exact path is understood.
+  const { views, machine, payment } = vectors.projection
+  const project = id => {
+    if (prior.records.get(id) !== views) return 'UNMAPPED'
+    const selected = values.get(id).get(1n)
+    const branch = prior.types.get(views).fields.get(1n)
+    const field = branch.fields.get(selected.tag)
+    const d = field.declarations.get(1n)
+    if (selected.tag !== 1n || branch.declarations.get(selected.tag).meaning !== 'machine'
+        || d.lineage !== 'repair' || d.meaning !== 'work performed'
+        || d.q.some(Boolean) || field.fields.get(1n).op !== 5) return 'UNMAPPED'
+    return selected.value.get(1n)
+  }
+  assert.equal(project(machine),'Valve 17')
+  assert.equal(project(payment),'UNMAPPED')
+  assert.equal(values.get(payment).get(1n).value.get(1n),'Valve 17')
   for (const [i, row] of vectors.bad.entries()) {
     const read = () => 'd' in row ? readDefinition(raw(row.d), prior)
       : 'bytes' in row ? readRule(raw(row.bytes))

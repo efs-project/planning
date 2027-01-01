@@ -54,16 +54,43 @@ assert.throws(() => profile(T, [1, 1]))
 assert.throws(() => profile(T, [1], 2))
 assert.throws(() => profile(T, [3]))
 const obligations = t => map.table[t] ?? profile(t, [])
-const sponsored = {}
-function sponsor(type, p) {
-  assert(type === p.type && p.ids.length)
-  if (obligations(type).id === p.id) return obligations(type)
-  return sponsored[p.id] ??= p
+// Assume authenticated ordered rows at this source. The directory changes
+// independently of registrations and admissions. Pages check its own cut.
+const registrations = [], directory = [], perType = new Map()
+function appendProfile(p, mandatory) {
+  const row = { id:p.id, mandatory, p }
+  perType.get(p.type).push(row)
+  directory.push(row)
+  return row.p
 }
+function install(type, afterPub = 0) {
+  if (perType.has(type)) return perType.get(type)[0].p
+  perType.set(type, [])
+  registrations.push({type, afterPub})
+  return appendProfile(obligations(type), true)
+}
+function sponsor(type, p) {
+  assert(perType.has(type) && type === p.type && p.ids.length)
+  assert.deepEqual(p, profile(type,p.ids))
+  const old = perType.get(type).find(r => r.id === p.id)
+  return old ? old.p : appendProfile(p, false)
+}
+const directoryCut = t => [directory.length, perType.get(t).length]
 const before = obligations(N)
+assert.throws(() => sponsor(N, profile(N, [1])))
+const mandatory = install(T)
+assert.equal(sponsor(T, mandatory), mandatory)
+const baseline = install(N)
+assert.equal(install(N), baseline)
+assert.deepEqual(baseline.ids, [])
+assert.throws(() => sponsor(N, baseline))
 assert.throws(() => sponsor(N, Q))
+assert.deepEqual(directoryCut(N), [2, 1])
 const late = sponsor(N, profile(N, Q.ids))
-assert.equal(sponsor(N, late), late)
+assert.equal(sponsor(N, profile(N, Q.ids)), late)
+assert.deepEqual(directoryCut(N), [3, 2])
+assert.deepEqual(perType.get(N).map(row => row.mandatory), [true, false])
+assert.equal(registrations.length, 2)
 assert.deepEqual(obligations(N), before)
 
 // Fixture facts use the canonical field bytes as hex. The extractor's path,
@@ -80,16 +107,19 @@ const log = [
   [publish(R, N, {2:'00', 128:'01'}, edges), {op:'BIND'}],
   [{op:'REUSE', id:R}, {op:'UNBIND'}, {op:'RELEASE'}, {op:'WITHDRAW', issuance:2}]
 ]
-const scope = { origin:'realm', branch:'left', registrations:2, recipe:'G1', map:map.id }
+const scope = { origin:'realm', branch:'left', registrations:registrations.length, recipe:'G1', map:map.id }
 function start(generation, extra = null, basis = scope) {
   return { ...basis, generation, extra, pub:0, leaf:0, phase:'effect', i:0,
            through:0, done:0, seen:[], lists:{} }
 }
-const cursor = b => JSON.stringify([b.generation, b.extra?.id, b.pub, b.leaf, b.phase, b.i])
+const cursor = b => JSON.stringify([b.generation, b.extra?.id, b.registrations, b.pub, b.leaf, b.phase, b.i])
 function coverage(b, expected, publications = log) {
-  if (Object.entries(expected).some(([k, v]) => b[k] !== v)) return 'UNKNOWN'
+  const { registrations:cut, ...basis } = expected
+  if (Object.entries(basis).some(([k, v]) => b[k] !== v)) return 'UNKNOWN'
+  if (cut !== b.registrations && (cut !== registrations.length ||
+      b.origin !== scope.origin || b.registrations > cut)) return 'UNKNOWN'
   if (b.phase !== 'effect' || b.leaf || b.through !== b.done) return 'UNKNOWN'
-  return b.pub === publications.length ? 'COMPLETE' : 'BEHIND'
+  return b.pub === publications.length && cut === b.registrations ? 'COMPLETE' : 'BEHIND'
 }
 const scalar = (p, f, v) => 'eq/' + p.id + '/' + f + '/' + K(hex(v)).toString('hex')
 function append(b, list) {
@@ -132,13 +162,20 @@ function step(b, publications) {
     b.through = b.done
   }
 }
+// Initial registrations are included in the trusted fixture basis.
+// Later installs have effective boundaries even with zero new admissions.
+const pending = b => b.origin === scope.origin && registrations[b.registrations]?.afterPub === b.pub
 function advance(b, expected, budget, publications = log) {
   assert.equal(cursor(b), expected)
   assert(Number.isSafeInteger(budget) && budget > 0)
-  while (b.pub < publications.length && budget--) step(b, publications)
+  while (budget--) {
+    if (pending(b)) b.registrations++
+    else if (b.pub < publications.length) step(b, publications)
+    else break
+  }
 }
 function finish(b, budget, publications = log) {
-  while (b.pub < publications.length) advance(b, cursor(b), budget, publications)
+  while (pending(b) || b.pub < publications.length) advance(b, cursor(b), budget, publications)
 }
 function interrupted(b) {
   while (!(b.pub === 1 && b.phase === 'edge' && b.i === 5)) advance(b, cursor(b), 1)
@@ -169,12 +206,50 @@ function switchable(a, b) {
 assert.equal(coverage(candidate, scope), 'BEHIND')
 assert(!switchable(live, candidate))
 finish(candidate, 3)
-finish(backfill, 4)
-assert(switchable(live, candidate))
-assert.deepEqual(live.lists, candidate.lists)
+const saved = cursor(backfill), oldCut = directoryCut(N)
+let serving = live
+assert(switchable(serving, candidate))
+assert.deepEqual(serving.lists, candidate.lists)
+serving = candidate
+const another = sponsor(N, profile(N, [1]))
+assert.equal(sponsor(N, another), another)
+assert.notDeepEqual(oldCut, directoryCut(N))
+assert.deepEqual(directoryCut(N), [4, 3])
+assert.equal(registrations.length, scope.registrations)
+assert.equal(coverage(serving, scope), 'COMPLETE')
+const fresh = key(6), highWater = serving.through
+assert.deepEqual(install(fresh, log.length).ids, [])
+assert.equal(install(fresh, log.length), perType.get(fresh)[0].p)
+scope.registrations = registrations.length
+assert.equal(scope.registrations, 3)
+assert.deepEqual(directoryCut(fresh), [5, 1])
+assert.deepEqual(directoryCut(N), [5, 3])
+// Losing an entire sponsor entry leaves the live obligation intact but
+// cannot support a complete directory result at the new cut.
+assert.deepEqual(perType.get(N).map(r => r.id), [before.id, late.id, another.id])
+assert.notEqual(oldCut[1], perType.get(N).length)
+assert.equal(perType.get(N)[0].id, obligations(N).id)
+assert.equal(coverage(live, scope), 'BEHIND')
+advance(serving, cursor(serving), 1)
+assert.equal(coverage(serving, scope), 'COMPLETE')
+assert.equal(serving.through, highWater)
+assert.equal(cursor(backfill), saved)
+advance(backfill, saved, 2)
+while (backfill.pub < log.length) advance(backfill, cursor(backfill), 1)
+assert.equal(backfill.through, highWater)
+assert.equal(coverage(backfill, scope), 'BEHIND')
+const stale = cursor(backfill)
+advance(backfill, stale, 1)
+assert.throws(() => advance(backfill, stale, 1))
+assert.equal(backfill.through, highWater)
+const scratch = start(5, late, {...scope, registrations:0})
+finish(scratch, 4)
+assert.deepEqual(scratch.lists, backfill.lists)
+assert.equal(coverage(scratch, scope), 'COMPLETE')
+console.log('Directory checks passed. 3 installs, 5 profiles, resume across G1 takeover.')
 assert.equal(coverage(backfill, scope), 'COMPLETE')
 assert.equal(backfill.through, log.flat().length)
-assert(!switchable(live, backfill))
+assert(!switchable(serving, backfill))
 assert.deepEqual(backfill.lists[scalar(late, 2, '00')], [2, 8])
 assert.deepEqual(backfill.lists[scalar(late, 128, '01')], [2])
 assert.equal(live.lists[scalar(late, 2, '00')], undefined)
@@ -226,3 +301,29 @@ for (const target of targets) {
 assert(hits > pairs)
 assert.deepEqual(Object.keys(index.lists).filter(k => !k.startsWith('exact/')).sort(), [...targets].sort())
 console.log('Wire projections:', unique.length, 'Records,', pairs, 'pairs,', hits, 'occurrences.')
+
+// A ledger Subject can exist without any choice. Zero is a valid open role.
+{
+  const principal = key(42), salt = key(23)
+  const subject = H('efs/subject/1', principal + salt)
+  const creation = { kind:'CREATE', admission:1, principal, salt, subject }
+  const lookup = (key,row) => {
+    if (!row || row.kind !== 'CREATE' || row.salt === '0'.repeat(64)) return 'UNKNOWN'
+    return H('efs/subject/1',row.principal+row.salt) === key && row.subject === key
+      ? row.admission : 'UNKNOWN'
+  }
+  assert.equal(lookup(subject,creation),1)
+  assert.equal(lookup(subject,{...creation,salt:key(24)}),'UNKNOWN')
+  assert.equal(lookup(subject,undefined),'UNKNOWN')
+  const checked = H('efs/checked/1',''), family = H('efs/family/1','')
+  const reserved = new Set([checked,family])
+  const firstMask = (purpose,role) => {
+    assert(!reserved.has(purpose) || role !== key(0), 'reserved role')
+    return H('efs/position/1',purpose+subject+role)
+  }
+  const open = H('synthetic open HEAD','')
+  const byRole = new Map([[key(0),[firstMask(open,key(0))]]])
+  assert.equal(byRole.get(key(0)).length,1)
+  for (const purpose of reserved) assert.throws(()=>firstMask(purpose,key(0)), /reserved role/)
+  console.log('Creation-only Subject and zero-role controls passed.')
+}

@@ -145,4 +145,114 @@ for (const h of [undefined,alice]) {
   same(decide("ANY",[h,bob]), ["YES",1,"partial"])
   same(decide("ANY",[h,mask]), ["UNKNOWN",null,"partial"])
 }
+
+// Hit ordinals are positions in the unfiltered stream, even on an empty first page.
+const mixed = () => ["parent", "tag", "other", "tag", "tail"]
+const m1 = repeats(mixed, 0, 1)
+const m2 = repeats(mixed, m1.from, 2)
+const m3 = repeats(mixed, m2.from, 4)
+same([m1.hits, m2.hits, m3.hits], [[], [1], [3]])
+same([m1.from, m2.from, m3.from], [1,3,5])
+
+// Staged one-row family page. A,C are claimants. B is the Record inventory.
+// Source requests survive open failure. Check each contribution again at close.
+type Fixture = {
+  request: { source: string, deployment: string, hash: string }
+  opened?: string
+  closed?: string
+  member?: string
+  value?: { id: string, type: string }
+}
+function familyPage(inputs: Fixture[], start: number) {
+  const requests = inputs.map(x => x.request)
+  const opened = inputs.filter(x => x.opened === x.request.hash)
+  const record = opened.find(x => x.value !== undefined)
+  const staged = opened.filter(x => x.member !== undefined && x.member === record?.value?.type)
+  const valid = (x: Fixture) => x.closed === x.request.hash
+  const gaps = inputs.filter(x => x.opened !== x.request.hash || !valid(x)).map(x => x.request.source)
+  const raw = record && valid(record) ? record.value : undefined
+  const reasons = raw ? staged.filter(valid).map(x => x.request.source) : []
+  const hit = raw && reasons.length ? [{id:raw.id, reasons}] : []
+  const stable = gaps.length === 0
+  return {requests, gaps, raw, rows:stable ? hit : [], provisional:stable ? [] : hit,
+    status:hit.length ? "FOUND" : stable ? "EMPTY" : "UNKNOWN",
+    consumed:stable ? start + 1 : start}
+}
+const requestA = {source:"A", deployment:"ledger-A", hash:"a"}
+const sole = {request:requestA, opened:"a", closed:"a", member:"Note/2"}
+const sourceB = {request:{source:"B", deployment:"ledger-B", hash:"b"},
+  opened:"b", closed:"b", value:{id:"r", type:"Note/2"}}
+const backup = {request:{source:"C", deployment:"ledger-C", hash:"c"},
+  opened:"c", closed:"c", member:"Note/2"}
+const wrongClose = {...sole, closed:"fork"}
+const failed = familyPage([wrongClose, sourceB], 4)
+same([failed.rows,failed.provisional,failed.status,failed.gaps,failed.consumed],
+  [[],[],"UNKNOWN",["A"],4])
+same(failed.raw, sourceB.value)
+const throughC = familyPage([wrongClose, sourceB, backup], 4)
+same([throughC.rows,throughC.provisional,throughC.status,throughC.gaps,throughC.consumed],
+  [[],[{id:"r",reasons:["C"]}],"FOUND",["A"],4])
+const recovered = familyPage([sole, sourceB], failed.consumed)
+same([recovered.rows,recovered.status,recovered.consumed], [[{id:"r",reasons:["A"]}],"FOUND",5])
+const failedOpen = familyPage([{request:requestA}, sourceB], 4)
+same(failedOpen.requests,[requestA,sourceB.request])
+same([failedOpen.gaps,failedOpen.status,failedOpen.consumed],[["A"],"UNKNOWN",4])
+const lostRecord = familyPage([sole, {...sourceB, closed:"fork"}, backup], 4)
+same([lostRecord.gaps,lostRecord.status,lostRecord.consumed],[["B"],"UNKNOWN",4])
+
+// Distinguish unexamined work from a conclusive inability to map this edition.
+function evaluate(body: string | undefined, mapping: boolean, capacity: number) {
+  if (!mapping) return {status:"UNKNOWN", reason:"UNSUPPORTED", exhausted:true, complete:false}
+  if (body === undefined) return {status:"UNKNOWN", reason:"GAP", retry:0, exhausted:false, complete:false}
+  if (body.length > capacity)
+    return {status:"UNKNOWN", reason:"LIMIT", minimum:body.length, exhausted:false, complete:false}
+  return {status:body.includes("Chicago") ? "FOUND" : "EMPTY", exhausted:true, complete:true}
+}
+same(evaluate(undefined,true,7),{status:"UNKNOWN",reason:"GAP",retry:0,exhausted:false,complete:false})
+same(evaluate("Chicago",false,7),{status:"UNKNOWN",reason:"UNSUPPORTED",exhausted:true,complete:false})
+same(evaluate("Chicago",true,4),{status:"UNKNOWN",reason:"LIMIT",minimum:7,exhausted:false,complete:false})
+same(evaluate("Chicago",true,7),{status:"FOUND",exhausted:true,complete:true})
+same(evaluate("Paris",true,7),{status:"EMPTY",exhausted:true,complete:true})
+
+// BIND selector is separate from the retained issuance link and the current support query.
+const LOCAL = 1n << 255n
+type Issued = {admission:bigint, principal:string, record:string, withdrawn?:bigint}
+type Bound = {first:bigint, admission:bigint, selector?:bigint, resolved:bigint,
+  principal:string, target:string}
+function credit(b: Bound, issued: Issued[], at: bigint) {
+  const head = {headAdmission:String(b.admission), target:b.target}
+  const unresolved = {...head, support:"UNKNOWN"}
+  const n = b.selector
+  if (n === undefined) return unresolved
+  if (n <= 0n || n >= LOCAL * 2n || (n < LOCAL && n >= b.first))
+    return {...unresolved, mismatch:true}
+  const id = n < LOCAL ? n : b.first + (n - LOCAL)
+  if (id >= b.admission || id !== b.resolved) return {...unresolved, mismatch:true}
+  const item = issued.find(x => x.admission === id)
+  if (!item) return unresolved
+  if (item.principal !== b.principal || item.record !== b.target ||
+      (item.withdrawn !== undefined && item.withdrawn <= b.admission))
+    return {...unresolved, mismatch:true}
+  return {...head, issuanceAdmission:String(id), atBind:"YES",
+    support:item.withdrawn !== undefined && item.withdrawn <= at ? "NO" : "YES"}
+}
+const first: Issued = {admission:3n,principal:"Alice",record:"r",withdrawn:12n}
+const second: Issued = {admission:7n,principal:"Alice",record:"r"}
+const bound: Bound = {first:9n,admission:10n,principal:"Alice",target:"r",selector:3n,resolved:3n}
+const twoIssues = [first,second]
+const named = {headAdmission:"10",target:"r",issuanceAdmission:"3",atBind:"YES"}
+same(credit(bound,twoIssues,11n),{...named,support:"YES"})
+same(credit(bound,twoIssues,12n),{...named,support:"NO"})
+same(credit({...bound,selector:7n,resolved:7n},twoIssues,12n),
+  {...named,issuanceAdmission:"7",support:"YES"})
+const unknown = {headAdmission:"10",target:"r",support:"UNKNOWN"}
+same(credit({...bound,selector:undefined},twoIssues,12n),unknown)
+same(credit(bound,[second],12n),unknown)
+same(credit({...bound,resolved:7n},twoIssues,12n),{...unknown,mismatch:true})
+same(credit(bound,[{...first,principal:"Bob"},second],12n),{...unknown,mismatch:true})
+const current = [{...second,admission:9n}]
+same(credit({...bound,selector:LOCAL,resolved:9n},current,12n),
+  {...named,issuanceAdmission:"9",support:"YES"})
+for (const selector of [0n,9n,LOCAL+1n,LOCAL*2n])
+  same(credit({...bound,selector,resolved:9n},current,12n),{...unknown,mismatch:true})
 console.log(checks, "checks passed, including 81 page-size pairs")

@@ -108,5 +108,20 @@ export function examples(keccak) {
   const principal=key(42)
   const coordinates={c,statement,purpose,principal,subject:chess,position,
     binding:H('efs/binding/1',principal+position),familyPurpose:H('efs/family/1')}
-  return {types,records,rules,coordinates,bad}
+  // Same C1 subject predicate, broader target field, three valid Records.
+  const mixed=law('Mixed','review with alternatives',[f(1,'item',ref(game,tag)),label.replace(/^01/,'02')])
+  for(const [title,id] of [['mixed chess',chess],['mixed go',go],['mixed tag',a]])
+    value(title,mixed,id+S(title),[['010101',id]])
+  const uc='01'+S('mixed review')+game+'01'+mixed+'01'+'0000'
+  const us=H('efs/statement/1',uc), up=H('efs/position/1',purpose+chess+us)
+  const union={...coordinates,c:uc,statement:us,position:up,binding:H('efs/binding/1',principal+up)}
+  const branch=n=>'0'+n+S(n===1?'machine':'payment')+struct([f(1,n===1?'repair':'invoice',
+    '050100',n===1?'work performed':'payment line')])
+  const views=law('Views','choice paths',[f(1,'detail','2102'+branch(1)+branch(2))])
+  const machine=value('repair',views,'01'+S('Valve 17'))
+  const payment=value('invoice',views,'02'+S('Valve 17'))
+  wrong(views,'0100','INVALID')
+  bad.push({bytes:'02',error:'UNSUPPORTED'},{bytes:'0100',error:'MALFORMED'},
+    {d:invalidD([f(1,'q','0201','q',['time','ms',''])]),error:'MALFORMED'})
+  return {types,records,rules,coordinates,union,projection:{views,machine,payment},bad}
 }

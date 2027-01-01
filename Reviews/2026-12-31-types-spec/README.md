@@ -6,7 +6,7 @@ Take [vectors.json](vectors.json) to a second implementation. Read lowercase hex
 
 ## Reproduce
 
-In this folder use Node 26.12.1 with native `keccak-256`. The TypeScript check used TypeScript 7.0.2. The JavaScript checks have no package dependencies.
+In this folder use Node 26.12.1 with native `keccak-256`. The TypeScript check used TypeScript 7.0.2. The core JavaScript checks need no package dependencies. The optional second ABI producer uses viem 2.58.4.
 
 ```sh
 node writer.mjs --check
@@ -14,18 +14,24 @@ node reader.mjs
 node graph-check.mjs
 node relations.mjs
 node activation.mjs
-tsc --strict --noUncheckedIndexedAccess --noEmit --target es2022 --module esnext sdk-check.ts
+tsc --strict --noUncheckedIndexedAccess --noEmit --target es2022 --module esnext sdk-check.ts author.ts
 node --experimental-strip-types sdk-check.ts
 ```
 
+[author.ts](author.ts) defines a proposed TypeScript authoring contract. The generic Note/2 draft must encode to the `omitted` vector. Its REUSE and BIND example must preserve the reviewed leaf-zero selector. It type-checks without implementing an SDK.
+
 [examples.mjs](examples.mjs) is a small fixture author using only web primitives and an injected Keccak function returning 32 bytes. [writer.mjs](writer.mjs) supplies the Node implementation and compares the exact checked-in serialization. To repeat with viem in a workspace where it is already installed, pass `x => keccak256(x,"bytes")` to `examples` and compare the whole returned object with the JSON. The same bytes must survive both. This fixture uses small known-good literals. A public codec must also reject malformed author input.
+
+### Two publication encoders
+
+[lanes.json](lanes.json) uses conventional `0x` hex. [Lane.t.sol](Lane.t.sol) and [lanes.mjs](lanes.mjs) independently derive a two-leaf publication. The plan reuses Chess A and selects it with credit from leaf zero. It starts at an empty head, with the original statement's last credit byte changed to `01` and the position recomputed. The synthetic activation is A in [activation.mjs](activation.mjs). Compare both retry digests, the typed digest, profile, action commitment, guard, ordered terms and both calldata hashes. The synthetic signed-lane bytes have no witness. No signature or submission is needed. To reproduce the JSON, copy lanes.mjs, lanes.json and vectors.json into an isolated package with viem 2.58.4 and run `node lanes.mjs --check`.
 
 For the independent [Solidity comparison](T2.t.sol), use an isolated directory with Foundry and cached solc 0.8.30. The test needs no package imports. Run from this packet.
 
 ```sh
 trial=$(mktemp -d)
 mkdir -p "$trial/test"
-cp T2.t.sol "$trial/test/"
+cp T2.t.sol Lane.t.sol "$trial/test/"
 (
   cd "$trial" || exit 1
   forge test --offline --use 0.8.30 --via-ir --optimize --evm-version shanghai &&
@@ -37,14 +43,24 @@ cp T2.t.sol "$trial/test/"
 
 | Check | Expected result | Scope |
 | --- | --- | --- |
-| [Independent decoder](reader.mjs) | 1 Rule, 13 Types, 24 Records, 27 occurrences, 26 negative cases. All 27 dependency omissions return UNKNOWN. Two matching reviews, one other subject. | Parser written from the wire rules before inspecting producer outputs. Recomputes IDs, ordering, branch paths and dependency checks. Only the supplied minimal C1 shape. No program execution. |
-| [Solidity](T2.t.sol) | 5 passing tests on each target | Independently assembled selected Note, Chess, family, Rule, profile and index bytes, native Record ABI, checked position and binding. Small U operands, supplied exact dependency keys and stand-in receiver. |
-| [G1](graph-check.mjs) | 19 distinct source and typed target pairs expand to 27 occurrences. Synthetic 8 admissions, 11 occurrences, 2 candidates. | Canonical profile union, duplicate handling, interrupted catch-up and switch. Uses supplied edges checked separately by the decoder. |
-| [C1](relations.mjs) | 29 accepted model publications, 35 atomic refusals | Checks intermediate effects, credit order, first mask, release, handoff and preserved fields. Stipulated authority and preverified values. Relayed intake is a model of rollback only. |
+| [Independent decoder](reader.mjs) | 1 Rule, 15 Types, 29 Records, 30 occurrences, 30 negative cases. All 32 dependency omissions return UNKNOWN. Simple match 2 of 3, union match 1 of 3. Same text in an unmapped Choice arm stays unmapped. | Parser written from the wire rules before inspecting producer outputs. Recomputes IDs, ordering, branch paths and dependency checks. Only the supplied C1 shape with zero transition and credit flags. No program execution. |
+| [Solidity](T2.t.sol) | 7 passing tests on each target across two files | Independently assembled selected Note, Chess, family, Rule, profile and index bytes, native Record ABI, checked position and binding, activation and both lanes. Small U operands, supplied exact dependency keys and stand-in receiver. |
+| [G1](graph-check.mjs) | 22 distinct source and typed target pairs expand to 30 occurrences. Synthetic 8 admissions, 11 occurrences, 2 candidates. | Canonical profile union, duplicate handling, interrupted catch-up and switch. Uses supplied edges checked separately by the decoder. |
+| [C1](relations.mjs) | 49 accepted model publications, 75 atomic refusals | Checks intermediate effects, credit order, first mask, release, handoff and preserved fields. Stipulated authority and preverified values. Relayed intake is a model of rollback only. |
 | [Activation](activation.mjs) | 5 revisions, 4 observations. Complete history CONTINUOUS, missing middle UNKNOWN, known missed check FAILED. | Synthetic ABI commitments, review and frontier decisions. Trusts approval and execution evidence. |
-| [SDK](sdk-check.ts) | 111 checks including 81 page-size combinations | Synthetic streams, partial results, continuation and guard words. No released SDK or provider calls. |
+| [SDK](sdk-check.ts) | 137 checks including 81 page-size combinations | Synthetic streams, partial results, continuation and guard words. No released SDK or provider calls. |
 
 The two fork labels select local EVM semantics. None of these checks is a full T2 admission run, a deployment, a fee quote, a proof of independent finality or a freeze decision. Compare the [earlier actual ledger trials](../2026-12-31-type-discovery-and-relationships/ledger.md) separately.
+
+## Changes after the builder read
+
+Architect and SDK PM reviewed [the first pin](https://github.com/efs-project/planning/blob/7f93b4fddbe58363b986311c3308545c555311d2/Designs/efsv2/type-system.md). The revised comparison resolves five details that affect interoperable answers.
+
+1. A same-publication BIND must identify a prior local leaf without predicting the global admission. WITHDRAW keeps its independent absolute rule. The model now tests both.
+2. The deployment acceptance set and the plan-specific acceptance profile have different preimages. Both lanes commit to the same reviewed plan. Historical retries precede fresh checks.
+3. Losing source A at close can remove a hit from B if only A supplied membership. The exact Record in B can survive. The SDK check also tracks global ordinals among intervening nonmatches.
+4. Separate the mandatory registration frontier from the sponsor directory. A second sponsor changes no writer obligations. A new Type with zero new admissions still matters to a rebuild.
+5. Keep the open zero role, reject it at reserved purposes and resolve bare Subject creation. Count logical language work once and price actual rereads separately.
 
 ## What should change a builder's answer
 

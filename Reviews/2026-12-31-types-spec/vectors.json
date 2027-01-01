@@ -64,6 +64,16 @@
       "name": "Program",
       "d": "02046e6f746520010104746578740c6c69746572616c2074657874000000050000016d9fafa329196d1b23323419d27b3f5f9b9d395af8f5110d30a95d405a15cca5",
       "type": "404b7a567e84b8271bcc6c4858ab2f5eaf548d540de79a8a5e133343e03641e3"
+    },
+    {
+      "name": "Mixed",
+      "d": "0218726576696577207769746820616c7465726e617469766573200201046974656d046974656d00000009020166eb66d88d6fff0d8c204ef1b0b639824f3f7ca0cdec907342ad312f3d624774018d303efba82ca159c612acecf332a8dea6ae0eedcb2ca7e9ee46deb017820e2e0204746578740c6c69746572616c207465787400000005000000",
+      "type": "733161accec75c734052303b12b5baa1b904836a0f30ab7573bdb1671ded168c"
+    },
+    {
+      "name": "Views",
+      "d": "020c63686f6963652070617468732001010664657461696c0664657461696c000000210201076d616368696e65200101067265706169720e776f726b20706572666f726d656400000005010002077061796d656e7420010107696e766f6963650c7061796d656e74206c696e6500000005010000",
+      "type": "316ea5778286537df7212eff20f4c317030c77fbbf4995e7ab90cc8691cec0c4"
     }
   ],
   "records": [
@@ -406,6 +416,62 @@
       "body": "074368696361676f",
       "record": "da25f4bb262248be35a7007962ed5890d76cfa65806a7c71d7fce4957948ba6f",
       "edges": []
+    },
+    {
+      "name": "mixed chess",
+      "type": "733161accec75c734052303b12b5baa1b904836a0f30ab7573bdb1671ded168c",
+      "body": "fa3967eb9dcbde754ab5526d1442868622ac78a315b5540a0ea02e6fdb879cd90b6d69786564206368657373",
+      "record": "597d2d2a8e03c8ae3af732ad8f8d0ad089ff0b422947c15110c5badd1d565a25",
+      "edges": [
+        {
+          "ordinal": 0,
+          "path": "010101",
+          "kind": 1,
+          "target": "fa3967eb9dcbde754ab5526d1442868622ac78a315b5540a0ea02e6fdb879cd9"
+        }
+      ]
+    },
+    {
+      "name": "mixed go",
+      "type": "733161accec75c734052303b12b5baa1b904836a0f30ab7573bdb1671ded168c",
+      "body": "b3bf481e0011be05b3291c2a46c05a4bcb6c77362f5e7f4fb2108730cec953c4086d6978656420676f",
+      "record": "43c5e9cf4fc1f56a78c747d2ab1e737bf17dd8beb3a3cee50753b8044d55e16e",
+      "edges": [
+        {
+          "ordinal": 0,
+          "path": "010101",
+          "kind": 1,
+          "target": "b3bf481e0011be05b3291c2a46c05a4bcb6c77362f5e7f4fb2108730cec953c4"
+        }
+      ]
+    },
+    {
+      "name": "mixed tag",
+      "type": "733161accec75c734052303b12b5baa1b904836a0f30ab7573bdb1671ded168c",
+      "body": "edba09865db229fb4be6d6662959692f59340d7d637b069a13e03cf4bb924cf2096d6978656420746167",
+      "record": "ca8e434037e639f6b3a3418ae46f7a6f4619dcb9c06d8a61fc57977b634314c7",
+      "edges": [
+        {
+          "ordinal": 0,
+          "path": "010101",
+          "kind": 1,
+          "target": "edba09865db229fb4be6d6662959692f59340d7d637b069a13e03cf4bb924cf2"
+        }
+      ]
+    },
+    {
+      "name": "repair",
+      "type": "316ea5778286537df7212eff20f4c317030c77fbbf4995e7ab90cc8691cec0c4",
+      "body": "010856616c7665203137",
+      "record": "1ab8797df2bed461d89a20e64eca4d4e23b10269699ced58e3cec90151f31d96",
+      "edges": []
+    },
+    {
+      "name": "invoice",
+      "type": "316ea5778286537df7212eff20f4c317030c77fbbf4995e7ab90cc8691cec0c4",
+      "body": "020856616c7665203137",
+      "record": "27cb590f247afe351d8a50251e4aa33d2e1fea645f2033124a7645c3ae0559ba",
+      "edges": []
     }
   ],
   "rules": [
@@ -423,6 +489,21 @@
     "position": "9f540bb449bbaabaef7a800bafeade276c521ba6e1fc1533c74ff1ac8e147da1",
     "binding": "a7a4fdb5c4079ea18c74b4815834ae42710f24468fb1bc3bbe4a3e0ab3742f5b",
     "familyPurpose": "4c3733ab41173d7a42fb8ca63967be13a923e4f7b914fecb6b92c8868a58efc6"
+  },
+  "union": {
+    "c": "010c6d69786564207265766965778d303efba82ca159c612acecf332a8dea6ae0eedcb2ca7e9ee46deb017820e2e01733161accec75c734052303b12b5baa1b904836a0f30ab7573bdb1671ded168c010000",
+    "statement": "1ea083ff2af770746bb4f8cbb1c5553b60c73165097c623f47516e77d6a97308",
+    "purpose": "750ea28b159f8a467be289ee0c04d5ecc78a0eb0458aaa239e6a2315da2b728a",
+    "principal": "000000000000000000000000000000000000000000000000000000000000002a",
+    "subject": "fa3967eb9dcbde754ab5526d1442868622ac78a315b5540a0ea02e6fdb879cd9",
+    "position": "c3d0cf03598de3502c8e8a3b207b6ef5d03a8e126cb8c5703423a6573cc14579",
+    "binding": "db1292c00f41402fb20505f0c70b4d8111aa2a99fe3436024919246203c1e604",
+    "familyPurpose": "4c3733ab41173d7a42fb8ca63967be13a923e4f7b914fecb6b92c8868a58efc6"
+  },
+  "projection": {
+    "views": "316ea5778286537df7212eff20f4c317030c77fbbf4995e7ab90cc8691cec0c4",
+    "machine": "1ab8797df2bed461d89a20e64eca4d4e23b10269699ced58e3cec90151f31d96",
+    "payment": "27cb590f247afe351d8a50251e4aa33d2e1fea645f2033124a7645c3ae0559ba"
   },
   "bad": [
     {
@@ -544,6 +625,23 @@
     {
       "d": "03",
       "error": "UNSUPPORTED"
+    },
+    {
+      "type": "316ea5778286537df7212eff20f4c317030c77fbbf4995e7ab90cc8691cec0c4",
+      "body": "0100",
+      "error": "INVALID"
+    },
+    {
+      "bytes": "02",
+      "error": "UNSUPPORTED"
+    },
+    {
+      "bytes": "0100",
+      "error": "MALFORMED"
+    },
+    {
+      "d": "0203626164200101017101710474696d65026d7300020100",
+      "error": "MALFORMED"
     }
   ]
 }

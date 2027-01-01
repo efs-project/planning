@@ -36,11 +36,12 @@ function install(meaning, credit = 0, target = type('Review'), continuity = fals
   laws.set(id, { target, continuity, credit })
   return checked(id)
 }
-const bind = (at, expected, target, issuance = 0) => ({ op: 'BIND', at, expected, target, issuance })
+const local = 1n << 255n
+const bind = (at, expected, target, selector = key(0)) => ({ op: 'BIND', at, expected, target, selector })
 const mask = (at, expected) => ({ op: 'UNBIND', at, expected })
 const release = (at, expected) => ({ op: 'RELEASE', at, expected })
 const reuse = target => ({ op: 'REUSE', target })
-const withdraw = issuance => ({ op: 'WITHDRAW', issuance })
+const withdraw = issuance => ({ op: 'WITHDRAW', absolute: BigInt(issuance) })
 const unset = { state: 'UNSET', rev: 0, admission: 0, stored: null, selected: null }
 function start() {
   return { high: records.size, heads: new Map(), history: [], issues: new Map(), nonce: new Map() }
@@ -53,17 +54,28 @@ const active = (s, n, who, target) => {
 let accepted = 0, refused = 0
 function publish(state, effects, { who = alice, lane = 'direct' } = {}) {
   const s = structuredClone(state), finals = []
+  // The checked prefix advances. Only C1 freezes the absolute selector ceiling.
+  const startHigh = BigInt(state.high)
+  assert(startHigh + BigInt(effects.length) <= BigInt(Number.MAX_SAFE_INTEGER))
   if (lane === 'relayed') s.nonce.set(who, (s.nonce.get(who) ?? 0) + 1)
   for (const [i, action] of effects.entries()) {
     const require = (ok, why) => { if (!ok) throw Error(i + '/' + why) }
     const { op, at, target } = action
-    let { issuance } = action
-    // Abstract selector after envelope decoding. Only the resolved admission
-    // feeds credit checks. Preserve the selector separately in the action.
-    if (op === 'BIND' && typeof issuance === 'object') {
-      const { leaf } = issuance
-      require(Number.isInteger(leaf) && leaf >= 0 && leaf < i, 'local selector')
-      issuance = state.high + 1 + leaf
+    let issuance = 0
+    if (op === 'BIND') {
+      require(typeof action.selector === 'string' && /^[0-9a-f]{64}$/.test(action.selector), 'selector word')
+      const word = BigInt('0x' + action.selector)
+      if (word >= local) {
+        const leaf = word - local
+        require(leaf < BigInt(i), 'local selector')
+        issuance = Number(startHigh + 1n + leaf)
+      } else if (word !== 0n) {
+        require(word <= startHigh, 'absolute selector')
+        issuance = Number(word)
+      }
+    } else if (op === 'WITHDRAW') {
+      require(action.absolute > 0n && action.absolute <= BigInt(s.high), 'withdrawal bound')
+      issuance = Number(action.absolute)
     }
     const admission = ++s.high
     if (op === 'REUSE') {
@@ -100,6 +112,7 @@ function publish(state, effects, { who = alice, lane = 'direct' } = {}) {
               require(row.preserved === records.get(previous.stored).preserved, 'preserved')
           }
           if (law.credit) {
+            require(issuance !== 0, 'zero selector')
             require(active(s, issuance, who, target), 'credit')
             if (law.credit === 2) finals.push({ i, issuance, target })
           } else require(!issuance, 'unexpected credit')
@@ -183,12 +196,13 @@ for (const lane of ['direct', 'relayed']) {
 for (const credit of [1, 2]) {
   const at = install('credited review', credit), s = start()
   publish(s, [reuse(a)], { who: bob })
-  const theirs = s.high, mine = theirs + 1, second = mine + 1
+  const theirs = s.high
   publish(s, [reuse(a), reuse(b)])
-  reject(s, [bind(at, 0, a, theirs)], '0/credit')
-  reject(s, [bind(at, 0, a, second)], '0/credit')
-  reject(s, [withdraw(mine), bind(at, 0, a, mine)], '1/credit')
-  const choose = bind(at, 0, a, mine), replace = bind(at, 1, b, second)
+  const mine = s.history.at(-2).admission, second = s.history.at(-1).admission
+  reject(s, [bind(at, 0, a, key(theirs))], '0/credit')
+  reject(s, [bind(at, 0, a, key(second))], '0/credit')
+  reject(s, [withdraw(mine), bind(at, 0, a, key(mine))], '1/credit')
+  const choose = bind(at, 0, a, key(mine)), replace = bind(at, 1, b, key(second))
   if (credit === 1) publish(s, [choose, withdraw(mine)])
   else {
     reject(s, [choose, withdraw(mine)], '0/terminal credit')
@@ -197,13 +211,46 @@ for (const credit of [1, 2]) {
     publish(s, [withdraw(mine)])
   }
   assert.equal(head(s, at).selected, a)
-  assert.equal(s.history.find(r => r.admission === head(s, at).admission).action.issuance, mine)
+  const selected = s.history.find(r => r.admission === head(s, at).admission)
+  assert.equal(selected.action.selector, key(mine))
+  assert.equal(selected.resolvedIssuance, mine)
   assert(!active(s, mine, alice, a) && active(s, theirs, bob, a))
-  const t = start()
-  reject(t, [bind(at, 0, a, { leaf: 1 }), reuse(a)], '0/local selector')
-  publish(t, [reuse(a), bind(at, 0, a, { leaf: 0 })])
-  assert.equal(t.history.at(-1).resolvedIssuance, t.history.at(-2).admission)
-  assert.equal(head(t, at).selected, a)
+
+  for (const lane of ['direct', 'relayed']) {
+    const t = start(), opts = { lane }
+    publish(t, [reuse(a)], opts)
+    const H = BigInt(t.high)
+    const select = word => bind(at, 0, a, key(word))
+    reject(t, [select(0n)], '0/zero selector', opts)
+    reject(t, [select(1n << 256n)], '0/selector word', opts)
+    reject(t, [reuse(a), select(H + 1n)], '1/absolute selector', opts)
+    reject(t, [select((1n << 128n) + H)], '0/absolute selector', opts)
+    reject(t, [reuse(a), select(local | 1n)], '1/local selector', opts)
+    reject(t, [select(local | 1n), reuse(a)], '0/local selector', opts)
+    reject(t, [reuse(a), select(local | (1n << 128n))], '1/local selector', opts)
+    reject(t, [reuse(a), withdraw(H + 2n)], '1/withdrawal bound', opts)
+    const raw = structuredClone(t)
+    const sequence = [reuse(a), select(local), withdraw(H + 1n)]
+    if (credit === 1) {
+      publish(raw, sequence, opts)
+      assert.equal(head(raw, at).selected, a)
+      assert(!active(raw, Number(H + 1n), alice, a))
+    } else reject(raw, sequence, '1/terminal credit', opts)
+    reject(t, [withdraw(local)], '0/withdrawal bound', opts)
+    reject(t, [bind(old, 0, a, key(H))], '0/unexpected credit', opts)
+    // H resolves to the last committed issuance. H+1 cannot be predicted.
+    publish(t, [select(H)], opts)
+    assert.equal(t.history.at(-1).resolvedIssuance, Number(H))
+    publish(t, [reuse(a), bind(at, 1, a, key(local | 0n))], opts)
+    assert.equal(t.history.at(-1).action.selector, '8' + '0'.repeat(63))
+    assert.equal(t.history.at(-1).resolvedIssuance, t.history.at(-2).admission)
+    assert.equal(head(t, at).selected, a)
+    publish(t, [bind(at, 2, a, key(H))], opts)
+    assert.equal(t.history.at(-1).resolvedIssuance, Number(H))
+    publish(t, [reuse(b), reuse(a), bind(at, 3, a, key(local | 1n))], opts)
+    assert.equal(t.history.at(-1).resolvedIssuance, t.history.at(-2).admission)
+    assert.equal(t.nonce.get(alice) ?? 0, lane === 'relayed' ? 5 : 0)
+  }
 }
 
 // A handoff is a checked convention for the application. The two positions

@@ -127,4 +127,40 @@ contract T2Test {
         (bool ok, bytes memory result) = address(this).staticcall(callData);
         require(ok && result.length == 32 && abi.decode(result, (uint256)) == 1);
     }
+
+    // Same synthetic activation as activation.mjs, using Solidity's own ABI encoder.
+    struct Binding { bytes32 rule; Unit executor; bytes32 init; }
+
+    function unit(uint160 i) private pure returns (Unit memory) {
+        bytes memory number = i < 10 ? abi.encodePacked(bytes1(uint8(48+i)))
+            : abi.encodePacked("1", bytes1(uint8(38+i)));
+        return Unit(address(i), keccak256(bytes.concat(bytes("mock code "), number)),
+            i == 1 ? keccak256("upgrades enabled") : keccak256("fixed"));
+    }
+
+    function execution(uint256 rev, uint160 dispatcher) private pure returns (bytes32) {
+        Binding[] memory binding = new Binding[](1);
+        binding[0] = Binding(keccak256("rule"), unit(11), keccak256("initial state"));
+        uint256[14] memory limits = [uint256(4096),4096,4096,4096,16,4096,256,16,8,64,4096,150000,300000,4096];
+        uint256[] memory dynamicLimits = new uint256[](14);
+        for (uint256 i = 0; i < limits.length; ++i) dynamicLimits[i] = limits[i];
+        bytes32 acceptance = h("efs/t2/accept", abi.encode(
+            unit(4), unit(5), unit(6), unit(dispatcher), unit(8), binding, dynamicLimits));
+        bytes32 index = h("efs/t2/index", abi.encode(
+            h("efs.graph.map.1", hex"0100"), keccak256("G1"), uint256(1), unit(10)));
+        bytes32 obligations = keccak256("all mock obligations");
+        require(h("efs/t2/required", abi.encode(index, obligations)) ==
+            0x9835a0bedd15f37c85037f7c9b9625c0924413ff8b441160629ab168a625e439);
+        return h("efs/t2/exec", abi.encode(keccak256("mock origin"), address(100), rev,
+            unit(1), unit(2), unit(3), acceptance, index, unit(9), obligations));
+    }
+
+    function testReviewPreimage() public pure {
+        bytes32 a = execution(1, 7);
+        bytes32 b = execution(2, 12);
+        require(a == 0x787557a0a842b58384b74330902dcdcf19c3a5fa4bd09c5fc4ad495c51589c79);
+        require(b == 0x04306a8833bdd78b758a2bcbec2c4dcb2bdb7bf00d86856f4367024c9800e0d2);
+        require(h("efs/t2/change", abi.encode(keccak256("mock origin"), uint256(1), a, uint256(2), b)) ==
+            0xd0d92e0b7830c1d6711b1fd5979832aac96755d1ea21a89de622bca7e7d19d14);
+    }
 }
