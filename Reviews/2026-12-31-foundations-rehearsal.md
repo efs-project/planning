@@ -35,7 +35,9 @@ Each row names the person responsible for the **answer**, not an extra writer. C
 
 ### 3. Take away our infrastructure
 
-**Continuity design · Librarian.** Start alongside §1, before choosing formats. Draft destination: `Designs/efsv2/continuity.md`. Bring Architect a [retention plan](2026-12-31-forever-library/preservation.md#what-has-to-survive-the-first-use) for each claim: which fact must exist by signing, installation, publication or adoption, who retains it (ledger, publisher, reader or independent keeper), what must be renewed and by when, and what becomes public. Keymaster checks authority and Privacy Protector checks disclosure. Separate three starting points: a saved archive, an exact citation, and only an address. For each, show what can be found, understood, verified and edited. Do not assume an address alone suffices.
+**[Continuity design](../Designs/efsv2/continuity.md) · Librarian.** Start alongside §1, before choosing formats. Bring Architect a [retention plan](2026-12-31-forever-library/preservation.md#what-has-to-survive-the-first-use) for each claim: which fact must exist by signing, installation, publication or adoption, who retains it (ledger, publisher, reader or independent keeper), what must be renewed and by when, and what becomes public. Keymaster checks authority and Privacy Protector checks disclosure. Separate three starting points: a saved archive, an exact citation, and only an address. For each, show what can be found, understood, verified and edited. Do not assume an address alone suffices.
+
+[Offline comparison](2026-12-31-continuity/README.md) · The reader recovered the exact diagrams for A and B from their inventories and refused a same-name substitute. A new editor produced C in a local model. The exercise supplied both the archive and the trust inputs. Repeat with a real File, an independently authenticated source, a separate keeper and another implementer’s reader. Publish C through the joined build.
 
 | Lead · register | Hand over | What the joined build must still show |
 |---|---|---|
