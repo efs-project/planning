@@ -18,6 +18,7 @@ node relations.mjs
 node activation.mjs
 node era.mjs
 node budget.mjs
+node continuation.mjs
 node sponsor.mjs
 node catalogue.mjs
 tsc --strict --noUncheckedIndexedAccess --noEmit --target es2022 --module esnext sdk-check.ts author.ts
@@ -57,6 +58,7 @@ cp T2.t.sol Lane.t.sol "$trial/test/"
 | [SDK](sdk-check.ts) | 180 checks including 81 page-size combinations | Synthetic streams, continuation, guard words, publication cuts, historical membership, fork-specific credit and invalidation. No released SDK or provider calls. |
 | [Multilingual catalogue](catalogue.mjs) | Two List matches and two Set matches at the expected concrete paths. A different Work cannot replace the draft's base. | Preverified rows, literal UTF-8, trusted cursors, simulated restart. One translation collection at a time. |
 | [Decoding allowance](budget.mjs) | Visit counts 4,095 and 4,096 fit. 4,097 does not. A 2,050-item edit fits under the revised logical limits. | Counts on fixture trees. Includes independent body and occurrence boundaries. No transaction gas measurement. |
+| [Continuation](continuation.mjs) | 1,358 pairs require 4,096 visits at the root and 4,097 in a child. A fixed 4,029-element Bool list exceeds the child byte budget by one. | Serialized bodies and exact prior links. Counts 32 walks over 17 Records and shows why a reduced limit can block a much smaller edit. Logical work only. |
 | [Sponsored index](sponsor.mjs) | 7 distinct Type rows, 7 postings, 115 admissions. Compare older and newer cuts with separate replay. | Trusted exact stream and ancestry. Includes interrupted work, unfinished predecessor refusal, takeover, funding and generation change. |
 | [Identity and execution eras](era.mjs) | Both activation and rollback retain a stop at nonce zero. Losing the VM schedule or original external witness withholds reproduction. | Synthetic authority book, trusted history and invented operation costs. No proof verification. |
 

@@ -60,6 +60,7 @@ function activate(m, report = parity(m)) {
   assert(!sealed(active), 'surrendered')
   assert.equal(m.revision, active.revision+1)
   assert(approvals.has(change(active,m)), 'approval')
+  assert(active.limits.slice(0,7).every((v,i)=>m.limits[i]>=v), 'retained input capacity')
   assert.equal(m.map, A.map)
   assert.equal(m.obligations, A.obligations)
   for (const k of ['registry','factory','bindings']) assert.deepEqual(m[k], A[k])
@@ -85,6 +86,12 @@ assert.equal(hashes(A).index,hashes(earlierSchedule).index)
 assert.equal(encode(A.interpreter), encode(B.interpreter))
 assert.equal(hashes(A).index, hashes(B).index)
 assert.notEqual(hashes(A).acceptance, hashes(B).acceptance)
+for (let i=0;i<7;i++) {
+  const shrink = {...B, limits:B.limits.map((v,k)=>k===i?v-1:v)}
+  approve(A,shrink)
+  assert.throws(()=>activate(shrink), /retained input capacity/)
+  assert.equal(active,A)
+}
 approve(A,B)
 assert.throws(() => activate({...B, dispatcher:unit(12,'changed config')}), /approval/)
 assert.throws(() => activate(B,{...parity(B), coversInstalled:false}), /required support/)

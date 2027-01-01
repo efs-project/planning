@@ -484,4 +484,5 @@ function compare(vectors) {
   console.log('Verified', vectors.rules.length, 'Rules,', vectors.types.length, 'Types,',
     vectors.records.length, 'Records,', occurrences, 'occurrences and', vectors.bad.length, 'negative cases.')
 }
-compare(JSON.parse(readFileSync(new URL('./vectors.json', import.meta.url), 'utf8')))
+export { parseDefinition, inspectValue }
+if (import.meta.main) compare(JSON.parse(readFileSync(new URL('./vectors.json', import.meta.url), 'utf8')))
