@@ -32,11 +32,42 @@ The friend keeps one entry in the same place in their Lens. The old links, posts
 
 Offer three separate choices.
 
-- **Move control.** Keep A visible as Alice's name. Review the new account and each permission that will continue. By default end old grants. With explicit preservation require a fresh request from each retained actor. A pending proposal leaves the existing manager in control.
+- **Move control.** Keep A as the address of Alice's home. Review the new account and each permission that will continue. By default end old grants. With explicit preservation require a fresh request from each retained actor. A pending proposal leaves the existing manager in control.
 - **Stop after loss.** Use a previously authorized recovery path independent of the lost account. First stop the old manager and existing grants here. Accept a replacement separately. If the successor fails to accept, show **Stopped here, no replacement yet**. Show other sources separately. With no remaining controller or recovery authority, keep existing work readable and say control may be lost.
 - **Start a separate profile.** Leave A alone. Offer a separate context for the new profile. Never copy private Lenses, family access, backups, device grants or drafts on the strength of a public association. Distinct bylines can still be linked by observers.
 
-A stays the public name. Moving control does not move money. For an address reported stolen, keep a warning on the old home and require a separately verified payment destination. Do not redirect payments automatically.
+A stays the address of the home. Moving control does not move money. For an address reported stolen, keep a warning on the old home and require a separately verified payment destination. Do not redirect payments automatically.
+
+### Connect and add a device
+
+**Connect** gets an account and chain from a wallet. It can reveal that account to the app. It creates no EFS registration. A [home can already have material filed by others](https://github.com/efs-project/contracts-v2/blob/92adebed/test/readers/Homes.t.sol#L35-L52) before Alice ever visits. Only count Alice's own verified acts as hers.
+
+For one example source and an ordinary key, the [SDK calculation](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/protocol/keys.ts#L25-L43) gives these values. The author ID is the address padded on the left with 12 zero bytes. Keep the source alongside it. A contract account uses a different, source-dependent calculation.
+
+```text
+Home A      0x1111222233334444555566667777888899990000
+Author A    0x0000000000000000000000001111222233334444555566667777888899990000
+Wallet B    0x9999888877776666555544443333222211110000
+```
+
+On a fresh phone, offer **Use an existing profile** and **Start separately** before the first write. Locally saved profiles, a pasted home link or a pairing code can help find A. A name or code alone gives no authority. If this account already has suitable access, show **Posting as Alice · using B · on this network**. Otherwise offer **Add this device** from an authorized session. Review the home, new key, network, limits, expiry and public links before sharing the pair. Approve a separate posting key so Alice can remove just that phone later. Copying one key to two devices cannot provide independent removal. A new phone with no local history cannot reliably guess the right profile.
+
+**Accidental duplicate.** Connected B without writing? Switch back. Published as both? Choose the preferred home for future work and offer a local combined view. For a public link, preview what could remain discoverable and require approval from both homes. Keep each old credit, grant, vote and saved Lens entry in place. Linking two pages by itself grants no control. Never send a suspected pair to a matching service in the background.
+
+### Names people can read
+
+Follow the [display order](../../Brainstorms/2026-12-20-pm-address-homes.md) of ENS, EFS name, built-in label and address. Keep the full address and network inspectable. The [current client](https://github.com/efs-project/client-v2/blob/3b7b04e4a/apps/web/src/platform/account-names.ts#L68-L100) leaves the first two lookups unwired.
+
+- **ENS.** Resolve a typed name for discovery. Check [both directions](https://docs.ens.domains/web/reverse/) on the relevant network for a primary name. Save the confirmed source and author in the Lens. If `alice.eth` [changes](https://docs.ens.domains/web/resolution/) from A to B, new lookups can find B. Old references stay with A. Even if B manages A, never borrow B's primary name for A. On a reported theft, distinguish the wallet's current ENS record from the EFS author's chosen label.
+- **EFS.** Try **Edit profile → Display name** as a public, changeable label issued for A under its current authority. Allow duplicates. [Bob can also label A](https://github.com/efs-project/contracts-v2/blob/92adebed/test/consumer/DisplayName.t.sol#L563-L583). Show his label as Bob's choice when the reader's Lens uses it. A label that looks like an ENS name earns no ENS verification. A unique handle registry is a separate question.
+
+### A lost phone and a stolen main wallet
+
+[Recovery setup is optional](owner-rulings.md#optional-recovery-and-a-reminder-after-a-few-edits). Offer it early. If still unprotected after a few edits, show **Keep publishing if you lose your wallet** with **Set up recovery** and **Later**. Explain who could take control, what becomes visible and how to check the backup works. A dismissible reminder can use local progress. Avoid publishing a reminder counter.
+
+- If Alice loses a phone with its own posting permission, revoke that permission. Her laptop still works. A queued phone post arriving after revocation fails.
+- If her main wallet is stolen, a previously authorized independent recovery method can suspend all existing access to this byline, even after a competing manager change. Restore to B separately. This only protects the EFS authority covered by the rule. A destination can show **Warning received** until it verifies and enforces the stop, then **Stopped here**. An unreachable destination stays **Unknown**.
+- If the only key is gone, a report alone cannot authorize a stop. If Alice and a thief both hold it, either could sign a self-stop or try to establish control first. The [starting paper](keys-and-accounts.md) allows a final self-stop and risks permanent lockout. The [experimental path](../../Reviews/2026-12-31-controller-handoff/README.md) requires prior independent recovery and leaves an unprotected holder without that remedy. Compare both before promising a universal stop button.
 
 ## The division of work
 
@@ -101,6 +132,10 @@ A guest starts at an exact issuance. At one authenticated source state, walk the
 | This wallet may send now | Fresh source-specific policy, current account verification, unresolved attempt checks and authorization for the full proposed effect | Hold the write. A historical receipt conveys no current power. |
 | The listing is complete | Verified unbroken coverage of the named predicate and scope at the same state | Offer retry or show the covered portion. Never turn a missing page into absence. |
 
+**What a guest should learn.** Alice posts the same invitation twice. A guest should be able to verify the second publication under A after a phone is revoked. For a claim of limited access, the guest should also be able to verify that a valid posting permission covered every effect of that second publication when accepted. Merely proving that some phone had permission that day would let an unrestricted action look like a limited one.
+
+**Privacy check for the next test.** Give a fresh reader only the source proof and an authenticated decision for that exact publication, without a roster, device identifier, grant number, backup contact or original wallet service. Compare it with a publication of identical text using unrestricted authority. Only the first should prove limited use. Remove the decision and any equivalent proof. Both should keep verified credit with permission unknown. Repeat with a copy. The [current diagnostic](../../Reviews/2026-12-31-controller-handoff/cold.mjs) uses a credential and grant, so this smaller proof remains unproven. Compare what the proof adds to public setup, transaction inputs and events. Even one known eligible key can identify the likely signer. Never present this as proof of who held a device.
+
 **Lenses.** Keep the chosen Principal once, with original priority, purposes and mask policy. Control changes need no replacement of the friend's Lens. Current curation and the public history of authorship answer different questions. Preserve non-visible decisions in a verified walk, or recheck earlier choices for later candidates. [Two complete window listings can hide the difference](../../Reviews/2026-12-31-lens-presence/boundary.md). Extra presence filters can stay disposable. No permanent bitset follows.
 
 **Sync.** Bob can publish the same bytes in another Realm. A reference to the original must name its source, occurrence and proof. A source signature alone does not establish source acceptance. A shared Record alone does not prove copying. A destination that wants to assert the link must authenticate that pairing. Show Alice's verified original, Bob's separate local publication and any relays independently. Never replay Alice's bindings or grant Bob her permissions. Keep the historical wallet and enforcement evidence, acceptance rules and preimages, necessary ordered state, renewal material and independently authenticated checkpoints. [Evidence and offline reader](../../Reviews/2026-12-31-controller-handoff/README.md#what-the-offline-reader-checked)
@@ -119,7 +154,7 @@ The [unchanged control and experimental path](../../Reviews/2026-12-31-controlle
 ### Open questions
 
 - **Who can complete a planned move?** The [December starting paper](keys-and-accounts.md) gives appointment to the backup. Prefer a current manager and a consenting successor for an ordinary planned move, subject to any previously chosen recovery approval. Keep a backup-only policy available. A stolen manager can initiate a move under the first policy. Its successor must still be stoppable by the independent recovery rule. Surface this tradeoff for James before adoption.
-- **What happens on loss?** Offer optional recovery at setup with a clear warning if skipped. Require recovery authorization to replace recovery itself. Prefer immediate protective stop, separate restoration, and re-entry of a mistaken or retired key only as a fresh appointment. Decide no-backup finality, the threshold, disclosure of recovery participants, delays, contested successors and portability before permanence. One publicly named backup in a test is insufficient grounds to mandate that model.
+- **What happens on loss?** Require recovery authorization to replace recovery itself once set. Prefer immediate protective stop, separate restoration, and re-entry of a mistaken or retired key only as a fresh appointment. Decide no-backup finality, the threshold, disclosure of recovery participants, delays, contested successors and portability before permanence. One publicly named backup in a test is insufficient grounds to mandate that model.
 - **What must be public?** Prefer a verifiable scope result for ordinary limited actions. Require an individual credential only when the use case actually needs it. Decide how to prove execution without a public roster and what each independent reader must retain. A full EFS wallet, global device graph, universal identity ID or permanent Lens filter is not required by the current evidence.
 
 **Review disposition.** Ready for comparison at the named seams. This draft authorizes no implementation, permanent data, signing format or rollout. [A1/A2](freeze-register.md) and dependent preservation and activation checks remain open. Keep the July [KEL](kel.md), [December draft](keys-and-accounts.md), [posting proposal](posting-keys-and-copied-authorship.md), [wallet standards and research](../../Reviews/2026-12-31-chosen-byline/sources.md) and [6529 comparison](../../Reviews/2026-12-31-lens-presence/README.md#what-to-borrow) as design inputs.

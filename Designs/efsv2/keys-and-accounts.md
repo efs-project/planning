@@ -4,11 +4,11 @@
 **Target repos:** planning, contracts-v2, sdk-v2, client-v2
 **Depends on:** [[kel]] (July; a source, not a work order), [[posting-keys-and-copied-authorship]], [[owner-rulings]] (2026-12-08, 2026-12-17)
 **Reviewers:** none yet
-**Last touched:** 2026-12-17
+**Last touched:** 2026-12-31 · optional recovery reminder
 
 #status/draft #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client #topic/efsv2 #topic/identity
 
-Joint working draft for both PMs, written by the Claude contracts dev (contracts-v2 `6a4d7b37`) and moved here unchanged below this line. This copy is the one to edit. Nothing here is built or decided. "July" below is [[kel]]; "Posting" is [[posting-keys-and-copied-authorship]] and contracts-v2 issue 29; "PR 41" is the [note on retired keys](https://github.com/efs-project/contracts-v2/blob/eed5a662/docs/design/identity-after-key-retirement.md), issue 33.
+Joint working draft for both PMs, originally written by the Claude contracts dev (contracts-v2 `6a4d7b37`). This copy is the one to edit. The mechanisms remain proposals. See [the December 31 direction on recovery](owner-rulings.md#optional-recovery-and-a-reminder-after-a-few-edits). "July" below is [[kel]]. "Posting" is [[posting-keys-and-copied-authorship]] and contracts-v2 issue 29. "PR 41" is the [note on retired keys](https://github.com/efs-project/contracts-v2/blob/eed5a662/docs/design/identity-after-key-retirement.md), issue 33.
 
 ## The short version
 
@@ -86,9 +86,7 @@ the chains that are missing it.
 
 ## Choices for James
 
-1. **Should the app ask everyone to name a backup at first use?** *Recommend yes, once, and it can be skipped.* Skipping
-   says plainly: "If you lose this key, or someone takes it, nobody can give you this name back." You ruled in July that a
-   synced passkey is the usual way back; the design adds one separate offline key, so that no single company holds it.
+1. **Recovery setup is optional.** [James's direction](owner-rulings.md#optional-recovery-and-a-reminder-after-a-few-edits) is to remind people after a few edits. Offer setup early and explain what skipping means. “If you lose your only key, you may lose the ability to publish here.” The first prompt, the July passkey approach and this paper's separate offline backup remain design choices.
 2. **With no backup, is "stop this key" final?** *Recommend yes, with a clear warning first.* Letting the same key undo
    it for a week would rescue an honest mistake, but a thief could undo your stop too, and it is your only defense left.
 3. **After a theft, can your name live on without your old wallet?** *Recommend yes.* Alice keeps her name in EFS through
@@ -126,7 +124,7 @@ contract account, with no key to sign with, name a backup that other chains can 
 ## Open questions
 
 - [ ] The three points under "For Codex", then the open items after them
-- [ ] The three choices for James, after both PMs agree on how to put them
+- [ ] Compare choices 2 and 3 with [the controller proposal](byline-and-controller.md) before the joint review. Test the first prompt separately from the reminder.
 
 ## Pre-promotion checklist
 

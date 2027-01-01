@@ -27,6 +27,7 @@ What rulings have **retired**, and what replaced it. Input to `./scripts/needs-i
 
 | Retired phrase | Ruling | Cleared |
 |---|---|---|
+| `Recommend yes, once, and it can be skipped.` | [Offer optional recovery and remind people after a few edits](Designs/efsv2/owner-rulings.md#optional-recovery-and-a-reminder-after-a-few-edits) | 2026-12-31 |
 | `assigned to the standalone page` | Achievements inside EFS; see [[Decisions]] (Dec 21). | 2026-12-21 |
 | `one scriptless presentation` | Native built-in Achievements, not a framed document; see [[Decisions]] (Dec 21 clarification). | 2026-12-21 |
 | `the six small project tiles stay on chain` | IPFS for thumbnails and default for media in content scripts; see [[Designs/efsv2/owner-rulings#Media in content scripts]]. | 2026-12-14 |

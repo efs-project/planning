@@ -1534,3 +1534,11 @@ The immediate goal is to get EFS used for public data. Longer term, people shoul
 Visibility to RPC providers is an accepted tradeoff for current public use. Light clients are a hope for improvement and running a separate chain is an option to explore. No particular technology, privacy guarantee or change to release gates was selected. [Privacy research and proposed checks](../../Privacy/README.md).
 
 — stated by @james, 2026-12-31
+
+### Optional recovery and a reminder after a few edits
+
+Keep getting started simple. People can start using EFS without setting up recovery. Let them add a recovery method if they choose. Nudge them after a few edits if they still have none.
+
+James also supports disabling a lost or stolen key in EFS and syncing the loss to other chains, continuing the [December 17 direction](#an-address-is-the-name-a-key-retirement-should-travel-identity-belongs-in-the-kel-design). This leaves open who can stop a sole compromised key, mistakes and restoration, and how each destination verifies a stop. No approval of a particular backup, reminder count, account merger, proof format or freeze.
+
+— ruled by @james, 2026-12-31
