@@ -179,6 +179,8 @@ Two ideas from [HN](https://news.ycombinator.com/item?id=51105149) belong togeth
 
 ## A one-click library
 
+**Jan 1 · [What does Open do?](2027-01-01-elastos.md#follow-one-double-click)** Library, Documents and an emulator expose different consequences behind the same gesture. Can a guest choose another renderer for a published map without sharing their save, installing a tool or launching the game? Try the same request through an agent. Let the reader decline a remote service and keep reading locally.
+
 **Dec 29, 2026 · Product direction to explore, not another client or a change of pilot.** Give a whole shelf to things you can *do*. A curator can put the same runnable example on that shelf, next to a screenshot in a Wiki, and halfway down a tutorial. Think of “Run this example” as the interactive equivalent of quoting a paragraph. Keep the subject, the exact setup and the reader's work separate.
 
 | What you could open | What the example teaches us |
