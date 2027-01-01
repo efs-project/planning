@@ -54,3 +54,5 @@ timeout 300 env FOUNDRY_PROFILE=shanghai forge test --offline -j 2 --match-path 
 ```
 
 During setup a partial export omitted a fixture imported by the harness. The first direct-caller run also triggered the ledger's [constructor guard](https://github.com/efs-project/contracts-v2/blob/92adebed/src/core/LedgerCore.sol#L157-L166) because the test set only the sender. The repeat used the full test tree and simulated both sender and origin for ordinary accounts. The final runs had existing compiler warnings in imported sources. No product files were modified.
+
+**Follow-up on the caller claim.** The number alone does not name a credential. Combined with complete enrollment history it can distinguish one. See [the controlled comparison and batch test](disclosure.md) for this limit and the expanded reproduction.
