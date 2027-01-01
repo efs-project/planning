@@ -4,6 +4,10 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ## Contents
 
+### Continuity (2026-12-31)
+
+- [Chicago guide recovery and a new edit](./2026-12-31-continuity/README.md) · [What must survive at each step](../Designs/efsv2/continuity.md) · Later keepers, changed diagrams, historical credit, evidence renewal and external ranges.
+
 ### Identity and wallet policy (2026-12-31)
 
 - [Identity implementation handoff](./2026-12-31-identity-build/README.md) · [What could still go wrong for Alice?](./2026-12-31-identity-build/REVIEW.md) · [Follow any byline](./2026-12-31-identity-build/ROUTE.md#follow-any-one-byline) · Revocation during an update, recovery and old wallet approvals.

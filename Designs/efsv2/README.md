@@ -10,6 +10,8 @@ without passing the greenfield requirements and product traces.
 
 ## Read this on a phone
 
+**[Continuity](continuity.md)** · [A Chicago guide after the host is gone](../../Reviews/2026-12-31-continuity/README.md). What to keep at publication and adoption so a new reader can recover the right diagram, verify credit and make the next edit. Under review.
+
 **Identity · December 31** · [Alice changes wallets and keeps her byline](byline-and-controller.md) · [A lost response, an old grant and an offline reader](../../Reviews/2026-12-31-controller-handoff/README.md). [Implementation handoff and runnable checks](../../Reviews/2026-12-31-identity-build/README.md). A1 and A2 stay open.
 
 **[Type system implementation specification](type-system.md)** · [Byte vectors and executable comparisons](../../Reviews/2026-12-31-types-spec/README.md) · [Twelve review perspectives and revisions](../../Reviews/2026-12-31-types-spec/REVIEW.md) · A fresh build covering native IDs, admission, protected relationships, indexing and SDK behavior. Under review.
