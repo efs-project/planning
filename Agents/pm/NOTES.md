@@ -43,6 +43,7 @@ save a useful idea. Check the owning design and existing issues first.
 - **Funding:** On Tuesday, check the latest [Funding PM review](../../Grants/README.md#review-cadence). What moved closer to payment? Compare the best grant and paid opportunity with delivery capacity. If Monday was missed, cover urgent deadlines first. Check the actual run before inferring a miss from a quiet tracker. Keep the daily watch for changes, timely reminders and decisions that need the 48-hour follow-up. Combine alerts. Don't reopen declined work or duplicate the [application tracker](../../Grants/proposals.md).
 
 - First Tuesday of each month from Jan 5, 2027 · Strategist: check the [6529 watch](../../Reviews/2026-12-29-6529/mission.md#watch-for-changes) in the usual review. Prefer a new receipt or changed assumption over a general news recap. [Questions to revisit](../../Ideas.md#questions-to-revisit) links the related home and FAQ trials.
+- In that same review, look for one working substitute by **job**, not brand. Start with [a rival reader recovering a club’s chosen guide](../../Reviews/2027-01-01-bitsocial/strategy.md#the-rival-reader-test). Include ordinary tools and combinations. Surface only evidence that changes what to borrow, interoperate with, stop building or test next. No separate roundup.
 
 - Dec 29, 2026 → Jan 5, 2027 · [Handoff trial](../../Reviews/2026-12-24-efs-organization/pilot.md#one-trial-using-existing-reviews)
   at the regular PM pass. Start with [client #244](https://github.com/efs-project/client-v2/issues/244).
