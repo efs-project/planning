@@ -15,6 +15,12 @@ Rows touched:
 Next check:
 ```
 
+## 2027-01-01 - Basis Fellowship
+
+[Mark Khrapko](https://markkhrapko.com/) links to the [program](https://basisfellowship.org/). Its public founding cohort names Ayush Noori and Jesse Michel. Public listing is optional, so those names are neither a cohort count nor proof of disbursement. The separate USD 3,000 possibility is discretionary, not a consolation payment every applicant earns.
+
+The [form](https://basisfellowship.org/apply) asks for four short answers and supports later updates. No budget, pitch recording or written work plan required. Start with [the recorded front-page vote](https://www.youtube.com/watch?v=CWbOD9pfNOg&t=388s) and [Humanode's description](https://blog.humanode.io/efs-on-humanode-onchain-file-system/): choosing a default did not remove the other work. A second maintainer completing an independent recovery would be new evidence. No public decision or payment timeframe found.
+
 ## 2026-12-31 - Filecoin docs edition recovery
 
 [RFP 7](https://www.filpgf.io/rnd/#rfp-7) wants an operator for the repo, deployment, release updates, contribution review and documentation quality for coding agents. It calls for separate pricing of optional work, not necessarily standalone bids for it. The [form](https://app.filpgf.io/programs/1505/apply) says reviews for submissions after Dec 15 start Jan 7. A response is not payment.
