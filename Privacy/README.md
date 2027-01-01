@@ -14,6 +14,7 @@ Public data is the present use. An OS for families, individuals and private orga
 | Files, comments, private feeds or group membership | [One picture, two circles](foundations.md) · [Product comparisons](family.md) |
 | What actually went on the wire or into a topic | [Two offline checks](checks/README.md) |
 | Archiving and a person's later choices | [First publication and withdrawal](../Reviews/2026-12-31-family-edition/README.md) · [2076 and 2126](foundations.md#the-lifetime-test) · [One-recording export test](checks/heir.md) |
+| Replacing a phone, cancelling an invitation or restoring a backup | [What could the old phone already read?](checks/invitation.md) · [Wallet rotation and recovery](community.md#rotation-and-history-sharing) |
 | Research, core developers, X and practitioner discussions | [Community map and first evidence trail](community.md) |
 
 ## 31 December 2026 baseline

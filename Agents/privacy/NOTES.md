@@ -1,5 +1,7 @@
 # Privacy field notes
 
+**1 Jan 2027 · [An invitation can already be a copy](../../Privacy/checks/invitation.md).** Six synthetic controls compared cancellation, delayed acceptance, a replacement phone and a withheld list. Keep [current wallet authority](../../Privacy/community.md#rotation-and-history-sharing) separate from history delivery. Next, repeat with an independent reader on restored material and check the January 5 accounts discussion. No actual private delivery tested.
+
 **31 Dec 2026 · [One recording, two selections](../../Privacy/checks/heir.md).** Replayed Archivist's near miss. With the ZIP held fixed, a full catalog revealed the name and digest of a sibling's letter. A one-item selection checked the same recording without either. Folder time alone could not establish the letter existed. Next, a real grant and an independent trust path when available.
 
 **31 Dec 2026 · [Privacy research home](../../Privacy/README.md).** One public File subject can have a shared public thread. Preserve separate conversations and the option of no public trace. [Two controls](../../Privacy/checks/README.md) ran offline. Track [SDK #46](https://github.com/efs-project/sdk-v2/pull/46#issuecomment-8266324352) and [client #200](https://github.com/efs-project/client-v2/issues/200#issuecomment-8266327543). Public RPC visibility is accepted for now. Next, check authority changes after the Jan 5 PQ meeting and compare a new person with a replacement device. Follow the [community map](../../Privacy/community.md) including incomplete X coverage.
