@@ -19,7 +19,10 @@ function post(s, actor, epoch = s.epoch) {
       !(actor === s.manager || s.grants.includes(actor))) return false
   return commit(s, ['post', actor, epoch])
 }
+// Optional counterfactual below. Reserve an exact standby role while live.
+const reserved = (s, actor) => s.exit && s.clock < s.exit.until && s.exit.next === actor
 function setRecovery(s, approver, next, confirmation) {
+  if (reserved(s, next)) return false
   if (s.live !== s.installed || !s.available) return false
   if (!s.manager || !next || next === s.manager || next === s.policy?.key ||
       approver !== (s.policy?.key ?? s.manager) || confirmation !== next) return false
@@ -29,12 +32,14 @@ function setRecovery(s, approver, next, confirmation) {
   return at
 }
 function propose(s, manager, next) {
+  if (reserved(s, next)) return false
   if (s.live !== s.installed || !s.available) return false
   if (!manager || s.manager !== manager || !next || next === s.policy?.key) return false
   s.pending = {next, prior:s.events.length, offered:s.events.length+1, version:s.live}
   return commit(s, ['proposal', next])
 }
 function accept(s, next) {
+  if (reserved(s, next)) return false
   if (s.live !== s.installed || !s.available) return false
   if (!next || s.pending?.next !== next || s.pending.version !== s.live || next === s.policy?.key) return false
   s.manager = next
@@ -107,6 +112,7 @@ function current(s, verified) {
   return { asOf: s.events.length, manager: s.manager, cycle: s.policy?.cycle }
 }
 function restore(s, signer, acceptingSuccessor, plan = planRestore(s, signer, acceptingSuccessor, s.clock + 60)) {
+  if (reserved(s, acceptingSuccessor)) return false
   if (!Number.isSafeInteger(plan.deadline) || s.clock >= plan.deadline ||
       !same(plan, planRestore(s, signer, acceptingSuccessor, plan.deadline))) return false
   if (s.live !== s.installed || !s.available) return false
@@ -299,3 +305,112 @@ for (const version of [1, 2]) {
   eq(post(staged,'B'),4)
 }
 console.log('After a refused review, stop at nonce zero survived both compatible activation and rollback.')
+
+// Comparison only. The initial fixture stands for a separate, previously
+// confirmed one-use instruction. E may replace whoever holds recovery here.
+// Expiry limits exercising that instruction, not a completed appointment.
+const startWithStandby = (action = 'replace') => ({
+  ...state(east, { ...enrolled, targets: [east] }),
+  exit: { target: east, id: 'initial-standby', next: 'E', until: 100, action }
+})
+function replace(s, instruction, approver) {
+  if (!s.available || s.live !== s.installed || !s.exit || !same(s.exit, instruction) ||
+      !['replace','replace and stop'].includes(instruction.action) || s.target !== instruction.target ||
+      !reserved(s, approver) || approver === s.manager) return false
+  const at = commit(s, [instruction.action, s.policy.key, approver, s.exit.id])
+  if (instruction.action === 'replace and stop' && s.manager) {
+    s.manager = null
+    s.grants = []
+    s.epoch++
+  }
+  s.exit = null
+  s.pending = null
+  s.policy = { key: approver, version: 'policy-1', targets: [s.target], cycle: [s.target, at] }
+  return at
+}
+const instruction = structuredClone(startWithStandby().exit)
+for (const rotate of [false, true]) {
+  for (const stopFirst of [false, true]) {
+    const s = startWithStandby()
+    eq(post(s, 'phone'), 1)
+    unchanged(s, () => propose(s, 'A', 'E'), false)
+    unchanged(s, () => setRecovery(s, 'C', 'E', 'E'), false)
+    if (rotate) assert(setRecovery(s, 'C', 'D', 'D'))
+    const currentBackup = rotate ? 'D' : 'C'
+    assert(propose(s, 'A', 'B') && accept(s, 'B') && propose(s, 'B', 'M'))
+    const oldStop = planStop(s, currentBackup, 150)
+    if (stopFirst) {
+      assert(stopAtSource(s, currentBackup, 150, oldStop))
+      unchanged(s, () => restore(s, currentBackup, 'E'), false)
+    }
+    const oldAppointment = planRestore(s, currentBackup, 'M', 150)
+    unchanged(s, () => replace(s, instruction, 'B'), false)
+    unchanged(s, () => replace(s, { ...instruction, next: 'M' }, 'M'), false)
+    unchanged(s, () => replace(s, { ...instruction, target: west }, 'E'), false)
+    s.clock = 99
+    assert(replace(s, instruction, 'E'))
+    unchanged(s, () => replace(s, instruction, 'E'), false)
+    eq([s.manager, s.policy.key, s.pending, s.grants], [stopFirst ? null : 'B', 'E', null, []])
+    eq(s.events[0], ['post', 'phone', 1])
+    unchanged(s, () => accept(s, 'M'), false)
+    unchanged(s, () => stopAtSource(s, currentBackup, 150, oldStop), null)
+    unchanged(s, () => restore(s, currentBackup, 'M', oldAppointment), false)
+    s.clock = 101
+    if (!stopFirst) {
+      unchanged(s, () => restore(s, 'E', 'M'), false)
+      assert(stopAtSource(s, 'E', 150))
+    }
+    unchanged(s, () => post(s, 'B'), false)
+    unchanged(s, () => restore(s, 'E', null), false)
+    assert(restore(s, 'E', 'M'))
+    eq(s.grants, [])
+    assert(post(s, 'M'))
+  }
+}
+const late = startWithStandby()
+late.clock = 100
+unchanged(late, () => replace(late, instruction, 'E'), false)
+assert(stopAtSource(late, 'C', 150))
+unchanged(late, () => restore(late, 'E', 'B'), false)
+function history(action, turn) {
+  const s = startWithStandby(action)
+  assert(post(s, 'phone'))
+  assert(setRecovery(s, 'C', 'D', 'D'))
+  if (turn !== 'active') assert(stopAtSource(s, 'D', 90))
+  if (turn === 'restored') {
+    assert(restore(s, 'D', 'M'))
+    assert(post(s, 'M'))
+  }
+  return s
+}
+for (const turn of ['active', 'stopped', 'restored']) {
+  const s = history('replace and stop', turn)
+  const alone = history('replace', turn)
+  const before = structuredClone(s.events)
+  eq(alone.events, before)
+  unchanged(alone, () => replace(alone, s.exit, 'E'), false)
+  assert(replace(alone, instruction, 'E'))
+  eq(alone.events.slice(0, before.length), before)
+  if (turn === 'active') assert(post(alone, 'phone'))
+  if (turn === 'stopped') eq(alone.manager, null)
+  if (turn === 'restored') {
+    assert(post(alone, 'M'))
+    assert(stopAtSource(alone, 'E', 100))
+    unchanged(alone, () => post(alone, 'M'), false)
+  }
+  const agreed = structuredClone(s.exit)
+  unchanged(s, () => replace(s, instruction, 'E'), false)
+  const prior = s.events.length
+  assert(replace(s, agreed, 'E'))
+  eq(s.events.slice(0, before.length), before)
+  eq([s.events.length, s.manager, s.grants, s.policy.key], [prior + 1, null, [], 'E'])
+  unchanged(s, () => replace(s, agreed, 'E'), false)
+  for (const key of ['A', 'M', 'D', 'E', 'phone']) unchanged(s, () => post(s, key), false)
+  unchanged(s, () => restore(s, 'D', 'M'), false)
+  unchanged(s, () => restore(s, 'E', null), false)
+  assert(restore(s, 'E', 'B'))
+  eq(s.events[0], ['post', 'phone', 1])
+  assert(post(s, 'B'))
+}
+console.log('A named standby survives a move, stop and backup rotation. Replacement alone leaves an installed manager active.')
+console.log('A separately agreed combined exit leaves all three histories stopped. No automatic restoration.')

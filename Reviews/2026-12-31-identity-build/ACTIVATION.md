@@ -48,7 +48,7 @@ done
 
 ## Losing a phone during an update
 
-**Five additional cases passed per target in a separate experiment.** [ReductionStudy.t.sol](ReductionStudy.t.sol) actually changes the implementation behind a test proxy. The coordinator first pauses the book and installs the candidate. An attempted activation without the required policy fails, leaving the registry at its old revision. In this setup only a previously pinned path can reduce access at idle. No permission expansion, ordinary use or restoration can run during the pause. An admitted reduction advances the live control history while publication count stays zero.
+**Six additional cases passed per target in a separate experiment.** [ReductionStudy.t.sol](ReductionStudy.t.sol) actually changes the implementation behind a test proxy. The coordinator first pauses the book and installs the candidate. An attempted activation without the required policy fails, leaving the registry at its old revision. In this setup only a previously pinned path can reduce access at idle. No permission expansion, ordinary use or restoration can run during the pause. An admitted reduction advances the live control history while publication count stays zero.
 
 | Exercise | Result |
 |---|---|
@@ -56,6 +56,7 @@ done
 | Lost labels, end all grants | Advancing one reset version invalidated a pending move and both grants. A delayed renewal failed. Re-pairing one phone left the laptop out. A delayed reset could not remove the new grant. |
 | A → B → A with a queued renewal | B could explicitly regrant the laptop after the old renewal failed. A fresh laptop post worked. In the return branch both earlier requests still failed at the same unoccupied slot after new approval. An old revoke failed. The new laptop request worked and the initial publication ID survived. |
 | Reset, independent stop, then activate or roll back | Both exits rejected the cut taken after reset but before stop. A manager reduction while stopped failed. Both fresh exits preserved the stop with no offer or posts. A separate recovery appointment enabled the first publication. |
+| Rollback with no loss or revocation | The original offer worked before staging. With identical execution restored and no intervening stop, it failed both alone and alongside a fresh offer on identical terms. Only the new acceptance worked. Publication count stayed zero. |
 
 The coordinator is a trusted single test contract. Its exit switches components and checks the latest book head in one reverting transaction. The pause is explicit. This is a comparison for one pinned book with functioning ledger phase and execution reads. It assumes correct coordination of the pause, installation and exit. It cannot establish safety through arbitrary replacement code or an unavailable implementation. A failed attempt to narrow access remains **pending**. Verify the actual authority before resuming. The stop and move helpers remain simplified test inputs. They do not implement an independent, fully versioned recovery journal.
 

@@ -41,6 +41,8 @@ Keep recovery optional. Show when control of C was last checked, privately offer
 
 **Recommendation before lasting enrollment.** Compare the single backup with an independent replacement path Alice names in advance, including one supplied by her wallet. Require the alternative to work while C is unavailable, preserve the independent stop through a competing manager move and show exactly who else gains power. Try a stolen manager and an unwilling backup in both orders. A manager-only bypass would take away the protection Alice selected. Keep this choice open until exit, disclosure and lockout tradeoffs are explicit. No compulsory second backup or time-based takeover follows.
 
+**[What the first exit comparison found](SYNC.md#can-alice-leave-a-recovery-relationship).** A previously named standby could replace C even after C passed the role to D. If D had already appointed a manager, that manager could still publish. An explicitly authorized replacement with a simultaneous stop closed that interval in the model. It also gave the standby power to suspend Alice and arrange a later takeover. Prefer a rehearsed wallet-managed exit where it can provide the same protection. Keep extra EFS succession machinery outside the first build.
+
 ## Checks still owed by consuming apps
 
 - **Shared and accessible devices.** Follow the [connect checks](CONNECT.md#before-someone-uses-this-on-a-shared-device). Try two identically named accounts, a screen reader, an old backup and a second user. A private hint identifies a candidate only. It confers no access.

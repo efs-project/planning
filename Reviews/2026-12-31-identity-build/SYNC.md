@@ -30,9 +30,29 @@ Before sending, retain a private record of each exact control request and its ex
 
 **Limits.** Role names stand for authenticated approvals of the modeled operations. Pinned facts stand for verified final evidence. The local lookup accepts already verified rows on one branch and covers stops and restorations. A real implementation also needs enrollment, grant, reset, transfer and recovery-change lookups, applied imports, competing decisions, source-qualified predecessor commitments and separate completeness evidence. No proof verifier, real credentials, network delivery, grant scope engine or cross-chain clock is exercised here. No wallet funds or prior authorship change.
 
+## Can Alice leave a recovery relationship?
+
+**Try the wallet first.** C could be an independently governed recovery wallet that stays at one address. Test changing its members and checking every remaining route without C’s departing participant or original service. If that works, EFS only has to keep recognizing the chosen account. A wallet whose prior operators can still act or block the change does not meet this need. Rehearse the exit before relying on it.
+
+The last cases in [sync.mjs](sync.mjs) compare a more powerful EFS option. They assume Alice already chose a specific standby E, separately from the manager and usual backup C. One local instruction names the exact target, action, E, one-use predecessor and finite deadline. It survives manager succession and C replacing itself with D. Requiring the latest manager proposal or C’s consent to exercise it would let either prevent the exit. Neither can install a new standby by itself. No one can retrofit this after access is lost.
+
+| What happens first | Replace recovery with E | Explicitly replace and stop in one decision |
+|---|---|---|
+| A still has active devices | A and its grants remain usable. | A and every posting grant stop. |
+| C or its successor D stops A | A stays stopped. Old restoration approvals fail. | A stays stopped. |
+| D has already installed manager M | M can still publish until E separately stops M. | M immediately loses access here. |
+
+**The distinction matters.** Compare the same prior events under two different instructions agreed up front. C hands recovery to D. D stops the byline and installs M. M publishes once. Both choices preserve that post. Only replacement alone lets M publish again before E’s separate stop. A combined instruction cannot undo earlier actions. It never restores access. E must separately approve a successor who accepts. If the appointment fails the byline stays stopped. The same accounts and deadline cannot turn a simple replacement into a combined instruction.
+
+Treat E as someone who can ultimately take control. A standby who can freely nominate a new backup can also arrange for that backup to appoint a manager. Naming E in advance removes that choice from an intermediary. It still gives E substantial power. Keep E distinct from the primary manager and recovery roles during the window. Test the case where otherwise a transfer into E’s role would block the exit. Different identifiers alone cannot prove independence.
+
+An activation at tick 99 with deadline 100 remains effective after 100. A first activation at 100 fails. After expiry the old backup remains unless actually replaced. Show when protection lapses. If E is itself unavailable, unwanted or shares custody, the design needs a safe renewal or retirement rule. The comparison deliberately implements no automatic renewal. Stopping the whole byline also interrupts innocent users.
+
+**Keep this outside the first build.** The fixture assumes preauthorization, single-Realm ordering, trustworthy time and an available store, with no setup, account verification, fees, staged exit, history migration or cross-Realm delivery for standby actions. It compares consequences. It grants no new default power. A product offering a combined exit would need to preserve a separate emergency stop even when changing recovery fails.
+
 ## A stop while an update is waiting
 
-The last two scenarios model an installed writer that differs from the live rule. Pause ordinary writes, enrollment, permission expansion, policy changes, transfer acceptance and restoration. An independent, available stop path at idle can still append a stop. If its evidence or authority store is unavailable, return pending or unknown without claiming success. The stop changes the control head even though no publication exists.
+The staging scenarios model an installed writer that differs from the live rule. Pause ordinary writes, enrollment, permission expansion, policy changes, transfer acceptance and restoration. An independent, available stop path at idle can still append a stop. If its evidence or authority store is unavailable, return pending or unknown without claiming success. The stop changes the control head even though no publication exists.
 
 Both activating the compatible replacement and rolling back to the previous writer require a new review of the latest head. Never restore the old authority snapshot. Both branches kept the stop, empty grants and empty publication history. The original offer did not return. Only a fresh appointment let B publish.
 

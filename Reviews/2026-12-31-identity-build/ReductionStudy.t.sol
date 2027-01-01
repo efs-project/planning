@@ -70,6 +70,43 @@ contract ReductionStudy is RouteStudy {
         book.resume(reviewed);
     }
 
+    function test_reductionRollbackWithoutInterveningLoss() public {
+        begin(true);
+        bytes32 first = offer(aRoot, bWallet, false);
+        bytes32 prior = book.head();
+        bytes32 writer = r.hot.executionSet();
+        uint256 branch = vm.snapshotState();
+        vm.prank(bWallet);
+        book.accept(first, false, until);
+        assertEq(book.manager(), bWallet);
+        require(vm.revertToState(branch));
+
+        // No stop or revocation can account for invalidation in this branch.
+        ActivationSet memory s = refusedUpdate();
+        assertEq(book.proposal(), first);
+        this.finish(s, false, prior);
+        assertEq(r.hot.executionSet(), writer);
+        assertEq(book.changeAt(book.seq()).prev, prior);
+        assertEq(book.proposal(), bytes32(0));
+        assertFalse(book.stopped());
+        for (uint256 i; i < 2; ++i) {
+            bytes32 expected = i == 0 ? bytes32(0) : offer(aRoot, bWallet, false);
+            assertNotEq(expected, first);
+            bytes32 head = book.head();
+            vm.expectRevert();
+            vm.prank(bWallet);
+            book.accept(first, false, until);
+            assertEq(book.proposal(), expected);
+            assertEq(book.head(), head);
+            assertEq(book.manager(), aRoot);
+        }
+        bytes32 fresh = book.proposal();
+        vm.prank(bWallet);
+        book.accept(fresh, false, until);
+        assertEq(book.manager(), bWallet);
+        assertEq(next(A), 0);
+    }
+
     function test_reductionLostPhoneWithoutBackupOnRollback() public {
         begin(false);
         (bytes memory stale,) = plan(phone, "picnic");
