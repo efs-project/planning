@@ -46,7 +46,35 @@ for study in LegacyActivation ActivationStudy; do
 done
 ```
 
-## Limits
+## Losing a phone during an update
+
+**Five additional cases passed per target in a separate experiment.** [ReductionStudy.t.sol](ReductionStudy.t.sol) actually changes the implementation behind a test proxy. The coordinator first pauses the book and installs the candidate. An attempted activation without the required policy fails, leaving the registry at its old revision. In this setup only a previously pinned path can reduce access at idle. No permission expansion, ordinary use or restoration can run during the pause. An admitted reduction advances the live control history while publication count stays zero.
+
+| Exercise | Result |
+|---|---|
+| No backup, revoke just the phone, roll back | The stale review failed. The coordinator restored the previous implementation using the latest book. The phone’s old renewal and queued post failed. The laptop used slot zero. A fresh grant worked and the old revoke could not remove it. |
+| Lost labels, end all grants | Advancing one reset version invalidated a pending move and both grants. A delayed renewal failed. Re-pairing one phone left the laptop out. A delayed reset could not remove the new grant. |
+| A → B → A with a queued renewal | B could explicitly regrant the laptop after the old renewal failed. A fresh laptop post worked. In the return branch both earlier requests still failed at the same unoccupied slot after new approval. An old revoke failed. The new laptop request worked and the initial publication ID survived. |
+| Reset, independent stop, then activate or roll back | Both exits rejected the cut taken after reset but before stop. A manager reduction while stopped failed. Both fresh exits preserved the stop with no offer or posts. A separate recovery appointment enabled the first publication. |
+
+The coordinator is a trusted single test contract. Its exit switches components and checks the latest book head in one reverting transaction. The pause is explicit. This is a comparison for one pinned book with functioning ledger phase and execution reads. It assumes correct coordination of the pause, installation and exit. It cannot establish safety through arbitrary replacement code or an unavailable implementation. A failed attempt to narrow access remains **pending**. Verify the actual authority before resuming. The stop and move helpers remain simplified test inputs. They do not implement an independent, fully versioned recovery journal.
+
+The [generator](reductions.mjs) disables the earlier grant toggle in this export. A new grant or renewal must bind the reviewed control head and execution, even on a rollback to exactly the previous code. The fixture uses one subject per book. Do not make every account wait for a quiet global history. In the integrated design demonstrate preservation of the actual latest state while unrelated accounts continue to stop. Retain the [historical execution environment](../2026-12-31-types-spec/REVIEW.md) separately.
+
+To repeat, start another fresh copy of the [instrumented guest export](ROUTE.md#reproduce) after `instrument.mjs`. Copy `ReductionStudy.t.sol` into `work/test/consumer/`. Run only these tests in the modified export. The inherited guest tests belong to the earlier export.
+
+```sh
+set -e
+cd work
+node ../reductions.mjs
+forge fmt --check test/consumer/ReductionStudy.t.sol
+for profile in default shanghai; do
+  timeout 300 env FOUNDRY_PROFILE="$profile" forge test --offline -j 2 \
+    --match-path test/consumer/ReductionStudy.t.sol --match-test test_reduction -vv
+done
+```
+
+## Limits of the original two comparisons
 
 This compares one trusted lab rule across two revisions. The test owner controls both upgrade steps. LabBook binds its ledger and text type once during setup. The label alone does not prove the meaning of a rule, its initialization or its historical state. An actual activation needs independently reviewed code and configuration, preserved authority state including stops with no publications, and a specified transition or refusal for incompatible state. These tests check ledger writes during staging and offer acceptance **after** activation. The separate book checks the publication phase and the recorded execution set. The recorded set only changes on activation. The [staging model](SYNC.md#a-stop-while-an-update-is-waiting) pauses ordinary changes while the update is pending or refused, retains the independent stop and rechecks the latest control head on either exit. Repeat those checks in the integrated contract before enabling the path.
 

@@ -1,6 +1,7 @@
 // Offline design examples. All identifiers, evidence and approval results are synthetic.
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { isDeepStrictEqual as same } from 'node:util'
 
 const source = 'example/branch1/realm1'
 const A = '0x1111222233334444555566667777888899990000'
@@ -18,6 +19,48 @@ function check(session, state, effect) {
   if (effect !== 'POST') return 'OUT_OF_SCOPE'
   return state.manager === account || state.postKeys.includes(account) ? 'ALLOW' : 'DENY'
 }
+
+test('A borrowed tablet drops session state across views. It cannot erase a grant or a prior attempt.', () => {
+  // Only the app's in-memory state. Browser, provider, OS and network behavior require separate tests.
+  const sessions = new Map(), durable = new Map()
+  const begin = (token, home) => sessions.set(token, { home: author(home), drafts: [], labels: [] })
+  const view = token => () => structuredClone(sessions.get(token))
+  const submit = (token, plan) => {
+    const session = sessions.get(token)
+    if (!session || session.temporary || !same(plan.home, session.home)) return false
+    durable.set(plan.digest, plan)
+    return true
+  }
+  const alice = Symbol(), lee = Symbol()
+  begin(alice, A)
+  const tab = view(alice), back = view(alice)
+  const plan = { home: author(A), digest: 'pending' }
+  assert.equal(submit(alice, plan), true)
+  sessions.delete(alice)
+  const borrowed = Symbol()
+  begin(borrowed, A)
+  sessions.get(borrowed).temporary = true
+  sessions.get(borrowed).drafts.push('family picnic')
+  const otherTab = view(borrowed)
+  assert.equal(submit(borrowed, { ...plan, digest: 'new' }), false)
+  sessions.delete(borrowed)
+  begin(lee, B)
+  assert.deepEqual([tab(), back(), otherTab()], [undefined, undefined, undefined])
+  assert.deepEqual(view(lee)(), { home: author(B), drafts: [], labels: [] })
+  assert.deepEqual([...durable.keys()], ['pending'])
+  assert.equal(check(choose(connect(A), A), policy, 'POST'), 'ALLOW')
+})
+
+test('A shared credential ends together. Re-pairing that credential does not exclude a restored device.', () => {
+  const apps = ['calendar', 'editor'].map(() => choose(connect('shared'), A))
+  const status = state => apps.map(app => check(app, state, 'POST'))
+  const both = { ...policy, postKeys: ['shared'] }
+  assert.deepEqual(status(both), ['ALLOW', 'ALLOW'])
+  assert.deepEqual(status(policy), ['DENY', 'DENY'])
+  assert.deepEqual(status({ ...policy, postKeys: ['shared'], version: 3 }), ['ALLOW', 'ALLOW'])
+  assert.deepEqual(status({ ...policy, postKeys: ['independent'] }), ['DENY', 'DENY'])
+  assert.equal(check(choose(connect(A), A), policy, 'POST'), 'ALLOW')
+})
 
 test('Connect leaves the byline open. A link selects a home. A separate grant enables posting.', () => {
   const session = connect('phone')
@@ -52,6 +95,25 @@ test('Cancel before discovery, validation or publication can reveal a pair', () 
   assert.deepEqual(requests, [pairs[0]])
 })
 
+// Private permission to disclose a pairing is separate from accepting authority.
+test('Both sides preview this association before an app reveals it, even for a public offer', () => {
+  const offer = { home: author(A), successor: B, recovery: 'C', grants: 'end', audience: 'public', until: 100 }
+  const permission = { pair: structuredClone(offer), parties: [A, B], until: 30 }
+  const out = []
+  function propose(pair, consent, tick) {
+    if (tick < pair.until && tick < consent?.until && same(pair, consent.pair) &&
+        [A, B].every(p => consent.parties.includes(p))) out.push(pair)
+  }
+  propose(offer, { ...permission, parties: [A] }, 10)
+  propose(offer, permission, 30)
+  propose({ ...offer, recovery: 'D' }, permission, 10)
+  propose({ ...offer, home: { ...author(A), source: 'other' } }, permission, 10)
+  assert.deepEqual(out, [])
+  propose(offer, permission, 29)
+  assert.deepEqual(out, [offer])
+  assert.equal(check(choose(connect(B), A), policy, 'POST'), 'DENY')
+})
+
 function display(home, { reverse, forward, labels, list }) {
   const name = reverse[home]
   if (name && forward[name] === home) return ['ENS', name]
@@ -80,6 +142,27 @@ test('A Lens label can come from somebody else. A moved ENS name cannot redirect
   const visible = posts.filter(p => lens.some(l => l.source === p.source && l.principal === p.principal))
   assert.deepEqual(visible.map(p => p.id), [1, 3])
   assert.deepEqual(lens, saved)
+})
+
+test('Compare a byline display preference with the current ENS-first order after a move', () => {
+  const names = { reverse: { [A]: 'former.eth' }, forward: { 'former.eth': A }, list: {},
+    labels: [{ subject: A, by: author(B).principal, text: 'Bob’s label' },
+      { subject: A, by: author(A).principal, text: 'Garden' }] }
+  // Comparison only. The new preference is assumed to be authenticated for this byline.
+  const preview = (home, choice) => {
+    if (same(choice?.home, author(home))) {
+      if (choice.mode === 'address') return ['ADDRESS', home]
+      if (choice.mode === 'self') return display(home, { ...names, reverse: {} })
+    }
+    return display(home, names)
+  }
+  for (const row of [policy, moved]) {
+    const home = { source: row.source, principal: row.principal }
+    assert.deepEqual(preview(A), ['ENS', 'former.eth'])
+    assert.deepEqual(preview(A, { home, mode: 'self' }), ['EFS', 'Garden'])
+    assert.deepEqual(preview(A, { home, mode: 'address' }), ['ADDRESS', A])
+    assert.deepEqual(preview(A, { home: author(B), mode: 'address' }), ['ENS', 'former.eth'])
+  }
 })
 
 test('Prefer A locally. A jointly approved public link changes neither authority nor draft credit.', () => {
@@ -111,12 +194,36 @@ test('Recovery stays optional. The example reminder is local and dismissible.', 
   assert.equal(check(choose(connect(A), A), policy, 'POST'), 'ALLOW')
 })
 
+test('A duplicate label, shared wallet or paired phone cannot change the author of a draft or choose a Lens', () => {
+  const choices = [A, B].map((address, i) => ({
+    label: 'Alice', privateName: ['Writing', 'Garden'][i], home: author(address),
+    accessibleName: ['Writing', 'Garden'][i] + ' · ' + source + ' · ' + address
+  }))
+  assert.notEqual(choices[0].accessibleName, choices[1].accessibleName)
+  const draft = { home: choices[0].home, body: 'picnic' }
+  // These fields illustrate changes to the complete reviewed SDK plan.
+  const plan = { ...draft, actor: 'phone', route: 'POST_ONLY', generation: 1, nonce: 7,
+    controller: 1, reset: 1, expires: 100, execution: 1, effects: ['text'], fee: 2 }
+  const approved = structuredClone(plan)
+  for (const change of [{ home: choices[1].home }, { body: 'edited' }, { actor: B, route: 'MANAGER' },
+    { generation: 3 }, { controller: 2 }, { reset: 2 }, { nonce: 8 }, { expires: 120 },
+    { execution: 2 }, { effects: ['text', 'file'] }, { fee: 3 }])
+    assert.equal(same(approved, { ...plan, ...change }), false)
+  assert.deepEqual(approved, plan)
+  assert.deepEqual(draft, { home: author(A), body: 'picnic' })
+  const local = [author(B), author(A)], offered = local.toReversed()
+  const apply = (session, confirmedList) => ({ session, lens: confirmedList ?? local })
+  const paired = choose(connect(B), A)
+  assert.deepEqual(apply(paired).lens, local)
+  assert.deepEqual(apply(paired, offered).lens, offered)
+})
+
 const sameSlot = (a, b) => ['source', 'ledger', 'principal', 'nonce'].every(k => a[k] === b[k])
 
-// One deployment, no deadline. "proved" stands for a successful version-specific decode.
+// One deployment. "proved" stands for a successful version-specific decode.
 const slot = { ...author(A), ledger: 'ledger1', nonce: 7 }
 const direct = { ...slot, account: A, lane: 'native', digest: 'intentA', proved: true }
-const managed = { ...slot, account: B, lane: 'named/1', digest: 'intentBA', proved: true }
+const managed = { ...slot, account: B, lane: 'named/1', digest: 'intentBA', proved: true, until: 100 }
 const admitted = { ...slot, digest: direct.digest, text: 'Hello', verified: true, final: true, exactEvidence: true }
 const journalOf = row => new Map([[row.digest, row]])
 const pending = (journal, account) => [...journal.values()].filter(row => row.account === account)
@@ -124,14 +231,20 @@ const pending = (journal, account) => [...journal.values()].filter(row => row.ac
 function lookup(row) {
   if (!row?.proved) return
   if (row.lane === 'native' && row.principal === author(row.account).principal) return row
-  if (row.lane === 'named/1') return row // proposed verified named request, independent of submission account
+  if (row.lane === 'named/1' && Number.isSafeInteger(row.until) && row.until > 0) return row
 }
 
 // Each call supplies a fresh observation. No wallet parameter and no send path.
 function reconcile(journal, planId, seen) {
   if (!journal.has(planId)) return 'UNKNOWN / NOT_IN_JOURNAL'
   const plan = lookup(journal.get(planId))
-  if (!plan || plan.digest !== planId || !seen?.verified || !sameSlot(plan, seen) || !seen.digest) return 'UNKNOWN'
+  if (!plan || plan.digest !== planId || !seen?.verified || !sameSlot(plan, seen)) return 'UNKNOWN'
+  // Only this version has a finite window on every path. Keep the
+  // conservative strict comparison at the reader even for that version.
+  if (seen.absent === true && seen.digest === null && seen.final && plan.lane === 'named/1' &&
+      seen.monotone && Number.isSafeInteger(seen.sourceTime) && seen.sourceTime > plan.until)
+    return 'NOT_COMMITTED_PROVEN'
+  if (!seen.digest || seen.absent) return 'UNKNOWN'
   if (plan.digest !== seen.digest) return seen.final ? 'NOT_COMMITTED_PROVEN' : 'UNKNOWN'
   return seen.final ? 'COMMITTED_FINAL' : 'COMMITTED_PROVISIONAL'
 }
@@ -149,14 +262,15 @@ test('Same journal: B pending is empty, yet a known native A attempt can be reop
 test('Direct A and B for A share a publication hold in either order. B for B is independent.', () => {
   const wallet = choose(connect(B), A)
   assert.equal(check(wallet, moved, 'POST'), 'ALLOW')
-  for (const row of [direct, managed]) {
+  for (const row of [direct, managed, { ...managed, lane: 'named/unknown' }]) {
     const journal = journalOf(row)
-    const blocked = session => sameSlot(lookup(row), { ...session.selected, ledger: 'ledger1', nonce: 7 })
+    const blocked = session => sameSlot(row, { ...session.selected, ledger: 'ledger1', nonce: 7 })
       && held(reconcile(journal, row.digest, null))
     assert.equal(blocked(choose(connect(A), A)), true)
     assert.equal(blocked(wallet), true)
     assert.equal(blocked(choose(connect(B), B)), false)
-    assert.equal(reconcile(journal, row.digest, { ...admitted, digest: row.digest }), 'COMMITTED_FINAL')
+    assert.equal(reconcile(journal, row.digest, { ...admitted, digest: row.digest }),
+      row.lane === 'named/unknown' ? 'UNKNOWN' : 'COMMITTED_FINAL')
   }
   for (const lane of ['native', 'named/unknown']) {
     const journal = journalOf({ ...managed, lane })
@@ -185,4 +299,38 @@ test('Cold device: exact public credit survives. A paired home and plan ID canno
   assert.equal(reconcile(new Map(), direct.digest, admitted), 'UNKNOWN / NOT_IN_JOURNAL')
   const untrusted = journalOf({ ...direct, proved: false })
   assert.equal(reconcile(untrusted, direct.digest, admitted), 'UNKNOWN')
+})
+
+test('A finalized vacancy only frees expired managed attempts on the original branch', () => {
+  const laptop = { ...managed, digest: 'laptop', until: 120 }
+  const journal = journalOf(managed)
+  const vacant = { ...slot, verified: true, absent: true, digest: null, final: true, monotone: true, sourceTime: 101 }
+  const read = overrides => reconcile(journal, managed.digest, { ...vacant, ...overrides })
+  for (const change of [{ sourceTime: 99 }, { sourceTime: 100 }, { final: false }, { monotone: false },
+    { source: 'fork' }, { verified: false }, { absent: false }, { sourceTime: undefined }])
+    assert.equal(read(change), 'UNKNOWN')
+  assert.equal(read({}), 'NOT_COMMITTED_PROVEN')
+  assert.equal(reconcile(journal, managed.digest, { ...admitted, digest: managed.digest,
+    sourceTime: 140 }), 'COMMITTED_FINAL')
+  assert.equal(reconcile(journalOf(direct), direct.digest, vacant), 'UNKNOWN')
+  assert.equal(lookup({ ...managed, until: 0 }), undefined)
+  // A stale list cannot clear a newer hold. Re-read under the journal lock.
+  const stillHeld = observation => [...journal.values()].filter(p => sameSlot(p, observation)
+    && held(reconcile(journal, p.digest, observation))).map(p => p.digest)
+  journal.set(laptop.digest, laptop)
+  assert.deepEqual(stillHeld(vacant), ['laptop'])
+  assert.deepEqual(stillHeld({ ...vacant, sourceTime: 121 }), [])
+})
+
+test('Two apps use A:7. Preserve the losing draft, even when both have the same text', () => {
+  const winner = { ...admitted, text: 'Sunday' }
+  for (const text of ['Monday', 'Sunday']) {
+    const draft = { author: author(A), text, localRevision: 3 }
+    const local = journalOf({ ...managed, draft: structuredClone(draft) })
+    const result = reconcile(local, managed.digest, winner)
+    assert.equal(result, 'NOT_COMMITTED_PROVEN')
+    assert.deepEqual(local.get(managed.digest).draft, draft)
+    assert.equal(local.size, 1)
+    assert.equal([...local.values()].some(attempt => attempt.nonce === 8), false)
+  }
 })

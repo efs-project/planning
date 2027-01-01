@@ -2,7 +2,33 @@
 
 **Yes in this bounded experiment, given an independently held test checkpoint and a trusted interpretation of the active rule.** The guest uses a single text publication, an expected reference and account and storage proofs. The guest needs neither a wallet database nor a list of signers, devices or approvals. This does not establish anonymity, a live chain's finality or production support.
 
-**Four tests passed on each of Prague and Shanghai.** Two runs per target produced identical checkpoints, requests and serialized packages within that target. A fresh process with read access restricted to its runtime dependencies, the reader and only three input files verified the revision 1 post as POST-only against the other run's checkpoint. With only the revision 1 rule omitted, the earlier route became unknown and revision 2 still verified. These repeat runs are a reproducibility check with one toolchain. The approved rule list represents an independent review of the named activation and text law. The fixture derives that list from a trusted run for comparison. A production reader must authenticate the rule separately.
+**Six tests passed on each of Prague and Shanghai.** Two runs per target produced identical checkpoints, requests and serialized packages within that target. Fresh processes with read access restricted to runtime dependencies, the reader and three input files each checked the three individual claims below against the other run's checkpoint. These runs check reproducibility with one toolchain. The fixture derives its approved rules from a trusted run. A production reader must authenticate the rules separately.
+
+## Start before Alice adds her first device
+
+In the mixed history the same ordinary author publishes “picnic” three times. The test opens these three **named** occurrences at one later root. A separate profile check below verifies the supplied set for that author.
+
+| Slot | What actually happened | Result at the later checkpoint |
+|---|---|---|
+| 0 | Ordinary direct call before enrollment | Credit verified. No managed permission claim. |
+| 1 | Signed posting grant after enrollment | Same credit, POST-only permission verified even after revocation. |
+| 2 | Manager B after the update and transfer | Same credit, manager route verified. B’s personal page is separate. |
+
+The first post has no experimental receipt. Use the [original layout](https://github.com/efs-project/contracts-v2/blob/92adebed/src/core/storage/LedgerStorage.sol#L182-L210) and [reader rule](https://github.com/efs-project/contracts-v2/blob/92adebed/src/readers/LedgerReads.sol#L397-L409). Verify the ordinary key, native proof kind, revision, nonce, unguarded request, digest, action and Record, including the original index, code hash and manifest. Recompute the one text effect under the fixture’s zero-reference law. The direct example has no optional bindings or deadline. Omitted and null evidence each give a missing-basis result. The expected profile comes from the independent request.
+
+A sibling history shares the first post and stops before a device writes. Its own receipt verifies there. Pairing it with that sibling’s valid checkpoint still fails against the original saved request. The request pins an exact root here. Following a branch forward requires a separate chain of evidence. Identical earlier posts cannot establish which controller is active now.
+
+The single-packet command requires an explicit claim. Requesting POST-only fails when that route is unsupported, missing or different, even if credit verifies. The output separates credit, route and the requested verdict. Read the indicated basis as the check that failed. Multiple missing inputs may require multiple passes.
+
+## Follow any one byline
+
+Give a clean process one post, its independently retained reference and checkpoint, and a shuffled collection of candidate packets with a proof of the [Principal’s next nonce](https://github.com/efs-project/contracts-v2/blob/92adebed/src/core/storage/LedgerStorage.sol#L274-L285). The reader derives the author from the verified post. It checks the count at the same root and requires one authenticated publication for every position from zero up to that count. Candidates supply leads. They cannot certify the count or order.
+
+Starting separately at each of the three mixed-history posts and each of the four device-history posts below returned the same ordered list within each history on both targets. Each fresh process could read only the four inputs, reader and dependencies. An unrelated author’s copy stayed out. Removing the middle publication kept later verified posts visible with coverage incomplete. Withholding only the end proof withheld completeness. Removing all route rules kept complete credit lists with permission unknown.
+
+One review found that receiving a second copy with less evidence could downgrade verified permission. This reproduced for the first post with a duplicate missing its decision. Reversing the packet order now gives the same verdict. A weaker duplicate cannot erase a proved decision. Contradictory positive results require investigation.
+
+This proves coverage only for the small, positive, one-text-leaf histories supplied here. It does not find packets on the network, support empty histories or arbitrary actions, or establish completeness of a curated Lens. The profile export reveals the candidate history and count. Keep it separate from a one-post guest proof.
 
 ## Compare the same words
 
@@ -20,6 +46,8 @@ In the second branch the reader opens **one later state after an upgrade**.
 The first device was revoked and a queued write refused. A same-index implementation upgrade preserved the authority book. The second device made a fresh request for the same Type under the new execution rules. Its prior review no longer qualified. The manager changed. A different author published the same Record in a second local Realm. Their own credit and manager route verified independently. These facts alone establish neither copy causality nor a destination-certified import.
 
 Other cases cover revocation before the first publication with the laptop still able to use nonce zero, the same words under a different Type accepted for the manager and refused for a device, permission expiry one tick before, at and after the boundary, and a rejected body leaving neither commitment nor consumed slot. The exact law fixture pins execution, text Type, acceptance profile, index obligations, generation and expiry. That provides a way to enforce a reviewed choice. It cannot decide whether an arbitrary app interprets a string as a command. The builder must admit only a reviewed inert rule with no additional app authority.
+
+The manager example separately checks the request deadline with no expiring device grant. The signed manager request succeeds one tick before expiry. Both lab routes reject fresh manager work at equality and one tick later. The old signed lane still accepts equality. An exact prior success still resolves after expiry. The grant test uses a later request deadline so it independently checks grant expiry.
 
 ## What is verified
 
@@ -51,7 +79,16 @@ for profile in default shanghai; do
   diff -qr "$profile-first" "$profile-second"
   node route.mjs open "$profile-first" "$profile-second"
   node route.mjs one "$profile-first/source0.json" \
-    "$profile-second/source.checkpoint" "$profile-second/source0.request"
+    "$profile-second/source.checkpoint" "$profile-second/source0.request" POST_ONLY
+  node route.mjs one "$profile-first/mixed0.json" \
+    "$profile-second/mixed.checkpoint" "$profile-second/mixed0.request" CREDIT
+  node route.mjs one "$profile-first/mixed2.json" \
+    "$profile-second/mixed.checkpoint" "$profile-second/mixed2.request" MANAGER
+  for item in source0 source1 source2 source3 mixed0 mixed1 mixed2; do
+    branch=${item%?}
+    node route.mjs profile "$profile-first/$item.json" "$profile-second/$branch.checkpoint" \
+      "$profile-second/$item.request" "$profile-first/$branch.profile"
+  done
 done
 ```
 

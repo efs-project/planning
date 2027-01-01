@@ -20,7 +20,15 @@ Run `node sync.mjs` offline. Each number below is a committed effect in one loca
 
 **Check at destination execution.** Verify the exact source stop and admission, then match the destination and its current recovery predecessor. Repeat delivery reports the earlier application without applying it again. A first delivery after a separate local stop and restoration is already spent. A different backup, version or independently restored cycle requires reconciliation. No larger counter or timestamp wins. To share future stops after separate restorations, each deployment would have to authorize a common recovery cycle again under this proposal.
 
-**Limits.** This is an executable policy example. Role names stand for authenticated approvals of the exact modeled operations. A pinned fact stands for a verified, finalized source record and its historical authority. Equality only checks that the supplied record matches that fixture. No proof verifier, real credentials, network delivery, contract integration, grant scope engine or cross-chain clock is exercised. The caller must still distinguish a past applied stop from current control. No wallet funds or prior authorship change.
+## When a reply goes missing
+
+Before sending, retain a private record of each exact control request and its expected authority predecessor. For a stop this is the independent recovery cycle. For a restoration it includes the particular stopped state, proposed manager and new terms. Check the actual effect at the original source before offering a new submission. A competing decision has its own identity. Do not send again, change payers or prompt for another fee on the strength of a timeout.
+
+- A manager transfer at 2 does not consume C’s prepared stop. In the lost-reply case both the stop at 3 and restoration at 4 succeed. After both deadlines, Alice finds them separately with publication count still zero. An omitted stop record leaves its result unknown. A different requested successor cannot claim the accepted decision.
+- Replaying the original cross-Realm message returns West’s position 5 even after restoration at 6. Show that historical result separately from present access. A reader with no current proof must say current status unknown. A second East stop under a locally restored cycle cannot travel to West, even if delivered first.
+- If C is unavailable, the manager can keep posting but cannot replace C alone. If C goes away after stopping the byline, restoration can remain unavailable. Show the [inherited power and risk](REVIEW.md#the-hardest-remaining-decision) to both sides of a transfer.
+
+**Limits.** Role names stand for authenticated approvals of the modeled operations. Pinned facts stand for verified final evidence. The local lookup accepts already verified rows on one branch and covers stops and restorations. A real implementation also needs enrollment, grant, reset, transfer and recovery-change lookups, applied imports, competing decisions, source-qualified predecessor commitments and separate completeness evidence. No proof verifier, real credentials, network delivery, grant scope engine or cross-chain clock is exercised here. No wallet funds or prior authorship change.
 
 ## A stop while an update is waiting
 
@@ -28,4 +36,4 @@ The last two scenarios model an installed writer that differs from the live rule
 
 Both activating the compatible replacement and rolling back to the previous writer require a new review of the latest head. Never restore the old authority snapshot. Both branches kept the stop, empty grants and empty publication history. The original offer did not return. Only a fresh appointment let B publish.
 
-This is a policy model. Installed and live versions stand in for the implementation, registry, configuration and activation checks. In a real implementation authenticate the exact control head, including branch, predecessor and post-state. A numeric count alone cannot distinguish forks. Check the actual writer, the pinned authority store and the applicable rule at execution. Carry this test into the integrated upgrade suite.
+This is a policy model. Installed and live versions stand in for the implementation, registry, configuration and activation checks. In a real implementation authenticate the exact control head, including branch, predecessor and post-state. A numeric count alone cannot distinguish forks. The [isolated proxy comparison](ACTIVATION.md#losing-a-phone-during-an-update) also tests actual component replacement and rollback with a trusted coordinator.

@@ -6,7 +6,7 @@ import {PublicationView} from "../../src/interfaces/Views.sol";
 import {ILedgerCommitments} from "../../src/interfaces/ILedgerCommitments.sol";
 import {Layout} from "../../src/core/layout/Layout.sol";
 import {Action} from "../../src/interfaces/Actions.sol";
-import {E_BODY} from "../../src/interfaces/Errors.sol";
+import {E_BODY, E_EXPIRED, AlreadyAdmitted} from "../../src/interfaces/Errors.sol";
 
 import {ProxyAdmin} from "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import {
@@ -79,10 +79,12 @@ contract RouteStudy is MoveTest {
 
     function emitPoint(string memory branch, uint64 n) private {
         PublicationView memory v = pub(A, n);
-        require(
-            v.evidence.leafCount == 1 && v.evidence.submitter == carol
-                && v.evidence.proofKind == 251
-        );
+        require(v.evidence.leafCount == 1);
+        if (v.evidence.proofKind == 1) {
+            require(v.evidence.author == aRoot && n == 0);
+        } else {
+            require(v.evidence.submitter == carol && v.evidence.proofKind == 251);
+        }
         (Status st, Revision memory era) = reads.revisionAt(address(r.ledger), v.evidence.revision);
         require(st == Status.PRESENT && era.executionSet == v.evidence.executionSet);
         require(v.ordinal > era.publicationHigh && v.evidence.firstAdmission > era.admissionHigh);
@@ -115,6 +117,38 @@ contract RouteStudy is MoveTest {
     function submit(uint256 key, bytes memory body) private {
         (bytes memory op,) = signedPost(body, key);
         sendAs(carol, op);
+    }
+
+    // The original direct post has no experimental commitment. Two histories
+    // share it, then disagree about current control. Keep both test roots.
+    function test_guestOriginalBeforeEnrollment() public {
+        super.setUp();
+        sendAs(aRoot, direct(aRoot, "picnic"));
+        PublicationView memory first = pub(A, 0);
+        assertEq(first.evidence.proofKind, 1);
+        enter(rescue, false);
+        uint256 fork = vm.snapshotState();
+        vm.prank(rescue);
+        book.stop();
+        assertTrue(book.stopped());
+        emitPoint("PKsibling", 0);
+        vm.dumpState("captures/sibling.json");
+        require(vm.revertToState(fork));
+        grant(vm.addr(DEVICE));
+        submit(DEVICE, "picnic");
+        allow(aRoot, vm.addr(DEVICE), false);
+        LedgerIngress updated = new LedgerIngress(address(0), address(book));
+        activate(stage(updated, _capabilities(), updated.authorityPin()));
+        move(aRoot, bWallet, false);
+        submit(KEY_B, "picnic");
+        assertEq(next(A), 3);
+        assertEq(book.manager(), bWallet);
+        assertEq(pub(A, 0).evidence.publicationId, first.evidence.publicationId);
+        for (uint64 n = 0; n < 3; ++n) {
+            assertEq(pub(A, n).admissions[0].a, first.admissions[0].a);
+            emitPoint("PKmixed", n);
+        }
+        vm.dumpState("captures/mixed.json");
     }
 
     function test_guestBranches() public {
@@ -173,6 +207,30 @@ contract RouteStudy is MoveTest {
         vm.dumpState("captures/copy.json");
     }
 
+    function test_guestManagerDeadlineAndHistoricalRetry() public {
+        super.setUp();
+        bytes memory legacy = signedNote("picnic", KEY_A);
+        uint256 beforeEnrollment = vm.snapshotState();
+        vm.warp(until);
+        sendAs(carol, legacy);
+        require(vm.revertToState(beforeEnrollment));
+        enter(rescue, false);
+        (bytes memory bySignature,) = signedPost("picnic", KEY_A);
+        (bytes memory byCaller,) = plan(aRoot, "picnic");
+        uint256 early = vm.snapshotState();
+        vm.warp(until - 1);
+        sendAs(carol, bySignature);
+        vm.warp(until + 1);
+        refused(carol, bySignature, AlreadyAdmitted.selector);
+        require(vm.revertToState(early));
+        for (uint64 tick = until; tick <= until + 1; ++tick) {
+            vm.warp(tick);
+            refused(carol, bySignature, E_EXPIRED.selector);
+            refused(aRoot, byCaller, E_EXPIRED.selector);
+            assertEq(next(A), 0);
+        }
+    }
+
     function test_guestExactRuleAndExpiry() public {
         super.setUp();
         enter(rescue, false);
@@ -184,6 +242,8 @@ contract RouteStudy is MoveTest {
         (bytes memory manager,) = named(aRoot, acts, bodies);
         sendAs(aRoot, manager);
         assertEq(next(A), 1);
+        // The grant expires before the request so grant expiry is tested independently.
+        vm.warp(block.timestamp + 10);
         (bytes memory waiting,) = plan(phone, "picnic");
         uint256 earlier = vm.snapshotState();
         vm.warp(until - 1);

@@ -66,7 +66,12 @@ change(
 change(
   'src/core/LedgerIngress.sol',
   'dce954c3388c3681b89d54c86b2ef5b4a3eb649269a604e6e4fe017be712668e',
-  [['p.witness0=it.authorityId;', 'if(it.verifierProfile==65001) p.witness0=it.authorityId;']],
+  [
+    ['p.witness0=it.authorityId;', 'if(it.verifierProfile==65001) p.witness0=it.authorityId;'],
+    // Preserve the historical lane. Only these two lab profiles exclude equality.
+    ['it.deadline == 0 || block.timestamp > it.deadline',
+     'it.deadline == 0 || block.timestamp > it.deadline || (named && block.timestamp == it.deadline)'],
+  ],
 )
 // The existing enforcer checked the exact grant and actions while the ledger lock was held.
 // Only the experimental signed path transports its route decision in memory. Commit after effects.

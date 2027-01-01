@@ -1,6 +1,6 @@
 # Connect, choose a byline and survive a lost reply
 
-Run `node --test connect.mjs` here with Node 24. Nine offline examples exercise the [review proposal](https://github.com/efs-project/planning/blob/b98d638/Designs/efsv2/byline-and-controller.md#L41-L70) with invented accounts and state. No dependencies, wallet, network or persistent store. The field names, verdict shorthand and three-edit reminder are illustrative.
+Run `node --test connect.mjs` here. Sixteen offline examples ran under Node 26.12.1 with invented accounts and state. No dependencies, wallet, network or persistent store. The field names, verdict shorthand and three-edit reminder are illustrative.
 
 ## A lost reply for A at nonce 7
 
@@ -10,7 +10,21 @@ Run `node --test connect.mjs` here with Node 24. Nine offline examples exercise 
 
 **Proposed managed writes.** Preserve the [native lookup](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/actions/lookup.ts#L2-L12). Add a versioned decoder proving the named Principal, scope, nonce, deadline and digest from the reviewed request. A direct and B acting for A share a hold at the same source, ledger, Principal and nonce. B acting for B keeps a separate slot. An unknown version cannot fall back to native.
 
-**Reorganization.** A competing digest at latest yields `UNKNOWN`. If a reorganization removes it, the empty slot still proves nothing about a pending request. Keep the hold through a provisional match too. A finalized match settles the attempt. A finalized competing digest proves noncommitment. The [SDK also covers expiry](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/actions/reconcile.ts#L253-L283) after a nonzero deadline with verified finalized absence. This example has no deadline.
+**Reorganization.** A competing digest at latest yields `UNKNOWN`. If a reorganization removes it, the empty slot still proves nothing about a pending request. Keep the hold through a provisional match too. A finalized match settles the attempt. A finalized competing digest proves noncommitment. A real reader needs the complete historical evidence. A damaged or unknown decoder keeps the hold using the stored subject and slot. If those are also unreadable, report the gap.
+
+**How long might Alice wait?** Show the deadline and finality dependency before submission. For every new managed request bind a finite deadline in the reviewed terms. Require all routes to refuse new effects at or after it. Still look for prior admission first. Preserve [the SDK’s conservative strict comparison](https://github.com/efs-project/sdk-v2/blob/59327827/packages/sdk/src/actions/reconcile.ts#L253-L283) when clearing a hold. Require authenticated absence at the same finalized source, branch, ledger, Principal and nonce with a monotonically advancing source clock **past** expiry. Local time, wallet disconnect, a move and a provisional stop prove none of this. Preserve earlier rules for native attempts without a deadline. Loss of finality can still leave a hold unresolved.
+
+Two apps may already have submitted attempts at A:7 with deadlines 100 and 120. A final empty slot at 100 clears neither, at 101 clears only the first and at 121 clears both. Under the journal lock re-read outstanding attempts and check the generation before releasing. The model exercises the re-read in memory. Run the actual lock race separately. Clearing a hold never cancels a wallet operation or automatically resends. If one app wins, preserve the other revision for discard or fresh review, even if both bodies match.
+
+## Before someone uses this on a shared device
+
+1. Offer **Use temporarily** before connection. Start with reading and in-memory drafting. Hand off to a trusted device for sending if a private durable journal cannot be kept. Explain what will disappear on exit. A private journal for a prior send must survive session closure separately.
+2. Test two identical nicknames. Provide distinct accessible choices including the source, complete address and private nickname. Keep byline and actor visible through review. Preserve the draft but require approval of the exact new plan after a change of actor, route, device generation, payer terms, disclosure, effects, nonce or execution.
+3. Before a cooperative app first discloses a pair, obtain private consent for those parties, source, purpose, audience and window. Do not use a remote preview to ask for that consent. Confirm control separately. An agent cannot approve its own proposal. Never require a lost key’s consent for an independent stop.
+4. Close Alice’s views across tabs, back navigation, restored sessions, previews and pending callbacks. Separate Lee’s saved Lenses, administrator choice, labels and drafts. Ask before adopting any saved Lens or OS maintainer. App exit cannot erase another tool’s copies or guarantee that the wallet disconnected.
+5. Optionally keep a private grant reference away from the phone with source, Principal, grant incarnation, expiry and Alice’s nickname. Restore an old backup after a reset. Treat the label as a hint. Recheck authority before every effect. A stale approval cannot re-pair a phone. A stale revoke cannot remove a new permission. Never publish the nickname or include it in guest copies.
+
+Only in-memory examples have run. Verify the browser, wallet, keyboard and assistive technology behavior separately. Until then avoid claims that a shared device leaves no trace.
 
 ## What the integration must prove
 

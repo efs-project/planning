@@ -7,7 +7,7 @@ const east = 'East/ledger1/key:A', west = 'West/ledger2/key:A'
 const enrolled = { key: 'C', version: 'policy-1', targets: [east, west], cycle: 'first' }
 const state = (target, policy = enrolled) => ({
   live:1, installed:1, available:true, target, policy, manager: 'A', pending: null, grants: ['phone', 'laptop'],
-  clock: 0, epoch: 1, events: [], applied: [], spent: []
+  clock: 0, epoch: 1, events: [], applied: [], spent: [], decisions: []
 })
 // Each position is one committed effect at this target only.
 function commit(s, effect) {
@@ -39,7 +39,8 @@ function accept(s, next) {
   if (!next || s.pending?.next !== next || s.pending.version !== s.live || next === s.policy?.key) return false
   s.manager = next
   s.pending = null
-  s.epoch++ // This variant explicitly preserves both device grants on a move.
+  s.grants = [] // First version uses a move with no carried grants.
+  s.epoch++
   return commit(s, ['move', next])
 }
 function suspend(s, reason) {
@@ -54,13 +55,31 @@ function loss(s, authenticatedActor, irreversible = false) {
   assert.equal(s.policy, null) // counterfactual final self-stop, no backup
   return suspend(s, 'sole holder')
 }
-function stopAtSource(s, signer, deadline) {
+// A journal retains the exact choice. Read from independently verified, final
+// rows on the named branch. An omitted decision never authorizes a new send.
+const planStop = (s, signer, deadline) =>
+  structuredClone({ target: s.target, action: 'stop', prior: s.policy, signer, deadline })
+const planRestore = (s, signer, next, deadline) =>
+  structuredClone({ target: s.target, action: 'restore', prior: s.policy, cut: s.events.length,
+    version: s.live, signer, next, deadline })
+function lookup(rows, plan) {
+  if (!plan?.prior) return 'unknown'
+  const exact = rows.find(row => same(row.plan, plan))
+  if (exact) return { applied: exact.at }
+  // Two different stops (or appointments) cannot both consume the same authority.
+  if (rows.some(({ plan: p }) => p.target === plan.target && p.action === plan.action &&
+      same(p.prior, plan.prior))) return 'different decision'
+  return 'unknown'
+}
+function stopAtSource(s, signer, deadline, plan = planStop(s, signer, deadline)) {
+  if (!same(plan, planStop(s, signer, deadline))) return null
   if (!Number.isSafeInteger(deadline) || s.clock >= deadline) return null
   if (!s.available || !s.manager || !s.policy || s.policy.key !== signer ||
       !s.policy.targets.includes(s.target)) return null
   const prior = structuredClone(s.policy)
   const position = suspend(s, 'recovery')
   s.spent.push(prior)
+  s.decisions.push({ plan: structuredClone(plan), at: position })
   return { action: 'stop', source: s.target, position, signer, prior, acceptedAt: s.clock, deadline }
 }
 // The pinned facts stand for independent validation of the exact stop,
@@ -73,22 +92,31 @@ function deliver(s, packet, pinnedFacts, connected = true) {
   if (!(acceptedAt < deadline)) return 'expired at source'
   if (action !== 'stop' || !prior.targets.includes(source) ||
       !prior.targets.includes(s.target)) return 'out of scope'
-  if (s.applied.some(p => same(p, packet))) return 'already applied'
+  const earlier = s.applied.find(p => same(p.packet, packet))
+  if (earlier) return { applied: earlier.at }
   if (s.spent.some(p => same(p, prior))) return 'spent'
   if (!s.policy || !same(s.policy, prior) || signer !== s.policy.key) return 'conflict'
   // Check current local predecessor and consume it in the same transition.
-  s.applied.push(structuredClone(packet))
   s.spent.push(structuredClone(prior))
-  return suspend(s, [source, position])
+  const at = suspend(s, [source, position])
+  s.applied.push({ packet: structuredClone(packet), at })
+  return { applied: at }
 }
-function restore(s, signer, acceptingSuccessor) {
+function current(s, verified) {
+  if (!verified || !s.available) return 'unknown'
+  return { asOf: s.events.length, manager: s.manager, cycle: s.policy?.cycle }
+}
+function restore(s, signer, acceptingSuccessor, plan = planRestore(s, signer, acceptingSuccessor, s.clock + 60)) {
+  if (!Number.isSafeInteger(plan.deadline) || s.clock >= plan.deadline ||
+      !same(plan, planRestore(s, signer, acceptingSuccessor, plan.deadline))) return false
   if (s.live !== s.installed || !s.available) return false
   if (s.manager || !s.policy || signer !== s.policy.key || !acceptingSuccessor ||
       acceptingSuccessor === s.policy.key) return false
   s.manager = acceptingSuccessor
   s.epoch++
   const at = commit(s, ['fresh appointment', acceptingSuccessor])
-  s.policy = { ...s.policy, cycle: [s.target, at] } // local only
+  s.decisions.push({ plan: structuredClone(plan), at })
+  s.policy = { ...s.policy, targets: [s.target], cycle: [s.target, at] } // local only
   return at
 }
 const eq = assert.deepEqual
@@ -160,13 +188,13 @@ unchanged(dst, () => deliver(dst, invalidTime, [invalidTime]), 'expired at sourc
 eq(post(dst, 'laptop'), 2)
 eq(propose(dst, 'A', 'B'), 3)
 eq(post(dst, 'A'), 4)
-eq(send(dst), 5)
+eq(send(dst), { applied: 5 })
 eq(dst.events.at(-1), ['stop', [east, 4]])
 eq(dst.events[0], ['post', 'phone', 1])
 eq([dst.manager, dst.pending, dst.grants], [null, null, []])
 eq(accept(dst, 'B'), false)
 for (const actor of ['A', 'B', 'C', 'phone', 'laptop']) eq(post(dst, actor), false)
-unchanged(dst, () => send(dst), 'already applied')
+unchanged(dst, () => send(dst), { applied: 5 })
 console.log('East stopped at local effect 4. West kept its own posts before its stop at 5.')
 
 const other = state('West/ledger2/key:B', null)
@@ -184,7 +212,9 @@ unchanged(dst, () => restore(dst, 'A', 'B'), false)
 unchanged(dst, () => restore(dst, 'C', 'C'), false)
 eq(restore(dst, 'C', 'B'), 6)
 eq([dst.manager, dst.policy.key, dst.grants], ['B', 'C', []])
-unchanged(dst, () => send(dst), 'already applied')
+unchanged(dst, () => send(dst), { applied: 5 })
+eq(current(dst, true), { asOf: 6, manager: 'B', cycle: [west, 6] })
+eq(current(dst, false), 'unknown')
 // Alternate West history: West already stopped and restored independently.
 // Even on *first* delivery, East's authenticated stop concerns a spent cycle.
 const localFirst = state(west)
@@ -200,10 +230,39 @@ eq(post(src, 'A', 1), false)
 eq(post(src, 'A'), 6)
 eq(dst.manager, 'B')
 const nextStop = stopAtSource(src, 'C', 200)
-unchanged(dst, () => deliver(dst, nextStop, [nextStop]), 'conflict')
+unchanged(dst, () => deliver(dst, nextStop, [nextStop]), 'out of scope')
+const outOfOrder = state(west)
+unchanged(outOfOrder, () => deliver(outOfOrder, nextStop, [nextStop]), 'out of scope')
+eq(send(outOfOrder), { applied: 1 })
 eq(stopAtSource(dst, 'C', 10_001).position, 8)
 eq(post(dst, 'B'), false)
 console.log('No copied appointment or grants. Other byline unaffected. Replays had no effect.')
+
+const lost = state(east)
+const prepared = planStop(lost, 'C', 100)
+eq(propose(lost, 'A', 'B'), 1)
+eq(accept(lost, 'B'), 2)
+eq(lost.grants, [])
+eq(lookup(lost.decisions, prepared), 'unknown')
+stopAtSource(lost, 'C', 100, prepared) // dropped response
+const appoint = planRestore(lost, 'C', 'A', 110)
+restore(lost, 'C', 'A', appoint) // dropped response too
+lost.clock = 120
+eq(lost.events.filter(([op]) => op === 'post').length, 0)
+eq(lookup(lost.decisions, prepared), { applied: 3 })
+eq(lookup(lost.decisions, appoint), { applied: 4 })
+eq(current(lost, true), { asOf: 4, manager: 'A', cycle: [east, 4] })
+eq(lookup(lost.decisions.slice(1), prepared), 'unknown')
+eq(lookup(lost.decisions, { ...appoint, next: 'B' }), 'different decision')
+eq(lookup(lost.decisions, { ...prepared, target: west }), 'unknown')
+unchanged(lost, () => stopAtSource(lost, 'C', 100, prepared), null)
+const absent = state(west)
+unchanged(absent, () => setRecovery(absent, 'A', 'D', 'D'), false)
+eq(post(absent, 'A'), 1)
+eq(stopAtSource(absent, 'C', 100).position, 2)
+unchanged(absent, () => restore(absent, null, 'D'), false)
+unchanged(absent, () => post(absent, 'A'), false)
+console.log('Lost replies at zero posts. Stop at 3, restored A at 4. Missing recovery cannot restore.')
 
 // Activation and rollback consume the latest durable control cut. This model
 // has one serialized control log. Its event count represents its exact head.
