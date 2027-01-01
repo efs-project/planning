@@ -9,6 +9,8 @@
 
 #status/review #kind/design #repo/planning #repo/contracts #repo/sdk #topic/efsv2 #topic/types
 
+**Build from the [Type system specification](type-system.md) and [conformance packet](../../Reviews/2026-12-31-types-spec/README.md).** This page records the research, alternatives and earlier trials.
+
 ## Problem
 
 One developer builds a game review app. Another builds a catalogue that recommends games. They want to share the same public data without trusting each other's code, running a joint server or giving either developer power over the other. What validation can the catalogue safely leave to EFS?
@@ -356,6 +358,8 @@ If a consumer can derive the whole relation directly from an accepted, immutable
 Prefer a reusable statement check over a new core mechanism only where it enforces the same guarantee on raw and composed writes. If every ordinary user needs a controller to install the check, or a writer can reach the protected position through an unchecked route, the proposal falls short. If a rule relies on an external mutable lookup, distinguish what was checked at admission from what later changes can invalidate. For an ongoing invariant either constrain those changes too or recheck it at the point of use.
 
 ## Open questions
+
+[The build decisions and integration tests](type-system.md#implementation-notes) route these questions to G1 role and scope walks, one immutable mandatory profile with sponsored additions, explicit law handoff, C1 from first use, T2 vectors, activation evidence and matched cost measurements. The checks below remain integration and promotion tests. Earlier open design alternatives do not require builders to choose a second format.
 
 - [ ] Can a bare Type ID lead to every relevant checked claim in a declared scope, with independent evidence of omitted catalogue pages and a historical walk through a release? Compare scoped replay with a derived reverse listing. The trial had named directories.
   - The [new comparisons](../../Reviews/2026-12-31-type-discovery-and-relationships/ledger.md) cover a bare Record key in one statement grammar and, separately, full-body scans across seven supplied exact Types. A verified public source walk and family-scope coverage remain open under #31 and SDK #95/#94.

@@ -12,6 +12,8 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ### Shared Type guarantees (2026-12-31)
 
+- [Type system conformance packet](./2026-12-31-types-spec/README.md) · [Implementation specification](../Designs/efsv2/type-system.md), exact bytes, cold reader, Solidity and SDK comparisons.
+
 - [Complete discovery and protected relationships](./2026-12-31-type-discovery-and-relationships/README.md) · [Ledger reads and gas](./2026-12-31-type-discovery-and-relationships/ledger.md), family pagination, occurrence recovery, statement laws and activation continuity.
 - [Integrating shared Types](./2026-12-31-type-integration/README.md) · Independent validators, two local chains, post-surrender extension, discovery and [transaction costs](./2026-12-31-type-integration/costs.md).
 - [Notes that outlive their first editor](./2026-12-31-note-evolution/README.md) · Seven definitions and eleven Records from an offline writer through two EVM targets. Forks, merge, partial discovery, checked edits and an independent reader.
