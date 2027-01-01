@@ -108,6 +108,8 @@ Media Library and Querying can check this at the next catalog review. Keep relat
 
 > I have 500 GB. Help me keep a collection I care about alive.
 
+**Dec 31 · Start with one book.** [Which Frankenstein did you save?](../Reviews/2026-12-31-the-last-shelf.md) Try the five records with a reader before building a library. At the next independent catalog comparison, check whether an edition note travels to a second shelf while both sites still work. Group related editions for browsing without counting one as a backup of another. Stopping a storage donation must leave the reader’s own files alone.
+
 **Dec 27 · Another way to help:** [pay to retain a specific file or edition](../Reviews/2026-12-27-keep-this-file-alive.md) even if you cannot run a node. Compare a second Filecoin-backed IPFS pin, independent Swarm postage and an Arweave copy. Keep the file, funder and curator distinct.
 
 A volunteer chooses an eligible collection, a fixed snapshot, a storage limit and a term. Show what is missing, what has only one recently verified independent copy and what is unknown. Offer the least protected items first. Recheck actual bytes, renew or hand off before expiry, and allow exit. Two gateways to one copy are not two custodians. Never silently enroll a volunteer in future additions.

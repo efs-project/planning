@@ -26,6 +26,7 @@ Analysis, critique, and build-record artifacts produced by review/architecture a
 
 ### The forever library (2026-12-31)
 
+- [Which Frankenstein did you save?](./2026-12-31-the-last-shelf.md) · Five catalog records to try, a count across 78,240 rows and a lesson from The Last Shelf.
 - [What can a stranger verify in 2127?](./2026-12-31-forever-library/README.md) · Prior art for native IDs, Types, graph queries and identity through key changes. [Four archive handoffs](./2026-12-31-forever-library/preservation.md) test what a correct checksum leaves unresolved.
 
 ### EFS Wiki (2026-12-27)
