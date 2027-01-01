@@ -32,6 +32,14 @@ Its [reader](https://thelastshelf.org/setup/) starts with a book somebody wants.
 
 Borrow the short path from reading to helping. Keep withdrawal safe: stopping a donation must not remove the reader's own files. Ask separately about sharing, explain which queries or file fingerprints leave the device and keep reading histories out of public records.
 
+## Who decides what counts as one book?
+
+1 January 2027 · The [discussion of these counts](https://news.ycombinator.com/item?id=51143300) changed the test. The [original commenter](https://news.ycombinator.com/item?id=51143425) distinguished redundant scans from different editions. A [Margins developer](https://news.ycombinator.com/item?id=51143631) raised a harder question: even the number of **works** can depend on the reader's purpose. The [Frankenstein Variorum](https://frankensteinvariorum.org/about) describes this very disagreement. Its [viewer](https://frankensteinvariorum.org/viewer/1818/vol_1_preface) lets a reader follow a passage across versions, including a copy with handwritten revisions.
+
+Try two catalogs over the same records. One counts *Frankenstein* once on a reading list. The other teaches 1818 and 1831 as two distinct works. Can both reuse a volunteer's passage comparison, with credit, without adopting each other's grouping? Split or merge a grouping and check that the old citation still opens the right passage. Test [MEDIA-01 and MEDIA-04](../Designs/media-library/media-infrastructure.md#requirements) before proposing anything new.
+
+**A separate question for keepers.** [Alexandria's contributor on the value of two scans](https://news.ycombinator.com/item?id=51143567) also [asked elsewhere in the thread](https://news.ycombinator.com/item?id=51143701) how volunteers could independently check files. Try two readers with permitted copies of one small collection. Compare separately produced file lists against a named inventory. Keep missing rows and conflicting readings visible. Two copies of one report aren't two independent observations. A match today cannot backdate a scan. [Existing list and receipt checks](2026-12-29-6529/alexandria.md#a-useful-job-for-efs) cover a different claim. No partnership or new gate implied.
+
 ## One test before asking anyone to adopt EFS
 
 Give a second catalog the five rows above but no edition labels. Can a reader contribute the sourced “abridged” note once, and can an unrelated curator discover and use it while both sites still work? Then remove the first catalog. Keep the attribution and exact target. Don't mark every *Alice* abridged. A fresh file at the old ID needs its own check.
