@@ -73,6 +73,8 @@ For [#294](https://github.com/efs-project/client-v2/issues/294), hold the links,
 
 Can a reader tell “another location is recorded but I couldn't reach it” from “no other location was found” and “the bytes didn't match”? Don't imply that an unreachable copy is gone, or send the reader to an untrusted server automatically. Look for the reproducible result on the issue before treating the exercise as complete.
 
+**Jan 1 · Next comparison, not another result.** [Try the original links again](../2027-01-01-iroh/trial.md#one-experiment-three-scorecards) with independent mirrors, a peer behind a home router and the same keeper gone. Report manual tickets, gateway setup and local imports as assisted rescue, not a links-only pass.
+
 ### Can a browser read just one entry?
 
 **Dec 29, 2026 · transport check only.** [A reader on HN](https://news.ycombinator.com/item?id=51111497) suggests replacing a query backend with static data and local queries. [DuckDB-Wasm](https://duckdb.org/docs/2.0/clients/wasm/data_ingestion) can read Parquet in a browser; [DuckDB documents selective reads](https://duckdb.org/docs/lts/core_extensions/httpfs/https). [PMTiles](https://docs.protomaps.com/pmtiles/) applies the idea to read-only maps. The original host can stop running the database, but somebody must still supply the bytes.

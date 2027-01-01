@@ -169,6 +169,8 @@ authority.
 
 ## Watch gate
 
+**2027-01-01 follow-up:** [Kubo after Shipyard, the browser gateway and an Iroh migration](2027-01-01-iroh/alternatives.md). A later patch is evidence of activity, not proof of funded maintainership. Repeat the carrier-loss test with a real second custodian.
+
 Recheck before or shortly after **2026-09-30**. A credible recovery requires
 publicly named maintainers and authority for Kubo/Helia/Boxo, a security path,
 release plan, and a funded operator/disposition for each public utility—not

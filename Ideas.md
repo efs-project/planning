@@ -20,10 +20,11 @@ These are imagined outcomes. Follow each link for the evidence and limits. Start
 
 ## Questions to revisit
 
-PM working set, 2026-12-31. Each row points to the full idea. Review on the trigger, then link the finding, narrow the question or park it with a reason. These are research leads, not assigned builds or decisions awaiting James.
+PM working set, 2027-01-01. Each row points to the full idea. Review on the trigger, then link the finding, narrow the question or park it with a reason. These are research leads, not assigned builds or decisions awaiting James.
 
 | When to look · lead for follow-up | What would we learn? |
 |---|---|
+| Next [second-keeper review](https://github.com/efs-project/client-v2/issues/294) · Strategist with Web Client / OS, SDK and Media Library | [Can the next reader reach the copy?](Reviews/2027-01-01-iroh/trial.md) Compare two HTTPS keepers with Iroh and WebRTC. Score link-only recovery, assisted rescue and independent retention separately. Check one withheld dependency and one range whose root the publisher never endorsed. |
 | Next native folder copy review after [SDK #95](https://github.com/efs-project/sdk-v2/issues/95) · OS Drives | [Can I take this folder home?](Brainstorms/2026-12-17-pm-archive-readiness.md#can-i-take-this-folder-home) After copying to Windows, can a second reader still recover all 65 files by their original identities, regardless of short names or copy order? |
 | Jan 5 PM pass → next two-reader review → spring handoff · Strategist | [Nostr as a competitor](Reviews/2026-12-31-nostr/README.md) · Can a clean reader distinguish a club’s authorized choice from its former editor's later claim? [Compare three setups](Reviews/2026-12-31-nostr/trial.md), including signed Git and a strong Nostr stack. Watch actual host interoperability and cold restores. [Evidence and next checks](Reviews/2026-12-31-before-the-first-promise.md#what-we-will-check): the SDK passage comparison ran offline. Can another team actually use a correction and send one back? |
 | First Tuesday of the month from Jan 5, 2027 · Strategist | [6529 strategic watch](Reviews/2026-12-29-6529/mission.md#watch-for-changes): independent museum copies or renders, portable curation, new participant costs and actual changes to founder influence. Recheck [the home FAQ draft](Brainstorms/2026-12-29-pm-efs-faq.md) at the next Content preview. |

@@ -106,6 +106,8 @@ Media Library and Querying can check this at the next catalog review. Keep relat
 
 ## Adopt a Shelf
 
+**Jan 1 · How long am I helping?** [Iroh and the browser alternatives](../Reviews/2027-01-01-iroh/README.md) separate sending a file now, sharing while a tab is open and keeping an edition after the first machine leaves. Ask a club to restore the least copied dependency from a new phone, not just the most popular recording.
+
 > I have 500 GB. Help me keep a collection I care about alive.
 
 **Dec 31 · Start with one book.** [Which Frankenstein did you save?](../Reviews/2026-12-31-the-last-shelf.md) Try the five records with a reader before building a library. At the next independent catalog comparison, check whether an edition note travels to a second shelf while both sites still work. Group related editions for browsing without counting one as a backup of another. Stopping a storage donation must leave the reader’s own files alone.
