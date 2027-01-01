@@ -1,19 +1,24 @@
 // Run via trial.mjs. An isolated reader sees only public evidence, a separate
-// trust input and four reader files. No writer, SDK, registry service or host.
+// trust input and the selected reader modules. No writer, SDK, registry service or host.
 import {readFileSync} from 'node:fs'
 import {verify, createPublicKey, createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {parseDefinition, inspectValue} from './reader.mjs'
 import {checkDiscovery} from './discovery.mjs'
-import {checkRenewal} from './renewal.mjs'
+import {checkRenewal, verify as verifyRenewal} from './renewal.mjs'
+import {associate,exercise,interpretation} from './interpret.mjs'
+import {inspect} from './independent.mjs'
+import {coordinate} from './edit.mjs'
 
-const {trust,archive,crossed:withdrawFirst}=JSON.parse(readFileSync(0))
+const {trust,archive,crossed:withdrawFirst,afterStop,isolated,release,principalCheck}=JSON.parse(readFileSync(0))
 const {source,citation,pub}=trust
 const bytes=h=>Buffer.from(h,'hex')
 const json=x=>Buffer.from(JSON.stringify(x))
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const hex=x=>x.toString('hex')
 const eq=(a,b)=>assert.deepEqual(a,b)
+const tuple=x=>[x.bytes,x.signature]
+const stamp=x=>hash(json(tuple(x)))
 function open(row,kind,key='venue') {
   if(!row) return null
   const k=createPublicKey({key:bytes(pub[key]),type:'spki',format:'der'})
@@ -33,7 +38,7 @@ function read(a) {
     result.credit=principal
     const route=open(f.route,'route')
     if(route && a.request && a.rule) {
-      eq(hash(json(a.request)),requestID)
+      eq(stamp(a.request),requestID)
       eq(open(a.request,'request','device'),[principal,1,actions])
       eq(route,[n,requestID,hash(Buffer.from(a.rule)),'device','POST','accepted'])
       result.route='POST'
@@ -42,13 +47,23 @@ function read(a) {
   // Keep signed assertions independent of a gap in their ordered history.
   const order=open(f.timeline,'order') ?? []
   for(const [slot,hashAtSource] of order)
-    if(f[slot]) eq(hash(json(f[slot])),hashAtSource)
+    if(f[slot]) eq(stamp(f[slot]),hashAtSource)
   const slots=order.map(([name])=>name)
   const sequence=['registry','registrationA','start','receipt','route','club','middle',
     'admissionB','council','end','caption','head','locations','locationsB']
   const ordered=JSON.stringify(slots)===JSON.stringify(sequence)
   result.order=ordered ? 'EXPECTED' : slots.length ? 'CONFLICT' : 'UNKNOWN'
   const start=open(f.start,'control/1'), mid=open(f.middle,'control/2'), end=open(f.end,'control/3')
+  result.atIssue='UNKNOWN'
+  const asOf=open(f.asOf,'as of issuance')
+  if(start && receipt && asOf && result.route==='POST') {
+    eq(start,[1,'Alice','initial','device'])
+    // The request already matched the receipt. The active control,
+    // as-of assertion and receipt must also agree on the Principal.
+    const wanted=[receipt[0],receipt[1],start[0],stamp(f.start),stamp(f.receipt),stamp(f.route)]
+    result.atIssue=result.order==='CONFLICT'||start[1]!==receipt[1]||JSON.stringify(asOf)!==JSON.stringify(wanted)
+      ? 'CONFLICT' : 'VENUE_ATTESTED'
+  }
   if(ordered && start && mid && end) {
     eq(start,[1,'Alice','initial','device'])
     eq(mid,[2,'Alice','withdraw device','interim'])
@@ -59,14 +74,14 @@ function read(a) {
   for(const group of ['club','council']) {
     const decision=open(f[group],'applied')
     if(!decision) continue
-    const [at,who,work,edition,round,before,action,after,approval]=decision
+    const [at,who,work,edition,round,before,action,profile,after,approval]=decision
     eq([who,round,before,action,after],[group,1,0,'choose',1])
     assert(at>0)
-    result[group]={work,edition}
+    result[group]={work,edition,profile}
     const mandate=f[group+'Mandate']
     if(mandate) {
-      eq(hash(json(mandate)),approval)
-      eq(open(mandate,'approve',group),[who,work,edition,round,before,action])
+      eq(stamp(mandate),approval)
+      eq(open(mandate,'approve',group),[who,work,edition,round,before,action,profile])
       if(group==='club') result.reason='APPROVED'
     }
   }
@@ -102,10 +117,73 @@ function recover(a) {
   return {prior,values,incoming}
 }
 
+// Recover a single cited occurrence from a local copy alone. Reconstruct the
+// witness by authenticated roles, with no reliance on JSON object property order.
+function rebuild(a,asset) {
+  const f=a.facts, verdict=read(a)
+  const partial=(status)=>({status,credit:verdict.credit})
+  if(verdict.atIssue!=='VENUE_ATTESTED') return partial(verdict.atIssue)
+  const types=open(f.registrationA,'registered before A')
+  if(!types || !a.interpretation) return partial('UNKNOWN')
+  const missingType=types.find(t=>!a.defs.some(row=>row.type===t))
+  if(missingType) return {...partial('INCOMPLETE'),missingType}
+  if(!a.records.some(row=>row.id===citation.record)) return {...partial('INCOMPLETE'),missingRecord:citation.record}
+  const chosen=inspect({...a,asset},citation.record)
+  if(!chosen.child) return {...partial('INCOMPLETE'),missingRecord:
+    [chosen.work,chosen.inventory,chosen.graphic].find(id=>id&&!a.records.some(row=>row.id===id))}
+  if(chosen.asset!=='MATCH') return partial(chosen.asset==='UNKNOWN'?'UNAVAILABLE':'MISMATCH')
+  const find=k=>a.records.find(x=>x.id===k)
+  const row=k=>[find(k).type,k,find(k).body]
+  const deps=[chosen.work,chosen.graphic,chosen.inventory]
+  eq(types,[...deps,chosen.edition].map(k=>find(k).type))
+  const profile=open(f.receipt,'receipt')[2]
+  eq(profile,['PUBLISH',chosen.edition,chosen.inventory,hash(Buffer.from(a.interpretation))])
+  const uses=associate(a.interpretation,profile[3],chosen.text,chosen.uses.map(u=>[u.role,u.graphic]))
+  eq(uses.status,'MATCH')
+  const evidence={
+    source,issuance:hex(json([source,chosen.edition,citation.issuance])),
+    signer:hex(json([pub.device,pub.venue])),
+    definition:hex(json([types.map(t=>[t,a.defs.find(d=>d.type===t).d]),tuple(f.registrationA)])),
+    reading:hex(Buffer.from(a.interpretation)),asOf:hex(json(tuple(f.asOf))),
+    rule:hex(Buffer.from(a.rule)),body:hex(json(row(chosen.edition))),
+    dependency:hex(json(deps.map(row))),asset,
+    route:hex(json([f.start,a.request,f.route].map(tuple))),receipt:hex(json(tuple(f.receipt)))
+  }
+  return {...partial(verifyRenewal(evidence,a.proofs,trust.anchors)),evidence}
+}
+if(principalCheck) {
+  const verdict=read(archive)
+  eq([verdict.credit,verdict.route,verdict.atIssue],['Bob','POST','CONFLICT'])
+  eq(rebuild(archive,archive.asset),{status:'CONFLICT',credit:'Bob'})
+  process.stdout.write(JSON.stringify([verdict.credit,verdict.atIssue]))
+  process.exit(0)
+}
+if(isolated) {
+  const result=rebuild(archive,archive.asset)
+  eq(result.status,'RENEWED')
+  eq(read(archive).continuity,'UNKNOWN')
+  for(const {type} of archive.defs) {
+    const fewer={...archive,defs:archive.defs.filter(row=>row.type!==type)}
+    eq(rebuild(fewer,archive.asset),{credit:'Alice',status:'INCOMPLETE',missingType:type})
+  }
+  for(const {id} of archive.records) {
+    const fewer={...archive,records:archive.records.filter(row=>row.id!==id)}
+    eq(rebuild(fewer,archive.asset),{credit:'Alice',status:'INCOMPLETE',missingRecord:id})
+  }
+  eq(rebuild(archive,null),{credit:'Alice',status:'UNAVAILABLE'})
+  eq(rebuild({...archive,interpretation:null},archive.asset),{credit:'Alice',status:'UNKNOWN'})
+  eq(rebuild({...archive,facts:{...archive.facts,asOf:null}},archive.asset),{credit:'Alice',status:'UNKNOWN'})
+  process.stdout.write(JSON.stringify([result.credit,result.status]))
+  process.exit(0)
+}
+
 const r=read(archive), facts=archive.facts
 eq([r.credit,r.route,r.reason,r.continuity,r.order],['Alice','POST','APPROVED','OBSERVED','EXPECTED'])
 const inverted=read({...archive,facts:{...facts,timeline:withdrawFirst}})
-eq(inverted,{...r,order:'CONFLICT',continuity:'UNKNOWN'})
+eq(r.atIssue,'VENUE_ATTESTED')
+eq(inverted,{...r,order:'CONFLICT',atIssue:'CONFLICT',continuity:'UNKNOWN'})
+eq(read({...archive,facts:{...facts,asOf:afterStop}}).atIssue,'CONFLICT')
+eq(read({...archive,facts:{...facts,asOf:null}}).atIssue,'UNKNOWN')
 const noOrder=read({...archive,facts:{...facts,timeline:null}})
 eq(noOrder,{...r,order:'UNKNOWN',continuity:'UNKNOWN'})
 const A=citation.record, B=r.council.edition
@@ -119,11 +197,19 @@ const detail=id=>{
   eq(uses.map(u=>[u.get(1n),u.get(2n)]),[['start',graphic],['turn',graphic]])
   eq(incoming.get(graphic).map(e=>e.ordinal),[0,1])
   eq(edition.get(1n),r.club.work)
-  return {inventory,graphic,digest:hex(descriptor.get(1n)),length:Number(descriptor.get(2n))}
+  return {uses:uses.map(u=>[u.get(1n),u.get(2n)]),inventory,graphic,digest:hex(descriptor.get(1n)),length:Number(descriptor.get(2n))}
 }
 const first=detail(A), second=detail(B)
-eq(open(facts.receipt,'receipt')[2][2],first.inventory)
-eq(open(facts.admissionB,'correction'),[7,'Editor',B,A,second.inventory])
+const reading=hash(Buffer.from(archive.interpretation))
+eq(open(facts.receipt,'receipt')[2],['PUBLISH',A,first.inventory,reading])
+eq([r.club.profile,r.council.profile],[reading,reading])
+for(const [id,info] of [[A,first],[B,second]]) {
+  const matched=associate(archive.interpretation,reading,get(id).get(3n),info.uses)
+  eq(matched.status,'MATCH')
+  eq(matched.uses.map(m=>m.target),[info.graphic,info.graphic])
+}
+exercise(get(A).get(3n),first.uses,second.graphic)
+eq(open(facts.admissionB,'correction'),[7,'Editor',B,A,second.inventory,reading])
 eq(r.council.work,r.club.work)
 eq(get(B).get(2n).some,A)
 eq(get(B).get(3n),get(A).get(3n))
@@ -167,9 +253,9 @@ eq(recover({...archive,defs:archive.defs.filter(x=>x.type!==editionType)}),{miss
 for(const [key,field] of [['middle','continuity'],['route','route'],['clubMandate','reason']]) {
   const broken=structuredClone(archive)
   delete broken.facts[key]
-  eq(read(broken),{...r,[field]:'UNKNOWN'})
+  eq(read(broken),{...r,[field]:'UNKNOWN',atIssue:key==='route'?'UNKNOWN':r.atIssue})
 }
-eq(read({...archive,rule:null}),{...r,route:'UNKNOWN'})
+eq(read({...archive,rule:null}),{...r,route:'UNKNOWN',atIssue:'UNKNOWN'})
 const crossed=structuredClone(archive)
 crossed.facts.club=facts.council
 assert.throws(()=>read(crossed))
@@ -227,35 +313,60 @@ eq(decode(thin,saved.defs.slice(0,-1)),{missing:editionType})
 eq(hash(bytes(saved.asset)),first.digest)
 const bundleSizes=[json(saved).length,json(thin).length,json(saved.defs).length]
 
-// Renew this public occurrence only. The B choice and private catalogues
-// are not prerequisites. The simulated witness is external to this copy.
-const parts=scope
-const relevant=archive.defs.filter(d=>parts.some(p=>prior.records.get(p)===d.type))
-eq(open(facts.registrationA,'registered before A'),relevant.map(d=>d.type))
-const renewal=checkRenewal({
-  source,issuance:hex(json(citation)),signer:hex(json([pub.device,pub.venue])),
-  definition:hex(json([relevant,facts.registrationA])),
-  rule:hex(Buffer.from(archive.rule)),body:hex(json(archive.records.find(x=>x.id===A))),
-  dependency:hex(json(archive.records.filter(x=>parts.slice(0,3).includes(x.id)))),
-  asset:hex(recovered),route:hex(json([facts.start,archive.request,facts.route])),
-  receipt:hex(json(facts.receipt))
-},archive.proofs,trust.anchors)
-eq(JSON.parse(bytes(renewal.citation.issuance)),citation)
-
-// A new author writes canonical C directly from B. This is a known edition
-// profile. The alias, signer and group choices do not enter its body.
-const head=open(facts.head,'current')
-const editor=open(facts.end,'control/3')[3]
-eq(head,[r.club.work,B,2,3,'main edit',editor])
-const text=Buffer.from(get(B).get(3n)+'\nAccessible entrance on Clark.')
-assert(text.length<128)
-const body=Buffer.concat([bytes(head[0]),Buffer.of(1),bytes(B),Buffer.of(text.length),text,bytes(second.inventory)])
+// Cross-check a reader developed from the wire rules and a shuffled A-only
+// package, including an independently produced child with no claim to edit.
+const shuffled={...saved,records:saved.records.toReversed(),defs:saved.defs.toReversed()}
+const blind=inspect(shuffled,A)
+eq(inspect(saved,A),blind)
+eq([blind.edition,blind.work,blind.text,blind.inventory,blind.graphic,blind.asset],
+   [A,r.club.work,get(A).get(3n),first.inventory,first.graphic,'MATCH'])
+eq(blind.uses.map(x=>[x.ordinal,x.path,x.graphic]),incoming.get(first.graphic).map(x=>[x.ordinal,x.path,x.target]))
+eq(inspect({...saved,asset:files[rows[1].locator]},A).asset,'MISMATCH')
+for(const k of scope.slice(0,3)) {
+  const partial=inspect({...saved,records:saved.records.filter(x=>x.id!==k)},A)
+  eq(partial.asset,k===blind.work?'MATCH':'UNKNOWN')
+  eq(partial.child,null)
+}
 const t=prior.types.get(editionType)
-const child=inspectValue(t,body,prior)
-eq(child.dependencies,'COMPLETE')
-eq(child.value.get(1n),head[0])
-eq(child.value.get(2n).some,B)
-assert(!values.has(child.record))
-const request=[source,'propose',head,['PUBLISH',editionType,hex(body),child.record],['BIND',child.record,2]]
-process.stdout.write(JSON.stringify({request,A,B,work:head[0],caption,bundleSizes,renewed:renewal.timely,
-  omissions:renewal.omissions,locations:rows.length,records:values.size,types:prior.types.size}))
+const branch=inspectValue(t,bytes(blind.child.body),prior,blind.child.id)
+eq(branch.dependencies,'COMPLETE')
+eq([branch.value.get(1n),branch.value.get(2n).some,branch.value.get(3n),branch.value.get(4n)],
+   [blind.work,A,blind.text+'\nRiver access.',blind.inventory])
+const restored=rebuild(archive,saved.asset)
+eq(restored.status,'RENEWED')
+const renewal=checkRenewal(restored.evidence,archive.proofs,trust.anchors)
+eq(JSON.parse(bytes(renewal.citation.issuance)),[source,A,4])
+eq(rebuild({...archive,facts:{...facts,timeline:withdrawFirst}},saved.asset).status,'CONFLICT')
+eq(rebuild({...archive,facts:{...facts,asOf:afterStop}},saved.asset).status,'CONFLICT')
+
+// A separate editor builds a guarded text correction against B. The demo
+// requires the authority to cover this exact position and both intended effects.
+const head=open(facts.head,'current')
+const control=open(facts.end,'control/3'), editor=control[3]
+const lane=coordinate(blind.work,prior.records.get(blind.work),editionType)
+eq(control,[3,'Alice','editor',editor,lane])
+eq(head,[r.club.work,B,2,3,'BOUND',editor,lane,12,B,reading])
+function encodeU(n) {
+  const out=[]
+  do {out.push((n%128)+(n>=128?128:0));n=Math.floor(n/128)} while(n)
+  return Buffer.from(out)
+}
+const requests=[0,41,42].map(padding=>{
+  // Pad the new line after LF so the original two map lines stay exact.
+  const text=Buffer.from(get(B).get(3n)+'\n'+' '.repeat(padding)+'Accessible entrance on Clark.')
+  eq(associate(archive.interpretation,reading,text.toString(),second.uses).status,'MATCH')
+  const body=Buffer.concat([bytes(head[0]),Buffer.of(1),bytes(B),encodeU(text.length),text,bytes(second.inventory)])
+  const child=inspectValue(t,body,prior)
+  eq(child.dependencies,'COMPLETE')
+  eq(child.value.get(1n),head[0])
+  eq(child.value.get(2n).some,B)
+  assert(!values.has(child.record))
+  return [source,'propose',head,['PUBLISH',editionType,hex(body),child.record],['BIND',child.record,2]]
+})
+const released=open(release.head,'current')
+eq(released,[r.club.work,null,3,3,'RELEASED',editor,lane,13,B,reading])
+eq(open(release.grant,'permit restore'),[13,3,'Alice',r.club.work,B,lane,editor])
+const issue=requests[0][3]
+const restore=[source,'restore',released,issue,['BIND',issue[3],released[2]]]
+process.stdout.write(JSON.stringify({requests,restore,A,B,work:head[0],caption,bundleSizes,renewed:renewal.timely,
+  blindChild:branch.record,omissions:renewal.omissions,locations:rows.length,records:values.size,types:prior.types.size}))

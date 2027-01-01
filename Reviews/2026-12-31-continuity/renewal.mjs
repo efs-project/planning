@@ -5,17 +5,17 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 
 const fields = ['source', 'issuance', 'signer', 'definition', 'rule', 'body',
-  'dependency', 'asset', 'route', 'receipt']
+  'dependency', 'asset', 'route', 'receipt', 'reading', 'asOf']
 const widths = new Map([['sha3-256', 32], ['sha3-384', 48]])
 
 // Fixed-order JSON arrays, UTF-8, exact strings including any hex prefixes.
 // Each checkpoint covers the originals and the entire earlier proof tuple.
 function stamp(e, suite, tick, prior = null, keys = fields) {
-  const input = ['guide-lab/renewal/1', suite, tick, keys.map(k => [k, e[k]]), prior]
+  const input = ['guide-lab/renewal/2', suite, tick, keys.map(k => [k, e[k]]), prior]
   return [suite, tick, createHash(suite).update(JSON.stringify(input)).digest('hex')]
 }
 
-function verify(e, proofs, trusted) {
+export function verify(e, proofs, trusted) {
   for (const k of fields) {
     if (typeof e[k] !== 'string' || !e[k]) return 'MISSING_' + k.toUpperCase()
   }

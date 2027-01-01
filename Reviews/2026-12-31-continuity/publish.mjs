@@ -1,5 +1,7 @@
 // Synthetic source only. The cold reader gets no writer, participant keys
 // or expected answers. Ed25519 signs lab observations, never EFS actions.
+import {coordinate} from './edit.mjs'
+import {interpretation} from './interpret.mjs'
 import { generateKeyPairSync, sign, createHash } from 'node:crypto'
 const hex = b => b.toString('hex'), raw = s => Buffer.from(s,'hex')
 const K = b => createHash('keccak-256').update(b).digest()
@@ -54,26 +56,37 @@ const signed=(actor,kind,value)=>{
 const fact=(kind,value)=>signed('venue',kind,value)
 const citation={source,record:a.edition,issuance:4}
 const rule='exercise/1: author post via device; edit via current editor; apply group choice separately'
-const effects=['PUBLISH',a.edition,a.inventory]
+// Sign byte tuples in a fixed order even if a transport reorders JSON keys.
+const signedTuple=x=>[x.bytes,x.signature]
+const stamp=x=>sha(json(signedTuple(x)))
+const reading=sha(Buffer.from(interpretation))
+const effects=['PUBLISH',a.edition,a.inventory,reading]
 const request=signed('device','request',['Alice',1,effects])
 const principalAddress='0x'+'24'.repeat(20) // fixture account, unrelated to the device key
+const lane=coordinate(work,W,E)
 const facts={
   authored:fact('author list',['J',principalAddress,'Alice',1,[[4,a.edition]]]),
   registry:fact('registry',defs.map(x=>x.type)),
   registrationA:fact('registered before A',[W,D,I,E]),
-  receipt:fact('receipt',[4,'Alice',effects,sha(json(request))]),
-  route:fact('route',[4,sha(json(request)),sha(Buffer.from(rule)),'device','POST','accepted']),
-  admissionB:fact('correction',[7,'Editor',b.edition,a.edition,b.inventory]),
+  receipt:fact('receipt',[4,'Alice',effects,stamp(request)]),
+  route:fact('route',[4,stamp(request),sha(Buffer.from(rule)),'device','POST','accepted']),
+  admissionB:fact('correction',[7,'Editor',b.edition,a.edition,b.inventory,reading]),
   start:fact('control/1',[1,'Alice','initial','device']),
   middle:fact('control/2',[2,'Alice','withdraw device','interim']),
-  end:fact('control/3',[3,'Alice','editor',freshEditor]),
-  head:fact('current',[work,b.edition,2,3,'main edit',freshEditor]),
+  end:fact('control/3',[3,'Alice','editor',freshEditor,lane]),
+  head:fact('current',[work,b.edition,2,3,'BOUND',freshEditor,lane,12,b.edition,reading]),
   caption:fact('later',[11,caption]),
 }
+// A narrow as-of statement over the actual issue and active control. A later
+// full timeline is separate evidence and may conflict with this statement.
+const asOf=version=>fact('as of issuance',[4,'Alice',version,stamp(facts.start),
+  stamp(facts.receipt),stamp(facts.route)])
+facts.asOf=asOf(1)
+const afterStop=asOf(2)
 for (const [group,edition,at] of [['club',a.edition,5],['council',b.edition,8]]) {
-  const terms=[group,work,edition,1,0,'choose']
+  const terms=[group,work,edition,1,0,'choose',reading]
   const mandate=signed(group,'approve',terms)
-  facts[group]=fact('applied',[at,...terms,1,sha(json(mandate))])
+  facts[group]=fact('applied',[at,...terms,1,stamp(mandate)])
   facts[group+'Mandate']=mandate
 }
 // Scope at J covers the two model recipes. Only one useful later response.
@@ -90,7 +103,7 @@ facts.locationsB=fact('other locations',['J',alternate])
 // with no publication. Only the exercise gives it this power.
 const slots=['registry','registrationA','start','receipt','route','club','middle',
   'admissionB','council','end','caption','head','locations','locationsB']
-const timeline=order=>fact('order',order.map(k=>[k,sha(json(facts[k]))]))
+const timeline=order=>fact('order',order.map(k=>[k,stamp(facts[k])]))
 facts.timeline=timeline(slots)
 const swapped=[...slots]
 ;[swapped[3],swapped[6]]=[swapped[6],swapped[3]]
@@ -99,7 +112,7 @@ const crossed=timeline(swapped)
 // No directory walk. Never copy sidecars, prior selection catalogs or paths.
 function select(library) {
   const {guide,observations,locators,deliveries}=library
-  return {defs:guide.defs,records:guide.records,request:guide.request,rule:guide.rule,
+  return {interpretation,defs:guide.defs,records:guide.records,request:guide.request,rule:guide.rule,
     facts:observations,rows:locators,files:deliveries}
 }
 const library={guide:{defs,records,request,rule},observations:facts,locators:rows,deliveries:files}
@@ -109,11 +122,32 @@ if(!json(control).equals(json(other))) throw Error('scope changed')
 // A narrow projection over original public inputs, handed to a simulated
 // independent checkpoint service before the reader ever opens the copy.
 function witness(p) {
-  return {source,issuance:hex(json(citation)),signer:hex(json([pub.device,pub.venue])),
-    definition:hex(json([p.defs.slice(0,4),facts.registrationA])),
-    rule:hex(Buffer.from(p.rule)),body:hex(json(p.records[3])),
-    dependency:hex(json(p.records.slice(0,3))),asset:p.files['location-17'],
-    route:hex(json([facts.start,p.request,p.facts.route])),receipt:hex(json(p.facts.receipt))}
+  const row=({type,body,id})=>[type,id,body]
+  return {source,issuance:hex(json([source,a.edition,4])),signer:hex(json([pub.device,pub.venue])),
+    definition:hex(json([p.defs.slice(0,4).map(d=>[d.type,d.d]),signedTuple(p.facts.registrationA)])),
+    reading:hex(Buffer.from(interpretation)),asOf:hex(json(signedTuple(p.facts.asOf))),
+    rule:hex(Buffer.from(p.rule)),body:hex(json(row(p.records[3]))),
+    dependency:hex(json(p.records.slice(0,3).map(row))),asset:p.files['location-17'],
+    route:hex(json([p.facts.start,p.request,p.facts.route].map(signedTuple))),receipt:hex(json(signedTuple(p.facts.receipt)))}
 }
 if(!json(witness(control)).equals(json(witness(other)))) throw Error('renewal scope changed')
-process.stdout.write(JSON.stringify({trust:{source,pub,citation},archive:control,crossed,witness:witness(control)}))
+// A validly attested issue for Bob and an Alice control statement referring
+// to it. Every signature and the evidence bytes can agree while authority fails.
+const otherRequest=signed('device','request',['Bob',1,effects])
+const otherFacts={
+  registrationA:facts.registrationA,start:facts.start,
+  receipt:fact('receipt',[4,'Bob',effects,stamp(otherRequest)]),
+  route:fact('route',[4,stamp(otherRequest),sha(Buffer.from(rule)),'device','POST','accepted'])
+}
+otherFacts.asOf= fact('as of issuance',[4,'Alice',1,stamp(facts.start),
+  stamp(otherFacts.receipt),stamp(otherFacts.route)])
+const alternative={request:otherRequest,facts:otherFacts}
+const mismatch={...alternative,evidence:witness({...control,...alternative})}
+// Alternative future. A real release changes revision and admission. The
+// existing editor has a separate explicit grant for restoration in this fork.
+const release={
+  head:fact('current',[work,null,3,3,'RELEASED',freshEditor,lane,13,b.edition,reading]),
+  grant:fact('permit restore',[13,3,'Alice',work,b.edition,lane,freshEditor])
+}
+process.stdout.write(JSON.stringify({trust:{source,pub,citation},archive:control,crossed,afterStop,
+  witness:witness(control),mismatch,release}))

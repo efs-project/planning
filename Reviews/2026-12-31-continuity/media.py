@@ -1,8 +1,9 @@
 """Offline control for one synthetic external file. Run python3 -I -B media.py.
 
-Assume independent authentication of the cited edition and any stated pins.
+Assume independent authentication of the cited edition, pins and ordered events.
 No signatures, EFS codec, transport, decoder or physical custody tested here.
 """
+from collections import namedtuple
 from hashlib import sha256
 from io import BytesIO
 from struct import pack
@@ -21,6 +22,7 @@ PIN = bytes.fromhex("9dda7ea1467ab8d0d4625c4af4f331b6df9e7919d740c02e478c0f61210
 REV = digest(b"Chicago guide A, diagram.bin")  # stand-in for exact revision
 DESC = digest(b"demo/external/1" + WHOLE + pack(">Q", SIZE))
 HEADER = b"demo/ranges/1" + REV + DESC + WHOLE + pack(">QQQ", SIZE, STEP, COUNT)
+REFERENCE = HEADER + PIN  # content of the signed reference, excluding its evidence envelope
 
 
 def keeper(i, fault=None):
@@ -71,6 +73,8 @@ def read(manifest, selected, start, stop, fault=None):
     """Check [start, stop) against the independently selected manifest for A."""
     if not 0 <= start < stop <= SIZE:
         raise ValueError("interval")
+    if manifest is None:
+        raise FileNotFoundError("missing range evidence")
     if len(manifest) != len(HEADER) + 32 * COUNT or not manifest.startswith(HEADER):
         raise ValueError("edition or layout")
     if selected is None or digest(manifest) != selected:
@@ -87,6 +91,22 @@ def read(manifest, selected, start, stop, fault=None):
     return out.digest()
 
 
+def whole_byte(offset, budget, fault=None):
+    """Explicit fallback. Keep the requested byte from the same whole-file pass."""
+    if not 0 <= offset < SIZE or budget < SIZE:
+        raise ValueError("outside whole-read budget")
+    target, index = divmod(offset, STEP)
+    whole = sha256()
+    for i in range(COUNT):
+        data = segment(i, fault)
+        whole.update(data)
+        if i == target:
+            value = data[index:index + 1]
+    if whole.digest() != WHOLE:
+        raise ValueError("whole conflict")
+    return digest(value)
+
+
 def check(condition):
     if not condition:
         raise AssertionError("unexpected comparison")
@@ -101,7 +121,39 @@ def refuses(reason, action, *args):
         raise AssertionError("expected refusal: " + reason)
 
 
+def companion_checks():
+    # Assume authenticated approval for the specified Principal under each named route.
+    # The cited issuance is source S, branch A, Principal P, publication 7, leaf 0.
+    Event = namedtuple("Event", "source branch principal issuance publication leaf route reference")
+
+    def timing(e):
+        if e is None or not e.route:
+            return "unknown"
+        if (e.source, e.branch, e.principal, e.issuance, e.reference) != ("S", "A", "P", (7, 0), REFERENCE):
+            return "other"
+        if (e.publication, e.leaf) <= e.issuance:
+            return "out of order"
+        return "paired" if e.publication == e.issuance[0] else "later"
+
+    paired = Event("S", "A", "P", (7, 0), 7, 1, "manager1", REFERENCE)
+    later = paired._replace(publication=9, leaf=0, route="manager2")
+    check(timing(paired) == "paired" and timing(None) == "unknown")
+    check(timing(later) == "later" and timing(later._replace(route=None)) == "unknown")
+    check(timing(paired._replace(leaf=0)) == "out of order")
+    check(timing(later._replace(issuance=(8, 0))) == "other")
+    check(timing(later._replace(principal="Q", issuance=(8, 0))) == "other")
+    check(timing(paired._replace(branch="B")) == timing(paired._replace(reference=PIN)) == "other")
+    print("Same reference: paired at issuance, later under P, or another issuer after reuse")
+
+    # Raw bytes only. T2 comparison inputs are 4096 bytes per body and 16 effects.
+    sizes = [len(HEADER) + 32 * n for n in (123, 124, 512 * 1024 * 1024 // STEP)]
+    check(sizes == [4069, 4101, 65669] and len(REFERENCE) == 165)
+    check(sizes[0] <= 4096 < sizes[1] and sizes[2] > 16 * 4096)
+    print("512 MiB flat list needs at least 17 bodies here. Reference alone is 165 bytes before framing")
+
+
 def main():
+    companion_checks()
     whole, rows = rebuild()
     manifest = HEADER + rows
     check(agreement(whole, WHOLE) == agreement(digest(manifest), PIN) == "match")
@@ -115,6 +167,14 @@ def main():
     refuses("segment 17 of 33", read, manifest, PIN, 0, SIZE, "missing")
     refuses("segment 17 of 33", rebuild, "missing")
     print("Withhold 17/33: first byte checked, whole read and regeneration incomplete")
+    # The flat list is the required proof. A pin and the requested bytes alone cannot replace it.
+    check(segment(0, None)[0] == 1)
+    refuses("missing range evidence", read, None, PIN, 0, 1)
+    refuses("outside whole-read budget", whole_byte, 0, SIZE - 1)
+    refuses("segment 17 of 33", whole_byte, 0, SIZE, "missing")
+    refuses("whole conflict", whole_byte, 0, SIZE, "B")
+    check(whole_byte(0, SIZE) == digest(bytes([1])))
+    print("First byte available without list: range unverified, explicit whole fallback checks all 33")
 
     # Without the publisher pin a reader may separately select a keeper's list.
     # Matching bytes permit a whole check, but cannot recover who endorsed a list.
