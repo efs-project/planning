@@ -16,6 +16,12 @@ At the next relevant, manually supplied lead, try five fields: **source and date
 
 Only use permitted source access. Mark incomplete coverage. Where human participation is allowed, disclose affiliation, answer the actual question and make the answer useful even without EFS. No accounts, messages, votes or replies follow from this proposal.
 
+### Which question can we answer now?
+
+**Dec 31 · Trial for the future community agent.** At a release, look back at one unanswered public question. Is it still a problem? Can a stranger open one link and do the thing today? Try it as a guest, name any setup or cost, and give the PM the working example or the first step that failed. If someone else solved it well, credit that solution. Keep the question, not a list of people to market to. This is a review prompt, not permission to post.
+
+Example: [the duplicate books discussion](https://news.ycombinator.com/item?id=51143067) has a [useful answer today](../2026-12-31-the-last-shelf.md#try-it-with-two-books): Gutenberg identifies two editions of *Frankenstein* a title match would group together. The EFS part is still a question. Can another catalog discover a reader’s sourced edition note and use it on the right file? Revisit when there is a public example a second curator can try. The catalog check is evidence, not an EFS demo.
+
 ## What an OKF reader would see today
 
 [Google's Nov 18 announcement](https://cloud.google.com/blog/products/data-analytics/introducing-okf-v0-3) points to a standalone project. The [canonical spec at 527e81a](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) says **0.3**, the latest SPEC.md change found through Dec 24. The older Knowledge Catalog copy is not the version authority.
