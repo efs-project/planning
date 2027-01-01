@@ -1,5 +1,17 @@
 # EFS in a few good stories
 
+## The other side of the badge
+
+*Talk draft, Dec 31, 2026. Start with [James’s POAP collection](MANIFESTO.md#what-we-lose-when-we-start-over). The future of the [Glamsterdam check-in](EFS-v2-roadmap.md) is an imagined scene, not a release claim.*
+
+I used to go out of my way to collect these little badges. I’d pull one up and remember who I was with that day.
+
+Now I’m on the other side of that badge.
+
+Imagine it’s ten years from now. Somebody sends me a link to a scrapbook they built for Ethereum upgrades. There’s their Glamsterdam Achievement, right next to a photo of three friends eating pizza at two in the morning. You can still check the original receipt. Our first app is long gone.
+
+**I can rewrite the app a hundred times. They only got to have that night once.**
+
 ## How many times did the warning change?
 
 *Talk draft, Dec 31, 2026. [One real SDK example](Reviews/2026-12-31-before-the-first-promise.md#one-warning-in-our-own-manual), followed by an imagined reader.*
