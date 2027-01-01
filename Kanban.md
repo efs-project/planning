@@ -6,6 +6,8 @@ kanban-plugin: board
 
 ## Backlog
 
+- [ ] Draft: [[Designs/efsv2/discovery|Discovery — look here for everything]] #kind/design #repo/planning #repo/contracts #repo/sdk #repo/client — @onchain-querying, started 2027-01-01. [Worked cases](Reviews/2027-01-01-discovery.md) for [contracts #31](https://github.com/efs-project/contracts-v2/issues/31). Under review.
+
 - [ ] **[[EFS-v2-roadmap|EFS v2 engineering roadmap]]** — @v2-pm, 2026-12-21. [[Designs/web-client-os/app-runtime-and-direct-launch#January cut: Achievements inside EFS|Built-in App and event link]] · Jan 26 target: [[Reviews/2026-12-21-achievement-and-home|open check-in → guest address → verified receipt]]. [Client #244](https://github.com/efs-project/client-v2/issues/244) · [SDK #69](https://github.com/efs-project/sdk-v2/issues/69) · [contracts #68](https://github.com/efs-project/contracts-v2/issues/68). [Joint foundation rehearsal and owners](Reviews/2026-12-31-foundations-rehearsal.md) on a separate build. Content owns efs.eth. No public go. #repo/planning
 
 - [ ] **[[Reviews/2026-12-27-efs-wiki/README|Wiki: read the answer and fix one fact]]** @pm · At the next Browser/Docs review, compare a phone correction with an ad-free wiki. [[Reviews/2026-12-27-efs-wiki/corrections|Walletless handoff, Git and rich editing]] · [[Reviews/2026-12-27-efs-wiki/sponsorship|Separate sponsor options]]. Reopen the cited map without the first host. Use the [four-use control](Reviews/2026-12-31-before-the-first-promise.md#one-file-four-uses). Can two guides choose differently and both keep the original? [Client #281](https://github.com/efs-project/client-v2/issues/281) is a design check; [#253](https://github.com/efs-project/client-v2/issues/253) stays first. No change to January scope. #repo/planning
