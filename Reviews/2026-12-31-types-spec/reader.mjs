@@ -2,6 +2,8 @@
 // One forward cursor over raw bytes. Parse D into a tree, then walk that tree
 // against the body. Derive paths during traversal. Qualify dependencies only
 // after consuming the whole object. Retain verified keys in arrival order.
+// Recovery can read a citation against a partial prefix. Only strict reads
+// contribute to the prefix. COMPLETE concerns supplied dependencies alone.
 // No SDK, network, schema names, assumed dictionary or program execution.
 // These limits are specific to the small published examples.
 import { strict as assert } from 'node:assert'
@@ -10,6 +12,7 @@ import { readFileSync } from 'node:fs'
 
 const budget = { bytes: 1024 * 1024, groups: 128, depth: 96, count: 65536 }
 const limits = 'LIMIT', malformed = 'MALFORMED', unknown = 'UNKNOWN', invalid = 'INVALID'
+const complete = 'COMPLETE'
 class ParseError extends Error {}
 function check(condition, code = malformed) {
   if (!condition) throw new ParseError(code)
@@ -106,7 +109,14 @@ function readNode(c, self, deps, depth = 0) {
           check(q.every(s => (s === '') === (q[0] === '')))
           declarations.set(id, {lineage, meaning, q})
         } else declarations.set(id, {meaning:c.text()})
-        fields.set(id, op === 7 ? null : child())
+        const node = op === 7 ? null : child()
+        if (op === 0x20 && declarations.get(id).q[0]) {
+          // Quantity applies to each present integer, never across a Struct or Choice.
+          let scalar = node
+          while ([0x22, 0x23, 0x24].includes(scalar.op)) scalar = scalar.item
+          check(scalar.op === 2 || scalar.op === 3)
+        }
+        fields.set(id, node)
       }
       return { op, fields, declarations }
     }
@@ -132,7 +142,7 @@ function readNode(c, self, deps, depth = 0) {
     default: throw new ParseError(malformed)
   }
 }
-function readDefinition(bytes, prior) {
+function parseDefinition(bytes) {
   const c = new Cursor(bytes), deps = new Set(), type = H('efs/type/2', bytes)
   check(c.byte() === 2, 'UNSUPPORTED')
   c.text()
@@ -140,9 +150,19 @@ function readDefinition(bytes, prior) {
   check(root.op === 0x20)
   const rule = c.flag() ? c.key() : null
   c.end()
-  if (rule) check(prior.rules.has(rule), unknown)
-  for (const dep of deps) check(prior.types.has(dep), unknown)
-  return { type, root, rule, deps }
+  return { type, root, rule, deps: [...deps].sort() }
+}
+// Present entries stand for an already verified prefix, including prior closure.
+// This list names immediate gaps in key order, without guessing descendants.
+function definitionEvidence({ rule, deps }, prior) {
+  const missingRule = rule && !prior.rules.has(rule) ? rule : null
+  const missingTypes = [...deps].filter(key => !prior.types.has(key))
+  return { status: missingRule || missingTypes.length ? unknown : complete, missingTypes, missingRule }
+}
+function readDefinition(bytes, prior) {
+  const law = parseDefinition(bytes)
+  check(definitionEvidence(law, prior).status === complete, unknown)
+  return law
 }
 function pathBytes(path) {
   const out = []
@@ -214,20 +234,44 @@ function walk(c, law, path, found) {
     default: throw new ParseError(malformed)
   }
 }
-function readRecord(type, bytes, prior) {
-  const c = new Cursor(bytes), found = []
-  check(prior.types.has(type), unknown)
-  const value = walk(c, prior.types.get(type), [], found)
-  c.end()
-  for (const { edge, allowed } of found) {
-    if (edge.kind === 2) check(prior.types.has(edge.target), unknown)
-    else {
-      check(prior.records.has(edge.target), unknown)
-      check(allowed.has(prior.records.get(edge.target)), invalid)
-    }
-  }
+function edgeStatus({ edge, allowed }, prior) {
+  if (edge.kind === 2) return prior.types.has(edge.target) ? complete : unknown
+  const type = prior.records.get(edge.target)
+  if (!type) return unknown
+  if (!allowed.has(type)) return invalid
+  return prior.types.has(type) ? complete : unknown
+}
+function inspectValue(law, bytes, prior, expected) {
+  const { type, root } = law
   const record = H('efs/record/1', raw(type), K(bytes))
-  return { record, value, edges: found.map(f => f.edge) }
+  if (expected !== undefined) check(record === expected, invalid)
+  const c = new Cursor(bytes), found = []
+  const value = walk(c, root, [], found)
+  c.end()
+  const definition = definitionEvidence(law, prior)
+  // All occurrence fields are primitives. Capture them now, before exposing
+  // mutable values, evidence maps, or a suspended iterator to the caller.
+  const rows = found.map(f => Object.freeze({
+    sourceType: type, sourceRecord: record, ...f.edge, status: edgeStatus(f, prior)
+  }))
+  const selected = rows.some(o => o.status === invalid) ? invalid
+    : rows.some(o => o.status === unknown) ? unknown : complete
+  const dependencies = selected === complete ? definition.status : selected
+  return { record, value, edges: found.map(f => f.edge), occurrences: () => rows.values(),
+    definition, selected, dependencies }
+}
+function recover({ type, definition, body, record }, prior) {
+  check(definition.length <= budget.bytes && body.length <= budget.bytes, limits)
+  const law = parseDefinition(Buffer.from(definition))
+  check(law.type === type && record !== undefined, invalid)
+  return inspectValue(law, Buffer.from(body), prior, record)
+}
+function readRecord(type, bytes, prior) {
+  const law = prior.types.get(type)
+  check(law, unknown)
+  const result = inspectValue(law, bytes, prior)
+  check(result.dependencies === complete, result.dependencies)
+  return result
 }
 // Check the published coordinate example only. The two flags here are zero.
 // This checks the subject predicate over known values, without claiming admission.
@@ -242,7 +286,7 @@ function coordinates(row, prior, values, expected) {
     const targetType = c.key(), field = c.positive()
     check(targetType > last)
     last = targetType
-    const ref = prior.types.get(targetType)?.fields.get(field)
+    const ref = prior.types.get(targetType)?.root.fields.get(field)
     check(ref?.op === 9 && ref.types.has(subjectType))
     selectors.set(targetType, field)
   }
@@ -267,6 +311,110 @@ function coordinates(row, prior, values, expected) {
   assert.deepEqual([same,different],expected)
   console.log('Verified checked coordinates and subject test:', same, 'matching,', different, 'other.')
 }
+function quantityChecks() {
+  // Hand-encoded fields: the same reading in two Choice arms with local units.
+  const field = '0101780178' // ID 1, lineage x, meaning x
+  const unit = u => '0474696d65' + u + '086475726174696f6e' // time, unit, duration
+  const ms = unit('026d73'), s = unit('0173')
+  const struct = (q, node) => '2001' + field + q + node
+  const definition = (q, node) => raw('020178' + struct(q, node) + '00')
+  const wrapped = '222300002400000301' // Optional(List(Set(Int(1))))
+  const arms = '2102010161' + struct(ms, wrapped) + '020162' + struct(s, '0201')
+  const law = parseDefinition(definition('000000', arms))
+  const branch = law.root.fields.get(1n)
+  assert.deepEqual(law.root.declarations.get(1n).q, ['', '', ''])
+  assert.deepEqual(branch.fields.get(1n).declarations.get(1n).q, ['time','ms','duration'])
+  assert.deepEqual(branch.fields.get(2n).declarations.get(1n).q, ['time','s','duration'])
+  const sample = body => {
+    const c = new Cursor(raw(body)), selected = walk(c, law.root, [], []).get(1n)
+    c.end()
+    return selected.value.get(1n)
+  }
+  assert.deepEqual(sample('0101010201ff'), { some: [[1n, -1n]] })
+  assert.equal(sample('0100'), null)
+  assert.equal(sample('0201'), 1n)
+  for (const node of [arms, '22' + struct('000000','0201'), '230000050000', '01']) {
+    assert.throws(() => parseDefinition(definition(ms, node)),
+      e => e instanceof ParseError && e.message === malformed)
+  }
+}
+function recoveryChecks(vectors, prior) {
+  const get = name => vectors.records.find(row => row.name === name)
+  const packet = row => ({
+    type: row.type, definition: raw(vectors.types.find(t => t.type === row.type).d),
+    record: row.record, body: raw(row.body)
+  })
+  // Supply only the Records preceding the earliest example in each control.
+  function before(row) {
+    const records = new Map()
+    for (const [id, type] of prior.records) {
+      if (id === row.record) return { ...prior, records }
+      records.set(id, type)
+    }
+    assert.fail('missing citation')
+  }
+  const tag = get('tag-A').type, choice = get('choice'), row = get('a b')
+  const partial = { ...before(choice), types: new Map(prior.types) }
+  partial.types.delete(tag)
+  // Withhold the Tag definition only. Both tag Record keys remain identifiable.
+  const title = recover(packet(get('bom')), partial)
+  assert.equal(title.value.get(128n).value, '\ufeff🪶')
+  assert.deepEqual(title.definition, { status: unknown, missingTypes: [tag], missingRule: null })
+  assert.equal(title.selected, complete)
+  assert.equal(title.dependencies, unknown)
+  assert.deepEqual([...title.occurrences()], [])
+  const linked = recover(packet(choice), partial)
+  assert.deepEqual(linked.definition, title.definition)
+  assert.equal(linked.selected, unknown)
+  assert.equal(linked.dependencies, unknown)
+  assert.deepEqual([...linked.occurrences()].map(o => o.status), [unknown, unknown])
+  assert.deepEqual(linked.edges, choice.edges)
+  const program = get('program body')
+  const noRule = recover(packet(program), { ...before(program), rules: new Set() })
+  assert.equal(noRule.definition.missingRule, vectors.rules[0].key)
+  assert.equal(noRule.value.get(1n), 'Chicago')
+  assert.equal(noRule.selected, complete)
+  assert.equal(noRule.dependencies, unknown)
+  const missing = before(row)
+  missing.records.delete(choice.edges[0].target)
+  const oneGap = recover(packet(choice), missing)
+  assert.equal(oneGap.definition.status, complete)
+  assert.equal(oneGap.selected, unknown)
+  assert.deepEqual([...oneGap.occurrences()].map(o => o.status), [unknown, complete])
+  // One absent target and one known value of the wrong Type, in both orders.
+  const wrong = get('one').record, absent = choice.edges[0].target
+  for (const [a, b, statuses] of [[absent, wrong, [unknown, invalid]], [wrong, absent, [invalid, unknown]]]) {
+    const input = packet(row)
+    input.body = raw(row.body.slice(0, -128) + a + b)
+    input.record = H('efs/record/1', raw(row.type), K(input.body))
+    const r = recover(input, missing)
+    assert.deepEqual([...r.occurrences()].map(o => o.status), [complete, ...statuses])
+    assert.equal(r.selected, invalid)
+    assert.equal(r.dependencies, invalid)
+    assert.throws(() => readRecord(row.type, input.body, missing),
+      e => e instanceof ParseError && e.message === invalid)
+  }
+  // Neither the caller's bytes nor a mutable decoded object backs the iterator.
+  const input = packet(row), snapshot = recover(input, before(row))
+  const it = snapshot.occurrences(), first = it.next().value
+  input.body.fill(0)
+  input.definition.fill(0)
+  snapshot.value.get(4n).reverse()
+  snapshot.value.get(4n).push(wrong)
+  assert.deepEqual([first, ...it], row.edges.map(edge => ({
+    sourceType: row.type, sourceRecord: row.record, ...edge, status: complete
+  })))
+  const bytes = packet(choice), decoded = recover(bytes, before(choice))
+  bytes.body.fill(0)
+  assert.equal(hex(decoded.value.get(3n)), 'aa')
+  decoded.value.get(3n).fill(0)
+  assert.deepEqual([...decoded.occurrences()].map(o => o.target), choice.edges.map(o => o.target))
+  for (const patch of [{record: wrong}, {type: tag}]) {
+    assert.throws(() => recover({ ...packet(row), ...patch }, before(row)),
+      e => e instanceof ParseError && e.message === invalid)
+  }
+  console.log('Verified partial recovery, mixed evidence in both orders, occurrence snapshots and quantity scope.')
+}
 function compare(vectors) {
   const prior = { rules: new Set(), types: new Map(), records: new Map() }
   const values = new Map()
@@ -285,11 +433,11 @@ function compare(vectors) {
   }
   for (const row of vectors.types) {
     const read = p => readDefinition(raw(row.d), p)
-    const { type, root, deps, rule } = read(prior)
+    const law = read(prior), { type, deps, rule } = law
     if (rule) without('rules', rule, read)
     for (const dep of deps) without('types', dep, read)
     assert.equal(type, row.type, row.name)
-    prior.types.set(type, root)
+    prior.types.set(type, law)
   }
   for (const row of vectors.records) {
     const read = p => readRecord(row.type, raw(row.body), p)
@@ -313,7 +461,7 @@ function compare(vectors) {
   const project = id => {
     if (prior.records.get(id) !== views) return 'UNMAPPED'
     const selected = values.get(id).get(1n)
-    const branch = prior.types.get(views).fields.get(1n)
+    const branch = prior.types.get(views).root.fields.get(1n)
     const field = branch.fields.get(selected.tag)
     const d = field.declarations.get(1n)
     if (selected.tag !== 1n || branch.declarations.get(selected.tag).meaning !== 'machine'
@@ -331,6 +479,8 @@ function compare(vectors) {
     assert.throws(read, e => e instanceof ParseError && e.message === row.error, row.name ?? String(i))
   }
   console.log('Withheld dependencies one at a time:', omissions, 'UNKNOWN results.')
+  quantityChecks()
+  recoveryChecks(vectors, prior)
   console.log('Verified', vectors.rules.length, 'Rules,', vectors.types.length, 'Types,',
     vectors.records.length, 'Records,', occurrences, 'occurrences and', vectors.bad.length, 'negative cases.')
 }

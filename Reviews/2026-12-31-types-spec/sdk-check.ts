@@ -11,12 +11,13 @@ function same(got: unknown, want: unknown) {
 }
 
 type Chain = { source: string, H: string, streams: number[][] }
-type Query = { chains: Chain[], recipe: string, membership: string }
+type CatalogueMode = "current" | "ever"
+type Query = { chains: Chain[], recipe: string, membership: string, mode: CatalogueMode }
 type Cursor = { scope: string, consumed: number[][], seen: boolean }
 type Fault = { source?: string, slot?: number, missingClaim?: boolean }
 function page(q: Query, limit: number, prior?: Cursor, fault: Fault = {}) {
   // Each stream is one distinct exact Type. Pin identities and order, never page size.
-  const scope = JSON.stringify([q.chains.map(c => [c.source, c.H]), q.recipe, q.membership])
+  const scope = JSON.stringify([q.chains.map(c => [c.source, c.H]), q.recipe, q.membership, q.mode])
   if (prior && prior.scope !== scope) throw Error("MISUSE")
   const cursor: Cursor = prior ? structuredClone(prior)
     : { scope, consumed: q.chains.map(c => c.streams.map(() => 0)), seen: false }
@@ -54,7 +55,7 @@ function page(q: Query, limit: number, prior?: Cursor, fault: Fault = {}) {
 
 const A = { source: "A", H: "a", streams: [[12, 9], [11, 6], [10, 8]] }
 const B = { source: "B", H: "b", streams: [[12, 7], [], []] }
-const q = { chains: [A, B], recipe: "G1", membership: "Alice@r3" }
+const q: Query = { chains: [A, B], recipe: "G1", membership: "Alice@r3", mode:"current" }
 const reference = q.chains.flatMap(c =>
   c.streams.flat().sort((x,y) => y - x).map(n => c.source + "/" + n))
 const one = page(q, 2)
@@ -85,7 +86,7 @@ same(page(empty, 1, undefined, {missingClaim:true}).status, "UNKNOWN")
 same(page(empty, 1, undefined, {source:"A", slot:1}).status, "UNKNOWN")
 for (const changed of [{ ...q, chains:[B, A] }, { ...q, chains:[A] },
   { ...q, chains:[{...A,H:"fork"}, B] }, { ...q, membership:"Alice@r5" },
-  { ...q, recipe:"another" }]) {
+  { ...q, recipe:"another" }, { ...q, mode:"ever" as const }]) {
   let outcome = "accepted"
   try { page(changed, 2, one.cursor) } catch (e) {
     if (e instanceof Error) outcome = e.message
@@ -200,6 +201,109 @@ same([failedOpen.gaps,failedOpen.status,failedOpen.consumed],[["A"],"UNKNOWN",4]
 const lostRecord = familyPage([sole, {...sourceB, closed:"fork"}, backup], 4)
 same([lostRecord.gaps,lostRecord.status,lostRecord.consumed],[["B"],"UNKNOWN",4])
 
+// A contradiction of previously committed evidence invalidates the *walk*.
+// A transport gap at the same cut only holds the pending page. This fixture
+// treats a conflicting verified close as a contradiction and absence as a gap.
+function familyWalk() {
+  const committed: string[] = []
+  let scope: string | undefined, reset = false
+  return (inputs: Fixture[]) => {
+    const page = familyPage(inputs, committed.length)
+    const key = JSON.stringify(page.requests)
+    if (scope !== undefined && key !== scope) throw Error("MISUSE")
+    scope = key
+    const conflict = inputs.some(x => x.closed !== undefined && x.closed !== x.request.hash)
+    if (reset || (committed.length && conflict)) {
+      reset = true
+      committed.length = 0
+      return {progress:"RESET", status:"UNKNOWN", rows:[], raw:page.raw,
+        committed:[], next:undefined}
+    }
+    committed.push(...page.rows.map(row => row.id))
+    return {progress:page.gaps.length ? "RETRY" : "MORE",
+      status:committed.length ? "FOUND" : page.status, rows:page.rows, raw:page.raw,
+      committed:[...committed], next:page.consumed}
+  }
+}
+const turn = familyWalk()
+const nextB = {...sourceB, value:{id:"s", type:"Note/2"}}
+same(turn([sole,sourceB]).committed, ["r"])
+const waiting = turn([{...sole,closed:undefined},nextB])
+same([waiting.progress,waiting.status,waiting.rows,waiting.committed,waiting.next],
+  ["RETRY","FOUND",[],["r"],1])
+same(turn([sole,nextB]).committed, ["r","s"])
+const revoked = turn([wrongClose,{...sourceB,value:{id:"t",type:"Note/2"}}])
+same([revoked.progress,revoked.status,revoked.rows,revoked.committed,revoked.next],
+  ["RESET","UNKNOWN",[],[],undefined])
+same(revoked.raw?.id,"t")
+same(turn([sole,nextB]).progress,"RESET")
+same(familyWalk()([sole,sourceB]).committed, ["r"])
+
+// One qualifying claimant and member. Each row is a complete publication
+// touching its binding, in order. Unrelated publications are omitted. Preserve
+// the actual BIND admission and the half-open range of visible source states.
+type Effect = { admission:number, op:"BIND"|"UNBIND"|"RELEASE" }
+type Publication = { end:number, effects:Effect[] }
+type ClaimRange = { bind:number, from:number, until?:number }
+function catalogue(pubs: Publication[], through: number, mode: CatalogueMode) {
+  const ranges: ClaimRange[] = []
+  for (const pub of pubs) {
+    if (pub.end > through) break
+    const last = pub.effects.at(-1)
+    if (!last) continue
+    const open = ranges.at(-1)
+    if (open && open.until === undefined) open.until = pub.end
+    if (last.op === "BIND") ranges.push({bind:last.admission,from:pub.end})
+  }
+  return ranges.filter(r => mode === "ever" || r.until === undefined)
+}
+const claimHistory: Publication[] = [
+  {end:10,effects:[{admission:10,op:"BIND"}]},
+  {end:20,effects:[{admission:20,op:"UNBIND"}]},
+  {end:24,effects:[{admission:23,op:"BIND"},{admission:24,op:"RELEASE"}]},
+  {end:30,effects:[{admission:29,op:"BIND"}]}
+]
+const span = {bind:10,from:10,until:20}, restored = {bind:29,from:30}
+same(catalogue(claimHistory,10,"current"),[{bind:10,from:10}])
+same(catalogue(claimHistory,20,"current"),[])
+same(catalogue(claimHistory,24,"ever"),[span])
+same(catalogue(claimHistory.slice(2,3),24,"ever"),[])
+same(catalogue(claimHistory,40,"current"),[restored])
+same(catalogue(claimHistory,40,"ever"),[span,restored])
+
+// Both modes join the member Type to each source's exact inventory. They
+// never compare first admissions to the claimant's ranges. Occurrence-time
+// filtering below is a different question and only defined on A's own axis.
+function browse(mode: CatalogueMode, through: number) {
+  const claims = catalogue(claimHistory,through,mode)
+  const chains = [
+    {source:"A", H:"a"+through, streams:claims.length ? [[35,25,15,5].filter(n => n <= through)] : []},
+    {source:"B", H:"b40", streams:claims.length ? [[25,15]] : []}
+  ]
+  return page({...q,chains,mode,membership:JSON.stringify(["A",through,claims])},10).rows
+}
+const everyRow = ["A/35","A/25","A/15","A/5","B/25","B/15"]
+same(browse("current",24),[])
+same(browse("ever",24),["A/15","A/5","B/25","B/15"])
+same(browse("current",40),everyRow)
+same(browse("ever",40),everyRow)
+// Stipulated verified publication boundaries on this branch through 40.
+type Occurrence = { admission:number, publicationEnd:number }
+function during(source: string, issues: Occurrence[]) {
+  if (source !== "A") return "UNSUPPORTED"
+  if (issues.some(x => x.publicationEnd < x.admission || x.publicationEnd > 40)) return "UNKNOWN"
+  const intervals = catalogue(claimHistory,40,"ever")
+  return issues.filter(x => intervals.some(r => x.publicationEnd >= r.from &&
+    (r.until === undefined || x.publicationEnd < r.until))).map(x => x.admission)
+}
+const single = (admission: number) => ({admission,publicationEnd:admission})
+same(during("A",[5,15,25,35].map(single)),[15,35])
+same(during("A",[5,15,17,25,35].map(single)),[15,17,35]) // 17 reissues 5
+same(during("A",[{admission:9,publicationEnd:10}]),[9]) // REUSE then BIND
+same(during("A",[{admission:19,publicationEnd:20}]),[]) // REUSE then UNBIND
+same(during("A",[{admission:39,publicationEnd:41}]),"UNKNOWN")
+same(during("B",[15,25].map(single)),"UNSUPPORTED")
+
 // Distinguish unexamined work from a conclusive inability to map this edition.
 function evaluate(body: string | undefined, mapping: boolean, capacity: number) {
   if (!mapping) return {status:"UNKNOWN", reason:"UNSUPPORTED", exhausted:true, complete:false}
@@ -214,45 +318,125 @@ same(evaluate("Chicago",true,4),{status:"UNKNOWN",reason:"LIMIT",minimum:7,exhau
 same(evaluate("Chicago",true,7),{status:"FOUND",exhausted:true,complete:true})
 same(evaluate("Paris",true,7),{status:"EMPTY",exhausted:true,complete:true})
 
-// BIND selector is separate from the retained issuance link and the current support query.
+// Named BIND with credit 02. A cut includes its authenticated ancestor hashes.
+// The shared block ends with this publication. ACTIVE requires coverage
+// through its sealed cut. A verified withdrawal can settle inactivity alone.
 const LOCAL = 1n << 255n
-type Issued = {admission:bigint, principal:string, record:string, withdrawn?:bigint}
-type Bound = {first:bigint, admission:bigint, selector?:bigint, resolved:bigint,
-  principal:string, target:string}
-function credit(b: Bound, issued: Issued[], at: bigint) {
+type Cut = { H:string, high:bigint, ancestors:string[], sealed:boolean }
+type Issued = { H:string, admission:bigint, principal:string, record:string }
+type Bound = { H:string, first:bigint, last?:bigint, admission:bigint,
+  selector?:bigint, resolved?:bigint, principal:string, target:string,
+  terminalEnforcement?:"YES"|"NO" }
+type Support = { H:string, through:bigint, issuance:bigint } & (
+  | {status:"ACTIVE"|"UNKNOWN"}
+  | {status:"WITHDRAWN", withdrawal?:bigint}
+)
+function credit(b: Bound, issued: Issued[], cut: Cut, evidence: Support[]) {
+  if (!cut.sealed) return {effect:"UNKNOWN"}
+  if (b.admission > cut.high) return {effect:"OUTSIDE"}
+  if (b.last === undefined || b.last < b.admission || b.last > cut.high ||
+      (cut.H !== b.H && !cut.ancestors.includes(b.H))) return {effect:"UNKNOWN"}
   const head = {headAdmission:String(b.admission), target:b.target}
   const unresolved = {...head, support:"UNKNOWN"}
   const n = b.selector
-  if (n === undefined) return unresolved
+  if (n === undefined || b.resolved === undefined) return unresolved
   if (n <= 0n || n >= LOCAL * 2n || (n < LOCAL && n >= b.first))
     return {...unresolved, mismatch:true}
   const id = n < LOCAL ? n : b.first + (n - LOCAL)
   if (id >= b.admission || id !== b.resolved) return {...unresolved, mismatch:true}
-  const item = issued.find(x => x.admission === id)
+  const item = issued.find(x => x.admission === id &&
+    (x.H === b.H || cut.ancestors.includes(x.H)))
   if (!item) return unresolved
   if (item.principal !== b.principal || item.record !== b.target ||
-      (item.withdrawn !== undefined && item.withdrawn <= b.admission))
-    return {...unresolved, mismatch:true}
-  return {...head, issuanceAdmission:String(id), atBind:"YES",
-    support:item.withdrawn !== undefined && item.withdrawn <= at ? "NO" : "YES"}
+      (n >= LOCAL && item.H !== b.H)) return {...unresolved, mismatch:true}
+
+  function observationAt(H: string, high: bigint) {
+    const rows = evidence.filter(x => x.issuance === id && x.H === H && x.through === high)
+    const proof = rows.length === 1 ? rows[0] : undefined
+    if (!proof || proof.status === "UNKNOWN") return undefined
+    if (proof.status === "WITHDRAWN" && proof.withdrawal !== undefined &&
+        (proof.withdrawal <= id || proof.withdrawal > high || proof.withdrawal === b.admission))
+      return undefined
+    return proof
+  }
+  const end = observationAt(b.H,b.last), now = observationAt(cut.H,cut.high)
+  // Under the stipulated single-withdrawal rule an exact withdrawal bounds
+  // both sides of the interval. An undated bit proves only the later side.
+  // Neither reconstructs whether a particular execution ran the required check.
+  function activeAt(through: bigint) {
+    const answers = new Set<string>()
+    for (const proof of [end,now]) {
+      if (proof?.status === "ACTIVE" && through <= proof.through) answers.add("YES")
+      if (proof?.status === "WITHDRAWN") {
+        if (proof.withdrawal !== undefined) answers.add(through < proof.withdrawal ? "YES" : "NO")
+        else if (through >= proof.through) answers.add("NO")
+      }
+    }
+    return answers.size === 1 ? [...answers][0]! : "UNKNOWN"
+  }
+  const atBind = activeAt(b.admission-1n), terminal = activeAt(b.last)
+  const result = {...head, issuanceAdmission:String(id), atBind, terminal,
+    terminalEnforcement:b.terminalEnforcement ?? "UNKNOWN", support:activeAt(cut.high)}
+  return atBind === "NO" || terminal === "NO" ? {...result,mismatch:true} : result
 }
-const first: Issued = {admission:3n,principal:"Alice",record:"r",withdrawn:12n}
-const second: Issued = {admission:7n,principal:"Alice",record:"r"}
-const bound: Bound = {first:9n,admission:10n,principal:"Alice",target:"r",selector:3n,resolved:3n}
+const shared: Cut = {H:"shared",high:11n,ancestors:["early"],sealed:true}
+const left = {H:"left",high:12n,ancestors:["early","shared"],sealed:true}
+const right = {...left,H:"right"}
+const first: Issued = {H:"early",admission:3n,principal:"Alice",record:"r"}
+const second = {...first,admission:7n}
+const bound: Bound = {H:"shared",first:9n,last:11n,admission:10n,
+  principal:"Alice",target:"r",selector:3n,resolved:3n}
 const twoIssues = [first,second]
-const named = {headAdmission:"10",target:"r",issuanceAdmission:"3",atBind:"YES"}
-same(credit(bound,twoIssues,11n),{...named,support:"YES"})
-same(credit(bound,twoIssues,12n),{...named,support:"NO"})
-same(credit({...bound,selector:7n,resolved:7n},twoIssues,12n),
-  {...named,issuanceAdmission:"7",support:"YES"})
+function observation(c: Cut, issuance: bigint, withdrawal?: bigint): Support {
+  const basis = {H:c.H,through:c.high,issuance}
+  return withdrawal === undefined ? {...basis,status:"ACTIVE"}
+    : {...basis,status:"WITHDRAWN",withdrawal}
+}
+const original = [observation(shared,3n),observation(shared,7n)]
+const onLeft = [...original,observation(left,3n,12n),observation(left,7n)]
+const onRight = [...original,observation(right,3n),observation(right,7n,12n)]
+const named = {headAdmission:"10",target:"r",issuanceAdmission:"3",atBind:"YES",terminal:"YES",
+  terminalEnforcement:"UNKNOWN"}
 const unknown = {headAdmission:"10",target:"r",support:"UNKNOWN"}
-same(credit({...bound,selector:undefined},twoIssues,12n),unknown)
-same(credit(bound,[second],12n),unknown)
-same(credit({...bound,resolved:7n},twoIssues,12n),{...unknown,mismatch:true})
-same(credit(bound,[{...first,principal:"Bob"},second],12n),{...unknown,mismatch:true})
-const current = [{...second,admission:9n}]
-same(credit({...bound,selector:LOCAL,resolved:9n},current,12n),
+const before = {H:"early",high:8n,ancestors:[],sealed:true}
+same(credit(bound,twoIssues,before,original),{effect:"OUTSIDE"})
+same(credit(bound,twoIssues,{...shared,high:10n},original),{effect:"UNKNOWN"})
+same(credit(bound,twoIssues,{...shared,sealed:false},original),{effect:"UNKNOWN"})
+same(credit({...bound,last:undefined},twoIssues,left,onLeft),{effect:"UNKNOWN"})
+same(credit(bound,twoIssues,{...left,ancestors:["early"]},onLeft),{effect:"UNKNOWN"})
+same(credit(bound,twoIssues,shared,original),{...named,support:"YES"})
+// The exact same two earlier issuances and BIND have opposite support on
+// the two descendants. Neither the Record nor the high-water identifies it.
+const otherBind = {...bound,selector:7n,resolved:7n}
+const otherNamed = {...named,issuanceAdmission:"7"}
+same(credit(bound,twoIssues,left,onLeft),{...named,support:"NO"})
+same(credit(bound,twoIssues,right,onRight),{...named,support:"YES"})
+same(credit(otherBind,twoIssues,left,onLeft),{...otherNamed,support:"YES"})
+same(credit(otherBind,twoIssues,right,onRight),{...otherNamed,support:"NO"})
+for (const missing of [onRight,original, // wrong branch or no observation at H
+  [...original,observation(left,7n)], // wrong issuance of the same Record
+  [...original,{...observation(left,3n),through:11n}],
+  [...original,{...observation(left,3n),status:"UNKNOWN" as const}]])
+  same(credit(bound,twoIssues,left,missing),{...named,support:"UNKNOWN"})
+const cited = {...named,atBind:"UNKNOWN",terminal:"UNKNOWN"}
+same(credit(bound,twoIssues,left,[]),{...cited,support:"UNKNOWN"})
+same(credit(bound,twoIssues,left,[observation(left,3n,12n)]),{...named,support:"NO"})
+same(credit(bound,twoIssues,right,[observation(right,3n)]),{...named,support:"YES"})
+same(credit(bound,twoIssues,left,[{H:"left",through:12n,issuance:3n,status:"WITHDRAWN"}]),
+  {...cited,support:"NO"})
+same(credit({...bound,terminalEnforcement:"YES"},twoIssues,left,onLeft),
+  {...named,terminalEnforcement:"YES",support:"NO"})
+same(credit(bound,twoIssues,shared,[observation(shared,3n,11n)]),
+  {...named,terminal:"NO",support:"NO",mismatch:true})
+same(credit({...bound,selector:undefined},twoIssues,left,onLeft),unknown)
+same(credit({...bound,resolved:undefined},twoIssues,left,onLeft),unknown)
+same(credit(bound,[second],left,onLeft),unknown)
+same(credit({...bound,resolved:7n},twoIssues,left,onLeft),{...unknown,mismatch:true})
+same(credit(bound,[{...first,principal:"Bob"},second],left,onLeft),{...unknown,mismatch:true})
+const current = [{...second,H:"shared",admission:9n}]
+const localChecks = [observation(shared,9n),observation(left,9n)]
+same(credit({...bound,selector:LOCAL,resolved:9n},current,left,localChecks),
   {...named,issuanceAdmission:"9",support:"YES"})
 for (const selector of [0n,9n,LOCAL+1n,LOCAL*2n])
-  same(credit({...bound,selector,resolved:9n},current,12n),{...unknown,mismatch:true})
+  same(credit({...bound,selector,resolved:9n},current,left,localChecks),{...unknown,mismatch:true})
 console.log(checks, "checks passed, including 81 page-size pairs")

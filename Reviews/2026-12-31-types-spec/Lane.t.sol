@@ -58,9 +58,9 @@ interface LaneShape {
 contract LaneTest {
     bytes32 constant REALM = keccak256("test realm");
     bytes32 constant AUTHOR = bytes32(uint256(42));
-    bytes32 constant EXECUTION = 0x787557a0a842b58384b74330902dcdcf19c3a5fa4bd09c5fc4ad495c51589c79;
+    bytes32 constant EXECUTION = 0xb80ec2f4a6436554b5a8e2a3659894f28635fd237f587beef88f8bdbf5ec68ad;
     bytes32 constant ACCEPTANCE = 0x1efec1f5998517730c786ce4ed7aded495022c57610ec62ed1513812548882e8;
-    bytes32 constant REQUIRED = 0x9835a0bedd15f37c85037f7c9b9625c0924413ff8b441160629ab168a625e439;
+    bytes32 constant REQUIRED = 0x48d474a1c9dc2e118870aa50b6d77cedc40a9f24b42c93bf6a8cfb6826f59aef;
     bytes32 constant REVIEW = 0x17243c0d6f79fe385367e77ba7ace4f573c51f59958d2748a155b8bb992b6540;
     bytes32 constant GAME = 0x8d303efba82ca159c612acecf332a8dea6ae0eedcb2ca7e9ee46deb017820e2e;
     bytes32 constant CHESS = 0xfa3967eb9dcbde754ab5526d1442868622ac78a315b5540a0ea02e6fdb879cd9;
@@ -167,12 +167,12 @@ contract LaneTest {
         assert(r.reuseTerm == 0x039ad5d98ad2d1af71e50686beb32435b5aaf3db13279f5ba6e6045696f0ee62);
         assert(r.bindTerm == 0xc1d8ff757c455d1a54d847e9965e73f4f6a88d39a6d80be60bebc8cc14fc9688);
         assert(r.plan == 0xbf3819c6eb8e287814dbbfffbf8d6dc83bd5105dbad61390ed7ee4e5d913d660);
-        assert(r.profile == 0x514ec21e2c7b2ab6c5ee15eb900c69eef0d350bf2be5362b3d3b934b32f0ec7d);
+        assert(r.profile == 0x686396eb7019655a21ee03d9cc3407f7b1fd20d969e918e49a6b465b3fcef48c);
         assert(r.guardHash == 0xa96d0794176743f7918019fac5f6a8fc6f1475e76b8d72abe1a2c8ac55d0acee);
-        assert(r.nativeRetry == 0xd5089ce4bdd3fb98e2f6ee43f0d9b51a4cbe6ecb758b9031c51b00e3f5401612);
-        assert(r.signedRetry == 0x9ee6c20efd333faf30885b675a21e5b9eb9e71b7d24f1d3be5389f0cfafc9009);
-        assert(r.signingDigest == 0xf9119ded9061cf60f7059554c431a17fd03dc507ede7f90dfacf0465d5a846af);
-        assert(r.nativeCall == 0x4676d3f7f03d2da87f73ccbaea7482968eec6816b4b982a5d379a444d611d31f);
-        assert(r.signedCall == 0xcf24e54834f911454722535e8951d36d7a9d7c1d4ae76ff14fc17b9d47e0c46e);
+        assert(r.nativeRetry == 0x4b1139e82c926bc937cebeac14a770dd350a23a9455e4da9906bc0d30b1e7620);
+        assert(r.signedRetry == 0x95d39005cb1919128cde0654fd615ddb2f0b510ffad12808921990200971dd6e);
+        assert(r.signingDigest == 0x82916223fe6f8c7f63bbb37292716cb8e59048e3c50a8ffa044a95c882a318fe);
+        assert(r.nativeCall == 0x98ff49836f41331b144e5d0db1bca12357eccd60f6fff3b4aac68ffd9042a790);
+        assert(r.signedCall == 0x2c5762e8276ffb1e3314d6fdb388b97891e6e070e0dca5cdde8e2ba512263ba1);
     }
 }

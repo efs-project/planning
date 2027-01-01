@@ -38,7 +38,9 @@ export interface Codec<Input = ReadonlyMap<bigint,Value>> {
   readonly definition: Uint8Array
   encode(value: Input): Result<Encoded>
   decode(record: Encoded): Result<Input>
-  occurrences(decoded: Input): Iterable<Occurrence>
+  // Take an owned byte snapshot before returning. Check its IDs and full shape first.
+  occurrences(record: Encoded): Result<Iterable<Occurrence>>
+  dependencies(): { types: readonly TypeId[], rule: RuleId | null }
 }
 export interface Authoring {
   compileType(declaration: Declaration): Result<Codec>
@@ -73,5 +75,19 @@ export function choose(record: Encoded, head: Head): readonly Effect[] {
   return [
     { kind:'REUSE', typeId:record.typeId, id:record.id },
     { kind:'BIND', head, target:record.id, credit:{from:'local',leaf:0n} }
+  ]
+}
+
+// Candidate effects only. Both heads and the destination law must be checked
+// at the same session, reviewed together and checked again on execution.
+type Bound = Head & { state:'BOUND', selected:RecordId }
+type Unused = Head & { state:'UNSET', expectedRevision:0n }
+type CarryCredit = { mode:0 } | { mode:1|2, admission:bigint }
+export function transfer(old:Bound, fresh:Unused, credit:CarryCredit): readonly [Effect,Effect] {
+  const selection = {kind:'BIND', head:fresh, target:old.selected} as const
+  return [
+    { kind:'RELEASE', head:old },
+    credit.mode===0 ? selection :
+      { ...selection, credit:{from:'committed',admission:credit.admission} }
   ]
 }

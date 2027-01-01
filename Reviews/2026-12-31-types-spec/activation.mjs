@@ -39,7 +39,7 @@ const A = {
   revision:1, generation:1, kernel:unit(1, 'upgrades enabled'), ingress:unit(2),
   authority:unit(3), interpreter:unit(4), registry:unit(5), factory:unit(6),
   dispatcher:unit(7), finalChecker:unit(8), folder:unit(9), store:unit(10),
-  map:H('efs.graph.map.1','0100'), obligations:utf('all mock obligations'),
+  map:H('efs.graph.map.1','0100'), obligations:utf('T2/walk/2\0all mock obligations'),
   bindings:[{rule:utf('rule'), executor:unit(11), init:utf('initial state')}], limits
 }
 const next = (m, delta) => ({ ...m, revision:m.revision+1, ...delta })
@@ -78,6 +78,10 @@ function publish() {
 }
 publish()
 const B = next(A, {dispatcher:unit(12)})
+const earlierSchedule = { ...A, obligations:utf('all mock obligations') }
+assert.notEqual(hashes(A).required,hashes(earlierSchedule).required)
+assert.notEqual(hashes(A).execution,hashes(earlierSchedule).execution)
+assert.equal(hashes(A).index,hashes(earlierSchedule).index)
 assert.equal(encode(A.interpreter), encode(B.interpreter))
 assert.equal(hashes(A).index, hashes(B).index)
 assert.notEqual(hashes(A).acceptance, hashes(B).acceptance)

@@ -35,6 +35,29 @@ contract T2Test {
         return bytes.concat(textField(1), field(2, "category", hex"22050000"));
     }
 
+    // Independent C2 declaration and the same non-root Record as relations.mjs.
+    function testCarryKeys() public pure {
+        bytes32 game = shape("game", 1, textField(1));
+        bytes32 chess = record(game, s("Chess"));
+        bytes32 edition = shape("edition", 4, bytes.concat(
+            field(1, "game", bytes.concat(hex"090101", game)),
+            field(2, "parent", hex"22090100"),
+            field(3, "category", hex"22050000"),
+            field(4, "text", hex"050000")
+        ));
+        bytes32 first = record(edition, bytes.concat(chess, hex"0000", s("first")));
+        bytes32 second = record(edition, bytes.concat(chess, hex"01", first, hex"00", s("second")));
+        bytes32 third = record(edition, bytes.concat(chess, hex"01", second, hex"00", s("third")));
+        require(third == 0xe4d13cbab695a84e5a65b0c868fbb10841913edceb23c5f9ab5be590d83a4872);
+        bytes memory fields = bytes.concat(game, hex"01", edition, hex"010100020103");
+        bytes32 source = h("efs/statement/1", bytes.concat(hex"01", s("continue with category"), fields));
+        require(source == 0x0d9b44ed1317a12f5683bece63171f1843ef584e75d753a67a12878228e822f5);
+        bytes32 successor = h("efs/statement/2", bytes.concat(
+            hex"02", s("museum continuity"), fields, hex"01", source
+        ));
+        require(successor == 0x543410e71cecdfd82bd0cac856e376bf496ae85b4c255635272dd4b3576d4cb8);
+    }
+
     function testNote() public pure {
         bytes32 one = shape("note", 1, textField(1));
         bytes32 two = shape("note", 2, noteFields());
@@ -119,6 +142,11 @@ contract T2Test {
         bytes memory body = s("Chicago");
         bytes32 id = record(t, body);
         require(id == 0xda25f4bb262248be35a7007962ed5890d76cfa65806a7c71d7fce4957948ba6f);
+        // Same explicit return, different artifact. Even an extra trailing byte matters.
+        bytes32 other = h("efs/admit/1", bytes.concat(hex"0101", s("constant accept"), hex"00",
+            s("none"), hex"0b600160005260206000f300"));
+        bytes32 otherType = h("efs/type/2", bytes.concat(hex"02", s("note"), hex"2001", textField(1), hex"01", other));
+        require(other != rule && otherType != t && record(otherType, body) != id);
         bytes32 sample = bytes32(uint256(1));
         bytes memory payload = abi.encode(sample, sample, sample, address(2), uint256(1), uint256(1),
             uint256(0), uint8(1), t, id, body, rule, bytes(""), sample, h("efs/t2/prefix", ""), address(3));
@@ -148,9 +176,9 @@ contract T2Test {
             unit(4), unit(5), unit(6), unit(dispatcher), unit(8), binding, dynamicLimits));
         bytes32 index = h("efs/t2/index", abi.encode(
             h("efs.graph.map.1", hex"0100"), keccak256("G1"), uint256(1), unit(10)));
-        bytes32 obligations = keccak256("all mock obligations");
+        bytes32 obligations = keccak256(bytes.concat(bytes("T2/walk/2"), hex"00", bytes("all mock obligations")));
         require(h("efs/t2/required", abi.encode(index, obligations)) ==
-            0x9835a0bedd15f37c85037f7c9b9625c0924413ff8b441160629ab168a625e439);
+            0x48d474a1c9dc2e118870aa50b6d77cedc40a9f24b42c93bf6a8cfb6826f59aef);
         return h("efs/t2/exec", abi.encode(keccak256("mock origin"), address(100), rev,
             unit(1), unit(2), unit(3), acceptance, index, unit(9), obligations));
     }
@@ -158,9 +186,9 @@ contract T2Test {
     function testReviewPreimage() public pure {
         bytes32 a = execution(1, 7);
         bytes32 b = execution(2, 12);
-        require(a == 0x787557a0a842b58384b74330902dcdcf19c3a5fa4bd09c5fc4ad495c51589c79);
-        require(b == 0x04306a8833bdd78b758a2bcbec2c4dcb2bdb7bf00d86856f4367024c9800e0d2);
+        require(a == 0xb80ec2f4a6436554b5a8e2a3659894f28635fd237f587beef88f8bdbf5ec68ad);
+        require(b == 0x35bc0cf2e4fc2cd01399cef5b042337a25a794cb8fb8986d9d8e80615abfd830);
         require(h("efs/t2/change", abi.encode(keccak256("mock origin"), uint256(1), a, uint256(2), b)) ==
-            0xd0d92e0b7830c1d6711b1fd5979832aac96755d1ea21a89de622bca7e7d19d14);
+            0x9d4e6fedc255afc06ead0ed1891dfc0eb4ab70825b1e5c532c4404148e094dae);
     }
 }

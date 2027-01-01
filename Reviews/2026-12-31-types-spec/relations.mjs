@@ -1,4 +1,4 @@
-// C1 conformance model. Run reader.mjs first. TRUST the preverified vector
+// C1/C2 conformance model. Run reader.mjs first. TRUST the preverified vector
 // bytes, local prior admissions, registry inputs, authority and expected
 // execution. Both input lanes are simulated after authorization. The relayed
 // counter models atomicity only. No signing, EVM, activation or gas evidence.
@@ -29,11 +29,20 @@ const binding = (who, { purpose, subject, role }) =>
   H('efs/binding/1', who + H('efs/position/1', purpose + subject + role))
 
 // Each fixture C1 has exactly one target row with direct subject Ref field 1.
-function install(meaning, credit = 0, target = type('Review'), continuity = false) {
+function install(meaning, credit = 0, target = type('Review'), continuity = false, sources = []) {
   const bytes = '01' + S(meaning) + type('Game') + '01' + target + '01' +
     (continuity ? '01' : '00') + hex([credit]) + (continuity ? '020103' : '')
-  const id = H('efs/statement/1', bytes)
-  laws.set(id, { target, continuity, credit })
+  const predecessors = sources.map(x=>x.role).sort()
+  assert.equal(predecessors.length, new Set(predecessors).size)
+  for(const prev of predecessors) {
+    // Single-row examples all have the same Work, subject field and parent path.
+    assert(continuity && laws.get(prev)?.continuity && laws.get(prev).target === target)
+  }
+  assert(predecessors.length < 128)
+  const id = predecessors.length
+    ? H('efs/statement/2', '02' + bytes.slice(2) + hex([predecessors.length]) + predecessors.join(''))
+    : H('efs/statement/1', bytes)
+  laws.set(id, { target, continuity, credit, predecessors })
   return checked(id)
 }
 const local = 1n << 255n
@@ -54,8 +63,9 @@ const active = (s, n, who, target) => {
 let accepted = 0, refused = 0
 function publish(state, effects, { who = alice, lane = 'direct' } = {}) {
   const s = structuredClone(state), finals = []
-  // The checked prefix advances. Only C1 freezes the absolute selector ceiling.
+  // The checked prefix advances. The absolute credit selector ceiling stays fixed.
   const startHigh = BigInt(state.high)
+  const publication = {first:state.high+1, last:state.high+effects.length}
   assert(startHigh + BigInt(effects.length) <= BigInt(Number.MAX_SAFE_INTEGER))
   if (lane === 'relayed') s.nonce.set(who, (s.nonce.get(who) ?? 0) + 1)
   for (const [i, action] of effects.entries()) {
@@ -95,6 +105,15 @@ function publish(state, effects, { who = alice, lane = 'direct' } = {}) {
         require(at.purpose === c.purpose && law, 'installation')
         require(records.get(at.subject)?.type === type('Game'), 'subject type')
       }
+      const successor = !isFamily && law.predecessors.length > 0
+      if (successor && previous.state === 'UNSET') {
+        require(op === 'BIND' && effects.length === 2 && i === 1, 'carry pair')
+        const source = effects[0]
+        require(source.op === 'RELEASE' && source.at.purpose === c.purpose &&
+          source.at.subject === at.subject && law.predecessors.includes(source.at.role), 'carry source')
+        const oldHead = head(state, source.at, who)
+        require(oldHead.state === 'BOUND' && oldHead.selected === target, 'carry target')
+      }
       if (op === 'BIND') {
         const row = records.get(target)
         require(row, 'record')
@@ -106,7 +125,10 @@ function publish(state, effects, { who = alice, lane = 'direct' } = {}) {
         } else {
           require(row.type === law.target, 'target type')
           require(row.body.slice(0, 64) === at.subject, 'subject')
-          if (law.continuity) {
+          const seed = successor && previous.state === 'UNSET'
+          const restore = successor && ['MASKED','RELEASED'].includes(previous.state)
+            && target === previous.stored
+          if (law.continuity && !seed && !restore) {
             require(row.parent === previous.stored, 'parent')
             if (previous.stored)
               require(row.preserved === records.get(previous.stored).preserved, 'preserved')
@@ -127,7 +149,7 @@ function publish(state, effects, { who = alice, lane = 'direct' } = {}) {
         stored: target ?? previous.stored, selected: target ?? null
       }
       s.heads.set(binding(who, at), next)
-      s.history.push({ who, admission, action, next, resolvedIssuance: issuance })
+      s.history.push({ who, admission, action, before:previous, next, publication, resolvedIssuance: issuance })
       continue
     }
     s.history.push({ who, admission, action })
@@ -307,6 +329,157 @@ for (const credit of [1, 2]) {
   reject(s, [bind(at, 4, second)], '0/parent')
   publish(s, [bind(at, 4, third)])
   assert.equal(head(s, at).selected, third)
+
+  const fourth = value(third, '00', 'fourth')
+  const changed = value(third, '0100', 'lossy')
+  // Divergent editors can separately approve the same proposal. A single
+  // immediate-parent check cannot extend two different selected parents.
+  {
+    const club = start(), theirs = value(first, '00', 'another branch')
+    publish(club,[bind(at,0,first),bind(at,1,second)])
+    publish(club,[bind(at,0,first),bind(at,1,theirs)],{who:bob})
+    publish(club,[bind(at,2,third)])
+    reject(club,[bind(at,2,third)],'0/parent',{who:bob})
+    const agree = install('endorse exact edition',0,edition)
+    const allAgree = () => [alice,bob].every(who=>head(club,agree,who).selected===third)
+    publish(club,[bind(agree,0,third)])
+    assert(!allAgree())
+    publish(club,[bind(agree,0,third)],{who:bob})
+    assert(allAgree())
+    assert.equal(head(club,at,bob).selected,theirs)
+    publish(club,[release(agree,1)],{who:bob})
+    assert(!allAgree())
+    assert.equal(head(club,at).selected,third)
+  }
+  const oldStrict = install('strict destination', 0, edition, true)
+  const sameLawShape = install('unlisted source', 0, edition, true)
+  const next = install('museum continuity', 0, edition, true, [at])
+  const joint = install('museum continuity', 0, edition, true, [sameLawShape,at])
+  assert.notEqual(joint.role,next.role)
+  assert.equal(install('museum continuity',0,edition,true,[at,sameLawShape]).role,joint.role)
+  assert.throws(() => install('duplicate',0,edition,true,[at,at]),assert.AssertionError)
+  const loose = install('any edition',0,edition)
+  assert.throws(() => install('wrong transition',0,edition,true,[loose]),assert.AssertionError)
+  const other = install('library continuity', 0, edition, true, [at])
+  const withCredit = install('museum credit', 2, edition, true, [at])
+  const move = (from,rev,to,id,selector) => [release(from,rev),bind(to,0,id,selector)]
+  assert.notEqual(next.role,oldStrict.role)
+  const onward = install('second transfer',0,edition,true,[next])
+  const secondCredit = install('separate credit',2,edition,true,[withCredit])
+  for (const lane of ['direct','relayed']) {
+    const t = structuredClone(s), opts = { lane }
+    // Old rules still refuse non-root initialization, even in a pair.
+    reject(t, move(at,5,oldStrict,third), '1/parent', opts)
+    reject(t, [bind(next,0,first)], '0/carry pair', opts)
+    reject(t, [mask(next,0)], '0/carry pair', opts)
+    reject(t, move(at,5,next,first), '1/carry target', opts)
+    reject(t, move(at,4,next,third), '0/revision', opts)
+    reject(t, move(at,5,next,third), '0/revision', { lane,who:bob })
+    reject(t, [...move(at,5,next,third),release(next,1)], '1/carry pair', opts)
+    reject(t, move(at,5,withCredit,third), '1/zero selector', opts)
+    const copy = structuredClone(t)
+    publish(copy,[bind(sameLawShape,0,first),bind(sameLawShape,1,second),bind(sameLawShape,2,third)],opts)
+    reject(copy,move(sameLawShape,3,next,third),'1/carry source',opts)
+    assert.equal(head(copy,sameLawShape).selected,third)
+    const twoSources = structuredClone(copy)
+    publish(twoSources,move(sameLawShape,3,joint,third),opts)
+    assert.equal(head(twoSources,joint).selected,third)
+    reject(twoSources,move(at,5,joint,third),'1/revision',opts)
+    assert.equal(head(twoSources,at).selected,third)
+    publish(copy,[mask(at,5)],opts)
+    reject(copy,move(at,6,next,third),'1/carry target',opts)
+    const credited = structuredClone(t)
+    publish(credited,[reuse(third)],opts)
+    const i = credited.high
+    reject(credited,move(at,5,withCredit,first,key(i)),'1/carry target',opts)
+    assert(active(credited,i,alice,third)) // separately committed REUSE survives
+    publish(credited,move(at,5,withCredit,third,key(i)),opts)
+    publish(credited,[withdraw(i),reuse(third)],opts)
+    const j = credited.high
+    assert(!active(credited,i,alice,third))
+    reject(credited,move(withCredit,1,secondCredit,third,key(i)),'1/credit',opts)
+    assert.equal(head(credited,withCredit).selected,third)
+    publish(credited,move(withCredit,1,secondCredit,third,key(j)),opts)
+    publish(credited,[withdraw(j)],opts)
+    assert.equal(head(credited,secondCredit).selected,third)
+    assert(!active(credited,j,alice,third))
+    publish(credited,[release(secondCredit,1)],opts)
+    reject(credited,[bind(secondCredit,2,third,key(j))],'0/credit',opts)
+    publish(credited,[reuse(third)],opts)
+    const k = credited.high
+    reject(credited,[bind(secondCredit,2,third,key(k)),mask(secondCredit,3),withdraw(k)],
+      '0/terminal credit',opts)
+    assert.equal(head(credited,secondCredit).state,'RELEASED')
+    assert.equal(head(credited,secondCredit).rev,2)
+    assert(active(credited,k,alice,third))
+    publish(credited,[bind(secondCredit,2,third,key(k))],opts)
+    assert.equal(head(credited,secondCredit).selected,third)
+
+    publish(t,move(at,5,next,third),opts)
+    const pair = t.history.slice(-2)
+    assert.equal(head(t,at).state,'RELEASED')
+    assert.equal(head(t,next).selected,third)
+    reject(t,[bind(next,1,second)],'0/parent',opts)
+    reject(t,[bind(next,1,changed)],'0/preserved',opts)
+    const edit = structuredClone(t)
+    publish(edit,[bind(next,1,fourth)],opts)
+    assert.equal(head(edit,next).selected,fourth)
+    publish(edit,[mask(next,2),bind(next,3,fourth)],opts)
+    assert.equal(head(edit,next).selected,fourth)
+
+    // Two valid branches. A choice of branch is a separate, trusted input.
+    publish(t,[bind(at,6,fourth)],opts)
+    publish(t,move(at,7,other,fourth),opts)
+    const fork = t.history.slice(-2)
+    publish(t,[release(next,1)],opts)
+    // Reusing an already initialized destination cannot be a new seed.
+    const used = structuredClone(t)
+    publish(used,[bind(at,8,value(fourth,'00','fifth'))],opts)
+    reject(used,move(at,9,next,head(used,at).selected),'1/revision',opts)
+    assert.equal(head(used,at).state,'BOUND')
+
+    // Stipulate trusted branch, collection decision and authority. Require every
+    // seed in order. Another ordinary BIND never proves a transfer.
+    const pin = ([x,y]) => ({release:x.admission,seed:y.admission,source:x.action.at.role,
+      oldRev:x.before.rev,oldAdmission:x.before.admission,law:y.action.at.role,target:y.action.target})
+    const read = (s, path) => {
+      let expected=at.role, last=0
+      if (!path?.length) return 'UNKNOWN'
+      for (const p of path) {
+        const x = s.history.find(e=>e.admission===p.release)
+        const y = s.history.find(e=>e.admission===p.seed)
+        if (!x || !y || x.action.op!=='RELEASE' || y.action.op!=='BIND' ||
+            x.who!==alice || y.who!==alice || x.action.at.purpose!==c.purpose ||
+            y.action.at.purpose!==c.purpose || x.action.at.subject!==chess ||
+            y.action.at.subject!==chess || x.admission<=last || x.admission+1!==y.admission ||
+            x.publication.first!==x.admission || x.publication.last!==y.admission ||
+            y.publication.first!==x.admission || y.publication.last!==y.admission ||
+            x.before.state!=='BOUND' || x.next.state!=='RELEASED' ||
+            y.before.state!=='UNSET' || y.next.rev!==1 || y.next.state!=='BOUND' ||
+            x.before.selected!==y.next.selected || p.source!==expected ||
+            !laws.get(p.law)?.predecessors.includes(expected) ||
+            Object.keys(pin([x,y])).some(k=>p[k]!==pin([x,y])[k])) return 'UNKNOWN'
+        expected=p.law
+        last=p.seed
+      }
+      const h=head(s,checked(expected))
+      return h.state==='BOUND' ? h.selected : h.state
+    }
+    const chosen = pin(pair), alternate = pin(fork)
+    assert.equal(read(t,[chosen]),'RELEASED')
+    assert.equal(read(t,[alternate]),fourth)
+    assert.equal(read(t,[{...chosen,target:fourth}]),'UNKNOWN')
+    assert.equal(read(t,null),'UNKNOWN')
+    assert.equal(read(edit,[{...chosen,seed:edit.high,target:fourth}]),'UNKNOWN')
+    const chain = structuredClone(edit)
+    publish(chain,move(next,4,onward,fourth),opts)
+    const step2 = pin(chain.history.slice(-2))
+    assert.equal(read(chain,[chosen,step2]),fourth)
+    assert.equal(read(chain,[step2]),'UNKNOWN')
+    assert.equal(read(chain,[chosen]),'RELEASED')
+  }
+
+  console.log('Carry vector', {source:at.role, successor:next.role, edition, third})
 }
 
-console.log('C1 model passed', accepted, 'accepted publications and', refused, 'atomic refusals.')
+console.log('C1/C2 model passed', accepted, 'accepted publications and', refused, 'atomic refusals.')

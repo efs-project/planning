@@ -17,9 +17,9 @@ const ledger=parseAbi([
   'function execute('+action+'[],bytes[],'+native+',bytes)',
   'function executeSigned('+intent+','+action+'[],bytes[],bytes,bytes)'
 ])
-const execution=raw('787557a0a842b58384b74330902dcdcf19c3a5fa4bd09c5fc4ad495c51589c79')
+const execution=raw('b80ec2f4a6436554b5a8e2a3659894f28635fd237f587beef88f8bdbf5ec68ad')
 const acceptance=raw('1efec1f5998517730c786ce4ed7aded495022c57610ec62ed1513812548882e8')
-const required=raw('9835a0bedd15f37c85037f7c9b9625c0924413ff8b441160629ab168a625e439')
+const required=raw('48d474a1c9dc2e118870aa50b6d77cedc40a9f24b42c93bf6a8cfb6826f59aef')
 const realmId=text('test realm'), origin=text('mock origin'), domain=text('test domain')
 const principal=word(42), author=addr(42)
 const row=v.records.find(r=>r.name==='Chess A')
