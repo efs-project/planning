@@ -206,6 +206,16 @@ Now imagine a chess teacher adds a hint there. Someone translates it. The club s
 
 Talk draft, Dec 29, 2026. The book and Chessage’s interactive treatment exist; the cross-reader handoff is an EFS proposal. Chessage marks its own notes separately. This is an [older example of reuse](https://news.ycombinator.com/item?id=51095756), not a new 2027 entrant or permission to copy the site. [A Public Domain Day shelf](Ideas.md#public-domain-day-what-is-still-missing).
 
+## Where did chapter one go?
+
+I put a note on the first chapter of Virginia Woolf’s *The Waves*. Later, you open chapter one. Not one paragraph matches. Did someone rewrite Virginia Woolf?
+
+No. The editors made the opening a prologue. The next chapter moved up. My link still works.
+
+**I wanted to show you a passage. My computer remembered a number.**
+
+Imagined note, real [editorial change and paragraph comparison](Reviews/2026-12-29-file-metadata.md#where-did-chapter-one-go), Jan 1, 2027. The change happened before publication. A demo should let the reader open the original and compare the proposed match.
+
 ## Here, you try
 
 When you show a kid how to draw a spaceship on a computer, there's a moment when you stop explaining, slide the keyboard across the desk and say, “Here, you try.”
