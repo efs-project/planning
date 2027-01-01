@@ -10,6 +10,18 @@ A volunteer answers a forum question about a bad map in the old guide. Their fin
 
 A second club sees **One correction for your edition** on the page it already uses. Show who made it, what the evidence supports and why it appeared. Open the exact older edition on one side, the proposed change on the other. Let the reader try it privately. Let an authorized editor adopt it as the club’s recommendation without claiming authorship. Let the first club disagree. Then have a second reader use it without a link from the author.
 
+## Before first use
+
+Use [the existing correction rehearsal](../2026-12-31-foundations-rehearsal.md#2-publish-and-find-a-correction). Two uses of the same diagram in guide A. The conversation is headed B. The contributor deliberately publishes a finding for **A's second use**, with its own credit and no required link to the conversation. Supply the reader A and declared sources, not the thread, correction ID or original index.
+
+| Same words, change one fact | What a reader should conclude |
+|---|---|
+| Author explicitly identifies the edition and use; a keeper carries the finding | A, second use. The keeper did not create it. Recover the exact selection and its authority separately. A different club can disagree. |
+| Remove only the author's target; keep the same quote, filename and diagram bytes | Possible match, intended target unknown. A later curator can make a **new** attributed assertion, not retroactively speak for the author. Neither the thread title nor a matching digest decides. |
+| Keep the target; drop the only page of the search that contains it | Incomplete coverage. Recover by resuming. Not an empty result, and not a reason to change the data model. |
+
+[T2 references](../../Designs/efsv2/type-system.md#dependencies-and-occurrences), [actual uses](../../Designs/efsv2/continuity.md#read-the-edition-without-its-application) and [discovery](../../Designs/efsv2/discovery.md) provide the design ingredients. A reference's location inside the correction is **not** the occurrence inside the guide it means to correct. Verify both survive; a generic edge to the image alone cannot pick the second use. Test against A6/A7 in the existing register before inventing a primitive. This is a proposed comparison, not a joined pass.
+
 ## Five ways to try to get it wrong
 
 | Change one variable | Observable result | Existing review, not a new assignment |

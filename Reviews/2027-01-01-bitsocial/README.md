@@ -10,7 +10,7 @@ That is the competition. [5chan](https://github.com/bitsocialnet/5chan) drew our
 
 **My recommendation:** make the first product a correction that follows an edition. Start with the guide and diagram already in the [foundations exercise](../2026-12-31-foundations-rehearsal.md). Let a second group find, check and adopt the fix from its own app. Later, when the first editor goes away, a new editor makes the next correction. A reader can decline the new editor and still keep the old edition. If this works better in an existing library with a small adapter, start there.
 
-[What the numbers and releases say](evidence.md) · [How the network actually works](network.md) · [The library experiment, independently checked](library.md) · [The EFS comparison and owners](trial.md)
+[If Bitsocial succeeds, who still needs EFS?](strategy.md) · [What the numbers and releases say](evidence.md) · [How the network actually works](network.md) · [The library experiment, independently checked](library.md) · [The EFS comparison and owners](trial.md)
 
 ## Three things that changed my mind
 

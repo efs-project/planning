@@ -10,6 +10,8 @@ The Web OS is where all the tools can meet. The first reason to come back could 
 
 ## What we will check
 
+**Jan 1 · [Can I still send this answer?](2027-01-01-bitsocial/strategy.md#a-real-support-answer-that-aged)** The same sentence appears in three editions of a guide, but the rule immediately after it changes. Use that public example to compare a saved answer with release notes. For the existing discovery check, [remove only the author's explicit target](2027-01-01-bitsocial/trial.md#before-first-use) and see whether the reader still claims to know it.
+
 **31 Dec · Architect coordinates these checks; Strategist supports product questions.** One public receipt guide, one correction, a second reader. Start while the original host still works. Use the [existing engineering checkpoints](../EFS-v2-roadmap.md), not a second release plan. Report evidence or the precise blocker. The names below are the review paths, not claims of accepted assignments. A lab result never moves a row to outside use.
 
 | Question | Starting evidence → next proof | Review path |
