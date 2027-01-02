@@ -122,6 +122,18 @@ The [constitution](../Designs/efsv2/system-constitution.md#privacy-safety-and-ex
 
 **Proposed ownership:** one named privacy reviewer across products, working with Architect at [existing reviews](../EFS-v2-roadmap.md#how-this-stays-current). For changes to authority, permanent formats, discovery or recovery, record: *what becomes visible, to whom, what survives replacement and which powers are needed to change course?* Attach the evidence, unresolved question and next owner to the affected [freeze row](../Designs/efsv2/freeze-register.md). Architect coordinates; the reviewer does not approve launches or replace independent specialist review.
 
+## What work did somebody get to stop doing?
+
+**Jan 1 · Strategist, for the existing guide trial.** [Gorman's question](https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/) is worth asking even though [storewide downloads divided by new releases](https://futigo.io/insights/app-downloads-vs-new-apps) don't measure downloads of new releases. [Demirer, Musolff and Yang, §7.2, Fig. 11](https://doi.org/10.3386/w35275) follow monthly cohorts for three months. Ratings on iOS and installs on Android and Chrome did not grow in step with releases. These are descriptive comparisons, not a measure of unmet needs, private tools or demand for EFS.
+
+In [the discussion](https://news.ycombinator.com/item?id=51147917), a [viewer maintainer](https://news.ycombinator.com/item?id=51148872) reports users making their own versions. A [different reader](https://news.ycombinator.com/item?id=51155218) is frustrated that apps don't work together. Neither reports needing EFS. Test the intersection: **can people fork the tool without having to fork the knowledge?**
+
+1. **Before a demo**, [watch the existing workflow](https://news.ycombinator.com/item?id=51151775). Ask a willing maintainer to show the last public correction that had to be made twice. Which answer did people still use? Who noticed, carried it across and checked the result? If there’s no costly repeat, don't manufacture one. A synthetic failure tests correctness only.
+2. **Before a migration**, replay it by hand in the tools already in use. Offer one short comparison: old answer, what changed, who is affected, original source. See whether the maintainer actually changes a reply or deliberately keeps it for an older version. A request to do the next release by hand supports a service, not necessarily the protocol. Record any extra work shifted to the other team.
+3. **On the next real change**, remove our manual forwarding in a parallel comparison, never interrupt support. Can a second tool discover the fix, verify it and send an improvement back with credit? Compare with [ordinary signed files and existing tools](2027-01-01-bitsocial/strategy.md#the-rival-reader-test). A one-time import may suffice. Count a later independent reuse even if nobody returns to the EFS interface. Ask directly or use a public change; no private tracking. Keep fees, repeated use and a technical advantage separate.
+
+For a one-off Achievement, a guest's successful check is a useful result. A different organizer reusing the verification work is a second, stronger signal of demand for shared infrastructure. Do not require the same guest to return daily. No change to January scope.
+
 ## What would change my mind?
 
 - **January:** keep the [existing readiness target](../EFS-v2-roadmap.md). Can a stranger on a clean phone open the guide, explain who issued an Achievement, keep the exact evidence and distinguish a past fact from current status? No claiming if unsafe. No new feature required to make the date. No lasting promise before the applicable checks and James's explicit review, even on a testnet.

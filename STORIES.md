@@ -146,6 +146,10 @@ On Saturday a club makes a little checklist to test which games two people can p
 
 Draft for builders, December 24, 2026 · [Imagined playtest and handoff](Reviews/2026-12-24-web-of-components.md#the-app-we-only-needed-for-one-night). Pair with the previous scene: sometimes the tool is the gift. Sometimes it’s the answer.
 
+**The sequel:** Two friends build different viewers for that game collection. On Friday one discovers a game needs two keyboards and corrects the listing. On Saturday the other friend’s large-print viewer shows the correction, with credit. Neither friend has to switch apps.
+
+*What if we could fork the software without forking everything we’ve learned?* Imagined scene, Jan 1, 2027. [What would count as evidence?](Reviews/2026-12-31-before-the-first-promise.md#what-work-did-somebody-get-to-stop-doing)
+
 ## What if you could walk into a folder?
 
 “I thought you were sending me a folder.”
